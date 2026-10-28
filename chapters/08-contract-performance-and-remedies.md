@@ -1,0 +1,33 @@
+::: {.learning}
+Learning Objectives
+
+::: {.objectives}
+1. Explain how contract rights are assigned and duties delegated, and identify which third-party beneficiaries can enforce a contract.
+2. Distinguish complete performance, substantial performance, and material breach, and explain anticipatory repudiation.
+3. Identify the ways a contract can be discharged, including conditions, agreement of the parties, impossibility, impracticability, and frustration of purpose.
+4. Calculate compensatory, consequential, and liquidated damages, and apply the duty to mitigate.
+5. Explain the equitable remedies of rescission, restitution, specific performance, and reformation, and when each is available.
+:::
+:::
+
+*Week 8. Chapter content to be written. The description below sets out what the chapter will cover.*
+
+The last of the three contract chapters covers what happens after a contract is formed. It deals with how contracts can involve people who did not sign them, what it means to perform or breach, how contractual obligations end, and what a court can do when one side does not keep its promise.
+
+## Planned Sections
+
+**Third-Party Rights.** Assignment of rights and delegation of duties, including which rights and duties cannot be transferred and the effect of anti-assignment clauses. Intended and incidental beneficiaries, and when a beneficiary's rights vest.
+
+**Performance and Breach.** Conditions precedent and subsequent. Complete performance, substantial performance, and performance to the satisfaction of another. Material and minor breach, and anticipatory repudiation.
+
+**Discharge.** Discharge by performance, by mutual rescission, novation, accord and satisfaction, and by operation of law. Impossibility, commercial impracticability, and frustration of purpose, including how courts treated pandemic-era disputes and how *force majeure* clauses are drafted.
+
+**Damages.** Compensatory damages and the expectation interest, consequential damages and the *Hadley v. Baxendale* foreseeability rule, incidental damages, punitive damages (rarely available in contract), nominal damages, the duty to mitigate, and liquidated damages versus penalties.
+
+**Equitable Remedies and Limits on Remedies.** Rescission and restitution, specific performance (and why it is usually reserved for land and unique goods), reformation, and recovery based on quasi contract. Clauses that limit remedies, and election of remedies.
+
+## Planned Features
+
+- A damages calculation exercise based on a broken supply contract.
+- A clause drafting exercise: writing a *force majeure* clause and a liquidated damages clause for a small business.
+- Key terms: *assignment, delegation, intended beneficiary, condition precedent, substantial performance, material breach, anticipatory repudiation, novation, impracticability, frustration of purpose, consequential damages, mitigation, liquidated damages, specific performance.*

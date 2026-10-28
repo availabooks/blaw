@@ -1,0 +1,20 @@
+{
+  "title": "Introduction to Business Law",
+  "authors": [
+    "Gove Allen"
+  ],
+  "appSlug": "blaw",
+  "pagesProjectName": "book-blaw",
+  "cloudflareAccountId": "0bfdb544606ce71a8c67be03fabd48ee",
+  "versions": {
+    "default": {
+      "chapters": [
+        {
+          "id": "coming-soon",
+          "title": "Coming Soon",
+          "filename": "1.html"
+        }
+      ]
+    }
+  }
+}

@@ -24,6 +24,19 @@ This chapter explains where business disputes are decided and how they get there
 
 **Alternative Dispute Resolution.** Negotiation, mediation, and arbitration (binding and nonbinding), the Federal Arbitration Act, and how courts treat arbitration clauses in consumer and employment contracts. Hybrid forms (med-arb, summary jury trials), online dispute resolution, and how to draft a sound dispute-resolution clause.
 
+## Featured Case
+
+***International Shoe Co. v. Washington*, 326 U.S. 310 (1945).** International Shoe was a Delaware corporation based in Missouri. It had no office in Washington State but employed salespeople there who showed samples and sent orders back to St. Louis. When Washington sued to collect unpaid unemployment-fund contributions, the company argued it was not "present" in the state and could not be sued there. The Supreme Court disagreed. It held that a state may exercise personal jurisdiction over an out-of-state defendant that has "certain minimum contacts" with the state, as long as the lawsuit does not offend "traditional notions of fair play and substantial justice."
+
+**Why this case:** The minimum-contacts test is still the starting point for deciding where a business can be sued, including for online sales. Students can apply a 1945 rule to modern e-commerce right away.
+
+**Discussion question:** A small online shop in Ohio sells one handmade item to a buyer in Oregon through its website. Can the buyer sue the shop in Oregon?
+
+### Short Case Summaries
+
+- ***Zippo Manufacturing Co. v. Zippo Dot Com, Inc.*, 952 F. Supp. 1119 (W.D. Pa. 1997).** The "sliding scale" test for websites, from passive sites to interactive sites that do business. *(Jurisdiction in cyberspace)*
+- ***AT&T Mobility LLC v. Concepcion*, 563 U.S. 333 (2011).** The Federal Arbitration Act preempts state rules that would invalidate class-action waivers in consumer arbitration agreements. *(Alternative dispute resolution)*
+
 ## Planned Features
 
 - A flowchart of a civil lawsuit from complaint to judgment.

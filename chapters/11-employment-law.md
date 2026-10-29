@@ -28,6 +28,19 @@ Employment relationships are one of the most heavily regulated parts of business
 
 **Employee Privacy and Immigration.** Electronic monitoring, social media and personal devices, drug and genetic testing, background checks, and the use of AI tools in hiring. Form I-9 and employer immigration compliance.
 
+## Featured Case
+
+***Bostock v. Clayton County*, 590 U.S. 644 (2020).** Three employees were fired soon after their employers learned they were gay or transgender. Writing for a 6–3 majority, Justice Gorsuch applied a textualist reading of Title VII's ban on discrimination "because of . . . sex." He concluded that an employer cannot fire someone for being gay or transgender without taking that person's sex into account. Such firings are therefore illegal sex discrimination.
+
+**Why this case:** It is a major recent employment decision, and it is a strong example of statutory interpretation, linking back to Chapter 1. The majority and dissents disagree over how to read the same statute, which gives students something concrete to argue about.
+
+**Discussion question:** The majority and the dissents all claimed to follow the text of the statute. How can careful judges reach opposite conclusions from the same words?
+
+### Short Case Summaries
+
+- ***Griggs v. Duke Power Co.*, 401 U.S. 424 (1971).** A high school diploma requirement and aptitude tests that screened out Black applicants at a higher rate, and that had no demonstrated connection to job performance, violated Title VII even without proof of intent. *(Disparate impact)*
+- ***Meritor Savings Bank, FSB v. Vinson*, 477 U.S. 57 (1986).** A hostile work environment created by sexual harassment is actionable sex discrimination under Title VII. *(Sexual harassment)*
+
 ## Planned Features
 
 - A "manager's checklist" for lawful interviewing and termination.

@@ -28,6 +28,19 @@ Choosing a business form is one of the first legal decisions an entrepreneur mak
 
 **Securities Regulation Overview.** What counts as a security (the *Howey* test), registration under the Securities Act of 1933 and its exemptions (including crowdfunding), the Securities Exchange Act of 1934, Rule 10b-5, and insider trading.
 
+## Featured Case
+
+***Meinhard v. Salmon*, 249 N.Y. 458, 164 N.E. 545 (1928).** Salmon managed a 20-year lease on a Manhattan hotel property as a joint venture, and Meinhard supplied much of the money. Near the end of the lease, the landowner offered Salmon a much larger redevelopment deal. Salmon took it through his own company and never told Meinhard. Judge Cardozo held that Salmon had breached his duty of loyalty. Co-venturers owe each other "the duty of the finest loyalty . . . not honesty alone, but the punctilio of an honor the most sensitive," and that includes telling a partner about business opportunities that come out of the venture.
+
+**Why this case:** It is the classic statement of fiduciary duty among business co-owners. Its reasoning carries over to partners, LLC members, and corporate directors, and the corporate opportunity doctrine builds on it.
+
+**Discussion question:** Salmon never lied. Was keeping quiet really a breach? How would a well-drafted partnership or operating agreement have changed the outcome?
+
+### Short Case Summaries
+
+- ***Smith v. Van Gorkom*, 488 A.2d 858 (Del. 1985).** Directors who approved a cash-out merger after a two-hour meeting, without adequate information, breached their duty of care and lost the protection of the business judgment rule. *(Corporate governance)*
+- ***SEC v. W.J. Howey Co.*, 328 U.S. 293 (1946).** Sales of citrus grove plots bundled with service contracts were "investment contracts," and therefore securities, under the *Howey* test. *(Securities regulation)*
+
 ## Planned Features
 
 - A comparison table of business forms that students can use when advising a hypothetical startup.

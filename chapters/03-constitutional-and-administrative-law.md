@@ -26,6 +26,19 @@ The government's power to regulate business comes from the Constitution and is l
 
 **Limits on Agency Power.** Judicial review under the Administrative Procedure Act, how much deference courts give agency interpretations (including developments after *Loper Bright*), executive and legislative controls, the Freedom of Information Act, and sunshine laws.
 
+## Featured Case
+
+***Wickard v. Filburn*, 317 U.S. 111 (1942).** Roscoe Filburn, an Ohio farmer, grew more wheat than his federal quota allowed under the Agricultural Adjustment Act. He argued that the extra wheat was fed to his own animals and never sold, so it could not be "interstate commerce." The Supreme Court upheld the penalty. It reasoned that even if one farmer's wheat was trivial, the combined effect of many farmers growing their own wheat would substantially affect the interstate wheat market.
+
+**Why this case:** It is the clearest example of how far the Commerce Clause can reach, and students tend to have strong reactions to it. Their reactions lead naturally into a discussion of federalism and the limits later cases placed on the "aggregation" principle.
+
+**Discussion question:** If Congress can regulate wheat a farmer grows for his own use, is there any economic activity Congress *cannot* regulate?
+
+### Short Case Summaries
+
+- ***Central Hudson Gas & Electric Corp. v. Public Service Commission*, 447 U.S. 557 (1980).** Sets out the four-part test for when government may restrict commercial speech. *(The Bill of Rights and business)*
+- ***Loper Bright Enterprises v. Raimondo*, 603 U.S. 369 (2024).** Overruled *Chevron* deference. Courts must now use their own judgment about what a statute means rather than deferring to an agency's reasonable interpretation. *(Limits on agency power)*
+
 ## Planned Features
 
 - A diagram of how an agency rule moves from proposal to final rule in the *Federal Register*.

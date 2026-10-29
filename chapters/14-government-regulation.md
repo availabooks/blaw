@@ -28,6 +28,18 @@ The final chapter covers the main areas in which government regulates the market
 
 **Bringing It Together.** An integrative capstone case in which a growing company faces a product recall, an employee dispute, a supplier breach, and a regulatory investigation all at once. Students apply the full course to identify the issues, assess the risks, and recommend a course of action.
 
+## Featured Case
+
+***United States v. Microsoft Corp.*, 253 F.3d 34 (D.C. Cir. 2001) (en banc).** The Justice Department and 20 states accused Microsoft of protecting its Windows monopoly by tying the Internet Explorer browser to the operating system and by restricting computer makers and other partners. The D.C. Circuit affirmed that Microsoft had illegally maintained a monopoly under Section 2 of the Sherman Act. It reversed the order to break up the company, and it sent the tying claim back to be judged under the rule of reason rather than a *per se* rule. The case ended in a settlement that imposed conduct restrictions.
+
+**Why this case:** It shows monopolization, tying, and the difference between *per se* rules and the rule of reason in a technology market students understand. It is also the direct background to today's antitrust cases against large technology platforms.
+
+**Discussion question:** Compare Microsoft's bundling of a browser with Windows to a current platform practice, such as a default search engine or an app store's payment rules. Is it the same kind of conduct?
+
+### Short Case Summaries
+
+- ***Standard Oil Co. of New Jersey v. United States*, 221 U.S. 1 (1911).** The breakup of Standard Oil, and the decision in which the Supreme Court adopted the "rule of reason" for judging restraints of trade. *(Antitrust law)*
+
 ## Planned Features
 
 - An integrative capstone case and guided analysis, which can serve as the final project for the course.

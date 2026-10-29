@@ -26,8 +26,20 @@ Businesses can be victims of crime, and they can also commit it. This chapter co
 
 **Criminal Procedure.** The Fourth, Fifth, Sixth, and Eighth Amendments; the exclusionary rule; *Miranda*; and the stages from arrest through indictment, arraignment, plea bargaining, and trial.
 
+## Featured Case
+
+***Arthur Andersen LLP v. United States*, 544 U.S. 696 (2005).** As the Enron scandal unfolded, Enron's auditor, Arthur Andersen, reminded its staff of the firm's document-retention policy, and employees shredded large amounts of Enron-related paper and email. The firm was convicted of "corruptly persuading" others to withhold documents from an official proceeding. The Supreme Court unanimously reversed the conviction because the jury instructions had not required proof of "consciousness of wrongdoing." The reversal came too late to help the firm. A felony conviction had already ended its ability to audit public companies, and its 28,000 U.S. employees were largely gone.
+
+**Why this case:** It shows the *mens rea* requirement at work, how a corporation can be prosecuted as an entity, and why companies now negotiate deferred prosecution agreements instead of going to trial.
+
+**Discussion question:** The firm won in the Supreme Court and still went out of business. What does that say about the costs of indicting a company rather than the individuals responsible?
+
+### Short Case Summaries
+
+- ***United States v. Park*, 421 U.S. 658 (1975).** A grocery chain's CEO was held criminally liable for rodent-infested warehouses under the responsible corporate officer doctrine, even though he did not personally know about the conditions. *(Corporate criminal liability)*
+
 ## Planned Features
 
-- A case study of a well-known corporate fraud prosecution, with discussion of where the compliance controls failed.
+- An extended look at the Enron/Arthur Andersen collapse, with discussion of where the compliance controls failed.
 - A comparison table: civil liability versus criminal liability for the same misconduct.
 - Key terms: *actus reus, mens rea, felony, misdemeanor, white-collar crime, embezzlement, wire fraud, bribery, RICO, money laundering, exclusionary rule, indictment, plea bargain.*

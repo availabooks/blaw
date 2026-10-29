@@ -26,6 +26,18 @@ Most business-to-business and consumer transactions involve the sale of goods, a
 
 **Warranties.** Warranties of title; express warranties and puffery; implied warranties of merchantability and fitness for a particular purpose; implied warranties from course of dealing; disclaimers (including "as is" sales and the conspicuousness requirement); and the Magnuson-Moss Warranty Act for consumer products.
 
+## Featured Case
+
+***Hill v. Gateway 2000, Inc.*, 105 F.3d 1147 (7th Cir. 1997).** The Hills ordered a computer by phone. The box arrived with printed terms, including an arbitration clause, stating that keeping the computer for more than 30 days meant accepting the terms. When the Hills later sued, Gateway moved to compel arbitration. Judge Easterbrook held that the terms were part of the contract. A seller may invite acceptance by conduct, and the Hills accepted by keeping the computer past the return period.
+
+**Why this case:** It applies UCC formation rules (§2-204 and the debate over §2-207) to a transaction every student recognizes: buying something and finding the terms inside the box. Today's "terms apply" checkout pages and app licenses descend from it.
+
+**Discussion question:** Is "money now, terms later" fair to consumers? How does this case compare with *Specht v. Netscape* from Chapter 6?
+
+### Short Case Summaries
+
+- ***ProCD, Inc. v. Zeidenberg*, 86 F.3d 1447 (7th Cir. 1996).** A shrinkwrap software license was enforceable against a buyer who used the software after having the chance to read and reject the terms. *(Formation under the UCC)*
+
 ## Planned Features
 
 - A side-by-side table comparing common-law contract rules with UCC Article 2 rules.

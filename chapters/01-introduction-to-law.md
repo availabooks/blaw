@@ -28,6 +28,14 @@ This chapter introduces the legal environment of business and the vocabulary use
 
 **Ethics and Business Decision-Making.** The difference between what is legal and what is ethical. Duty-based (deontological) and outcome-based (utilitarian) ethics, stakeholder theory, and corporate social responsibility. A short framework for working through ethical dilemmas in business, which later chapters return to.
 
+## Featured Case
+
+***Dodge v. Ford Motor Co.*, 204 Mich. 459, 170 N.W. 668 (1919).** In 1916 Henry Ford announced that Ford Motor Company would stop paying special dividends. He planned to put its large cash surplus into expanding production, hiring more workers, and lowering the price of cars, saying the company should spread the benefits of its success to as many people as possible. The Dodge brothers, who were minority shareholders, sued to force a dividend. The Michigan Supreme Court ordered the dividend paid, saying that "a business corporation is organized and carried on primarily for the profit of the stockholders." However, it declined to stop the plant expansion, deferring to management's business judgment.
+
+**Why this case:** Students can practice the case brief template on a short, readable opinion, and the case sets up the ethics discussion that runs through the whole course. Should a company serve only its shareholders, or all of its stakeholders? This case also comes back in Chapter 12 with the business judgment rule.
+
+**Discussion question:** Was Henry Ford acting ethically, legally, both, or neither? Would the result be different under today's benefit corporation statutes?
+
 ## Planned Features
 
 - A case brief template students can reuse all semester.

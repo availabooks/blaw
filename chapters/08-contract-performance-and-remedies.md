@@ -26,6 +26,19 @@ The last of the three contract chapters covers what happens after a contract is 
 
 **Equitable Remedies and Limits on Remedies.** Rescission and restitution, specific performance (and why it is usually reserved for land and unique goods), reformation, and recovery based on quasi contract. Clauses that limit remedies, and election of remedies.
 
+## Featured Case
+
+***Hadley v. Baxendale*, (1854) 9 Ex. 341, 156 Eng. Rep. 145.** The Hadleys' mill shut down when its crankshaft broke. They hired Baxendale's carrier company to take the broken shaft to an engineer as a pattern for a new one. The carrier delayed delivery, and the mill stayed closed for several extra days. The court refused to award the lost profits. Damages for breach are limited to losses that arise naturally from the breach or that both parties reasonably had in mind when they made the contract, and the carrier had not been told the mill could not run without the shaft.
+
+**Why this case:** The foreseeability rule for consequential damages comes from this case and still applies in every U.S. jurisdiction. It also shows students why telling the other side about special circumstances when the contract is made matters in practice.
+
+**Discussion question:** If you were the mill owners, what could you have said or written at the time of contracting to recover your lost profits?
+
+### Short Case Summaries
+
+- ***Jacob & Youngs, Inc. v. Kent*, 230 N.Y. 239, 129 N.E. 889 (1921).** A builder installed pipe from a different manufacturer than the contract specified, though it was of equal quality. That was substantial performance, and the owner's damages were the difference in value (almost nothing), not the cost of tearing out walls to replace it. *(Performance and breach)*
+- ***Taylor v. Caldwell*, (1863) 3 B. & S. 826, 122 Eng. Rep. 309.** A music hall rented for concerts burned down before the performances. Both parties were excused because performance had become impossible. *(Discharge: impossibility)*
+
 ## Planned Features
 
 - A damages calculation exercise based on a broken supply contract.

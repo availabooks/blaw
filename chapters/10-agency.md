@@ -28,6 +28,18 @@ A business can act only through people: salespeople, managers, officers, and con
 
 **Termination of Agency.** Termination by act of the parties (lapse of time, purpose achieved, mutual agreement, revocation or renunciation) and by operation of law (death, insanity, bankruptcy, impossibility). Why third parties must be notified of the termination.
 
+## Featured Case
+
+***Ira S. Bushey & Sons, Inc. v. United States*, 398 F.2d 167 (2d Cir. 1968).** A drunken Coast Guard sailor, returning at night to his ship in a private drydock, turned some wheels on the drydock wall. The drydock flooded, and the ship slid off and damaged the drydock. The sailor's act did nothing to serve the Coast Guard, but Judge Friendly held the government liable under *respondeat superior* anyway. The question is not whether the employee meant to serve the employer. It is whether the conduct was a foreseeable risk of the employer's enterprise, and sailors returning from shore leave in uncertain condition were a risk that came with running a ship.
+
+**Why this case:** It moves past the traditional "motive to serve" test to a modern rationale for employer liability based on enterprise risk. The facts are memorable and lead to good discussion.
+
+**Discussion question:** Should employers pay for harm their employees cause when the employees are acting for their own reasons? Which business-planning or insurance choices does this rule encourage?
+
+### Short Case Summaries
+
+- ***Watteau v. Fenwick*, [1893] 1 Q.B. 346.** A tavern owner who did not disclose that he was a manager and not the owner bought cigars on credit, in violation of the real owner's instructions. The undisclosed owner was still liable for the purchase. *(Contract liability: undisclosed principals)*
+
 ## Planned Features
 
 - An exercise classifying a series of workers as employees or independent contractors.

@@ -32,6 +32,19 @@ A business's most valuable assets are often its property, and more and more of t
 
 **International Protection.** The Paris Convention, the Berne Convention, the TRIPS Agreement, and the Madrid Protocol.
 
+## Featured Case
+
+***Campbell v. Acuff-Rose Music, Inc.*, 510 U.S. 569 (1994).** The rap group 2 Live Crew recorded a parody of Roy Orbison's "Oh, Pretty Woman" after the copyright owner refused permission. The Supreme Court held that a parody's commercial character does not make it presumptively unfair. The key question is how "transformative" the new work is, meaning whether it adds new expression, meaning, or message. The Court sent the case back to be weighed under all four fair-use factors.
+
+**Why this case:** It is the leading Supreme Court decision on fair use and transformative use. Those concepts are now central to disputes about remixes, memes, and training generative AI models.
+
+**Discussion question:** Apply the four fair-use factors to an AI model trained on copyrighted books. Which factors favor the AI company, and which favor the authors?
+
+### Short Case Summaries
+
+- ***Alice Corp. v. CLS Bank International*, 573 U.S. 208 (2014).** Carrying out an abstract idea (here, intermediated settlement) on a generic computer is not patentable. *(Patents)*
+- ***Pierson v. Post*, 3 Cai. R. 175 (N.Y. Sup. Ct. 1805).** A dispute over who owned a fox: the hunter who chased it or the man who killed it. Property in wild animals comes from actual capture, not pursuit. *(Personal property: acquiring ownership)*
+
 ## Planned Features
 
 - A table comparing the four types of IP on what each protects, how long protection lasts, and how it is obtained.

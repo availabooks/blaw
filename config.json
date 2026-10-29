@@ -87,8 +87,8 @@
   "subject": "Business",
   "audioEnabled": true,
   "narration": {
-    "headingVoice": "en-US-AndrewMultilingualNeural",
-    "bodyVoice": "en-US-MichelleNeural",
+    "headingVoice": "en-US-MichelleNeural",
+    "bodyVoice": "en-US-AndrewMultilingualNeural",
     "rate": "+0%"
   }
 }

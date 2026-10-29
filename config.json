@@ -9,21 +9,86 @@
   "versions": {
     "default": {
       "chapters": [
-        { "id": "introduction-to-law", "title": "Law, the Legal System, and Business Ethics", "filename": "1.html" },
-        { "id": "courts-and-dispute-resolution", "title": "Courts and Dispute Resolution", "filename": "2.html" },
-        { "id": "constitutional-and-administrative-law", "title": "Constitutional and Administrative Law", "filename": "3.html" },
-        { "id": "criminal-law-and-business", "title": "Criminal Law and Business", "filename": "4.html" },
-        { "id": "torts-and-product-liability", "title": "Torts and Product Liability", "filename": "5.html" },
-        { "id": "contract-formation", "title": "Contracts: Formation", "filename": "6.html" },
-        { "id": "contract-defenses", "title": "Contracts: Capacity, Legality, Assent, and Form", "filename": "7.html" },
-        { "id": "contract-performance-and-remedies", "title": "Contracts: Third Parties, Performance, and Remedies", "filename": "8.html" },
-        { "id": "sales-and-ucc", "title": "Sales, Leases, and Warranties under the UCC", "filename": "9.html" },
-        { "id": "agency", "title": "Agency", "filename": "10.html" },
-        { "id": "employment-law", "title": "Employment and Labor Law", "filename": "11.html" },
-        { "id": "business-organizations", "title": "Business Organizations", "filename": "12.html" },
-        { "id": "property-and-intellectual-property", "title": "Property and Intellectual Property", "filename": "13.html" },
-        { "id": "government-regulation", "title": "Government Regulation and International Business", "filename": "14.html" }
+        {
+          "id": "introduction-to-law",
+          "title": "Law, the Legal System, and Business Ethics",
+          "filename": "1.html"
+        },
+        {
+          "id": "courts-and-dispute-resolution",
+          "title": "Courts and Dispute Resolution",
+          "filename": "2.html"
+        },
+        {
+          "id": "constitutional-and-administrative-law",
+          "title": "Constitutional and Administrative Law",
+          "filename": "3.html"
+        },
+        {
+          "id": "criminal-law-and-business",
+          "title": "Criminal Law and Business",
+          "filename": "4.html"
+        },
+        {
+          "id": "torts-and-product-liability",
+          "title": "Torts and Product Liability",
+          "filename": "5.html"
+        },
+        {
+          "id": "contract-formation",
+          "title": "Contracts: Formation",
+          "filename": "6.html"
+        },
+        {
+          "id": "contract-defenses",
+          "title": "Contracts: Capacity, Legality, Assent, and Form",
+          "filename": "7.html"
+        },
+        {
+          "id": "contract-performance-and-remedies",
+          "title": "Contracts: Third Parties, Performance, and Remedies",
+          "filename": "8.html"
+        },
+        {
+          "id": "sales-and-ucc",
+          "title": "Sales, Leases, and Warranties under the UCC",
+          "filename": "9.html"
+        },
+        {
+          "id": "agency",
+          "title": "Agency",
+          "filename": "10.html"
+        },
+        {
+          "id": "employment-law",
+          "title": "Employment and Labor Law",
+          "filename": "11.html"
+        },
+        {
+          "id": "business-organizations",
+          "title": "Business Organizations",
+          "filename": "12.html"
+        },
+        {
+          "id": "property-and-intellectual-property",
+          "title": "Property and Intellectual Property",
+          "filename": "13.html"
+        },
+        {
+          "id": "government-regulation",
+          "title": "Government Regulation and International Business",
+          "filename": "14.html"
+        }
       ]
     }
+  },
+  "system": "dev",
+  "chapterLabel": "Chapter",
+  "subject": "Business",
+  "audioEnabled": true,
+  "narration": {
+    "headingVoice": "en-US-AndrewMultilingualNeural",
+    "bodyVoice": "en-US-MichelleNeural",
+    "rate": "+0%"
   }
 }

@@ -17,13 +17,13 @@ Learning Objectives
 
 Why would a marketing major, an accountant, or a startup founder need to know anything about law? Consider three ordinary days at three ordinary businesses. A bakery owner shakes hands with a wedding planner on a standing order of 40 cakes a month, and three months later the planner stops ordering and says there was never a deal. A warehouse worker slips on a wet loading dock and breaks a wrist. A new coffee shop opens with a logo that looks a lot like the one a regional chain has used for 20 years. None of these owners set out to have a legal problem. Each one now has one, and how it turns out depends on rules they may never have thought about.
 
-That is the case for studying business law. Legal risk is not something that happens to other people or only to large companies. It comes up in hiring, selling, borrowing, advertising, and almost every other decision a business makes. A manager who can spot the legal issue early can often prevent it, or at least know when to call a lawyer. A manager who can't usually finds out about it from a demand letter.
+Legal risk comes up in hiring, selling, borrowing, advertising, and almost every other business decision. A manager who spots the issue early can often prevent it, or at least know when to call a lawyer. A manager who can't usually finds out from a demand letter.
 
-This chapter lays the foundation for the rest of the course. It explains what law is, where it comes from, how American courts use past decisions, and how to read a court opinion. It also takes up a question that runs through every later chapter: what a business *should* do, which is not always the same as what the law requires. The next two chapters build directly on this one. [Courts and Dispute Resolution](courts-and-dispute-resolution){.book-link} explains how the court system is organized and how disputes are settled, and [Constitutional and Administrative Law](constitutional-and-administrative-law){.book-link} looks more closely at the Constitution and at the agencies that write most of the rules businesses deal with day to day.
+This chapter explains what law is, where it comes from, how American courts use past decisions, and how to read a court opinion. It also takes up a question that runs through every later chapter: what a business *should* do, which is not always what the law requires. The next two chapters build directly on this one. [Courts and Dispute Resolution](courts-and-dispute-resolution){.book-link} explains how the court system is organized and how disputes are settled, and [Constitutional and Administrative Law](constitutional-and-administrative-law){.book-link} looks more closely at the Constitution and at the agencies that write most of the rules businesses deal with day to day.
 
 ## What Law Is and What It Does
 
-There is no single definition of **law** that everyone accepts. A practical working definition is a body of enforceable rules governing relationships among people, and between people and their government. The key word is *enforceable*. A company's dress code, a club's bylaws, and the rules of etiquette are all rules, but only law is backed by the power of the state. If a business ignores a contract, a court can order it to pay damages. If it ignores a safety regulation, an agency can fine it. If it commits fraud, a prosecutor can charge its managers with a crime.
+There is no single accepted definition of **law**. A practical one is a body of enforceable rules governing relationships among people, and between people and their government. The key word is *enforceable*. A dress code and the rules of etiquette are rules, but only law is backed by the power of the state: a court can order damages for a broken contract, an agency can fine a safety violation, and a prosecutor can charge managers who commit fraud.
 
 ::: {.term}
 > **Law** — A body of enforceable rules governing relationships among individuals and between individuals and their society, backed by the power of the government.
@@ -31,12 +31,12 @@ There is no single definition of **law** that everyone accepts. A practical work
 
 ### What Law Does
 
-Law serves several functions at once. In a business setting, four matter most:
+In a business setting, four functions of law matter most:
 
-- **Keeping order.** Criminal law, traffic law, and zoning law set boundaries that let people live and work near each other without constant conflict.
-- **Settling disputes.** When two parties disagree about a contract, an injury, or a property line, law offers a peaceful way to decide who is right: a court, an arbitrator, or a negotiated settlement shaped by what a court would likely do.
-- **Protecting rights and property.** Law protects people's freedom to speak, to own property, and to be free from discrimination. It also protects a business's assets, from its buildings to its brand name.
-- **Making commerce predictable.** This is the function business depends on most. A supplier ships goods on credit because it knows a court will enforce the buyer's promise to pay. An investor buys shares because corporate law limits their losses to what they put in. Without predictable rules, every deal would require trust that strangers rarely have.
+- **Keeping order.** Criminal, traffic, and zoning law set boundaries that let people live and work near each other.
+- **Settling disputes.** Law offers a peaceful way to decide who is right: a court, an arbitrator, or a settlement shaped by what a court would likely do.
+- **Protecting rights and property.** Law protects freedom of speech, ownership, and freedom from discrimination, and a business's assets, from its buildings to its brand name.
+- **Making commerce predictable.** This is the function business depends on most. A supplier ships on credit because a court will enforce the promise to pay. An investor buys shares because corporate law limits their losses to what they put in.
 
 ### Schools of Legal Thought
 
@@ -107,14 +107,10 @@ When sources conflict, a hierarchy decides which one wins.
 | 6 | State regulations | A state health department's food-handling rules |
 | 7 | Local ordinances | A city's zoning code |
 
-Three rules of thumb explain the table:
-
-- **Federal law beats conflicting state law** when the federal government is acting within its constitutional powers. This is called **preemption**.
-- **A higher source beats a lower one at the same level.** A state regulation that conflicts with a state statute is invalid, because the agency had no power to override the legislature that created it.
-- **Statutes beat common law.** A legislature can change a common-law rule by passing a statute, and courts will follow the statute. Courts then interpret the statute, so case law comes back in through that door.
+Three rules of thumb explain the table. **Federal law beats conflicting state law** when the federal government acts within its constitutional powers, which is called **preemption**. **A higher source beats a lower one at the same level**, so a state regulation that conflicts with a state statute is invalid. And **statutes beat common law**, though courts then interpret the statute, so case law comes back in through that door.
 
 ::: {.tip}
-> When you research a business law question, check every level. A business that complies with federal minimum wage law may still be breaking a higher state or city minimum wage. In general, a stricter state or local rule that doesn't conflict with federal law also applies.
+> Check every level. A business that complies with the federal minimum wage may still be breaking a higher state or city minimum wage, because a stricter state or local rule that doesn't conflict with federal law also applies.
 :::
 
 ## The Common Law Tradition
@@ -125,10 +121,7 @@ American law grew out of English law. After the Norman Conquest of 1066, royal j
 
 A court decision that serves as an example or authority for deciding later cases is a **precedent**. The doctrine that courts should follow precedent is called ***stare decisis*** (pronounced STAR-ay de-SY-sis), Latin for "to stand on decided cases."
 
-*Stare decisis* works in two directions:
-
-- **Vertically.** A lower court must follow the decisions of higher courts in its own system. A state trial court must follow its state supreme court. A federal district court must follow its circuit court of appeals and the U.S. Supreme Court. Such decisions are **binding authority**.
-- **Horizontally.** A court usually follows its own earlier decisions, though it is not strictly required to.
+*Stare decisis* works in two directions. **Vertically**, a lower court must follow the decisions of higher courts in its own system: a state trial court follows its state supreme court, and a federal district court follows its circuit court of appeals and the U.S. Supreme Court. Such decisions are **binding authority**. **Horizontally**, a court usually follows its own earlier decisions, though it isn't strictly required to.
 
 Decisions from other jurisdictions are only **persuasive authority**. A Michigan court is not bound by an Ohio decision, but it may find the reasoning convincing. *Stare decisis* is what makes the common law predictable: a business planning a transaction can look at how courts treated similar ones and expect the same treatment.
 
@@ -144,7 +137,7 @@ A court may depart from precedent when the earlier decision was badly reasoned, 
 
 The best-known example is [*Brown v. Board of Education*](https://www.courtlistener.com/opinion/105221/brown-v-board-of-education/) (1954). In [*Plessy v. Ferguson*](https://www.law.cornell.edu/supremecourt/text/163/537) (1896), the Supreme Court had upheld a Louisiana law requiring separate railway cars for Black and white passengers, approving the doctrine of "separate but equal."[^5] Fifty-eight years later, in *Brown*, the Court unanimously rejected that doctrine for public schools, holding that "[s]eparate educational facilities are inherently unequal."[^6]
 
-Courts also avoid precedent without overruling it by **distinguishing** it, which means pointing to a difference in the facts that makes the earlier rule a poor fit. Distinguishing is the everyday tool of a lawyer arguing that an unfavorable case shouldn't control their client's situation. Chapter 6 shows a federal court distinguishing *Carlill v. Carbolic Smoke Ball Co.* in the Pepsi fighter jet case.
+More often, courts **distinguish** a precedent, pointing to a difference in the facts that makes the earlier rule a poor fit. [Contracts: Formation](contract-formation){.book-link} shows a federal court doing this in the Pepsi fighter jet case.
 
 ### When There Is No Precedent
 
@@ -195,7 +188,7 @@ Law can be sorted in several ways. Each classification answers a different quest
 **Civil law** governs disputes between private parties. The plaintiff seeks a remedy, usually money, and must prove the case by a **preponderance of the evidence**, meaning more likely than not. **Criminal law** deals with wrongs against society. A prosecutor brings the case, the penalty can include fines and prison, and guilt must be proved **beyond a reasonable doubt**. The same act can lead to both: an employee who steals from the company can be prosecuted by the state and sued by the company. [Criminal Law and Business](criminal-law-and-business){.book-link} covers this in detail.
 
 ::: {.caution}
-> "Civil law" has a second meaning. It also refers to the **civil-law system** used in most of continental Europe, Latin America, and Louisiana, in which the main source of law is a comprehensive code written by the legislature rather than case law. Read the context to know which meaning applies.
+> "Civil law" also means the **civil-law system** of continental Europe, Latin America, and Louisiana, in which the main source of law is a comprehensive legislative code rather than case law. Read the context.
 :::
 
 ### Substantive, Procedural, Public, and Private Law
@@ -216,10 +209,10 @@ A **citation** tells you where to find a court opinion. Take the featured case i
 
 > *Dodge v. Ford Motor Co.*, 204 Mich. 459, 170 N.W. 668 (1919)
 
-- ***Dodge v. Ford Motor Co.*** is the case name: the parties, usually plaintiff first.
-- **204 Mich. 459** means the opinion begins on page 459 of volume 204 of the *Michigan Reports*, the official reporter for the Michigan Supreme Court.
-- **170 N.W. 668** is a **parallel citation**: the same opinion, in volume 170 of the *North Western Reporter*, beginning on page 668. Regional reporters like this one collect the decisions of several states' appellate courts.
-- **(1919)** is the year of decision. If the court isn't clear from the reporter, the citation names it: "(S.D.N.Y. 2023)" means the U.S. District Court for the Southern District of New York.
+- ***Dodge v. Ford Motor Co.*** is the case name.
+- **204 Mich. 459** means the opinion begins on page 459 of volume 204 of the *Michigan Reports*, the Michigan Supreme Court's official reporter.
+- **170 N.W. 668** is a **parallel citation** to the same opinion in the *North Western Reporter*, a regional reporter covering several states.
+- **(1919)** is the year. If the reporter doesn't show the court, the citation names it: "(S.D.N.Y. 2023)" means the U.S. District Court for the Southern District of New York.
 
 U.S. Supreme Court decisions are cited to the *United States Reports* (347 U.S. 483), federal appellate decisions to the *Federal Reporter* (F.3d, F.4th), and published federal trial court decisions to the *Federal Supplement* (F. Supp.). Every case in this book is linked to a free copy of the full opinion.
 
@@ -245,22 +238,18 @@ A **case brief** is a short summary of a court opinion in a standard format. You
 
 ### A Sample Brief, Step by Step
 
-Here is how the template works on a short, readable opinion that pairs well with this chapter's featured case.
+Here is the template applied to [*Shlensky v. Wrigley*](https://www.courtlistener.com/opinion/2092339/shlensky-v-wrigley/) (1968), a short opinion that pairs well with this chapter's featured case.[^7] Work in five steps:
 
-**Step 1: Read the whole opinion once without taking notes.** Get the story. In [*Shlensky v. Wrigley*](https://www.courtlistener.com/opinion/2092339/shlensky-v-wrigley/) (1968), a minority shareholder of the corporation that owned the Chicago Cubs sued the team's directors because they refused to install lights at Wrigley Field and schedule night games.[^7]
-
-**Step 2: Identify the facts that mattered to the court.** Leave out background that didn't affect the result.
-
-**Step 3: Find the issue.** Look for the sentence where the court says what it must decide. It often begins "The question is . . ." or "We must determine whether . . ."
-
-**Step 4: Find the holding and separate it from the reasoning.** The holding answers the issue. The reasoning explains it.
-
-**Step 5: Write it up in your own words.** If you can't explain the holding without copying the court's language, read the opinion again.
+1. **Read the whole opinion once without taking notes**, just to get the story.
+2. **Pick out the facts that mattered to the court**, leaving out background that didn't affect the result.
+3. **Find the issue.** Look for a sentence such as "The question is . . ." or "We must determine whether . . ."
+4. **Separate the holding from the reasoning.** The holding answers the issue; the reasoning explains it.
+5. **Write it up in your own words.** If you can't explain the holding without copying the court, read the opinion again.
 
 The finished brief:
 
 1. **Citation.** *Shlensky v. Wrigley*, 95 Ill. App. 2d 173, 237 N.E.2d 776 (Ill. App. Ct. 1968).
-2. **Facts.** Shlensky owned a minority of the shares of the corporation that owned the Cubs. Philip K. Wrigley, the corporation's president, owned a large majority of the stock. Most major league teams played night games, which drew bigger crowds, but the Cubs played all their home games during the day. Shlensky alleged that Wrigley refused to install lights because he believed baseball was a daytime sport and that night games would hurt the surrounding neighborhood, not for any business reason, and that the other directors went along with him. He claimed the corporation was losing money as a result.
+2. **Facts.** Shlensky was a minority shareholder of the corporation that owned the Chicago Cubs; Philip K. Wrigley, its president, owned a large majority. The Cubs played all home games in daylight, while other teams' night games drew bigger crowds. Shlensky alleged that Wrigley refused to install lights at Wrigley Field because he believed baseball was a daytime sport and night games would hurt the neighborhood, not for any business reason, that the other directors went along, and that the corporation was losing money as a result.
 3. **Procedural history.** Shlensky brought a **derivative suit**, a suit by a shareholder on the corporation's behalf, against the directors. The trial court dismissed his complaint, and he appealed.
 4. **Issue.** Does a complaint state a claim against corporate directors when it alleges that their decision was unwise and cost the company money, but does not allege fraud, illegality, or a conflict of interest?
 5. **Holding.** No. The appellate court affirmed the dismissal.
@@ -281,7 +270,7 @@ Law sets a floor. It doesn't tell a business what it *should* do in the large sp
 
 ### Legal Is Not the Same as Ethical
 
-Picture two overlapping circles, one for what is legal and one for what is ethical. Most business conduct sits in both. But a company can legally close a plant that a town depends on, or keep quiet about a flaw that isn't dangerous. And an employee who leaks documents to expose wrongdoing may act ethically while breaking a confidentiality agreement; whistleblower statutes exist partly to close that gap. Ethics also tends to come first: workplace safety, product safety, and anti-discrimination laws all followed public outrage at conduct that was once legal. Conduct that is legal but widely seen as wrong damages reputation, drives away employees and customers, and invites new regulation. A manager who asks only "Is it legal?" will eventually make a decision that costs more than any lawsuit.
+Picture two overlapping circles, one for what is legal and one for what is ethical. Most business conduct sits in both. But a company can legally close a plant a town depends on, and an employee who leaks documents to expose wrongdoing may act ethically while breaking a confidentiality agreement. Ethics also tends to come first: workplace safety and anti-discrimination laws followed public outrage at conduct that was once legal. Conduct that is legal but widely seen as wrong damages reputation, drives away employees and customers, and invites new regulation. A manager who asks only "Is it legal?" will eventually make a decision that costs more than any lawsuit.
 
 ### Duty-Based Ethics
 
@@ -299,7 +288,7 @@ Whom does a business owe these duties to? Two views have competed for more than 
 
 **Stakeholder theory** holds that a corporation should consider everyone with a stake in its decisions: employees, customers, suppliers, creditors, and the community, as well as shareholders. In 2019, more than 180 CEOs of major U.S. companies signed a Business Roundtable statement committing to deliver value to all stakeholders, a public departure from the group's earlier endorsement of shareholder primacy.
 
-The legal position is more nuanced than either slogan. Courts generally say that directors of a for-profit corporation must act in the long-term interests of the corporation and its shareholders. In [*eBay Domestic Holdings, Inc. v. Newmark*](https://www.courtlistener.com/opinion/2423041/ebay-domestic-holdings-inc-v-newmark/) (2010), the founders of craigslist, who controlled the company, adopted defensive measures against eBay, a minority shareholder, partly to protect the site's community-focused culture. The Delaware Court of Chancery held that they had breached their fiduciary duties: having chosen the for-profit corporate form, they could not use those measures to defend a strategy that openly rejected maximizing value for stockholders.[^8] At the same time, the business judgment rule gives directors broad room to spend money on employees, customers, and communities as long as they can tie the spending to the company's long-term interests, as the Cubs directors did in *Shlensky*. In practice, most stakeholder-friendly decisions are protected. What gets companies in trouble is saying, or showing, that the shareholders' interests don't count.
+The legal position is more nuanced than either slogan. In [*eBay Domestic Holdings, Inc. v. Newmark*](https://www.courtlistener.com/opinion/2423041/ebay-domestic-holdings-inc-v-newmark/) (2010), the founders of craigslist, who controlled the company, adopted defensive measures against eBay, a minority shareholder, partly to protect the site's community-focused culture. The Delaware Court of Chancery held that they had breached their fiduciary duties: having chosen the for-profit corporate form, they could not use those measures to defend a strategy that openly rejected maximizing value for stockholders.[^8] At the same time, the business judgment rule gives directors broad room to spend on employees, customers, and communities when the spending can be tied to the company's long-term interests, as in *Shlensky*. Most stakeholder-friendly decisions are protected. What gets companies in trouble is saying, or showing, that the shareholders' interests don't count.
 
 ### Corporate Social Responsibility and Benefit Corporations
 
@@ -309,15 +298,15 @@ For founders who want to pursue social goals without that legal risk, most state
 
 ### A Framework for Ethical Decisions
 
-Later chapters return to ethical questions, from employee monitoring to product safety. When you face one, work through these steps:
+Later chapters return to ethical questions, from employee monitoring to product safety. Work through these steps:
 
-1. **State the decision.** What exactly is being decided, by whom, and by when?
+1. **State the decision.** What is being decided, by whom, and by when?
 2. **Get the facts.** What do you know, and what are you assuming? Many ethical disputes are really disagreements about facts.
-3. **Check the law.** Is any option illegal? If so, it is off the table. If the law is unclear, find out before going further.
+3. **Check the law.** An illegal option is off the table. If the law is unclear, find out.
 4. **Identify the stakeholders.** Who will be affected, and how? Include people who aren't in the room.
-5. **Apply both lenses.** *Duty:* Does any option break a promise, deceive someone, or use someone merely as a means? *Outcome:* Which option produces the most good and the least harm, for everyone affected?
-6. **Test the decision.** Would you be comfortable if it appeared on the front page of the local paper? Would you want the rule applied to you? Could you explain it to the people most hurt by it?
-7. **Decide, document, and follow up.** Record the reasons, including the options rejected, and check later whether the decision did what you expected.
+5. **Apply both lenses.** *Duty:* Does any option break a promise, deceive someone, or use someone merely as a means? *Outcome:* Which option does the most good and least harm?
+6. **Test the decision.** Would you be comfortable seeing it on the front page of the local paper? Could you explain it to the people most hurt by it?
+7. **Decide, document, and follow up.** Record the reasons and the options rejected, and check later whether the decision worked.
 
 ::: {.caution}
 > A good ethical analysis is not the same thing as good legal protection. In the featured case below, Henry Ford had arguments that his plan was ethical. What hurt him in court was how he explained it. The framework's last step, documenting the reasons, matters legally as well as ethically.
@@ -330,20 +319,20 @@ Later chapters return to ethical questions, from employee monitoring to product 
 The Dodge brothers sued to force the company to pay a dividend and to stop the expansion. The trial court ordered a special dividend of about $19.3 million and blocked the smelting plant. The Michigan Supreme Court affirmed the dividend order but reversed the injunction, allowing the expansion to go forward. The court made three key points:
 
 - **The purpose of a business corporation is profit for its shareholders.** In the court's words, "A business corporation is organized and carried on primarily for the profit of the stockholders. The powers of the directors are to be employed for that end." Directors have discretion in choosing the *means* to reach that end, but not to change the end itself, to cut profits, or to withhold them from shareholders in order to devote them to other purposes.
-- **Withholding this dividend was an abuse of discretion.** Directors normally decide when to pay dividends. But given the size of the surplus, which was more than the expansion required, and Ford's own statements that he was running the company to benefit workers and customers rather than shareholders, the court concluded that refusing a special dividend was arbitrary.
+- **Withholding this dividend was an abuse of discretion.** Directors normally decide when to pay dividends. But given the enormous surplus and Ford's own statements that he was running the company to benefit workers and customers rather than shareholders, the court concluded that refusing a special dividend was arbitrary.
 - **The court would not stop the expansion.** The plan to grow the business was a business decision, and courts defer to such decisions. As the court put it, "judges are not business experts." The court said it was not satisfied that the expansion plan threatened the shareholders' interests.
 
-**Why this case:** It sets up the debate that runs through this course: should a company serve only its shareholders, or all its stakeholders? It also shows the business judgment rule at work, since the court split its decision, deferring to Ford on the expansion and overruling him on the dividend. [Business Organizations](business-organizations){.book-link} returns to the case when it covers directors' duties. The opinion is also a good one to practice briefing: try the template on it before reading the summary at the end of the chapter.
+**Why this case:** It sets up the debate that runs through this course: should a company serve only its shareholders, or all its stakeholders? It also shows the business judgment rule at work, since the court deferred to Ford on the expansion and overruled him on the dividend. It is a good opinion to practice briefing, and [Business Organizations](business-organizations){.book-link} returns to it when it covers directors' duties.
 
 **Discussion question:** Was Henry Ford acting ethically, legally, both, or neither? Would the result be different if Ford Motor Company had been a benefit corporation under today's statutes?
 
 ::: {.caution}
-> *Dodge v. Ford* is often cited as holding that directors must maximize shareholder profit in every decision. It doesn't hold that. The court refused to stop a huge expansion that reduced short-term profits, because it was a business decision. Ford lost on the dividend largely because of what he said: he described his plan as a way to benefit others at the shareholders' expense. Some legal scholars argue the case had as much to do with a controlling owner squeezing minority shareholders, who were also his competitors, as with the purpose of corporations. Modern courts rarely cite it as binding authority, but its basic statement of corporate purpose is still widely discussed.
+> *Dodge v. Ford* is often cited as holding that directors must maximize shareholder profit in every decision. It doesn't. The court let a huge, profit-reducing expansion go ahead because it was a business decision. Ford lost on the dividend largely because of what he said: he described his plan as benefiting others at the shareholders' expense. Some scholars argue the case was as much about a controlling owner squeezing minority shareholders, who were also his competitors, as about corporate purpose.
 :::
 
 ### Practice: Brief the Board on a Founder's Dividend Decision
 
-Reading a case is one skill. Getting the facts from a confident, powerful person who has already made up their mind, and telling the board honestly where the legal and ethical risks lie, is another. In this exercise your own AI assistant plays the majority owner and CEO of a family company who wants to stop paying special dividends "because it's the right thing to do." You interview her as a student analyst working for the board, then get a debrief on how well you drew out the facts and applied *Dodge v. Ford*, the business judgment rule, and the chapter's ethical frameworks.
+Reading a case is one skill. Getting the facts from a powerful person who has already made up her mind, and telling a board honestly where the risks lie, is another. Your own AI assistant plays the majority owner and CEO of a family company who wants to stop paying special dividends "because it's the right thing to do." You interview her as the board's student analyst, then get a debrief on how well you drew out the facts and applied *Dodge v. Ford*, the business judgment rule, and the chapter's ethical frameworks.
 
 ::: {.interview #founders-dividend interviewee="Margaret \"Peg\" Lindqvist, sixty-one, CEO and majority owner of a family ice-cream company (a fictional executive)" learner-role="A business student working this semester as an analyst for the company's board of directors" place="The CEO's office above the production floor at Lindqvist Creamery, Inc." date="September 24, 2026"}
 
@@ -387,9 +376,9 @@ You're a business student working as an analyst for the board, not a lawyer and 
 
 ::: evaluate
 - **Fact-gathering**: questions that drew out the facts that matter (the newspaper quote, the cash and bank requirement, the turnover costs, the missing board vote, the land deal, the shareholder agreement, the buyout request) before offering views.
-- **Applying *Dodge* and the business judgment rule**: an accurate, plain explanation of what *Dodge v. Ford* held and didn't hold, and of what the business judgment rule protects and what it doesn't, applied to Peg's facts point by point, including the facts that help her.
-- **Ethical analysis**: the shareholder-primacy and stakeholder views, and the duty and outcome lenses, applied fairly to all sides, including the minority owners.
-- **Professional role**: respectful but not deferential to a powerful interviewee, honest about risk, and a clear line between the analyst's briefing and legal advice from counsel.
+- **Applying *Dodge* and the business judgment rule**: a plain, accurate account of what *Dodge v. Ford* held and didn't hold, and what the business judgment rule does and doesn't protect, applied to Peg's facts, including those that help her.
+- **Ethical analysis**: the shareholder-primacy and stakeholder views and the duty and outcome lenses, applied fairly to everyone, including the minority owners.
+- **Professional role**: respectful but not deferential, honest about risk, and clear that legal advice comes from counsel.
 - **Closing**: a summary and practical next steps the board could act on.
 :::
 
@@ -403,7 +392,7 @@ This exercise practices applying a case, the business judgment rule, and ethical
 
 A small-business owner gets a letter from a competitor's lawyer claiming the business's new logo infringes the competitor's trademark. It is 9 p.m., the owner's lawyer charges $350 an hour, and an AI chatbot is open on the laptop. Should the owner ask it what to do?
 
-This book's position is that it is reasonable to use an AI tool for an initial, high-level overview of a business law question, but never to rely on one for definitive legal advice. An AI tool can be an excellent first-draft and brainstorming partner. It lacks a lawyer's judgment about the client's particular situation, reliable current knowledge of the law in a particular jurisdiction, and professional accountability when it gets something wrong.
+This book's position: it is reasonable to use an AI tool for an initial, high-level overview of a business law question, but never to rely on one for definitive legal advice. AI is a good first-draft and brainstorming partner, but it lacks a lawyer's judgment about the client's situation, reliable current knowledge of the law in a given jurisdiction, and professional accountability.
 
 ### Capabilities Versus Limitations
 
@@ -418,13 +407,13 @@ This book's position is that it is reasonable to use an AI tool for an initial, 
 
 **Privilege.** **Attorney-client privilege** protects confidential communications between a client and a lawyer made to get legal advice. It generally doesn't cover communications with third parties, and an AI provider is a third party. What you type may be stored, reviewed, or used for training, depending on the tool's terms. The facts of a dispute typed into a public chatbot can become a record the other side may try to obtain, and a pasted trade secret may lose protection. How courts will treat AI conversations under privilege rules is still being worked out.
 
-Regulators have also acted against AI tools sold as substitutes for lawyers. In 2025, the FTC finalized an order against DoNotPay, a company that marketed its service as "the world's first robot lawyer." The FTC alleged the company had never tested whether its chatbot's legal work matched a human lawyer's and had not hired attorneys to check it. The order required the company to pay $193,000, notify past subscribers, and stop claiming its service could substitute for a lawyer without evidence to support the claim.[^11]
+Regulators have also acted against AI tools sold as substitutes for lawyers. In 2025, the FTC finalized an order against DoNotPay, which had marketed "the world's first robot lawyer." The FTC alleged the company had never tested its chatbot's legal work against a human lawyer's and employed no attorneys to check it. The order required it to pay $193,000, notify past subscribers, and stop claiming without evidence that its service could substitute for a lawyer.[^11]
 
 ### Three Rules for Using AI on a Legal Question
 
-1. **Keep confidential information out of public tools.** Don't paste unsigned contracts, trade secrets, employee records, or the details of a dispute into a public AI tool. If you need to describe a situation, strip out names and identifying details, or use a tool your company has approved under a contract that protects confidentiality.
-2. **Check every authority yourself.** Treat each case, statute, and regulation an AI tool mentions as unconfirmed until you have found it in a reliable source, such as an official government website, a free case-law repository like the ones this book links to, or a commercial legal database. Confirm that it exists, that it says what the tool claims, and that it is still good law.
-3. **Use it to frame the question, not to make the decision.** Ask the tool to explain the general issues, define terms, and suggest what to ask a lawyer. Then take those questions to a lawyer, who decides on the strategy.
+1. **Keep confidential information out of public tools.** Don't paste unsigned contracts, trade secrets, employee records, or the details of a dispute into a public AI tool. Strip out names and identifying details, or use a tool your company has approved under a contract that protects confidentiality.
+2. **Check every authority yourself.** Treat each case, statute, and regulation an AI tool mentions as unconfirmed until you find it in a reliable source, such as an official government website, a free case-law repository, or a commercial legal database. Confirm that it exists, says what the tool claims, and is still good law.
+3. **Use it to frame the question, not to make the decision.** Ask the tool to explain the issues and suggest what to ask a lawyer. The lawyer decides the strategy.
 
 ::: {.tip}
 > A good prompt for this purpose asks for issues and questions, not answers. For example: "Without giving legal advice, explain the general legal issues a small business should understand when it receives a trademark infringement letter, and list the questions it should ask its lawyer." Then check what comes back.
@@ -437,13 +426,13 @@ Regulators have also acted against AI tools sold as substitutes for lawyers. In 
 >
 > **Stakeholders.** An AI hiring tool affects applicants who never meet a human. A pricing algorithm affects customers who can't see how their price was set. A chatbot affects customers who may not know they're talking to software, and employees whose jobs change. Stakeholder thinking asks a business to identify these people before deploying the tool, not after a complaint. Duty-based ethics asks whether the tool treats people merely as data points; utilitarian ethics asks whether the gains outweigh the harms, including errors that fall on a few.
 >
-> **Transparency.** A recurring principle in AI ethics is that people should know when they are dealing with AI and, for important decisions, get some explanation and a way to reach a human. Law is starting to require this. The European Union's AI Act, which entered into force in 2024, sets transparency obligations, such as telling people when they are interacting with an AI system and labeling certain AI-generated content, that apply from August 2, 2026.[^12] In 2026, the EU adopted amendments that pushed back the Act's main obligations for "high-risk" systems, such as AI used in hiring, to December 2027 and, for AI built into regulated products, August 2028; the transparency duties were not delayed. The United States has no comprehensive federal AI statute as of this writing. Federal agencies such as the FTC apply existing law, especially the ban on deceptive practices, to AI products, as the DoNotPay order shows, and several states have passed their own AI laws. How those state laws will fit with federal policy is unsettled.
+> **Transparency.** A recurring principle in AI ethics is that people should know when they are dealing with AI and, for important decisions, get an explanation and a way to reach a human. Law is starting to require this. The European Union's AI Act requires, from August 2, 2026, that people be told when they are interacting with an AI system and that certain AI-generated content be labeled.[^12] Amendments adopted in 2026 pushed the Act's main rules for "high-risk" systems, such as AI used in hiring, back to December 2027 (August 2028 for AI built into regulated products), but did not delay the transparency duties. The United States has no comprehensive federal AI statute as of this writing. Agencies such as the FTC apply existing law, especially the ban on deceptive practices, to AI products, and several states have passed their own AI laws. How those state laws will fit with federal policy is unsettled.
 >
 > **Governance.** **AI governance** means the policies, people, and processes a business uses to decide which AI tools to use, for what, and with what safeguards: someone responsible for AI risk, an inventory of tools in use, rules about what data can go into them, human review of important outputs, and testing for errors and bias. Voluntary frameworks such as the National Institute of Standards and Technology's AI Risk Management Framework offer a structure.[^13] Whether directors' duty of oversight requires boards to understand and monitor their company's AI risks is an open question that [Business Organizations](business-organizations){.book-link} takes up.
 >
 > **Hallucinated citations.** The clearest warning about trusting AI on legal questions came from a personal injury suit. Roberto Mata sued the airline Avianca, claiming a metal serving cart injured his knee on a flight. His lawyers filed a brief that cited at least six court decisions that did not exist, complete with invented quotations. One lawyer had done the research with ChatGPT and had asked it whether the cases were real; it said they were. When nobody else could find the cases, the lawyers didn't promptly admit the problem. In [*Mata v. Avianca, Inc.*](https://www.courtlistener.com/opinion/9885417/mata-v-avianca-inc/) (S.D.N.Y. 2023), Judge P. Kevin Castel sanctioned the two lawyers and their firm under Rule 11 of the Federal Rules of Civil Procedure, imposing a $5,000 penalty and requiring them to send letters to their client and to each judge falsely named as the author of a fake opinion.[^14] The court said there is nothing inherently improper about using a reliable AI tool for assistance, but that lawyers have a gatekeeping duty to ensure the accuracy of what they file. The fake citations didn't change the outcome of the case: the court dismissed Mata's claim anyway, because he had filed it after the two-year deadline set by the Montreal Convention, the treaty that governs international air travel.
 >
-> *Mata* was not an isolated event. Courts in the United States and elsewhere have since sanctioned many lawyers, and some self-represented litigants, for filing AI-fabricated citations, and researchers tracking these incidents had counted well over a thousand court decisions involving them by mid-2026. Many courts now require lawyers to disclose or certify their use of AI in filings. The lesson for business is the same as for lawyers: the person who signs the document is responsible for it, whoever, or whatever, wrote the first draft.
+> *Mata* was not an isolated event. Courts have since sanctioned many lawyers, and some self-represented litigants, for AI-fabricated citations; researchers tracking these incidents had counted well over a thousand court decisions involving them worldwide by mid-2026, and many courts now require lawyers to disclose or certify their use of AI. The lesson for business is the same as for lawyers: whoever signs the document is responsible for it, whoever, or whatever, wrote the first draft.
 :::
 
 ## An Ethics Dilemma for Class Discussion
@@ -469,14 +458,13 @@ c. A state supreme court decision holding that a landlord must take reasonable s
 d. A state law requiring employers to give employees a meal break after five hours of work.
 e. The rule that the government may not punish a business for criticizing a public official.
 
-**2. Classify the case.** For each situation, say whether the law involved is civil or criminal, substantive or procedural, and public or private. Some may involve more than one.
+**2. Classify the case.** Is the law involved civil or criminal, substantive or procedural, public or private?
 
 a. A customer sues a gym after being injured by a broken treadmill.
-b. A state prosecutes a contractor for taking deposits for jobs it never intended to perform.
-c. A company loses a lawsuit because it filed its answer to the complaint 10 days late.
-d. The IRS audits a restaurant's tax return.
+b. A state prosecutes a contractor for taking deposits for jobs it never meant to do.
+c. A company loses a lawsuit because it answered the complaint 10 days late.
 
-**3. Precedent.** A trial court in State A is deciding whether a company is liable for an injury. The court finds three earlier decisions: one from State A's supreme court, one from the supreme court of neighboring State B, and one from State A's own trial court in another county. Which, if any, must the court follow? Which may it consider? What could the losing side argue about the State A supreme court decision if its facts were somewhat different?
+**3. Precedent.** A trial court in State A finds three earlier decisions on point: one from State A's supreme court, one from neighboring State B's supreme court, and one from another State A trial court. Which must it follow, and which may it consider? If the State A supreme court case had somewhat different facts, what could the losing side argue?
 
 **4. Brief a case.** Using the template in this chapter, brief *Dodge v. Ford Motor Co.* from the full opinion linked in the Featured Case. Keep the brief to one page. Then write two sentences comparing its reasoning on the plant expansion with the reasoning in *Shlensky v. Wrigley*.
 
@@ -500,13 +488,13 @@ c. Write a short memo describing what the tool did well, what it got wrong or le
 
 ## Summary
 
-Law is a body of enforceable rules, backed by the government, that keeps order, settles disputes, protects rights and property, and makes commerce predictable. Philosophers disagree about what makes a rule law. Natural law theory looks to universal moral principles, legal positivism to what the lawmaker enacted, legal realism to what courts actually do, and the historical school to custom and tradition.
+Law is a body of enforceable rules, backed by the government, that keeps order, settles disputes, protects rights and property, and makes commerce predictable. Natural law, legal positivism, legal realism, and the historical school offer different answers to what makes a rule law.
 
-American law comes from constitutions, statutes and ordinances, administrative regulations, and case law, at both the federal and state levels. The U.S. Constitution is supreme, federal law preempts conflicting state law, and statutes override the common law. Uniform laws such as the UCC reduce differences among the states. The common law, inherited from England, develops through precedent and *stare decisis*: lower courts follow higher courts in their system, and courts depart from precedent only rarely. The old division between law and equity survives in remedies. Money damages are remedies at law; specific performance, injunctions, and rescission are remedies in equity, available when money is not enough. Law can be classified as civil or criminal, substantive or procedural, public or private, and federal or state.
+American law comes from constitutions, statutes and ordinances, regulations, and case law, at both federal and state levels. The Constitution is supreme, federal law preempts conflicting state law, and statutes override the common law. The common law develops through precedent and *stare decisis*, and courts depart from precedent only rarely. The old division between law and equity survives in remedies: money damages at law, and specific performance, injunctions, and rescission in equity when money is not enough. Law can be classified as civil or criminal, substantive or procedural, public or private, and federal or state. A case brief sorts an opinion into facts, procedural history, issue, holding, reasoning, and significance.
 
-Reading the law means understanding citations, finding statutes and regulations in official sources, and briefing court opinions by identifying the facts, procedural history, issue, holding, reasoning, and significance. Ethics asks what a business should do above the floor the law sets. Duty-based ethics focuses on principles and treating people with respect, utilitarianism on outcomes. Shareholder primacy and stakeholder theory disagree about whom a corporation serves. *Dodge v. Ford Motor Co.* states that a business corporation exists primarily for its stockholders' profit, but it also shows courts deferring to managers' business judgment, and modern law gives directors wide room to consider other stakeholders, especially in benefit corporations.
+Ethics asks what a business should do above the floor the law sets. Duty-based ethics focuses on principles, utilitarianism on outcomes, and shareholder primacy and stakeholder theory disagree about whom a corporation serves. *Dodge v. Ford Motor Co.* says a business corporation exists primarily for its stockholders' profit, but it also shows courts deferring to business judgment, and modern law gives directors wide room to consider other stakeholders, especially in benefit corporations.
 
-AI tools can help a business frame a legal question, but they can invent authorities, may not reflect current law, and can expose confidential information. Use them to prepare questions for a lawyer, check every authority they cite, and keep confidential information out of public tools. Adopting AI also raises ethical and governance questions about stakeholders, transparency, and oversight that the law is only beginning to answer.
+AI tools can help frame a legal question, but they can invent authorities, miss current law, and expose confidential information. Use them to prepare questions for a lawyer, check every authority they cite, and keep confidential information out of public tools. Adopting AI also raises questions about stakeholders, transparency, and oversight that the law is only beginning to answer.
 
 The next chapter, [Courts and Dispute Resolution](courts-and-dispute-resolution){.book-link}, looks at the institutions that apply all of this law: how state and federal courts are organized, how a lawsuit moves from complaint to judgment, and how businesses use negotiation, mediation, and arbitration to settle disputes without going to court.
 

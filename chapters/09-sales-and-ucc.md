@@ -17,7 +17,7 @@ Learning Objectives
 
 A restaurant buys flour, napkins, a walk-in freezer, and a delivery van. A manufacturer buys steel and a robotic welder. A family buys a laptop. Every one of those deals is a **sale of goods**, governed by Article 2 of the Uniform Commercial Code (UCC). Goods change hands more often than any other kind of property, so for most businesses Article 2 is the contract law they actually live under.
 
-[Contracts: Formation](contract-formation){.book-link} flagged several places where the UCC changes the common-law rules, and it left one big topic for this chapter: the **battle of the forms**, which happens when a buyer's purchase order and a seller's acknowledgment don't match. This chapter covers that and the rest of Article 2: when it applies, how it forms contracts, who bears the loss when goods are damaged, what each side must do, the remedies for breach, and the promises about quality that come with the goods. Remedies build on [Contracts: Third Parties, Performance, and Remedies](contract-performance-and-remedies){.book-link}, and warranties overlap with [Torts and Product Liability](torts-and-product-liability){.book-link}, because a defective product can lead to both a contract claim and a tort claim.
+[Contracts: Formation](contract-formation){.book-link} flagged several places where the UCC changes the common-law rules, and it left one big topic for this chapter: the **battle of the forms**, which happens when a buyer's purchase order and a seller's acknowledgment don't match. This chapter covers that and the rest of Article 2: scope, formation, risk of loss, performance, remedies, and warranties. Remedies build on [Contracts: Third Parties, Performance, and Remedies](contract-performance-and-remedies){.book-link}, and warranties overlap with [Torts and Product Liability](torts-and-product-liability){.book-link}, because a defective product can lead to both a contract claim and a tort claim.
 
 One theme runs through all of it. The UCC was written for people who do business. Where the common law asks whether the parties' words match exactly, the UCC asks whether they meant to make a deal, and then fills the gaps with commercially reasonable terms.
 
@@ -58,7 +58,7 @@ Businesses lease copiers, trucks, and kitchen equipment at least as often as the
 
 ### Software and Digital Goods: A Gray Area
 
-Software on a device or disk is tangible in a sense, but the buyer mostly wants the code, and usually gets a license rather than ownership. Courts have split. Many apply Article 2 to off-the-shelf software sold with a device, and treat custom development as a service. Downloads and cloud subscriptions fit Article 2 poorly. That uncertainty matters more every year, because nearly every machine now runs software.
+Buyers of software mostly want the code, and they usually get a license rather than ownership. Courts have split. Many apply Article 2 to off-the-shelf software sold with a device and treat custom development as a service. Downloads and cloud subscriptions fit Article 2 poorly, which matters more as nearly every machine now runs software.
 
 ### Common Law and Article 2 Compared
 
@@ -133,10 +133,8 @@ The third shipment is infested with insects, and the restaurants lose a weekend 
 4. **Disclaimer (clause 3)** conflicts with Harvest Table's clause 4, so it is a different term. Under the knockout rule both drop out, and the gap filler, the implied warranty of merchantability from a merchant seller, applies. Even a court that treats the disclaimer as an additional term would exclude it as a material alteration. Harvest Table keeps its warranty.
 5. **Arbitration (clause 7)** conflicts with Harvest Table's forum clause. Under the knockout rule both drop out, so Harvest Table can sue in any court with jurisdiction, but can't insist on its home county.
 
-The lesson for buyers: add a clause limiting acceptance to the purchase order's terms, and object in writing when acknowledgments add new ones. The lesson for sellers: a seller that truly needs its terms must say clearly that it won't ship unless the buyer agrees, and then not ship until the buyer does.
-
 ::: {.tip}
-> When a supply relationship really matters, don't rely on dueling forms. Sign a master supply agreement that says it controls over any purchase order or acknowledgment. Then the forms carry only quantities, prices, and dates.
+> Buyers should limit acceptance to their purchase order's terms and object in writing to new terms. Sellers that truly need their terms must say they won't ship without the buyer's agreement, and then wait for it. Better still, when a supply relationship matters, sign a master agreement that controls over any purchase order or acknowledgment.
 :::
 
 ### Modifications and the Statute of Frauds
@@ -152,7 +150,7 @@ A contract for the sale of goods for **$500 or more** must be evidenced by a wri
 
 ## Title and Risk of Loss
 
-Who owns the goods, and who loses if they are destroyed before the buyer gets them? **Title** matters mostly to creditors and tax collectors. **Risk of loss** matters to the parties, because it decides who absorbs a loss neither caused.
+**Title** (ownership) matters mostly to creditors and tax collectors. **Risk of loss** matters to the parties, because it decides who absorbs a loss neither caused.
 
 ### Identification, Insurable Interest, and Title
 
@@ -198,7 +196,7 @@ A thief has no title and can pass none, so the owner can recover stolen goods ev
 
 ## Performance and Remedies
 
-Every UCC contract imposes an obligation of **good faith**, defined as honesty in fact and the observance of reasonable commercial standards of fair dealing.[^21] Good faith limits how parties use the discretion a contract gives them, such as setting a price or demanding assurance.
+Every UCC contract imposes an obligation of **good faith**: honesty in fact and the observance of reasonable commercial standards of fair dealing.[^21] It limits how parties use discretion, such as setting a price.
 
 ### The Seller's Duty and the Perfect Tender Rule
 
@@ -283,9 +281,9 @@ In [*Bayliner Marine Corp. v. Crow*](https://www.courtlistener.com/opinion/10598
 
 **Merchantability.** Unless excluded, a seller who is a **merchant with respect to goods of that kind** impliedly warrants that they are merchantable: at least fit for the ordinary purposes for which such goods are used, able to pass without objection in the trade, and adequately packaged and labeled.[^40] An espresso machine that can't hold boiler pressure is not merchantable. A neighbor selling a used machine at a yard sale gives no such warranty.
 
-Merchantability is measured against what is ordinary, not against perfection. In [*Webster v. Blue Ship Tea Room, Inc.*](https://www.courtlistener.com/opinion/2217282/webster-v-blue-ship-tea-room-inc/) (1964), a diner at a Boston restaurant choked on a fish bone in fish chowder. After reviewing New England chowder recipes, none of which called for removing every bone, the Supreme Judicial Court of Massachusetts held that there was no breach. Diners should expect to find a bone in fish chowder.[^41]
+Merchantability is measured against what is ordinary, not against perfection. In [*Webster v. Blue Ship Tea Room, Inc.*](https://www.courtlistener.com/opinion/2217282/webster-v-blue-ship-tea-room-inc/) (1964), a diner at a Boston restaurant got a fish bone lodged in her throat while eating fish chowder. After reviewing New England chowder recipes, none of which called for removing every bone, the Supreme Judicial Court of Massachusetts held that there was no breach. Diners should expect to find a bone in fish chowder.[^41]
 
-**Fitness for a particular purpose.** This warranty arises when the seller has reason to know of a particular purpose the buyer needs the goods for, and that the buyer is relying on the seller's skill or judgment to pick suitable goods.[^42] Any seller can give it, merchant or not. In *Bayliner*, the fitness claim failed because, although the buyer had told the salesperson he wanted the boat for offshore fishing and discussed speed, the record didn't show he told the salesperson he needed a specific top speed.
+**Fitness for a particular purpose.** This warranty arises when the seller has reason to know of a particular purpose the buyer needs the goods for, and that the buyer is relying on the seller's skill or judgment to pick suitable goods.[^42] Any seller can give it, merchant or not. In *Bayliner*, the fitness claim failed because the buyer, though he mentioned offshore fishing and discussed speed, didn't show he told the salesperson he needed a specific top speed.
 
 **Course of dealing and usage of trade.** Other implied warranties can arise from how the parties have dealt with each other before or from regular practices in the trade.[^43]
 
@@ -315,7 +313,7 @@ A term is **conspicuous** if a reasonable person ought to have noticed it, such 
 
 ### Privity and the Magnuson-Moss Warranty Act
 
-Traditionally only the buyer, in **privity** with the seller, could sue for breach of warranty. The UCC extends warranties at least to members of the buyer's household and guests injured by the goods, and states have chosen broader options.[^45] Many states also let buyers sue manufacturers directly on their advertised express warranties.
+Traditionally only the buyer, in **privity** with the seller, could sue for breach of warranty. The UCC extends warranties at least to the buyer's household members and guests injured by the goods, and many states go further.[^45]
 
 The federal **Magnuson-Moss Warranty Act** governs written warranties on **consumer products**, goods normally used for personal, family, or household purposes.[^46] It doesn't require a warranty, but one that is given must be disclosed clearly, made available before the sale, and labeled "full" or "limited." A supplier that gives a written warranty can't disclaim the implied warranties, though a limited warranty may limit their duration to that of the written warranty. Consumers who win can recover attorney's fees. A commercial espresso machine for a café probably isn't a consumer product, but a home machine is.
 
@@ -340,7 +338,7 @@ The court relied on its decision a year earlier in [*ProCD, Inc. v. Zeidenberg*]
 
 ### Practice: Apply *Hill v. Gateway* to a Café's Espresso Machine
 
-Businesses buy equipment the way the Hills bought their computer: a call, a chat, a card number, and a box with a booklet nobody reads. When the equipment fails, someone has to work out what was promised, when the deal was made, and what the booklet changed. In this exercise your own AI assistant plays the owner of an espresso bar whose $28,400 machine keeps breaking down. You interview him as a purchasing and operations analyst for the restaurant group that now owns most of his business, then get a debrief on how well you gathered the facts and explained the law.
+Businesses buy equipment the way the Hills bought their computer: a call, a chat, a card number, and a box with a booklet nobody reads. In this exercise your own AI assistant plays the owner of an espresso bar whose $28,400 machine keeps breaking down. You interview him as a purchasing and operations analyst for the restaurant group that now owns most of his business, then get a debrief on how well you gathered the facts and explained the law.
 
 ::: {.interview #terms-in-the-box interviewee="Teo Marchetti, forty-six, who runs an espresso bar (a fictional business owner)" learner-role="A business student working as a purchasing and operations analyst for a small restaurant group" place="The back office of Marchetti's Espresso Bar, behind the pastry case" date="October 21, 2026"}
 
@@ -401,9 +399,9 @@ This exercise practices building a contract-formation timeline and applying sale
 ::: {.note}
 > **Tech Focus: Smart Goods, Digital Assets, and AI Buyers**
 >
-> Article 2 was written for tractors and textiles. Today one purchase can bundle hardware, embedded software, cloud services, and AI features, and the buyer placing the order may be software.
+> Article 2 was written for tractors and textiles. Today one purchase can bundle hardware, software, cloud services, and AI features, and the buyer may be software.
 >
-> **The 2022 UCC amendments.** In 2022 the American Law Institute and the Uniform Law Commission approved UCC amendments aimed at emerging technologies. Two parts matter here. A new **Article 12** sets rules for transferring **controllable electronic records**, such as many cryptocurrencies and other blockchain tokens, so that a good-faith buyer who obtains "control" of one for value takes it free of competing claims, and so these assets can serve as collateral under predictable rules. And Articles 2 and 2A now address **hybrid transactions**, single deals that combine goods with services, software, or other property. If the goods aspects predominate, Article 2 applies, though other law may still govern the non-goods aspects. If they don't predominate, Article 2's provisions that relate primarily to the goods still apply to the goods. That replaces the all-or-nothing predominant-factor test with a more targeted one: a machine sold with a cloud subscription can carry Article 2 warranties even if the subscription is governed by other law.
+> **The 2022 UCC amendments.** In 2022 the UCC's sponsors approved amendments aimed at emerging technologies. Two parts matter here. A new **Article 12** sets rules for transferring **controllable electronic records**, such as many cryptocurrencies and other blockchain tokens, so that a good-faith buyer who obtains "control" of one for value takes it free of competing claims, and so these assets can serve as collateral under predictable rules. And Articles 2 and 2A now address **hybrid transactions**, single deals that combine goods with services, software, or other property. If the goods aspects predominate, Article 2 applies, though other law may still govern the non-goods aspects. If they don't predominate, Article 2's provisions that relate primarily to the goods still apply to the goods. That replaces the all-or-nothing predominant-factor test with a more targeted one: a machine sold with a cloud subscription can carry Article 2 warranties even if the subscription is governed by other law.
 >
 > As of this writing, more than 30 states and the District of Columbia have adopted the amendments, including California, Delaware, and Florida. New York enacted them in December 2025, effective in June 2026. Adoption isn't universal, so check the governing state's current UCC.
 >
@@ -473,8 +471,6 @@ b. Can the bakery use UETA's error provision? Why might it not apply?
 c. The owner wants to ask a public AI tool whether the bakery is stuck with the butter. What should and shouldn't the owner type in, and what should they do with the answer?
 d. Write three rules the bakery should set for its agent.
 
-**7. Discussion.** Should the law follow *Hill* or *Klocek* for consumer purchases? Consider the costs to sellers and buyers, how online checkout has changed since 1997, and whether business buyers should be treated differently.
-
 ## Short Case Summaries
 
 - ***Bonebrake v. Cox*, 499 F.2d 951 (8th Cir. 1974).** A contract to sell and install used bowling equipment was predominantly a sale of goods under the UCC despite substantial installation work. *(Scope of Article 2)*
@@ -493,9 +489,9 @@ UCC Article 2 governs sales of goods, and Article 2A governs leases of them. For
 
 The UCC makes contracts easier to form. Conduct can show agreement, gap fillers supply open terms, a merchant's signed firm offer is irrevocable for up to three months, and modifications need no consideration. Under §2-207, a definite acceptance forms a contract despite new terms; between merchants, additional terms join unless they materially alter the deal or draw an objection, and most courts knock out conflicting terms. *Hill v. Gateway* holds that a buyer can accept terms that arrive with the goods by keeping them, though not every court agrees. Sales of $500 or more need a signed writing, subject to exceptions such as the merchant's confirmation.
 
-Risk of loss passes on delivery to the carrier in a shipment contract and on tender at the destination in a destination contract, and a merchant seller keeps the risk of goods awaiting pickup until the buyer receives them. The seller owes a perfect tender, softened by cure, installment rules, and impracticability. The buyer must inspect, accept or reject in time, and give notice of breach. Remedies such as resale, cover, and market-price damages aim to put the injured party where performance would have, and limited remedies are enforced unless they fail of their essential purpose.
+Risk of loss passes on delivery to the carrier in a shipment contract and on tender at the destination in a destination contract. The seller owes a perfect tender, softened by cure, installment rules, and impracticability, and the buyer must accept or reject in time and give notice of breach. Remedies such as resale and cover aim to put the injured party where performance would have, and limited remedies are enforced unless they fail of their essential purpose.
 
-Sellers give warranties of title, express warranties created by specific statements of fact, and the implied warranties of merchantability and fitness. Implied warranties can be disclaimed by specific, conspicuous language or "as is," but express warranties are hard to disclaim, and Magnuson-Moss limits disclaimers on consumer products. These rules now reach goods with AI features and orders placed by AI agents, where many questions are unsettled.
+Sellers give warranties of title, express warranties, and the implied warranties of merchantability and fitness. Implied warranties can be disclaimed by specific, conspicuous language or "as is," but express warranties are hard to disclaim, and Magnuson-Moss limits disclaimers on consumer products. These rules now reach goods with AI features and orders placed by AI agents, where many questions are unsettled.
 
 Sales run through people and tools acting for others: the salesperson promising volume in a chat, the manager signing a purchase order, and now the software agent that clicks "buy." The next chapter, [Agency](agency){.book-link}, asks when they can bind the business they act for.
 

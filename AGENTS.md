@@ -12,7 +12,7 @@ An introductory business law textbook.
 
 Teaching chapters open with a Learning Objectives box (a `.learning` div wrapping a numbered `.objectives` list). Reference chapters, such as a quick reference, don't.
 
-Chapter 6 has an `.interview` practice block (the *Lucy v. Zehmer* napkin deal).
+Every teaching chapter has one `.interview` practice block (an EPIC-style interview) placed right after its Featured Case and built on that case. Chapter 6's `#napkin-deal` (*Lucy v. Zehmer*) is the model. The interviewee is always fictional, the learner plays a role a business student could plausibly hold (intern, analyst, claims trainee, clinic volunteer and so on), and the learner roles vary from chapter to chapter. Interview ids in use: `founders-dividend`, `out-of-state-lawsuit`, `commerce-clause-farm`, `document-retention`, `store-fall-claim`, `napkin-deal`, `installment-contract`, `late-oven-repair`, `terms-in-the-box`, `driver-detour`, `screened-out-applicant`, `cofounder-opportunity`, `parody-fair-use`, `platform-lockout`. Don't rename them, because saved debriefs are keyed by id.
 
 ## Conventions
 

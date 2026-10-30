@@ -45,9 +45,9 @@ The injured party is the **plaintiff**. The person sued is the **defendant**, so
 
 ### Tort Reform
 
-Businesses and insurers argue that tort awards are too large and unpredictable, driving up insurance premiums and prices. Consumer groups answer that large awards are rare and that liability makes products and workplaces safer. The result is a patchwork of state **tort reform** laws that may cap punitive damages, cap noneconomic damages (especially in medical malpractice cases), shorten the time to sue, or limit how much of a judgment a slightly-at-fault defendant must pay.
+Businesses argue that tort awards are too large and unpredictable; consumer groups answer that liability makes products safer. The result is a patchwork of state **tort reform** laws that may cap punitive or noneconomic damages, shorten the time to sue, or limit what a slightly-at-fault defendant must pay.
 
-The case most often cited in these debates is *Liebeck v. McDonald's Restaurants* (1994), the "hot coffee" case.[^2] Stella Liebeck, 79, spilled McDonald's coffee in her lap in a parked car and suffered third-degree burns that required skin grafts. The evidence showed McDonald's served coffee at about 180 to 190 degrees and had received hundreds of earlier burn complaints. A New Mexico jury awarded $200,000 in compensatory damages, reduced to $160,000 because it found her 20 percent at fault, plus $2.7 million in punitive damages, about two days of McDonald's coffee sales. The judge cut the punitive award to $480,000, and the parties then settled confidentially. There is no appellate opinion, so the case is a case study, not a precedent. Its lesson for business is the one usually left out of the jokes: the punitive award followed evidence that the company knew about the risk and didn't change.
+The case most often cited in these debates is *Liebeck v. McDonald's Restaurants* (1994), the "hot coffee" case.[^2] Stella Liebeck, 79, spilled McDonald's coffee in her lap in a parked car and suffered third-degree burns that required skin grafts. The evidence showed McDonald's served coffee at about 180 to 190 degrees and had received hundreds of earlier burn complaints. A New Mexico jury awarded $200,000 in compensatory damages, reduced to $160,000 because it found her 20 percent at fault, plus $2.7 million in punitive damages, about two days of McDonald's coffee sales. The judge cut the punitive award to $480,000, and the parties settled confidentially. With no appellate opinion, it is a case study, not a precedent. Its business lesson is the one left out of the jokes: the punitive award followed evidence that the company knew of the risk and didn't change.
 
 ### Torts and Crimes
 
@@ -155,9 +155,7 @@ A **duty of care** is the obligation to act with reasonable care toward others w
 
 **Business owners.** Owners of property open to the public owe **business invitees** (customers and others there for business) a duty to keep the premises reasonably safe: to inspect for hidden dangers and fix them or warn about them. A store need not warn of obvious dangers, but it must deal with hidden ones, such as a freshly mopped floor. Whether the store knew, or should have known, about a hazard often decides the case: a grape that fell ten seconds ago may not create liability, while one that sat there for an hour likely will.
 
-**Professionals.** Accountants, architects, doctors, and lawyers are held to the standard of a reasonable member of their profession. A negligent professional commits **malpractice**.
-
-**Duty to rescue.** Generally, no one must help a stranger in danger unless they created the danger or have a special relationship with the person. A store-customer relationship is one: a business owes customers reasonable aid in an emergency on its premises.
+**Professionals** are held to the standard of a reasonable member of their profession; a negligent professional commits **malpractice**. And although no one generally must rescue a stranger, a business owes its customers reasonable aid in an emergency on its premises.
 
 ### Breach of Duty
 
@@ -320,10 +318,10 @@ The American Law Institute soon adopted the rule in **Section 402A** of the *Res
 5. The defect was a proximate cause of the harm.
 6. The product reached the user without substantial change.
 
-Strict liability reaches everyone in the chain of distribution: the manufacturer, the maker of a defective part, the wholesaler, and the retailer, which can usually seek reimbursement (*indemnification*) from the manufacturer. It also protects **bystanders**, such as a pedestrian hit by a car whose brakes failed.
+Strict liability reaches everyone in the chain of distribution: the manufacturer, the maker of a defective part, the wholesaler, and the retailer. It also protects **bystanders**, such as a pedestrian hit by a car whose brakes failed.
 
 ::: {.tip}
-> Because strict liability reaches every seller, a retailer's supplier contracts matter. Ask suppliers for an indemnification clause, proof of product liability insurance, and a certificate naming your business as an additional insured. If a product hurts a customer, those documents decide who actually pays.
+> Because strict liability reaches every seller, a retailer should ask suppliers for an indemnification clause and proof of product liability insurance naming the retailer as an additional insured. If a product hurts a customer, those documents decide who actually pays.
 :::
 
 ### The Three Types of Defects
@@ -370,12 +368,12 @@ The law sets a floor for what a company must do when it learns a product is dang
 
 **What the law requires.** Manufacturers, distributors, and retailers of consumer products must report to the Consumer Product Safety Commission within 24 hours once they have information reasonably supporting the conclusion that a product has a defect that could create a substantial hazard or creates an unreasonable risk of serious injury or death.[^14] Similar duties apply to cars, food, drugs, and medical devices, and many states recognize a **post-sale duty to warn**.
 
-**Discussion.** Johnson & Johnson spent heavily on a recall the law probably didn't require; GM delayed one the law clearly did. Who in each company had the information, who had the authority to act, and what incentives did each face? What would you put in a recall policy to make the first outcome more likely?
+**Discussion.** Johnson & Johnson spent heavily on a recall the law probably didn't require; GM delayed one the law clearly did. What would you put in a recall policy to make the first outcome more likely?
 
 ::: {.note}
 > **Tech Focus: When AI Causes Harm, Who Pays?**
 >
-> AI systems now drive cars, read medical scans, and talk with millions of people a day. When one causes harm, injured people turn to the tort law in this chapter, and two problems make that hard.
+> When an AI system causes harm, injured people turn to the tort law in this chapter, and two problems make that hard.
 >
 > **The black box problem.** Negligence requires proof that the defendant failed to act as a reasonable company would. With traditional software, an expert can often find the faulty line of code. A machine learning model's behavior comes from patterns learned from huge amounts of data, and even its developers often can't explain why it produced a particular harmful output. That makes breach hard to prove and reasonable care hard to define. Plaintiffs have workarounds. They can focus on the company's *process*: what testing it did, what risks it knew about, what safeguards others used, and how it responded to reports of harm. They can argue for a *res ipsa loquitur*-style inference when a system under the defendant's control fails in a way that suggests negligence. And design defect and failure-to-warn claims ask whether a safer design (age verification, content filters, a human review step) or a better warning was available, which doesn't require explaining the model's inner workings. How courts will apply these tools to AI is largely unsettled.
 >
@@ -445,7 +443,7 @@ d. The CEO wants to ask a public AI tool whether the company will be liable. Wha
 
 A tort is a civil wrong, other than a breach of contract, for which the injured person can recover damages. Compensatory damages cover actual losses; punitive damages punish especially bad conduct and are limited by due process and, in many states, by tort reform laws. The same act can be both a crime and a tort, and the tort case has a lower burden of proof.
 
-Intentional torts require intent to act, not intent to harm. They include assault, battery, false imprisonment (subject to the shopkeeper's privilege), emotional distress, defamation, invasion of privacy, fraud, and abusive litigation. Public figures must prove actual malice to win a defamation case, and Section 230 generally shields platforms from liability for users' posts. Business torts include wrongful interference and disparagement of property, while trespass and conversion protect land and belongings.
+Intentional torts require intent to act, not intent to harm. They range from assault, battery, and false imprisonment to defamation, fraud, and the business torts of wrongful interference and disparagement. Public figures must prove actual malice to win a defamation case, and Section 230 generally shields platforms from liability for users' posts.
 
 Negligence requires duty, breach, causation, and damages. *Palsgraf* offers two ways of limiting liability for remote consequences: Cardozo's rule that duty runs only to those within the foreseeable range of danger, and Andrews's policy-based test of proximate cause. Defenses include assumption of risk, superseding cause, and contributory or comparative negligence.
 

@@ -14,11 +14,11 @@ Learning Objectives
 :::
 :::
 
-A business's most valuable assets are often its property. For a restaurant, that may be the building and the kitchen equipment. For a software company, it is code, a brand, and the know-how in its engineers' heads. More and more of what businesses own is intangible: a brand name, a patented process, a song, a customer list. You can't lock any of it in a warehouse, so the law has to decide who owns it, what owning it means, and what happens when someone else takes it.
+A business's most valuable assets are often its property. For a restaurant, that may be the building and the kitchen equipment. For a software company, it is code, a brand, and what its engineers know. More and more of what businesses own is intangible: a brand name, a patented process, a song, a customer list. You can't lock any of it in a warehouse, so the law has to decide who owns it and what happens when someone else takes it.
 
-This chapter starts with the older body of property law, which deals with land and physical things, and then turns to **intellectual property (IP)**, the set of laws that protect brands, inventions, creative works, and business secrets. Much of it builds on earlier chapters. Licenses, leases, and terms of service are contracts, so the rules in [Contracts: Formation](contract-formation){.book-link} apply to them. Who owns an employee's invention or a contractor's design often turns on the employment rules in [Employment and Labor Law](employment-law){.book-link}. Taking someone's property without permission can also be a tort, covered in [Torts and Product Liability](torts-and-product-liability){.book-link}.
+This chapter starts with the older law of land and physical things, then turns to **intellectual property (IP)**, the laws that protect brands, inventions, creative works, and business secrets. Licenses, leases, and terms of service are contracts, so the rules in [Contracts: Formation](contract-formation){.book-link} apply to them. Who owns an employee's invention or a contractor's design often turns on [Employment and Labor Law](employment-law){.book-link}. Taking someone's property can also be a tort ([Torts and Product Liability](torts-and-product-liability){.book-link}).
 
-IP is also where generative AI meets the law most directly. Courts are now deciding whether training an AI model on copyrighted books is lawful, whether anyone owns what an AI produces, and whether an AI can be an inventor. Some of those questions have early answers. Many don't yet. This chapter tells you which is which, as of fall 2026.
+IP is also where generative AI meets the law most directly. Courts are deciding whether training an AI model on copyrighted books is lawful, whether anyone owns what an AI produces, and whether an AI can be an inventor. Some of those questions have early answers. Many don't yet. This chapter tells you which is which, as of fall 2026.
 
 ## Personal Property
 
@@ -32,7 +32,7 @@ IP is also where generative AI meets the law most directly. Courts are now decid
 > **Personal property** — Any property that is not real property, whether tangible (movable physical things) or intangible (rights such as stock, accounts, and IP).
 :::
 
-A **fixture** sits between the two. It is personal property that has become so attached to real property that it is treated as part of it, such as a built-in oven or a lighting system wired into the ceiling. Fixtures matter when a business moves out of a leased space: a tenant generally may remove **trade fixtures** it installed for its business (shelving, display cases, a pizza oven) if it repairs any damage, but other fixtures stay with the building. A well-written lease says which is which.
+A **fixture** is personal property so attached to real property that it is treated as part of it, such as a built-in oven. A tenant leaving leased space may generally remove **trade fixtures** it installed for its business (shelving, display cases) if it repairs any damage.
 
 ### Acquiring Ownership
 
@@ -45,7 +45,7 @@ A business usually gets personal property by **purchase**, which is a contract g
 
 ### Lost, Mislaid, and Abandoned Property
 
-Businesses find property all the time: a ring in a hotel room, a wallet on a store counter, a laptop left in a rideshare. The law sorts found property into three types.
+Businesses find property all the time: a ring in a hotel room, a wallet on a counter. The law sorts found property into three types.
 
 | Type | What happened | Who gets it |
 |---|---|---|
@@ -53,7 +53,7 @@ Businesses find property all the time: a ring in a hotel room, a wallet on a sto
 | **Mislaid** | The owner intentionally set it down and then forgot it | The owner of the place where it was found holds it for the true owner |
 | **Abandoned** | The owner intentionally gave up all rights to it | The first person to take possession |
 
-The mislaid category is why a store or hotel usually keeps the wallet left on its counter: the owner will probably remember where they set it down and come back. Many states have **estray statutes** that let a finder who reports the item and advertises it gain title after a set period. An employee who finds something on the job may have to turn it over to the employer.
+The mislaid rule is why a store keeps the wallet left on its counter: the owner will likely come back for it. Many states have **estray statutes** that let a finder who reports and advertises the item gain title after a set period.
 
 ### Bailments
 
@@ -65,11 +65,11 @@ A bailment has three elements: personal property, delivery of **possession** (no
 > **Bailment** — A temporary transfer of possession (but not ownership) of personal property from a bailor to a bailee, for a particular purpose, with an agreement that the property will be returned or delivered as directed.
 :::
 
-**The bailee's duty of care.** Courts traditionally set the bailee's duty according to who benefits. A bailee who benefits alone (a friend borrowing your truck) owes great care. A bailee who does a favor for the bailor alone owes only slight care. In a **mutual-benefit bailment**, which covers nearly every business bailment, the bailee owes **reasonable care**. Many courts now simply ask what was reasonable under the circumstances. If the property is lost or damaged while in the bailee's hands, the law presumes the bailee was negligent, and the bailee must show it took reasonable care.
+**The bailee's duty of care.** Courts traditionally set the duty by who benefits: great care when only the bailee benefits (a friend borrowing your truck), slight care when only the bailor does, and **reasonable care** in a **mutual-benefit bailment**, which covers nearly every business bailment. If the property is lost or damaged in the bailee's hands, the law presumes the bailee was negligent, and the bailee must show it took reasonable care.
 
-**Limiting liability.** Bailees often try to limit their liability through a parking ticket, a claim check, or a posted sign. Courts enforce such limits only if the customer had reasonable notice of them, which is the same notice question raised by online terms in [Contracts: Formation](contract-formation){.book-link}. A disclaimer of all liability for the bailee's own negligence is often unenforceable, and fine print on the back of a ticket handed over after the deal is made is weak. Limits on the dollar amount of recovery are more often enforced.
+**Limiting liability.** Courts enforce limits printed on a parking ticket, claim check, or posted sign only if the customer had reasonable notice of them, the same notice question raised by online terms in [Contracts: Formation](contract-formation){.book-link}. A disclaimer of all liability for the bailee's own negligence is often unenforceable. A cap on the dollar amount is more often enforced.
 
-**Special bailees.** **Common carriers**, such as trucking companies and railroads, are held to a stricter standard: they are liable for loss or damage in transit unless it was caused by an act of God, an act of a public enemy, an order of a public authority, the shipper's own act, or the nature of the goods. Federal law governs interstate shipments, and carriers commonly limit their liability by offering lower rates if the shipper declares a lower value. **Warehouses** owe reasonable care and can also limit liability by setting a declared value. **Innkeepers** (hotels) have state statutes that often cap their liability for guests' valuables if the hotel offers a safe and posts notice.
+**Special bailees.** **Common carriers**, such as trucking companies, are liable for goods lost in transit unless the loss was caused by an act of God, a public enemy, a public authority, the shipper, or the nature of the goods. Carriers and **warehouses** commonly limit liability to a declared value, and state statutes often cap a hotel's liability for guests' valuables if it offers a safe and posts notice.
 
 ::: {.tip}
 > If your business holds customers' property, write the terms down, put them where customers see them *before* they hand anything over, and tell customers how to declare high-value items. If your business ships or stores valuable goods, check what the carrier's or warehouse's limit is and buy insurance for the difference.
@@ -118,11 +118,11 @@ A **license** is a revocable permission to enter land, such as a ticket to a con
 
 A real estate sale usually runs in this order:
 
-1. **The purchase agreement.** It must be in writing to be enforceable under the statute of frauds ([Contracts: Capacity, Legality, Assent, and Form](contract-defenses){.book-link}). It usually includes contingencies for financing, inspection, and clear title.
-2. **The title search.** The buyer's lawyer or title company searches public records to make sure the seller owns the property and to find mortgages, liens, and easements.
-3. **The closing.** The buyer pays, and the seller signs and delivers a **deed**, the document that transfers title. A **general warranty deed** promises that the title is good against everyone. A **special warranty deed** promises only that the seller didn't create any title problems during their ownership. A **quitclaim deed** promises nothing; it transfers whatever interest the seller has, if any.
-4. **Recording.** The buyer records the deed in the county's land records. **Recording statutes** decide who wins when a seller sells the same property twice. In a **race** state, whoever records first wins. In a **notice** state, a later buyer who paid value and didn't know of the earlier sale wins. Most states use a **race-notice** rule: the later buyer wins only if they didn't know of the earlier sale *and* recorded first.
-5. **Title insurance.** Because records can contain errors and forgeries, buyers and lenders buy title insurance, which pays if a covered title defect later appears.
+1. **The purchase agreement.** It must be in writing under the statute of frauds ([Contracts: Capacity, Legality, Assent, and Form](contract-defenses){.book-link}) and usually has contingencies for financing, inspection, and clear title.
+2. **The title search.** A lawyer or title company checks public records for the seller's ownership and for mortgages, liens, and easements.
+3. **The closing.** The buyer pays, and the seller delivers a **deed**. A **general warranty deed** promises the title is good against everyone. A **special warranty deed** promises only that the seller created no title problems. A **quitclaim deed** promises nothing; it transfers whatever interest the seller has, if any.
+4. **Recording.** **Recording statutes** decide who wins when a seller sells the same property twice. In a **race** state, whoever records first wins. In a **notice** state, a later buyer who paid value without knowing of the earlier sale wins. Most states use a **race-notice** rule: the later buyer must have had no notice *and* recorded first.
+5. **Title insurance** pays if a covered title defect, such as a forgery in the records, later appears.
 
 ### Adverse Possession
 
@@ -134,7 +134,7 @@ A person who occupies someone else's land long enough, in the right way, can bec
 - **Hostile**: without the owner's permission.
 - **Continuous**: without significant breaks, for the period set by state statute, which ranges from five to more than twenty years.
 
-Adverse possession cases in business usually involve boundary errors: a parking lot that has extended three feet onto the neighbor's land for twenty years, or a fence in the wrong place. The doctrine rewards the person who actually uses land and pushes owners to check on their property. Giving written permission to a neighbor who uses part of your land defeats the hostility element.
+In business, adverse possession usually arises from boundary errors, such as a parking lot that has extended three feet onto the neighbor's land for twenty years. Giving a neighbor written permission to use part of your land defeats the hostility element.
 
 ::: {.term}
 > **Adverse possession** — Acquiring title to another's land by possessing it actually, openly, exclusively, hostilely, and continuously for the period set by state law.
@@ -163,17 +163,17 @@ A lease is both a contract and a transfer of a property interest. The landlord (
 
 ### The Parties' Rights and Duties
 
-**The landlord** must deliver possession and must not interfere with the tenant's **quiet enjoyment** of the property. A landlord who makes the premises unusable, for example by cutting off heat or access, may be treated as having **constructively evicted** the tenant, who can then leave and stop paying rent. For residential leases, nearly every state recognizes an **implied warranty of habitability**: the landlord must keep the home fit to live in, with working plumbing, heat, and basic safety. If the landlord fails to, the tenant may be able to withhold or reduce rent, repair and deduct, or end the lease, following the state's procedures.
+**The landlord** must deliver possession and not interfere with the tenant's **quiet enjoyment**. A landlord who makes the premises unusable, such as by cutting off heat or access, may have **constructively evicted** the tenant, who can then leave and stop paying rent. For residential leases, nearly every state recognizes an **implied warranty of habitability**: the home must be fit to live in, with working plumbing, heat, and basic safety. If it isn't, the tenant may be able to withhold or reduce rent, repair and deduct, or end the lease, following the state's procedures.
 
-**The tenant** must pay rent, use the property for lawful purposes, and avoid damaging it beyond ordinary wear and tear.
+**The tenant** must pay rent, use the property lawfully, and avoid damage beyond ordinary wear and tear.
 
-**Transfers.** A tenant who transfers the entire remaining lease term makes an **assignment**. A tenant who transfers only part of the term, or part of the space, makes a **sublease**. In both cases the original tenant usually stays liable to the landlord unless the landlord releases them. Most leases require the landlord's consent, and many states require that consent not be unreasonably withheld for commercial leases that say nothing on the point.
+**Transfers.** Transferring the whole remaining term is an **assignment**; transferring part of the term or space is a **sublease**. Either way, the original tenant usually stays liable unless the landlord releases them. Most leases require the landlord's consent.
 
-**Eviction.** A landlord who wants to remove a tenant must use the court process, usually called an unlawful detainer or summary eviction action. Changing the locks or removing the tenant's belongings without a court order (**self-help eviction**) is prohibited for residential tenants in most states and is risky even for commercial ones.
+**Eviction.** A landlord must use the court process to remove a tenant. Changing the locks or removing the tenant's belongings without a court order (**self-help eviction**) is prohibited for residential tenants in most states and risky even for commercial ones.
 
 ### Commercial Leases
 
-Commercial leases get much less protection from statute than residential ones. Courts assume businesses can read and negotiate. For a small business, a commercial lease is often the second-biggest commitment it makes, after payroll, so the terms matter:
+Commercial tenants get much less statutory protection than residential ones, because courts assume businesses can negotiate. For a small business, the lease is often its biggest commitment after payroll. Key terms:
 
 - **Rent structure.** A **gross lease** has one rent that covers the landlord's taxes, insurance, and maintenance. A **net lease** passes some of those costs to the tenant, and a **triple net (NNN) lease** passes all three. Retail leases may add **percentage rent**, a share of the tenant's sales above a set amount.
 - **Common area maintenance (CAM) charges**: the tenant's share of the costs of shared spaces such as parking lots and lobbies. Ask for a cap.
@@ -187,7 +187,7 @@ Commercial leases get much less protection from statute than residential ones. C
 
 ## Intellectual Property at a Glance
 
-**Intellectual property** is the law's protection for products of the mind. Four main forms protect different things, last different lengths of time, and are obtained in different ways. Most businesses use all four at once. A beverage company may hold a trademark in its name, a patent on its bottle cap, a copyright in its ads, and a trade secret in its recipe.
+Four main forms of IP protect different things, last different lengths of time, and are obtained in different ways. Most businesses use all four. A beverage company may hold a trademark in its name, a patent on its bottle cap, a copyright in its ads, and a trade secret in its recipe.
 
 | | **Trademark** | **Patent** | **Copyright** | **Trade secret** |
 |---|---|---|---|---|
@@ -203,7 +203,7 @@ Commercial leases get much less protection from statute than residential ones. C
 
 ## Trademarks and Related Property
 
-A **trademark** is a word, name, symbol, design, sound, or other device that identifies the source of goods and distinguishes them from others'. A **service mark** does the same for services (a bank, an airline). Trademark law protects consumers from being confused about who made what they buy, and it protects the goodwill a business builds in its brand. The federal trademark statute is the **Lanham Act**.[^3]
+A **trademark** identifies the source of goods and distinguishes them from others'. A **service mark** does the same for services. Trademark law protects consumers from confusion about who made what they buy, and protects the goodwill a business builds in its brand. The federal statute is the **Lanham Act**.[^3]
 
 ::: {.term}
 > **Trademark** — A word, symbol, design, or other device that identifies the source of goods and distinguishes them from the goods of others.
@@ -229,7 +229,7 @@ Strong brands can slide into the generic category through overuse. Aspirin, esca
 
 ### Registration
 
-In the United States, trademark rights come from **using** the mark in commerce, not from registering it. A business that uses a mark has common-law rights in the area where it uses it. Federal registration with the U.S. Patent and Trademark Office (USPTO) adds a great deal: nationwide priority from the filing date, a legal presumption of ownership and validity, the right to use the ® symbol, the ability to record the mark with Customs to block counterfeit imports, and, after five years of continuous use, "incontestable" status that cuts off several challenges. A business can file based on actual use or on a good-faith **intent to use** the mark. Registration lasts as long as the mark is used, with filings required between the fifth and sixth years and every ten years after that. The ™ symbol can be used for any claimed mark, registered or not.
+In the United States, trademark rights come from **using** the mark in commerce, which gives common-law rights where it is used. Federal registration with the U.S. Patent and Trademark Office (USPTO) adds nationwide priority from the filing date, a presumption of ownership and validity, the ® symbol, the ability to have Customs block counterfeit imports, and, after five years, "incontestable" status. A business can file based on actual use or a good-faith **intent to use**. Registration lasts as long as the mark is used and renewed every ten years. The ™ symbol can be used for any claimed mark, registered or not.
 
 ### Infringement and Likelihood of Confusion
 
@@ -265,7 +265,7 @@ Two other kinds of marks are worth knowing. A **certification mark** shows that 
 
 ## Patents
 
-A **patent** is a grant from the federal government giving an inventor the right to exclude others from making, using, selling, offering to sell, or importing the invention for a limited time. In exchange, the inventor must publicly disclose how the invention works, so that others can learn from it and use it freely after the patent expires. The Constitution authorizes this bargain to "promote the Progress of Science and useful Arts."
+A **patent** is a federal grant giving an inventor the right to exclude others from making, using, selling, or importing the invention for a limited time. In exchange, the inventor publicly discloses how it works, so others can learn from it and use it freely once the patent expires.
 
 ::: {.term}
 > **Patent** — A government grant giving an inventor the exclusive right to make, use, sell, and import an invention for a limited term, in exchange for public disclosure of the invention.
@@ -294,11 +294,9 @@ Can you patent software, or a new way of doing business? The answer depends on t
 
 ### Getting and Enforcing a Patent
 
-An inventor files an application with the USPTO, which includes a detailed description of the invention and **claims** that define exactly what the patent covers. A patent examiner reviews it against earlier patents and publications ("prior art"). The process usually takes two to three years and often involves rounds of rejection and amendment. Many inventors first file a cheaper **provisional application**, which holds a filing date for 12 months while they test the market.
+An application describes the invention and sets out **claims** that define exactly what the patent covers. A USPTO examiner compares it with earlier patents and publications ("prior art"), usually over two to three years. Many inventors first file a cheaper **provisional application**, which holds a filing date for 12 months. The United States is a **first-inventor-to-file** country, and an inventor who shows, sells, or posts the invention starts a one-year clock to file here and, in many other countries, loses the right to a patent immediately.
 
-The United States is a **first-inventor-to-file** country: when two people independently invent the same thing, the first to file generally wins. An inventor who shows the invention at a trade show, sells it, or posts it online starts a one-year clock to file in the United States, and in many other countries loses the right to a patent immediately.
-
-**Infringement** occurs when someone makes, uses, sells, offers to sell, or imports something that falls within a patent's claims without permission. Unlike copyright, independent creation is no defense: a company that invents the same thing on its own still infringes. Remedies include damages of at least a reasonable royalty, up to triple damages for willful infringement, and in some cases an **injunction** ordering the infringer to stop. Defendants commonly respond that the patent is invalid, and the USPTO offers an administrative process, **inter partes review**, for challenging issued patents.
+**Infringement** is making, using, selling, offering to sell, or importing something within a patent's claims without permission. Unlike in copyright, independent creation is no defense. Remedies include at least a reasonable royalty, up to triple damages for willful infringement, and sometimes an **injunction**. Defendants often argue the patent is invalid, in court or through the USPTO's **inter partes review** process.
 
 ## Copyrights
 
@@ -315,13 +313,13 @@ Two requirements matter most:
 - **Originality.** The work must be independently created and show at least a "modicum of creativity." The bar is low, but it exists. In [*Feist Publications, Inc. v. Rural Telephone Service Co.*](https://www.courtlistener.com/opinion/112568/feist-publications-inc-v-rural-telephone-service-co/) (1991), the Supreme Court held that the white pages of a phone book, an alphabetical list of names and numbers, were not copyrightable. Facts are not created by anyone, and arranging them alphabetically takes no creativity. Hard work alone ("sweat of the brow") does not earn copyright.[^11]
 - **Fixation.** The work must be recorded in some lasting form: written down, saved to a file, recorded. An improvised speech that no one records is not protected.
 
-Copyright protects **expression**, not **ideas**. This is the **idea–expression distinction**. A novel about a boy wizard at a boarding school is protected against copying of its text and specific characters, but anyone may write a different story about a boy wizard. Facts, methods, systems, and procedures are also unprotected. A recipe's list of ingredients is not protected, though the cookbook author's descriptive text is. A **style** is not protected either. Painting in the manner of an artist, or writing a song in the general style of a genre or band, is not infringement, unless the new work copies protected expression from particular works.
+Copyright protects **expression**, not **ideas** (the **idea–expression distinction**). A novel about a boy wizard at a boarding school is protected against copying of its text and characters, but anyone may write a different boy-wizard story. Facts, methods, and systems are unprotected; a recipe's ingredient list isn't protected, though the cookbook's descriptive text is. A **style** isn't protected either. Painting in an artist's manner is not infringement unless the new work copies protected expression from particular works.
 
 ### Ownership and Duration
 
-Copyright arises **automatically** when an original work is fixed. No notice or registration is needed. Registration with the U.S. Copyright Office is still valuable: an owner of a U.S. work must register before filing an infringement suit, and an owner who registered before the infringement began (or within three months of publication) can recover **statutory damages** and attorney's fees.
+Copyright arises **automatically** when an original work is fixed, with no notice or registration. Registration is still valuable: a U.S. owner must register before suing, and registering before the infringement began (or within three months of publication) makes **statutory damages** and attorney's fees available.
 
-The author is usually the copyright's first owner. The big exception is a **work made for hire**. Works an employee creates within the scope of employment belong to the employer. Works by an independent contractor belong to the contractor unless the work falls into certain categories *and* there is a signed agreement calling it a work made for hire. A business that pays a freelancer to design its logo does not automatically own the copyright. It needs a written assignment. This trap is covered in more detail in [Employment and Labor Law](employment-law){.book-link}.
+The author is usually the first owner. The big exception is a **work made for hire**: an employee's work within the scope of employment belongs to the employer. A contractor's work belongs to the contractor unless it falls into certain categories *and* a signed agreement calls it a work made for hire. A business that pays a freelancer to design its logo needs a written assignment to own it ([Employment and Labor Law](employment-law){.book-link}).
 
 For works created since 1978, copyright generally lasts for the author's life plus 70 years. For works made for hire and anonymous works, it lasts 95 years from publication or 120 years from creation, whichever ends first.[^12] After that, the work enters the **public domain** and anyone may use it.
 
@@ -356,7 +354,7 @@ The factors are weighed together in light of copyright's purpose, which is to en
 
 The **Digital Millennium Copyright Act (DMCA)** of 1998 did two things that shape the internet businesses use every day.
 
-**Safe harbors and notice and takedown.** An online service provider that hosts content uploaded by users, such as a video platform, a marketplace, or a social network, is not liable for its users' infringement if it meets several conditions. It must register an agent with the Copyright Office, adopt and enforce a policy of terminating **repeat infringers**, and remove material promptly when it receives a proper **takedown notice** from a copyright owner.[^16] The user whose material was removed can send a **counter-notice** stating, under penalty of perjury, a good-faith belief that the material was removed by mistake or misidentification. The platform then restores it in 10 to 14 business days unless the copyright owner files a lawsuit. Anyone who knowingly makes a material misrepresentation in a notice or counter-notice can be liable for damages.
+**Safe harbors and notice and takedown.** A platform that hosts users' content, such as a video site or marketplace, is not liable for its users' infringement if it registers an agent with the Copyright Office, terminates **repeat infringers**, and promptly removes material when it receives a proper **takedown notice**.[^16] The user can send a **counter-notice** stating, under penalty of perjury, a good-faith belief that the removal was a mistake. The platform then restores the material in 10 to 14 business days unless the owner sues. Knowingly misrepresenting facts in a notice or counter-notice creates liability for damages.
 
 **Anti-circumvention.** The DMCA also makes it unlawful to break technological protections on copyrighted works, such as encryption on streaming video or access controls on software, and to sell tools designed to do so, subject to limited exceptions.[^17]
 
@@ -368,7 +366,7 @@ The **Digital Millennium Copyright Act (DMCA)** of 1998 did two things that shap
 
 **[*Campbell v. Acuff-Rose Music, Inc.*](https://www.courtlistener.com/opinion/112936/campbell-v-acuff-rose-music-inc/), 510 U.S. 569 (1994).** In 1964 Roy Orbison and William Dees wrote the rock ballad "Oh, Pretty Woman" and assigned their rights to Acuff-Rose Music. In 1989 Luther Campbell of the rap group 2 Live Crew wrote a song called "Pretty Woman," meant, he said, to satirize the original through comic lyrics. The group's manager wrote to Acuff-Rose, said the group would credit Orbison and Dees as authors and Acuff-Rose as owner, and offered to pay a fee. Acuff-Rose refused. 2 Live Crew released the song anyway, crediting the original writers and publisher, and the album sold nearly 250,000 copies. Almost a year later, Acuff-Rose sued for copyright infringement.
 
-The 2 Live Crew version opened with the original's distinctive bass riff and first line, "Oh, pretty woman, walking down the street," then veered into lyrics about a "big hairy woman," a "bald headed woman," and a "two timin' woman." The district court held the song was a fair use. The Sixth Circuit reversed, reasoning that the song's blatantly commercial purpose made it presumptively unfair, that it took the heart of the original, and that market harm could be presumed from its commercial nature.
+The 2 Live Crew version opened with the original's distinctive bass riff and first line, then veered into lyrics about a "big hairy woman" and a "two timin' woman." The district court held the song was a fair use. The Sixth Circuit reversed, reasoning that its commercial purpose made it presumptively unfair, that it took the heart of the original, and that market harm could be presumed.
 
 A unanimous Supreme Court reversed and sent the case back. Justice Souter's opinion made five key points:
 
@@ -456,7 +454,7 @@ This exercise practices drawing out what was copied and applying fair use to a c
 
 ## Intellectual Property and Artificial Intelligence
 
-Generative AI raises IP questions at both ends of the process. At the input end: is it lawful to train a model on copyrighted books, articles, images, and songs without permission? At the output end: does anyone own what the model produces, and can it infringe? Patent law asks a related question: can an AI be an inventor? Courts and agencies have started answering each of these.
+Generative AI raises IP questions at both ends. At the input end: is it lawful to train a model on copyrighted works without permission? At the output end: does anyone own what the model produces, and can it infringe? Patent law asks whether an AI can be an inventor.
 
 ::: {.note}
 > **Tech Focus: Who Owns AI Output, and Who Pays for Training Data?**
@@ -494,17 +492,17 @@ Generative AI raises IP questions at both ends of the process. At the input end:
 
 ## Trade Secrets
 
-A **trade secret** is business information that gets its value from not being generally known and that its owner takes **reasonable measures** to keep secret. Formulas, recipes, source code, manufacturing processes, customer lists, pricing strategies, and supplier terms can all be trade secrets. Unlike patents, trade secrets require no application and can last forever. The classic example is the Coca-Cola formula, kept secret for more than a century. Unlike patents, they also offer no protection against someone who discovers the information honestly, by independent invention or by **reverse engineering** a product bought on the open market.
+A **trade secret** is business information that gets its value from not being generally known and that its owner takes **reasonable measures** to keep secret: formulas, recipes, source code, processes, customer lists, pricing. Unlike patents, trade secrets need no application and can last forever, as the Coca-Cola formula has for more than a century. But they give no protection against someone who discovers the information honestly, by independent invention or by **reverse engineering** a product bought on the open market.
 
 ::: {.term}
 > **Trade secret** — Information that has economic value because it is not generally known, and that its owner takes reasonable measures to keep secret.
 :::
 
-Most states have adopted the **Uniform Trade Secrets Act**, and the federal **Defend Trade Secrets Act (DTSA)** of 2016 lets owners sue in federal court.[^29] In extraordinary cases, the DTSA even allows a court to order the seizure of property to stop a secret from spreading.
+Most states have adopted the **Uniform Trade Secrets Act**, and the federal **Defend Trade Secrets Act (DTSA)** of 2016 lets owners sue in federal court.[^29]
 
 ### Misappropriation
 
-**Misappropriation** is acquiring a trade secret by improper means (theft, bribery, hacking, espionage, inducing someone to breach a duty of confidentiality) or using or disclosing one in breach of a duty to keep it confidential. The typical case involves a departing employee who takes a customer list or source code to a competitor. Remedies include injunctions, damages for actual loss and unjust enrichment, and, for willful and malicious misappropriation, double damages and attorney's fees.
+**Misappropriation** is acquiring a trade secret by improper means (theft, bribery, hacking, inducing a breach of confidence) or using or disclosing it in breach of a duty of confidentiality. The typical case is a departing employee who takes a customer list or source code to a competitor. Remedies include injunctions, damages, and, for willful and malicious misappropriation, double damages and attorney's fees.
 
 ::: {.term}
 > **Misappropriation** — Acquiring a trade secret by improper means, or using or disclosing it without consent in breach of a duty of confidentiality.
@@ -520,7 +518,7 @@ A business that doesn't protect its secrets may find in court that it had none. 
 - **Exit procedures**: reminding departing employees of their obligations and recovering devices and files.
 - **Policies on AI tools**: pasting confidential source code, customer data, or strategy documents into a public AI tool may disclose them to the vendor and, depending on the terms, allow them to be used for training. A business that lets employees do this freely may struggle to show it took reasonable measures. Many companies now limit employees to approved enterprise AI tools whose terms keep inputs confidential.
 
-The DTSA requires employers to include a notice of whistleblower immunity in agreements with employees that govern confidential information. An employer that leaves it out can't recover double damages or attorney's fees from an employee who received no notice. Noncompete agreements, which are another way businesses protect secrets, are covered in [Employment and Labor Law](employment-law){.book-link}.
+Employee confidentiality agreements should include the DTSA's whistleblower-immunity notice; without it, an employer can't recover double damages or attorney's fees from that employee. Noncompete agreements are covered in [Employment and Labor Law](employment-law){.book-link}.
 
 ::: {.tip}
 > Patent or trade secret? Patent an invention that competitors could reverse engineer once it's on the market, such as a new tool design. Keep as a trade secret something that can't be discovered from the product, such as a manufacturing process or a recipe, especially if its value will last longer than 20 years.
@@ -532,8 +530,8 @@ IP rights are **territorial**: a U.S. patent or trademark protects only in the U
 
 - **The Paris Convention (1883)** requires member countries to give foreign applicants the same treatment as their own citizens (**national treatment**) and gives a **right of priority**: an applicant who files in one member country has 12 months (for patents) or 6 months (for trademarks) to file in other member countries and keep the original filing date.
 - **The Berne Convention (1886)** covers copyright. Members must protect works from other member countries without requiring registration or other formalities. The United States joined in 1989, which is one reason U.S. copyright no longer requires a © notice.
-- **The TRIPS Agreement (1995)**, part of the World Trade Organization system, sets minimum standards for every major form of IP and requires members to provide effective enforcement. Disputes can go through the WTO's dispute settlement process.
-- **The Madrid Protocol** lets a trademark owner file a single international application, through its home trademark office and the World Intellectual Property Organization (WIPO), designating many member countries. The United States joined in 2003. A similar treaty, the **Patent Cooperation Treaty**, lets inventors file one international patent application that preserves their rights in many countries while they decide where to pursue patents.
+- **The TRIPS Agreement (1995)**, part of the World Trade Organization system, sets minimum standards for every major form of IP and requires effective enforcement, backed by WTO dispute settlement.
+- **The Madrid Protocol** lets a trademark owner file one international application, through its home office and the World Intellectual Property Organization (WIPO), covering many member countries. The United States joined in 2003. The **Patent Cooperation Treaty** does something similar for patent applications.
 
 International protection and trade law more generally are covered in [Government Regulation and International Business](government-regulation){.book-link}.
 
@@ -585,13 +583,12 @@ c. A clothing company sells a T-shirt with a famous painting altered so the subj
 
 How does *Warhol* affect your answers to b and c?
 
-**6. The AI logo.** A coffee roaster uses an AI image generator to create its new logo and packaging art, typing a single prompt and choosing one of four results. Six months later, a competitor sells coffee in bags with nearly identical art.
+**6. The AI logo and the AI startup.** A coffee roaster uses an AI image generator to create its new logo and packaging art, typing a single prompt and choosing one of four results. Six months later, a competitor sells coffee in bags with nearly identical art.
 
 a. Can the roaster stop the competitor under copyright law? Use *Thaler v. Perlmutter* and the Copyright Office's guidance. What would the roaster have needed to do differently?
 b. Could trademark law help instead? What would the roaster have to show?
 c. The roaster's owner wants to ask a public AI chatbot for an initial overview before calling a lawyer. List what the owner should and shouldn't type in, and what the owner should do with the answer.
-
-**7. Training data.** A startup wants to train an AI tool that writes product descriptions for online stores. It plans to use 200,000 product descriptions copied from competitors' websites. Using *Bartz*, *Kadrey*, and *Thomson Reuters v. Ross*, explain the startup's fair use risk under each factor. How would the risk change if it licensed the data, or if its tool competed directly with the sites it copied from?
+d. A startup plans to train an AI tool that writes product descriptions for online stores on 200,000 descriptions copied from competitors' websites. Using *Bartz*, *Kadrey*, and *Thomson Reuters v. Ross*, which fair-use factor poses the biggest risk, and why?
 
 ## Short Case Summaries
 
@@ -611,19 +608,19 @@ c. The roaster's owner wants to ask a public AI chatbot for an initial overview 
 
 ## Summary
 
-Property is a bundle of legal rights in a thing. Real property is land and what is attached to it; everything else is personal property, tangible or intangible. Personal property can be acquired by purchase, possession, gift, accession, or confusion, and found property is treated differently depending on whether it was lost, mislaid, or abandoned. A bailment arises when one party hands possession of personal property to another for a limited purpose; business bailees owe reasonable care and can limit their liability only with clear notice.
+Property is a bundle of legal rights in a thing. Real property is land and what is attached to it; everything else is personal property. Personal property can be acquired by purchase, possession, gift, accession, or confusion, and found property is treated according to whether it was lost, mislaid, or abandoned. Business bailees owe reasonable care and can limit their liability only with clear notice.
 
-Real property is usually owned in fee simple, alone or concurrently, and is transferred by deed, recorded to protect the buyer, and insured against title defects. Owners' rights are limited by easements, adverse possession, zoning, and eminent domain, which requires public use and just compensation. A lease creates a leasehold. Residential tenants get statutory protections such as the implied warranty of habitability, but commercial tenants mostly get what they negotiate, so a small business should read its lease with care.
+Real property is usually owned in fee simple, alone or concurrently, transferred by deed, recorded, and insured. Ownership is limited by easements, adverse possession, zoning, and eminent domain. Residential tenants get protections such as the implied warranty of habitability, but commercial tenants mostly get what they negotiate.
 
-The four forms of intellectual property protect different things. Trademarks protect source identifiers and are strongest when distinctive; infringement turns on likelihood of confusion, and famous marks are also protected against dilution. Patents protect new, useful, and non-obvious inventions for 20 years, though abstract ideas carried out on a computer are not patentable after *Alice*. Copyrights protect original expression, not ideas, from the moment it is fixed. Fair use, judged under four factors, permits some unlicensed uses; *Campbell* made transformative use the central question, and *Warhol* made clear that a commercial use serving the same purpose as the original gets little help from adding a new message. Trade secrets protect valuable information for as long as the owner keeps it secret through reasonable measures. Treaties such as the Paris Convention, Berne Convention, TRIPS, and the Madrid Protocol make it easier to protect IP abroad, but rights remain country by country.
+Trademarks protect source identifiers and are strongest when distinctive; infringement turns on likelihood of confusion, and famous marks are also protected against dilution. Patents protect new, useful, and non-obvious inventions for 20 years, though abstract ideas carried out on a computer are not patentable after *Alice*. Copyrights protect original expression, not ideas. Fair use permits some unlicensed uses; *Campbell* made transformative use the central question, and *Warhol* showed that a commercial use serving the same purpose as the original gets little help from adding a new message. Trade secrets last as long as the owner keeps them secret through reasonable measures. Treaties make protection abroad easier, but rights remain country by country.
 
-Generative AI is testing every part of this system. Works generated by AI without human authorship can't be copyrighted, and AI can't be named as an inventor, though human work made with AI help can be protected. Whether training AI on copyrighted works is fair use is still being decided: early rulings treat training as transformative but punish pirated data sources, and the decisive fight is over market harm. A business using AI tools should know what it is feeding them, read their terms, and put human authorship into what it needs to own.
+Generative AI is testing every part of this system. Works generated by AI without human authorship can't be copyrighted, and AI can't be an inventor, though human work made with AI help can be protected. Whether training AI on copyrighted works is fair use is still being decided: early rulings treat training as transformative but punish pirated data, and the decisive fight is over market harm. A business should know what it feeds its AI tools, read their terms, and put human authorship into what it needs to own.
 
 The next chapter turns from the rights a business owns to the rules government imposes on it: regulation of competition, consumers, the environment, and international trade, including the new rules aimed at AI itself.
 
 ---
 
-[^[^1]: *Pierson v. Post*, 3 Cai. R. 175 (N.Y. Sup. Ct. 1805).
+[^1]: *Pierson v. Post*, 3 Cai. R. 175 (N.Y. Sup. Ct. 1805).
 
 [^2]: U.S. Const. amend. V; *Kelo v. City of New London*, 545 U.S. 469 (2005).
 

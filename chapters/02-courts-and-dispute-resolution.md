@@ -15,9 +15,9 @@ Learning Objectives
 :::
 :::
 
-Every business eventually has a dispute it can't settle over the phone. A customer says a product failed, a supplier says an invoice went unpaid, a former partner says they were cheated. The owner's first questions are practical. Where will this be decided? Do I have to travel there? How long will it take, and what will it cost? The answers depend on rules most people never think about until they are served with a lawsuit.
+Every business eventually has a dispute it can't settle over the phone. A customer says a product failed, or a supplier says an invoice went unpaid. The owner's first questions are practical. Where will this be decided? Do I have to travel there? What will it cost? The answers depend on rules most people never think about until they are served with a lawsuit.
 
-This chapter explains where business disputes are decided and how they get there. Before any court can hear a case on its merits, three threshold questions must be answered: does the court have power over this kind of case, does it have power over these parties, and is this the right location? The chapter then follows one lawsuit from start to finish, and closes with the alternatives most businesses prefer to a trial: negotiation, mediation, and arbitration.
+Before any court can hear a case on its merits, three threshold questions must be answered: does the court have power over this kind of case, does it have power over these parties, and is this the right location? This chapter answers those questions, follows one lawsuit from start to finish, and closes with the alternatives most businesses prefer to a trial: negotiation, mediation, and arbitration.
 
 The chapter builds on [Law, the Legal System, and Business Ethics](introduction-to-law){.book-link}, which introduced the sources of American law. The limits on where a business can be sued come from the Due Process Clause, which [Constitutional and Administrative Law](constitutional-and-administrative-law){.book-link} examines further. And because many disputes are steered out of court by an arbitration clause in a contract, this chapter connects directly to [Contracts: Formation](contract-formation){.book-link}, which covers when online terms like those are binding at all.
 
@@ -58,12 +58,10 @@ When both systems can hear a case, they have **concurrent jurisdiction**. If the
 
 ### Personal Jurisdiction
 
-**Personal jurisdiction** is a court's power over the parties. A plaintiff consents to it by filing suit. The hard question is whether a court can exercise power over a defendant who didn't choose to be there.
+**Personal jurisdiction** is a court's power over the parties. A plaintiff consents to it by filing suit, and a state's courts have power over people and businesses based in the state. The hard question is power over an out-of-state defendant. Two layers of law limit it:
 
-A state's courts have power over people and businesses based in the state. Over out-of-state defendants, two layers of law limit them:
-
-1. **The state's long-arm statute.** Every state has a statute listing when its courts may reach defendants outside its borders, such as when they transact business or commit a wrong in the state. Many states have written or interpreted their statutes to reach as far as the Constitution allows.
-2. **The Due Process Clause.** The Fourteenth Amendment forbids a state to deprive anyone of property without due process of law.[^6] Forcing a business to defend itself in a distant state, and taking its money if it loses, can violate that guarantee. The **minimum-contacts test** from this chapter's featured case, *International Shoe Co. v. Washington*, decides how far a state may reach.
+1. **The state's long-arm statute.** Every state has a statute listing when its courts may reach defendants outside its borders, such as when they transact business or commit a wrong in the state. Many reach as far as the Constitution allows.
+2. **The Due Process Clause.** The Fourteenth Amendment forbids a state to deprive anyone of property without due process of law.[^6] Forcing a business to defend itself in a distant state can violate that guarantee. The **minimum-contacts test** from this chapter's featured case, *International Shoe Co. v. Washington*, decides how far a state may reach.
 
 ::: {.term}
 > **Personal jurisdiction** — A court's power over the parties to a lawsuit, especially the defendant.
@@ -84,7 +82,7 @@ A court also has power over **property** within its territory. This is ***in rem
 
 ### Venue
 
-**Venue** is about location within a court system. Once it's settled that a state's courts, or the federal courts, have jurisdiction, venue rules decide *which* county or federal district should hear the case. Venue is usually proper where the defendant resides or where the events behind the claim happened.[^9] A court can transfer a case to a more convenient venue "in the interest of justice."[^10] A Texas state court may have jurisdiction over a dispute, but venue may be proper only in the county where the contract was performed, not one 500 miles away.
+**Venue** is about location within a court system. Once it's settled that a state's courts, or the federal courts, have jurisdiction, venue rules decide *which* county or federal district should hear the case. Venue is usually proper where the defendant resides or where the events behind the claim happened.[^9] A court can transfer a case to a more convenient venue "in the interest of justice."[^10]
 
 ::: {.term}
 > **Venue** — The particular geographic location (county or federal district) within a court system where a case should be heard.
@@ -104,9 +102,9 @@ Even when a court has jurisdiction, only a party with **standing** may bring the
 
 ### Jurisdiction in Cyberspace
 
-The minimum-contacts test was written for salespeople carrying sample cases. Today a one-person shop in Utah can sell in all fifty states without leaving home. Courts have had to decide when a website counts as reaching into a state.
+The minimum-contacts test was written for salespeople carrying sample cases. Today a one-person shop can sell in all fifty states without leaving home, and courts have had to decide when a website counts as reaching into a state.
 
-**The *Zippo* sliding scale.** The most influential early answer came in [*Zippo Manufacturing Co. v. Zippo Dot Com, Inc.*](https://www.courtlistener.com/opinion/1432344/zippo-manufacturing-co-v-zippo-dot-com-inc/) (1997). Zippo, the Pennsylvania lighter maker, sued a California internet news service that used "Zippo" in its domain names. Zippo Dot Com had no offices, employees, or agents in Pennsylvania, but it had sold subscriptions to about 3,000 Pennsylvania residents and contracted with seven Pennsylvania internet access providers. The federal court held that it could be sued in Pennsylvania, explaining that "the likelihood that personal jurisdiction can be constitutionally exercised is directly proportionate to the nature and quality of commercial activity that an entity conducts over the Internet."[^12]
+**The *Zippo* sliding scale.** The most influential early answer came in [*Zippo Manufacturing Co. v. Zippo Dot Com, Inc.*](https://www.courtlistener.com/opinion/1432344/zippo-manufacturing-co-v-zippo-dot-com-inc/) (1997). Zippo, the Pennsylvania lighter maker, sued a California internet news service that used "Zippo" in its domain names. The service had no offices or employees in Pennsylvania, but it had sold subscriptions to about 3,000 Pennsylvania residents. The federal court held that it could be sued in Pennsylvania, explaining that "the likelihood that personal jurisdiction can be constitutionally exercised is directly proportionate to the nature and quality of commercial activity that an entity conducts over the Internet."[^12]
 
 | Type of website | Example | Likely result |
 |---|---|---|
@@ -124,13 +122,13 @@ The minimum-contacts test was written for salespeople carrying sample cases. Tod
 
 The United States has one federal court system and a separate system in each state. Both are organized in three levels.
 
-**Trial courts** are where cases begin. They hear witnesses, receive evidence, and decide the facts, with a jury or the judge alone. The federal trial courts are the **U.S. district courts**, in 94 districts with at least one in every state. Utah is a single district. States name their trial courts differently: Utah's main trial court is the district court, while New York's is, confusingly, called the supreme court. Most states also have courts of limited jurisdiction, such as **small claims courts**, which decide disputes below a set amount using simple procedures (in Utah, up to $20,000),[^13] and **probate courts**, which handle wills and estates. The federal system has specialized courts too, including **bankruptcy courts**, which are units of the district courts.
+**Trial courts** are where cases begin. They hear witnesses, receive evidence, and decide the facts, with a jury or the judge alone. The federal trial courts are the **U.S. district courts**, in 94 districts with at least one in every state. States name their trial courts differently; New York's is, confusingly, called the supreme court. Most states also have courts of limited jurisdiction, such as **small claims courts**, which decide disputes below a set amount using simple procedures (in Utah, up to $20,000),[^13] and **probate courts**, which handle wills and estates. The federal system has specialized courts too, including **bankruptcy courts**, which are units of the district courts.
 
 **Intermediate appellate courts** review trial courts' decisions. A party who loses at trial generally has a right to one appeal. Federal appeals go to one of 13 **U.S. courts of appeals**: twelve regional circuits plus the Federal Circuit, which hears patent appeals and certain claims against the government. Utah is in the Tenth Circuit, in Denver. Appellate courts don't hear witnesses. They review the trial record for **errors of law**, such as a wrong jury instruction, and give great deference to the trial court's findings of fact.
 
 **Courts of last resort** have the final word. Each state's highest court, usually called its supreme court, is final on that state's law. The **Supreme Court of the United States** is final on federal law and the Constitution.
 
-**Reaching the U.S. Supreme Court.** The Supreme Court chooses almost all of its cases. A party seeking review files a petition for a **writ of *certiorari***. The Court grants it if four of the nine justices vote to hear the case. It receives thousands of petitions a year and usually grants fewer than 100. Its rules say review "is not a matter of right, but of judicial discretion," granted "only for compelling reasons."[^14] The most common reason is a **split**, where lower courts have reached conflicting answers on the same question of federal law. A denial of *certiorari* doesn't mean the Court agreed with the decision below, only that it chose not to review it.
+**Reaching the U.S. Supreme Court.** The Supreme Court chooses almost all of its cases. A party seeking review files a petition for a **writ of *certiorari***, which is granted if four of the nine justices vote to hear the case. Of thousands of petitions a year, the Court usually grants fewer than 100. Its rules say review "is not a matter of right, but of judicial discretion," granted "only for compelling reasons."[^14] The most common reason is a **split**: lower courts have given conflicting answers to the same question of federal law. A denial of *certiorari* doesn't mean the Court agreed with the decision below.
 
 | Level | Federal system | Typical state system | Job |
 |---|---|---|---|
@@ -150,7 +148,7 @@ Civil procedure is the set of rules that governs how a lawsuit moves forward. In
 
 ### Hiring an Attorney
 
-Granite Peak's owner brings the contract, invoices, emails, and maintenance records to a lawyer. The lawyer checks whether the contract has an arbitration or forum-selection clause (it doesn't) and whether the **statute of limitations**, the deadline for filing suit, has run. Together they weigh the likely recovery against the cost of litigation, which can run into six figures and take two years or more. Lawyers commonly bill by the hour, take a **contingency fee** (a percentage of any recovery), or charge a flat fee.
+Granite Peak's owner brings the contract, invoices, and emails to a lawyer. The lawyer checks for an arbitration or forum-selection clause (there isn't one) and confirms that the **statute of limitations**, the deadline for filing suit, hasn't run. They weigh the likely recovery against the cost of litigation, which can reach six figures and take years. Lawyers commonly bill by the hour or take a **contingency fee**, a percentage of any recovery.
 
 ### The Pleadings
 
@@ -170,7 +168,7 @@ Instead of answering, a defendant can file a **motion to dismiss**, arguing lack
 
 **Discovery** lets each side get information from the other before trial, so that neither is surprised and both can judge whether to settle. A party may obtain information relevant to a claim or defense and proportional to the needs of the case.[^19] The main tools are **depositions** (sworn questioning of a witness outside court, such as Granite Peak's questioning of BrewTech's lead technician), **interrogatories** (written questions answered under oath), **requests for production** of documents (such as BrewTech's internal emails about other customers' overheating complaints), and **requests for admission**.
 
-Most business evidence is now electronic: email, chat messages, spreadsheets, even sensor data from the roaster's control panel. **E-discovery** treats this electronically stored information like any other document. Once a business reasonably anticipates litigation, it must preserve relevant information. A business that loses or destroys it can face serious sanctions, including an instruction telling the jury it may presume the lost evidence was unfavorable.[^20]
+Most business evidence is now electronic: email, chat messages, even sensor data from the roaster's control panel. **E-discovery** treats this information like any other document. Once a business reasonably anticipates litigation, it must preserve relevant information, and one that destroys it can face serious sanctions, including a jury instruction that the lost evidence may be presumed unfavorable.[^20]
 
 ::: {.term}
 > **Discovery** — The pretrial process in which the parties obtain evidence from each other through depositions, interrogatories, document requests, and similar tools.
@@ -200,7 +198,7 @@ In a civil case, the plaintiff must prove its claims by a **preponderance of the
 
 ### Post-Trial Motions and Appeal
 
-BrewTech asks the judge for **judgment as a matter of law**, arguing that no reasonable jury could have reached the verdict, and alternatively for a **new trial**.[^23] The judge denies both. BrewTech then files an **appeal** with the Tenth Circuit. The parties file written briefs, and a panel of three judges may hear short oral arguments. The court doesn't retry the case. It asks whether a legal error affected the outcome, and it may **affirm**, **reverse**, or **remand** (send the case back) for further proceedings. The Tenth Circuit affirms. A petition for *certiorari* would almost certainly be denied, because the case raises no important question of federal law.
+BrewTech asks the judge for **judgment as a matter of law**, arguing that no reasonable jury could have reached the verdict, and alternatively for a **new trial**.[^23] The judge denies both. BrewTech then files an **appeal** with the Tenth Circuit. After written briefs and, sometimes, short oral arguments, a three-judge panel decides whether a legal error affected the outcome. It may **affirm**, **reverse**, or **remand** (send the case back). The Tenth Circuit affirms. A petition for *certiorari* would almost certainly be denied, because the case raises no important question of federal law.
 
 ::: {.term}
 > **Appeal** — A request to a higher court to review a lower court's decision for legal error.
@@ -230,7 +228,7 @@ At almost every stage, the case could leave this path through settlement.
 
 **[*International Shoe Co. v. Washington*](https://www.courtlistener.com/opinion/104200/international-shoe-co-v-washington/), 326 U.S. 310 (1945).** International Shoe was a Delaware corporation with its principal place of business in St. Louis, Missouri. It had no office in Washington State, kept no merchandise there, and made no contracts there. But for several years it employed eleven to thirteen salesmen who lived in Washington, worked under sales managers in St. Louis, and were paid on commission. They displayed sample shoes, sometimes in rented rooms, and sent orders to St. Louis for acceptance. The shoes were then shipped into Washington from outside the state.
 
-Washington required employers to contribute to its unemployment compensation fund, based on wages paid in the state. When the company didn't pay, the state served notice on one of its Washington salesmen and mailed a copy to St. Louis. International Shoe argued that it wasn't "present" in Washington, so holding it to answer there violated due process.
+Washington sued to collect unpaid contributions to its unemployment compensation fund, based on the salesmen's wages, serving notice on a Washington salesman and mailing a copy to St. Louis. International Shoe argued that it wasn't "present" in Washington, so holding it to answer there violated due process.
 
 The Supreme Court ruled for Washington. It made three key points:
 
@@ -248,7 +246,7 @@ The Supreme Court ruled for Washington. It made three key points:
 
 ### Practice: Apply *International Shoe* to an Online Seller Sued Far from Home
 
-Knowing the minimum-contacts test is one skill. Getting an anxious business owner to tell you every way her business has touched another state, including the parts she doesn't think matter, is another. In this exercise your own AI assistant plays a Utah leather-goods maker who has just been served with a lawsuit filed in New Jersey. You interview her as a law-firm intern, then get a debrief on how well you drew out the contacts facts and explained jurisdiction, venue, and the arbitration question.
+Knowing the minimum-contacts test is one skill. Getting an anxious owner to tell you every way her business has touched another state, including the parts she doesn't think matter, is another. In this exercise your own AI assistant plays a Utah leather-goods maker just served with a New Jersey lawsuit. You interview her as a law-firm intern, then get a debrief on how well you drew out the facts and explained jurisdiction, venue, and the arbitration question.
 
 ::: {.interview #out-of-state-lawsuit interviewee="Marisol Tuckett, forty-three, who makes and sells leather goods online from Springville, Utah (a fictional client)" learner-role="A business student interning at a three-lawyer firm in Provo this semester" place="The conference room of a small law firm in Provo, Utah" date="November 5, 2026"}
 
@@ -310,13 +308,13 @@ This exercise practices drawing out jurisdiction facts and explaining them plain
 
 ## Alternative Dispute Resolution
 
-Litigation is slow, expensive, and public, and it rarely preserves a business relationship. Most business disputes are resolved another way. **Alternative dispute resolution (ADR)** is the general name for settling disputes outside a courtroom trial.
+Litigation is slow, expensive, and public, and it rarely preserves a business relationship. **Alternative dispute resolution (ADR)** is the general name for settling disputes outside a courtroom trial.
 
 ### Negotiation and Mediation
 
-In **negotiation**, the parties or their lawyers talk directly and try to settle without a third party. It is the most common, cheapest, and most flexible method. Most lawsuits end in a negotiated settlement, often written up as a contract that includes a **release** of all claims.
+In **negotiation**, the parties or their lawyers talk directly and try to settle without a third party. It is the most common and cheapest method, and most lawsuits end in a negotiated settlement that includes a **release** of all claims.
 
-In **mediation**, a neutral **mediator** helps the parties reach their own agreement but has no power to impose one. A good mediator meets with each side privately, tests each side's assumptions, and looks for solutions a court couldn't order, such as a future discount or a revised supply contract. Mediation is confidential in most states and is especially useful when the parties want to keep doing business together. Many courts require parties to try it before trial.
+In **mediation**, a neutral **mediator** helps the parties reach their own agreement but has no power to impose one. A good mediator meets with each side privately, tests each side's assumptions, and looks for solutions a court couldn't order, such as a future discount or a revised supply contract. Mediation is generally confidential and is especially useful when the parties want to keep doing business together. Many courts require parties to try it before trial.
 
 ::: {.term}
 > **Mediation** — A process in which a neutral third party helps disputing parties negotiate a voluntary settlement. The mediator cannot impose a decision.
@@ -336,9 +334,7 @@ In **arbitration**, the parties submit their dispute to a neutral **arbitrator**
 
 ### Arbitration in Consumer and Employment Contracts
 
-Arbitration clauses are common in consumer contracts (phone plans, credit cards, online terms) and employment agreements, often with a **class-action waiver** requiring each customer or worker to bring claims individually. Critics argue that these clauses let businesses avoid accountability for small harms spread across many people, since no one will arbitrate a $30 claim alone. Businesses respond that arbitration is cheaper and faster for everyone.
-
-The Supreme Court has strongly enforced these clauses. In [*AT&T Mobility LLC v. Concepcion*](https://www.courtlistener.com/opinion/2959735/att-mobility-llc-v-concepcion/) (2011), customers charged about $30 in sales tax on phones advertised as free tried to bring a class action, though their contract required individual arbitration. California courts treated most class-action waivers in consumer contracts as unconscionable. The Supreme Court held that the FAA **preempts** that rule, because requiring classwide arbitration interferes with fundamental features of arbitration the Act protects.[^28]
+Arbitration clauses are common in consumer contracts and employment agreements, often with a **class-action waiver** requiring each customer or worker to bring claims individually. Critics say these clauses let businesses escape accountability for small harms spread across many people, since no one will arbitrate a $30 claim alone. Businesses respond that arbitration is cheaper and faster for everyone. The Supreme Court has strongly enforced these clauses. In [*AT&T Mobility LLC v. Concepcion*](https://www.courtlistener.com/opinion/2959735/att-mobility-llc-v-concepcion/) (2011), customers charged about $30 in sales tax on phones advertised as free tried to bring a class action, though their contract required individual arbitration. California courts treated most class-action waivers in consumer contracts as unconscionable. The Supreme Court held that the FAA **preempts** that rule, because requiring classwide arbitration interferes with fundamental features of arbitration the Act protects.[^28]
 
 There are limits. An arbitration clause is still a contract term, so a court won't enforce it if no contract was formed, for example when a customer never had reasonable notice of the terms (see [Contracts: Formation](contract-formation){.book-link}), or if a general contract defense such as unconscionability applies (see [Contracts: Capacity, Legality, Assent, and Form](contract-defenses){.book-link}). Congress has also carved out exceptions. Since 2022, a person bringing a sexual harassment or sexual assault claim can choose to go to court despite a predispute arbitration agreement.[^29] [Employment and Labor Law](employment-law){.book-link} returns to workplace arbitration.
 
@@ -354,7 +350,7 @@ A **forum-selection clause** chooses the court where any lawsuit must be filed (
 
 Some processes mix features of the others. In **med-arb**, the parties mediate, and if that fails, the neutral decides the remaining issues as an arbitrator. In a **summary jury trial**, lawyers present short versions of their cases to a mock jury, whose nonbinding verdict gives both sides a reality check for settlement.
 
-**Online dispute resolution (ODR)** moves some or all of the process online. Marketplaces and payment companies use ODR systems to handle huge numbers of buyer and seller complaints. Some courts use it too. In Utah, parties to small claims cases filed in participating courts must first try to settle through an online platform with a neutral facilitator before any trial.[^31] Supporters say ODR saves time off work and travel. Critics point to parties who never log in and lose by default, so a business sued in a court that uses ODR should treat its online deadlines as seriously as a summons.
+**Online dispute resolution (ODR)** moves some or all of the process online. Marketplaces and payment companies use it to handle huge numbers of buyer complaints, and some courts use it too. In Utah, parties to small claims cases filed in participating courts must first try to settle through an online platform with a neutral facilitator before any trial.[^31] Supporters say ODR saves time off work and travel. Critics point to parties who never log in and lose by default, so a business sued in a court that uses ODR should treat its online deadlines as seriously as a summons.
 
 ::: {.term}
 > **Online dispute resolution (ODR)** — The use of online platforms to negotiate, mediate, or decide disputes, used by marketplaces, payment services, and some courts.
@@ -372,25 +368,25 @@ Some processes mix features of the others. In **med-arb**, the parties mediate, 
 
 ### Drafting a Dispute-Resolution Clause
 
-A sound clause answers these questions in advance: What **steps** come first (negotiation, then mediation, then arbitration or a lawsuit), and with what deadlines? Which **forum**: which court, or which arbitration provider and rules? Where will hearings take place, and can they be held by video? Which disputes are **covered**, and are some excluded, such as small claims or emergency court orders? Which state's **law** governs? Who pays the **costs**? In consumer contracts, pushing all fees onto the customer invites a challenge. And is there a **class-action waiver**, clearly disclosed?
+A sound clause settles in advance the **steps** (negotiation, then mediation, then arbitration or a lawsuit, with deadlines), the **forum** (which court, or which arbitration provider and rules), where and how hearings happen, which disputes are **covered** (small claims and emergency court orders are often excluded), which state's **law** governs, who pays the **costs**, and whether there is a clearly disclosed **class-action waiver**. In consumer contracts, pushing all fees onto the customer invites a challenge.
 
 ::: {.note}
 > **Tech Focus: AI in the Courts**
 >
-> Generative AI has reached the courthouse from both sides of the bench. Lawyers and self-represented litigants use it to research and draft filings, and some judges and court staff use it too. Courts have responded in different ways, and the rules are still changing.
+> Generative AI has reached both sides of the bench. Lawyers and self-represented litigants use it to draft filings, and some judges and court staff use it too. Courts have responded in different ways, and the rules are still changing.
 >
 > **Fabricated citations and sanctions.** AI tools can "hallucinate" case names, quotations, and citations that look real but don't exist. The best-known example is [*Mata v. Avianca, Inc.*](https://www.courtlistener.com/opinion/9885417/mata-v-avianca-inc/) (2023). Lawyers in a personal injury suit against an airline filed a brief citing court opinions that ChatGPT had invented. When the other side and the court couldn't find them, the lawyers didn't promptly withdraw the brief or come clean. Judge P. Kevin Castel found bad faith and fined the lawyers and their firm $5,000 under Rule 11 of the Federal Rules of Civil Procedure, which requires a lawyer who signs a filing to certify that its legal contentions are warranted by existing law. He also ordered them to send his opinion to each real judge falsely named as the author of a fake opinion.[^32] *Mata* wasn't the last such case. By mid-2026, a widely cited database kept by the researcher Damien Charlotin listed roughly 1,600 such decisions worldwide, more than 1,000 from U.S. courts, and its compiler notes that it isn't a complete count.[^33] Penalties vary: fines, referrals to disciplinary authorities, or removal from the case. In *Johnson v. Dunn* (2025), a federal judge in Alabama imposed no fine but disqualified three lawyers from the case after they filed motions with citations fabricated by ChatGPT.[^34] Self-represented parties have been sanctioned too.
 >
 > **Disclosure orders: no single rule.** After *Mata*, some individual federal judges issued **standing orders** about AI. In May 2023, Judge Brantley Starr of the Northern District of Texas began requiring lawyers to certify either that no generative AI was used in a filing or that a human checked any AI-drafted language. Other orders range from warnings, to requirements to disclose which tool was used and how, to limits on AI use. Many courts and judges have no special rule. The Fifth Circuit proposed a certification rule in 2023 but announced in June 2024 that it would not adopt one, after lawyers argued existing rules already require accurate filings. The Illinois Supreme Court's AI policy, effective January 1, 2025, permits AI use and says disclosure should not be required in a pleading, while holding lawyers and litigants accountable for their work.[^35] As of this writing, there is no single nationwide rule on disclosing AI use in court filings. Anyone filing in an unfamiliar court has to check its local rules and the assigned judge's standing orders.
 >
-> **Judges and AI evidence.** In 2025, two federal judges withdrew orders containing errors and later acknowledged, in letters to the chairman of the Senate Judiciary Committee, that staff had used generative AI in drafting them. The federal judiciary's AI task force issued interim, voluntary guidance in July 2025 that cautions against delegating core judicial functions to AI.[^36] Separately, a proposed new Federal Rule of Evidence 707, published for comment in 2025, would apply expert-reliability standards to machine-generated evidence offered without an expert witness. As of this writing it has not been adopted: in May 2026 the evidence rules committee decided not to recommend final approval and to study it further.[^37]
+> **Judges and AI evidence.** In 2025, two federal judges withdrew orders containing errors and later told the Senate Judiciary Committee's chairman that staff had used generative AI to draft them. The judiciary's AI task force issued interim, voluntary guidance in July 2025 cautioning against delegating core judicial functions to AI.[^36] A proposed Federal Rule of Evidence 707, published for comment in 2025, would apply expert-reliability standards to machine-generated evidence. As of this writing it has not been adopted; in May 2026 the evidence rules committee chose to study it further rather than recommend approval.[^37]
 >
 > **What this means for a business.** None of these rules makes AI off-limits. They put the duty to check on the person who files. If your company uses AI to help prepare a demand letter, a small claims filing, or a response to a lawsuit, verify every case, statute, and quotation against a reliable source, never paste confidential information into a public tool, and ask your lawyer how the court handling your case treats AI.
 :::
 
 ## Where Can We Be Sued? A Checklist
 
-Use this checklist when a business is sued, or worried about being sued, in another state. It's a tool for spotting issues and gathering facts for a lawyer, not a substitute for one.
+Use this checklist when a business is sued, or expects to be sued, in another state. It helps gather facts for a lawyer; it doesn't replace one.
 
 1. **What's the deadline?** When was the business served, and when is a response due? Missing it can lead to a **default judgment**.
 2. **Is the business "at home" there?** If it is incorporated or headquartered in the state, it can be sued there on almost any claim.
@@ -438,7 +434,7 @@ c. Using *Mata v. Avianca* and this book's rules for using AI on legal questions
 
 ## Short Case Summaries
 
-- ***International Shoe Co. v. Washington*, 326 U.S. 310 (1945).** A Missouri-based shoe company whose commissioned salesmen regularly solicited orders in Washington could be required to answer in Washington's courts; due process requires only "certain minimum contacts" with the state so that the suit does not offend "traditional notions of fair play and substantial justice." *(Personal jurisdiction)*
+- ***International Shoe Co. v. Washington*, 326 U.S. 310 (1945).** A shoe company whose commissioned salesmen regularly solicited orders in Washington could be sued there, because it had "certain minimum contacts" with the state. *(Personal jurisdiction)*
 - ***Daimler AG v. Bauman*, 571 U.S. 117 (2014).** A corporation is subject to general jurisdiction only where it is "at home," ordinarily its state of incorporation and principal place of business. *(General jurisdiction)*
 - ***Ford Motor Co. v. Montana Eighth Judicial District Court*, 592 U.S. 351 (2021).** Ford could be sued in Montana and Minnesota over crashes there, even though the particular cars were first sold elsewhere, because Ford served a market for those models in those states. *(Specific jurisdiction)*
 - ***Zippo Manufacturing Co. v. Zippo Dot Com, Inc.*, 952 F. Supp. 1119 (W.D. Pa. 1997).** An internet service that sold subscriptions to about 3,000 Pennsylvania residents could be sued in Pennsylvania; the court set out a "sliding scale" from passive websites to sites used to do business. *(Jurisdiction in cyberspace)*
@@ -449,9 +445,9 @@ c. Using *Mata v. Avianca* and this book's rules for using AI on legal questions
 
 ## Summary
 
-Before a court can decide a dispute, it must have jurisdiction. Subject-matter jurisdiction is power over the type of case. Federal courts hear federal question cases and diversity cases between citizens of different states involving more than $75,000; some cases belong only in federal court, and many can be heard in either system. Personal jurisdiction is power over the parties: a business can be sued on any claim where it is at home, and elsewhere on claims that arise out of or relate to its purposeful contacts with the state. *In rem* jurisdiction is power over property in the state. Venue decides the location within a court system, and standing requires a plaintiff with a real injury that a court can remedy.
+Before a court can decide a dispute, it must have jurisdiction. Subject-matter jurisdiction is power over the type of case; federal courts hear federal question cases and diversity cases involving more than $75,000, and many cases can be heard in either system. Personal jurisdiction is power over the parties: a business can be sued on any claim where it is at home, and elsewhere on claims that arise out of or relate to its purposeful contacts with the state. *In rem* jurisdiction is power over property in the state. Venue decides the location within a court system, and standing requires a plaintiff with a real injury that a court can remedy.
 
-*International Shoe Co. v. Washington* set the test that still governs: a state may require an out-of-state defendant to answer in its courts if the defendant has minimum contacts with the state and the suit doesn't offend traditional notions of fair play and substantial justice. For online businesses, courts began with *Zippo*'s sliding scale and now generally ask whether the seller purposefully directed its activity at the state. Regular sales shipped into a state and advertising aimed at its residents can be enough.
+*International Shoe Co. v. Washington* set the test that still governs: an out-of-state defendant must answer in a state's courts if it has minimum contacts with the state and the suit doesn't offend traditional notions of fair play and substantial justice. For online sellers, courts began with *Zippo*'s sliding scale and now generally ask whether the seller purposefully directed its activity at the state, as regular shipments and targeted advertising may show.
 
 Federal and state court systems each have trial courts, intermediate appellate courts that review for legal error, and a court of last resort. A civil lawsuit moves from complaint and answer through discovery, summary judgment, trial, appeal, and enforcement, though most cases settle first. Many business disputes go instead to negotiation, mediation, or arbitration, and the Federal Arbitration Act requires courts to enforce arbitration agreements, including class-action waivers, as long as a contract was actually formed. Courts are also adapting to generative AI: filers of fabricated citations face sanctions, disclosure rules vary from judge to judge, and the duty to verify rests with whoever signs the filing.
 

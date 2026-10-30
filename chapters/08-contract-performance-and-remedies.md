@@ -15,11 +15,11 @@ Learning Objectives
 :::
 :::
 
-A contract is a set of promises about the future. Formation, covered in [Contracts: Formation](contract-formation){.book-link}, decides whether those promises are binding. This chapter covers everything that happens afterward: who else can claim the benefit of the deal, what counts as keeping the promise, what lets a party off the hook, and what a court will do when one side doesn't perform.
+A contract is a set of promises about the future. [Contracts: Formation](contract-formation){.book-link} covered whether those promises are binding. This chapter covers what happens afterward: who else can claim the benefit of the deal, what counts as keeping the promise, what lets a party off the hook, and what a court will do when one side doesn't perform.
 
-For a business, this is where contract law turns into money. A delayed shipment, a half-finished remodel, or a software outage raises the same questions every time. Did the other side breach? Was the breach serious enough to let us walk away? What can we recover, and what does the contract itself say about that? The last question matters more than most managers expect. Many business contracts include clauses that cap what a party can recover or rule out whole categories of loss, and courts usually enforce them.
+For a business, this is where contract law turns into money. A delayed shipment, a half-finished remodel, or a software outage raises the same questions. Did the other side breach? Was it serious enough to let us walk away? What can we recover, and what does the contract itself say about that? The last question matters more than most managers expect, because many business contracts cap recovery or rule out whole categories of loss, and courts usually enforce those clauses.
 
-This is the last of three chapters on contract law. The previous chapter, [Contracts: Capacity, Legality, Assent, and Form](contract-defenses){.book-link}, covered reasons a contract might not be enforced at all. Here we assume a valid contract and ask what it requires and what happens when it is broken. The next chapter, [Sales, Leases, and Warranties under the UCC](sales-and-ucc){.book-link}, applies many of the same ideas to sales of goods, where the Uniform Commercial Code (UCC) supplies its own remedy rules.
+This is the last of three chapters on contract law. [Contracts: Capacity, Legality, Assent, and Form](contract-defenses){.book-link} covered reasons a contract might not be enforced at all; here we assume a valid contract. The next chapter, [Sales, Leases, and Warranties under the UCC](sales-and-ucc){.book-link}, applies many of these ideas to sales of goods under the Uniform Commercial Code (UCC).
 
 ## Third-Party Rights
 
@@ -39,15 +39,9 @@ Most rights can be assigned without the obligor's consent, except when assignmen
 
 ### Delegation of Duties
 
-A **delegation** is the transfer of a contract duty, meaning the work, to someone else. The party who delegates is the **delegator**, and the one who takes over the work is the **delegatee**. A general contractor that hires a subcontractor to do the plumbing has delegated part of its duty to the owner.
+A **delegation** is the transfer of a contract duty, meaning the work, from the **delegator** to a **delegatee**. A general contractor that hires a plumbing subcontractor has delegated part of its duty to the owner. Most duties can be delegated unless the performance depends on the original party's personal skill or judgment (a portrait painter, a surgeon), the other party has a substantial interest in who performs, or the contract forbids it.
 
-Most duties can be delegated, unless:
-
-- the performance depends on the personal skill, character, or judgment of the original party (a portrait painter, a surgeon, a particular consultant hired for their expertise),
-- the other party has a substantial interest in having the original party perform, or
-- the contract prohibits delegation.
-
-The key point for business is that **delegation does not release the delegator.** If the plumbing subcontractor does a bad job, the owner can still hold the general contractor responsible. The original party is released only if the other side agrees to substitute the new party for the old one, which is a **novation**, discussed later in this chapter.
+The key point for business is that **delegation does not release the delegator.** If the subcontractor does a bad job, the owner can still hold the general contractor responsible, unless the owner agreed to a **novation**, discussed later in this chapter.
 
 ::: {.term}
 > **Delegation** — The transfer of a contract duty to a third party (the delegatee). The original party remains liable if the delegatee fails to perform.
@@ -59,18 +53,16 @@ The key point for business is that **delegation does not release the delegator.*
 
 ### Third-Party Beneficiaries
 
-Sometimes a contract is made to benefit someone who isn't a party to it. The question is whether that outsider can sue to enforce it.
-
-The leading American case is [*Lawrence v. Fox*](https://www.courtlistener.com/opinion/3636031/lawrence-v-fox/) (1859). Holly owed Lawrence $300. Holly lent $300 to Fox, and in exchange Fox promised Holly that he would pay Holly's debt to Lawrence. Fox never paid, and Lawrence sued Fox, even though Lawrence had made no contract with him. The New York Court of Appeals allowed Lawrence to recover. Fox's promise was made for Lawrence's benefit, and Fox had received full consideration for it.[^2]
+Sometimes a contract is made to benefit an outsider. The leading American case is [*Lawrence v. Fox*](https://www.courtlistener.com/opinion/3636031/lawrence-v-fox/) (1859). Holly owed Lawrence $300. Holly lent $300 to Fox, who in exchange promised Holly to pay Holly's debt to Lawrence. Fox never paid, and Lawrence sued Fox, though Lawrence had made no contract with him. The New York Court of Appeals allowed Lawrence to recover: Fox's promise was made for Lawrence's benefit, and Fox had received consideration for it.[^2]
 
 Today courts sort third parties into two groups:
 
-- An **intended beneficiary** is someone the contracting parties meant to benefit, and who can enforce the contract. Under the *Restatement (Second) of Contracts*, a beneficiary is intended if recognizing their right carries out what the parties meant, and either the performance pays a debt owed to the beneficiary (as in *Lawrence v. Fox*) or the circumstances show the promisee meant to give them the benefit.[^3] The named beneficiary of a life insurance policy is the standard example.
-- An **incidental beneficiary** benefits from a contract only by accident and cannot enforce it. If a city contracts to build a new stadium, the restaurant owner across the street will profit from the crowds, but the restaurant can't sue if the builder walks off the job.
+- An **intended beneficiary** is someone the contracting parties meant to benefit, either by paying a debt owed to them (as in *Lawrence v. Fox*) or by giving them the benefit of the performance, and can enforce the contract.[^3] The named beneficiary of a life insurance policy is the standard example.
+- An **incidental beneficiary** benefits only by accident and cannot enforce the contract. The restaurant across the street from a new stadium will profit from the crowds, but it can't sue if the builder walks off the job.
 
-The clearest sign of an intended beneficiary is that the contract names the person and says the performance goes directly to them. Many business contracts now settle the question with a clause stating that there are no third-party beneficiaries.
+Many business contracts settle the question with a clause stating that there are no third-party beneficiaries.
 
-**When rights vest.** Until an intended beneficiary's rights **vest**, the original parties can change or cancel the contract without the beneficiary's consent. Rights vest when the beneficiary agrees to the contract at the parties' request, sues to enforce it, or materially changes position in reasonable reliance on it.[^4] After that, the parties can't take the benefit away unless the contract reserved the power to do so. Life insurance policies typically reserve the power to change beneficiaries, which is why a named beneficiary can be replaced at any time before the insured's death.
+**When rights vest.** Until an intended beneficiary's rights **vest**, the parties can change or cancel the contract without the beneficiary's consent. Rights vest when the beneficiary agrees to the contract at the parties' request, sues to enforce it, or materially relies on it.[^4] After that, the parties can't take the benefit away unless the contract reserved the power to do so, as life insurance policies typically do.
 
 ::: {.term}
 > **Intended beneficiary** — A third party whom the contracting parties meant to benefit, and who can sue to enforce the contract.
@@ -98,11 +90,9 @@ When the wording is unclear, courts prefer to read language as a promise rather 
 
 ### Complete and Substantial Performance
 
-**Complete performance** means doing exactly what the contract required. It discharges the performing party's duty and entitles them to the full contract price.
+**Complete performance** means doing exactly what the contract required, which earns the full contract price. Perfect performance is rare, especially in construction and services, so the doctrine of **substantial performance** lets a party who has done almost everything, in good faith, recover the contract price minus damages for the defects.
 
-In practice, perfect performance is rare, especially in construction and services. The doctrine of **substantial performance** keeps a party who has done almost everything from losing the entire contract over a small, good-faith shortfall. A party who has substantially performed can recover the contract price, minus damages for the defects.
-
-The classic case is [*Jacob & Youngs, Inc. v. Kent*](https://www.courtlistener.com/opinion/3632643/jacob-youngs-v-kent/) (1921). A builder put up a country home for Kent. The specifications required "Reading" brand pipe, but the builder's subcontractor installed some pipe from another manufacturer by mistake. The substitute pipe was of the same quality. When Kent found out, he refused to make the final payment of about $3,500 and demanded that the pipe be replaced, which would have meant tearing open finished walls. Judge Benjamin Cardozo, writing for the New York Court of Appeals, held that the builder had substantially performed. The omission was neither fraudulent nor willful, and Kent's damages were the difference in value between the house as specified and the house as built, which was nominal or nothing, not the much larger cost of replacement.[^5]
+The classic case is [*Jacob & Youngs, Inc. v. Kent*](https://www.courtlistener.com/opinion/3632643/jacob-youngs-v-kent/) (1921). A builder put up a country home for Kent. The specifications required "Reading" brand pipe, but the builder's subcontractor installed some pipe from another manufacturer by mistake. The substitute was of the same quality. Kent refused to make the final payment of about $3,500 and demanded that the pipe be replaced, which would have meant tearing open finished walls. Judge Benjamin Cardozo, writing for the New York Court of Appeals, held that the builder had substantially performed. The omission was neither fraudulent nor willful, and Kent's damages were the difference in value, nominal or nothing, not the much larger cost of replacement.[^5]
 
 Cardozo added a warning: "The willful transgressor must accept the penalty of his transgression." Substantial performance protects honest mistakes, not deliberate corner-cutting.
 
@@ -116,11 +106,7 @@ Some contracts promise performance "to the satisfaction" of the buyer or of a th
 
 ### Material and Minor Breach
 
-A **breach** is a failure to perform a contract duty when it is due. Not every breach has the same consequences.
-
-A **minor breach** (also called an *immaterial breach*) lets the other party recover damages, but it must still perform its own side of the deal. A caterer who arrives with one fewer server than promised has breached, but the client must still pay, minus the value of the missing server.
-
-A **material breach** goes to the heart of the contract and substantially deprives the other party of what it bargained for. It does two things. The injured party can recover damages, and it is **excused from its own performance**. A caterer who doesn't show up at all has materially breached, and the client doesn't owe the contract price.
+A **breach** is a failure to perform a contract duty when it is due. After a **minor breach**, the other party recovers damages but must still perform its own side. A caterer who arrives one server short has breached, but the client must still pay, minus the value of the missing server. A **material breach** substantially deprives the other party of what it bargained for. The injured party can recover damages and is also **excused from its own performance**. A caterer who doesn't show up at all has materially breached, and the client owes nothing.
 
 Courts decide materiality by asking how much of the expected benefit the injured party lost, whether damages can make up for it, how much the breaching party would forfeit, whether it is likely to cure, and whether it acted in good faith.[^6] A party who substantially performed has, at worst, committed a minor breach.
 
@@ -141,11 +127,9 @@ Courts decide materiality by asking how much of the expected benefit the injured
 
 ### Anticipatory Repudiation
 
-Sometimes a party announces, before performance is due, that it won't perform. A supplier writes in March that it will not deliver the components due in June. This is **anticipatory repudiation**. The repudiation must be clear. Saying "we may have trouble meeting the June date" is not a repudiation, but "we will not ship" is.
+When a supplier writes in March that it will not deliver the components due in June, it has made an **anticipatory repudiation**. The statement must be clear: "we may have trouble meeting the June date" is not a repudiation, but "we will not ship" is. The injured party can treat it as a breach right away, sue, and make other arrangements, or wait a commercially reasonable time. Until the injured party relies on the repudiation or says it considers the contract over, the repudiating party can **retract** it.[^7]
 
-The injured party doesn't have to wait until June to find out. It can treat the repudiation as a breach right away, sue for damages, and make other arrangements. It can also wait a commercially reasonable time to see whether the other party changes its mind. Until the injured party has relied on the repudiation or told the repudiating party it considers the contract over, the repudiating party can **retract** it.[^7]
-
-What if the signals are worrying but not clear? For sales of goods, the UCC lets a party with reasonable grounds for insecurity demand **adequate assurance** of performance in writing. If the other side doesn't provide it within a reasonable time, at most 30 days, that failure is treated as a repudiation.[^8] Many courts apply the same idea to other contracts.
+If the signals are worrying but not clear, the UCC lets a party with reasonable grounds for insecurity demand **adequate assurance** of performance in writing. Failing to provide it within a reasonable time, at most 30 days, counts as a repudiation.[^8]
 
 ::: {.term}
 > **Anticipatory repudiation** — A clear statement or act, before performance is due, showing that a party will not perform. The other party may treat it as an immediate breach.
@@ -202,11 +186,9 @@ Frustration is hard to prove. The purpose must have been the shared basis of the
 
 ### Force Majeure Clauses and the Pandemic
 
-Because impossibility, impracticability, and frustration are narrow and unpredictable, careful businesses don't rely on them. They write a **force majeure clause** (French for "superior force") that lists the events that will excuse or suspend performance.
+Because these doctrines are narrow and unpredictable, careful businesses write a **force majeure clause** (French for "superior force") listing the events that will excuse or suspend performance. The COVID-19 pandemic tested these clauses on a large scale, and results often turned on a few words.
 
-The COVID-19 pandemic tested these clauses on a large scale, as businesses argued that shutdowns excused them from leases, event contracts, and supply deals. The results often turned on a few words of the clause.
-
-In [*JN Contemporary Art LLC v. Phillips Auctioneers LLC*](https://www.courtlistener.com/opinion/6453848/jn-contemporary-art-llc-v-phillips-auctioneers-llc/) (2022), an auction house had agreed to sell a Rudolf Stingel painting at its May 2020 auction in New York. The pandemic and the governor's shutdown orders forced the auction to be postponed, and Phillips terminated the agreement under a clause covering "natural disaster" and "any circumstances beyond our or your reasonable control." The seller sued. The Second Circuit held that the pandemic and the resulting orders fell within the clause, so Phillips could terminate without liability.[^12] The court also noted that New York reads force majeure clauses narrowly, so the outcome depended on the clause's actual language.
+In [*JN Contemporary Art LLC v. Phillips Auctioneers LLC*](https://www.courtlistener.com/opinion/6453848/jn-contemporary-art-llc-v-phillips-auctioneers-llc/) (2022), an auction house had agreed to sell a Rudolf Stingel painting at its May 2020 New York auction. The pandemic and the governor's shutdown orders forced the auction to be postponed, and Phillips terminated the agreement under a clause covering "natural disaster" and "any circumstances beyond our or your reasonable control." The Second Circuit held that the pandemic and the orders fell within the clause, so Phillips could terminate without liability, while noting that New York reads such clauses narrowly.[^12]
 
 The lesson for drafting is that a force majeure clause should answer specific questions:
 
@@ -222,13 +204,11 @@ The lesson for drafting is that a force majeure clause should answer specific qu
 
 ## Damages
 
-When a contract is breached, the usual remedy is **damages**: money to compensate the injured party. The basic goal of contract damages is not to punish the breaching party. It is to put the injured party in the position it would have been in if the contract had been performed. This is called protecting the **expectation interest**.
+The usual remedy for breach is **damages**. Their goal is not to punish but to put the injured party where it would have been if the contract had been performed, protecting its **expectation interest**.
 
 ### Compensatory Damages and the Expectation Interest
 
-**Compensatory damages** cover the loss that flows directly from the breach. The standard formula compares what the injured party was promised with what it got.[^13]
-
-[*Hawkins v. McGee*](https://www.courtlistener.com/opinion/3574015/hawkins-v-mcgee/) (1929), the "hairy hand" case, shows the idea. A doctor promised a young man that surgery would give him a "hundred per cent perfect hand." The doctor grafted skin from the patient's chest onto a scarred hand, and hair grew on the new skin. The New Hampshire Supreme Court held that the measure of damages was not the patient's pain and suffering from the surgery. It was the difference between the value of the perfect hand he was promised and the value of the hand he ended up with, plus incidental consequences the parties would have contemplated.[^14]
+**Compensatory damages** cover the loss that flows directly from the breach, comparing what the injured party was promised with what it got.[^13] In [*Hawkins v. McGee*](https://www.courtlistener.com/opinion/3574015/hawkins-v-mcgee/) (1929), the "hairy hand" case, a doctor promised a young man a "hundred per cent perfect hand." He grafted skin from the patient's chest onto a scarred hand, and hair grew on it. The New Hampshire Supreme Court held that damages were not the patient's pain and suffering but the difference between the value of the promised hand and the hand he got, plus incidental consequences the parties would have contemplated.[^14]
 
 Business cases usually involve simpler arithmetic. A buyer whose seller fails to deliver goods recovers the difference between the contract price and the market price, or the price it actually paid for substitute goods (called **cover**). An owner whose contractor walks off the job recovers the extra cost of having someone else finish it, unless, as in *Jacob & Youngs*, that cost is wildly out of proportion to the difference in value.
 
@@ -238,11 +218,9 @@ Business cases usually involve simpler arithmetic. A buyer whose seller fails to
 
 ### Consequential Damages and the Foreseeability Rule
 
-**Consequential damages** (also called *special damages*) are losses that don't flow directly from the breach itself but result from the injured party's particular circumstances. Lost profits from a business that can't operate, penalties owed to the injured party's own customers, and lost resale contracts are typical examples.
+**Consequential damages** (also called *special damages*) result from the injured party's particular circumstances rather than directly from the breach: lost profits from a business that can't operate, penalties owed to its own customers, lost resale contracts. They can dwarf the contract. A $500 repair done late can idle a factory that earns $50,000 a day. Should the repair shop pay $50,000 a day? The featured case, *Hadley v. Baxendale*, answers: only if those losses were **foreseeable** when the contract was made.
 
-Consequential damages can dwarf the value of the contract. A $500 repair that is done late can shut down a factory that earns $50,000 a day. Should the repair shop pay $50,000 a day? The answer comes from the featured case, *Hadley v. Baxendale*: only if those losses were **foreseeable** when the contract was made.
-
-The modern statement is in the *Restatement*: damages are not recoverable for a loss the breaching party "did not have reason to foresee as a probable result of the breach when the contract was made." A loss is foreseeable if it follows from the breach in the ordinary course of events, or, if it results from special circumstances, the breaching party had reason to know of them.[^16] The UCC applies the same test to buyers' consequential damages, limiting them to losses resulting from needs "of which the seller at the time of contracting had reason to know."[^17]
+Under the *Restatement*, a loss is foreseeable if it follows from the breach in the ordinary course of events, or if it results from special circumstances the breaching party had reason to know of.[^16] The UCC limits a buyer's consequential damages to needs "of which the seller at the time of contracting had reason to know."[^17]
 
 Two features of the rule matter in practice. **Timing:** what counts is what the breaching party knew *when the contract was made*; telling the repair shop about your deadline after it is already late doesn't help. **Certainty:** lost profits must be proved with reasonable certainty, which is easier for an established business with a track record than for a brand-new venture.
 
@@ -256,9 +234,9 @@ Two features of the rule matter in practice. **Timing:** what counts is what the
 
 ### The Duty to Mitigate
 
-An injured party can't sit back and let its losses pile up. Under the **duty to mitigate**, it cannot recover for losses it could have avoided through reasonable effort, without undue risk, burden, or humiliation.[^19] A tenant who abandons a lease leaves the landlord with a duty, in most states, to try to re-rent the space. A fired employee must look for comparable work. A buyer whose supplier fails to deliver should buy elsewhere if it can.
+An injured party can't sit back and let its losses pile up. Under the **duty to mitigate**, it cannot recover for losses it could have avoided through reasonable effort, without undue risk or burden.[^19] In most states a landlord whose tenant abandons a lease must try to re-rent the space. A fired employee must look for comparable work. A buyer whose supplier fails to deliver should buy elsewhere if it can.
 
-[*Rockingham County v. Luten Bridge Co.*](https://www.courtlistener.com/opinion/1488369/rockingham-county-v-luten-bridge-co/) (1929) is the classic case. A North Carolina county contracted with a company to build a bridge, then voted to cancel the project and notified the company before much work had been done. The company kept building anyway and sued for the full contract price. The Fourth Circuit held that the company could not recover for work done after it was told to stop. Its damages were limited to its costs up to the cancellation plus the profit it would have made on the whole job. Continuing to build after notice of the cancellation only piled up damages the county would otherwise have to pay.[^20]
+[*Rockingham County v. Luten Bridge Co.*](https://www.courtlistener.com/opinion/1488369/rockingham-county-v-luten-bridge-co/) (1929) is the classic case. A North Carolina county contracted for a bridge, then voted to cancel and notified the builder before much work had been done. The company kept building anyway and sued for the full price. The Fourth Circuit held that it could not recover for work done after it was told to stop. Its damages were its costs up to the cancellation plus the profit it would have made on the whole job.[^20]
 
 Mitigation is about reasonableness, not perfection. The injured party needn't take a worse job or serious risks, and the reasonable costs of trying to mitigate, even if the attempt fails, are recoverable.
 
@@ -272,9 +250,7 @@ Mitigation is about reasonableness, not perfection. The injured party needn't ta
 
 ### Liquidated Damages and Penalties
 
-Sometimes parties agree in advance how much will be paid if a breach occurs. A construction contract might require the builder to pay $1,000 for each day the project is late. This is a **liquidated damages** clause, and it can save both sides the cost and uncertainty of proving actual losses.
-
-Courts enforce such clauses only if the amount is reasonable. Under the *Restatement* and the UCC, a liquidated damages amount must be reasonable in light of the anticipated or actual loss caused by the breach and the difficulty of proving the loss.[^21] Courts typically ask two questions:
+Parties sometimes agree in advance what will be paid for a breach, such as $1,000 for each day a building project is late. A **liquidated damages** clause saves both sides the cost and uncertainty of proving actual losses. Under the *Restatement* and the UCC, the amount must be reasonable in light of the anticipated or actual loss and the difficulty of proving it.[^21] Courts typically ask two questions:
 
 1. When the contract was made, were the damages from a breach **difficult to estimate**?
 2. Was the amount a **reasonable forecast** of the likely loss?
@@ -303,14 +279,14 @@ At trial, the jury awarded the Hadleys £50. The Court of Exchequer set the verd
 - **arise naturally**, "according to the usual course of things," from the breach itself, or
 - **were reasonably in the contemplation of both parties** when they made the contract, as the probable result of a breach.
 
-The court reasoned that a carrier who knew only that it was carrying a broken mill shaft for millers would not ordinarily expect that a delay would keep the mill closed. The millers might have had a spare shaft, or the mill might have been shut for some other reason. Losses that arise from special circumstances are recoverable only if those circumstances were communicated to the defendant when the contract was made. Since the court found the carrier had not been told that the mill couldn't run without this shaft, the lost profits weren't recoverable.
+A carrier that knew only that it was carrying a broken mill shaft for millers would not ordinarily expect a delay to keep the mill closed; the millers might have had a spare shaft. Losses from special circumstances are recoverable only if those circumstances were communicated when the contract was made. Since the court found the carrier hadn't been told the mill couldn't run without this shaft, the lost profits weren't recoverable.
 
-**Why this case:** The foreseeability rule for consequential damages comes from this case and still applies in every U.S. jurisdiction, through the *Restatement* and UCC §2-715. It also shows why, in practice, a business should tell the other side about its special circumstances, in writing, when the contract is made.
+**Why this case:** The foreseeability rule for consequential damages comes from this case and still applies in every U.S. jurisdiction. It also shows why a business should tell the other side about its special circumstances, in writing, when the contract is made.
 
 **Discussion question:** If you were the mill owners, what could you have said or written at the time of contracting to recover your lost profits? If the carrier, once told, had refused to accept that risk without a higher price, would that have been a better outcome for both sides?
 
 ::: {.caution}
-> Two common misreadings. First, *Hadley* doesn't say lost profits are never recoverable. They are recoverable when they are foreseeable, and a business that tells the other party about its situation at the time of contracting can make them foreseeable. Second, the case isn't as clean as the rule. The reporter's summary of the evidence says the Hadleys' employee told the carrier's clerk that the mill was stopped and the shaft had to be sent immediately, yet the court treated the carrier as knowing only that it was carrying a broken mill shaft. Lawyers and scholars have argued about that gap for well over a century. The practical lesson is that what was said at the counter is often disputed, which is exactly why it should be put in writing.
+> Two common misreadings. First, *Hadley* doesn't say lost profits are never recoverable. They are recoverable when foreseeable, and telling the other party about your situation at the time of contracting can make them so. Second, the case isn't as clean as the rule. The reporter's summary of the evidence says the Hadleys' employee told the carrier's clerk that the mill was stopped and the shaft had to be sent immediately, yet the court treated the carrier as knowing only that it carried a broken mill shaft. Scholars have argued about that gap for well over a century. What was said at the counter is often disputed, which is exactly why it belongs in writing.
 :::
 
 ### Practice: Apply *Hadley v. Baxendale* to a Late Oven Repair
@@ -346,7 +322,7 @@ You brought your phone, a folder with the wedding contract, and a printout of Tr
 ::: record
 **Hadley v. Baxendale, (1854) 9 Ex. 341, 156 Eng. Rep. 145 (Court of Exchequer).** The Hadleys operated a steam-powered flour mill in Gloucester, England. The mill's crankshaft broke and the mill stopped. They needed to send the broken shaft to engineers in Greenwich as a pattern for a new one, and they hired a carrier, Pickford & Co. (Baxendale was a partner), to deliver it. Through the carrier's neglect, delivery was delayed several days, and the mill stayed closed longer than it otherwise would have. The jury awarded the Hadleys £50, largely for lost profits. The Court of Exchequer ordered a new trial. Baron Alderson held that damages for breach of contract are limited to losses that arise naturally, in the usual course of things, from the breach, or that may reasonably be supposed to have been in the contemplation of both parties, when they made the contract, as the probable result of a breach. Losses caused by special circumstances are recoverable only if those circumstances were communicated to the defendant at the time of contracting. The court treated the carrier as knowing only that it was carrying a broken shaft for millers. It had not been told that the mill could not run without the shaft, so the lost profits were not recoverable. Modern U.S. law follows the same rule (Restatement (Second) of Contracts § 351; UCC § 2-715) and adds that lost profits must be proved with reasonable certainty and that losses the injured party could have avoided with reasonable effort are not recoverable.
 
-Marisol's facts differ in ways the intern should notice. Unlike the Hadleys, Marisol may have told the repair company about her special circumstances at the time of contracting, and there is a written note of it, but only for the wedding, not the other two events. Her case also has a fine-print clause excluding consequential damages that Hadley did not; whether that clause is part of the contract depends on when and how she agreed to it, and a clause signed after the breach may not bind her. Her mitigation choices (the rental oven, the friend's ovens, cancelling with the bride on Thursday) raise questions the Hadley court never reached. Her lost profit is not the $14,200 price but the price minus the costs she saved. And a repair company's late service today would be governed by her own state's law, for which an 1854 English case is persuasive history, not binding authority.
+Marisol's facts differ in ways the intern should notice. Unlike the Hadleys, she may have told the repair company about her special circumstances when she booked, and there is a written note, but only of the wedding, not the other two events. Her case has a fine-print exclusion of consequential damages that Hadley did not; whether it is part of the contract depends on when and how she agreed to it, and a clause signed after the breach may not bind her. Her mitigation choices (the rental oven, the friend's ovens, calling the bride on Thursday) raise questions Hadley never reached. Her lost profit is the price minus the costs she saved, not the $14,200 price. And her own state's law governs; an 1854 English case is persuasive history, not binding authority.
 :::
 
 ::: prepare
@@ -383,10 +359,7 @@ When money damages would not be adequate, a court may grant an **equitable remed
 
 ### Specific Performance
 
-**Specific performance** is a court order requiring the breaching party to do what it promised. It is available only when money damages would be inadequate, which usually means the subject of the contract is **unique**:
-
-- **Land.** Every parcel of real estate is considered unique, so a buyer can usually get specific performance of a contract to buy land, as in the *Lucy v. Zehmer* case in [Contracts: Formation](contract-formation){.book-link}.
-- **Unique goods.** A painting, an antique, a rare collector's car, or a family heirloom. The UCC also allows specific performance for goods "in other proper circumstances," such as when a buyer can't find substitute goods.[^22]
+**Specific performance** is a court order requiring the breaching party to do what it promised. It is available only when money damages would be inadequate, which usually means the subject is **unique**. Every parcel of land is considered unique, so a buyer can usually get specific performance of a land sale, as in *Lucy v. Zehmer* in [Contracts: Formation](contract-formation){.book-link}. So are unique goods, such as a painting or a family heirloom, and the UCC also allows it "in other proper circumstances," such as when substitute goods can't be found.[^22]
 
 Courts will **not** order specific performance of **personal services**, which would resemble involuntary servitude and would be impossible to supervise. A court may instead issue an **injunction** barring the breaching party from working for a competitor during the contract's term.
 
@@ -412,20 +385,20 @@ The rules in this chapter are **default rules**, and businesses are generally fr
 
 The most common remedy limits are:
 
-- **Exclusion of consequential damages.** "In no event shall either party be liable for any indirect, incidental, special, or consequential damages, including lost profits, even if advised of the possibility." This clause turns *Hadley* off. Even if the vendor knew exactly how much you stood to lose, you can't recover it.
-- **Limitation of liability (a cap).** "Each party's total liability under this agreement shall not exceed the fees paid by Customer in the twelve months before the claim." A cap limits even the direct damages a party can recover. Caps tied to the fees paid, often 12 months' worth, are standard in software and service contracts.
+- **Exclusion of consequential damages.** "In no event shall either party be liable for any indirect, incidental, special, or consequential damages, including lost profits, even if advised of the possibility." This clause turns *Hadley* off: even if the vendor knew exactly what you stood to lose, you can't recover it.
+- **Limitation of liability (a cap).** "Each party's total liability shall not exceed the fees paid by Customer in the twelve months before the claim." A cap limits even direct damages, and caps tied to fees are standard in software and service contracts.
 - **Exclusive or limited remedy.** "Customer's exclusive remedy is repair or replacement of the defective part, or at Vendor's option a refund." The customer gives up damages in exchange for a fix.
 - **Exculpatory clause.** A clause that tries to release a party from all liability, even for its own negligence. Courts treat these with the most skepticism.
 
-**When courts enforce them.** Between businesses, courts generally enforce limitation clauses as written. The clause is part of the price: a repair company that charges $275 for a rush call can't insure every customer's lost profits, and a customer who wants that coverage can buy insurance or pay more. For sales of goods, the UCC expressly allows parties to limit or exclude consequential damages "unless the limitation or exclusion is unconscionable," and adds that limiting damages for personal injury from consumer goods is presumed unconscionable, while limiting damages "where the loss is commercial is not."[^24] Courts apply similar reasoning to service contracts under the common law.
+**When courts enforce them.** Between businesses, courts generally enforce limitation clauses as written. The clause is part of the price: a repair company that charges $275 for a rush call can't insure every customer's lost profits, and a customer who wants that coverage can buy insurance or pay more. The UCC allows parties to limit or exclude consequential damages "unless the limitation or exclusion is unconscionable"; limiting personal-injury damages for consumer goods is presumed unconscionable, but limiting damages "where the loss is commercial is not."[^24] Courts reason similarly about service contracts.
 
 **When they fail.** A limitation clause can fail for several reasons:
 
-1. **It was never part of the contract.** A clause the customer had no reasonable notice of, or that was presented only after the deal was made (on an invoice or a work order signed after the work), may not be part of the contract at all. This is the notice question from the online-agreement cases in [Contracts: Formation](contract-formation){.book-link}.
-2. **It is unconscionable.** Courts look for both an unfair bargaining process (fine print, no chance to negotiate, a much stronger party) and grossly one-sided terms. Consumer contracts are more vulnerable than business-to-business deals.
-3. **It covers conduct that public policy won't excuse.** Many states refuse to enforce clauses that would excuse a party's intentional wrongdoing, fraud, or gross negligence. Rules vary considerably from state to state.
-4. **The exclusive remedy fails of its essential purpose.** Under the UCC, if a "repair or replace" remedy doesn't work, because the seller can't or won't fix the problem, the buyer may pursue the ordinary remedies.[^25] Courts are split on whether a separate consequential damages exclusion survives in that situation.
-5. **It is ambiguous.** Courts read limitation clauses narrowly and against the party that drafted them. Vague wording often loses.
+1. **It was never part of the contract.** A clause the customer had no reasonable notice of, or that appeared only after the deal was made (on an invoice, or a work order signed after the work), may not be part of the contract. This is the notice question from [Contracts: Formation](contract-formation){.book-link}.
+2. **It is unconscionable.** Courts look for both an unfair bargaining process and grossly one-sided terms. Consumer contracts are more vulnerable than business deals.
+3. **Public policy won't allow it.** Many states refuse to enforce clauses that would excuse intentional wrongdoing, fraud, or gross negligence. The rules vary by state.
+4. **The exclusive remedy fails of its essential purpose.** Under the UCC, if a "repair or replace" remedy doesn't work, the buyer may pursue the ordinary remedies.[^25] Courts are split on whether a separate consequential damages exclusion survives.
+5. **It is ambiguous.** Courts read limitation clauses narrowly and against the drafter.
 
 **How these fit with liquidated damages.** A liquidated damages clause sets what the breaching party *must* pay; a cap sets the *most* it will pay. Courts strike down liquidated damages that are too high, but seldom strike down a cap for being too low unless it makes the promise meaningless.
 
@@ -438,15 +411,15 @@ The most common remedy limits are:
 >
 > Businesses now depend on AI tools for customer service, coding, document review, and more, usually under the vendor's standard terms. When a tool goes down, produces harmful output, or drags the business into an intellectual property dispute, the vendor contract largely decides who bears the loss.
 >
-> **Service level agreements and service credits.** An enterprise AI subscription often comes with a **service level agreement (SLA)** promising a certain uptime, such as 99.9 percent a month. When the vendor misses it, the customer typically gets a **service credit**, a discount on a future bill. Many SLAs make service credits the customer's "sole and exclusive remedy." If that wording is enforced, a business whose AI customer-service agent was down on its busiest day gets a few percent off next month's invoice, not its lost sales. Service credits work like a one-way liquidated damages clause, and between businesses a court is likely to enforce them unless the clause wasn't part of the deal or a state's public-policy limits apply.
+> **Service level agreements and service credits.** An enterprise AI subscription often comes with a **service level agreement (SLA)** promising, say, 99.9 percent monthly uptime. When the vendor misses it, the customer gets a **service credit**, a discount on a future bill, and many SLAs make that credit the "sole and exclusive remedy." If the wording is enforced, a business whose AI customer-service agent was down on its busiest day gets a few percent off next month's invoice, not its lost sales. Service credits work like a one-way liquidated damages clause, and between businesses courts are likely to enforce them.
 >
 > **Liability caps and their carve-outs.** Most AI vendor agreements cap the vendor's total liability, commonly at the fees paid over the previous 12 months. The negotiation in larger deals is over **carve-outs**, claims the cap doesn't apply to, such as breaches of confidentiality or data security, the vendor's indemnity obligations, and gross negligence or willful misconduct. For a business feeding customer data into an AI tool, whether a data breach falls inside the cap is often the most valuable term in the contract.
 >
-> **IP indemnities.** An **indemnity** is a promise by one party to cover another's losses from specified claims, usually including defending the lawsuit. Because the copyright lawsuits over how AI models were trained are still being fought in the courts as of this writing, business customers worried that they might be sued for using AI output. Major vendors responded with announced indemnities. Microsoft announced its Copilot Copyright Commitment on September 7, 2023, and later expanded and renamed it the Customer Copyright Commitment to cover Azure OpenAI Service customers.[^26] Google Cloud announced in October 2023 an indemnity covering both its use of training data and the output of certain generative AI services.[^27] OpenAI announced "Copyright Shield" in November 2023 for ChatGPT Enterprise and its developer platform.[^28] Anthropic's commercial terms, effective at the start of 2024, added a promise to defend paying customers against copyright claims based on their authorized use of its services or outputs.[^29] Read the conditions, though. These indemnities generally cover paid business tiers, not free consumer versions. They typically exclude claims arising from the customer's own prompts or inputs, from modifying the output or combining it with other material, or from using the tool to infringe deliberately, and some require the customer to keep the vendor's content filters turned on. The terms change over time, so check the version in force on the date you sign.
+> **IP indemnities.** An **indemnity** is a promise to cover another party's losses from specified claims, usually including defending the lawsuit. Because the copyright lawsuits over how AI models were trained are still being fought as of this writing, business customers worried they might be sued for using AI output, and major vendors announced indemnities. Microsoft announced its Copilot Copyright Commitment on September 7, 2023, later expanded and renamed the Customer Copyright Commitment.[^26] Google Cloud announced an indemnity covering its training data and the output of certain generative AI services in October 2023.[^27] OpenAI announced "Copyright Shield" for ChatGPT Enterprise and its developer platform in November 2023.[^28] Anthropic's commercial terms, effective at the start of 2024, promised to defend paying customers against copyright claims based on their authorized use of its services or outputs.[^29] Read the conditions. These indemnities generally cover paid business tiers, not free versions; they typically exclude claims arising from the customer's own inputs, from modified or combined output, or from deliberate infringement; and some require the customer to keep the vendor's content filters on. The terms change, so check the version in force when you sign.
 >
 > **Who bears the loss.** Under a typical standard agreement, most of the risk of an AI tool failing stays with the customer: direct losses are capped, lost profits are excluded, and an outage earns a service credit. The vendor's main exposures are the specific promises it chose to make, such as the IP indemnity. A large customer can negotiate higher caps, more carve-outs, and a right to terminate for chronic SLA failures. A small business usually can't, so it manages the risk with backup processes, insurance, and by keeping the tool away from tasks where a failure would be catastrophic.
 >
-> **The caps are being tested in court.** No major ruling has yet decided how a liability cap applies when an AI tool fails. The closest high-profile test involves security software. After a faulty CrowdStrike software update crashed Windows computers worldwide in July 2024, Delta Air Lines sued CrowdStrike in Georgia state court, seeking damages it described as far beyond the contract's limits. CrowdStrike has argued that its agreement caps its liability at an amount tied to the fees Delta paid. In May 2025 the trial court allowed some of Delta's claims, including gross negligence, to go forward, a theory that, if proved, may avoid a contractual cap under Georgia law. As of this writing the case has not been resolved, and no court has decided whether Delta can recover beyond the cap.[^30] Whatever the outcome, it shows how much turns on a few sentences of contract language that most customers never read.
+> **The caps are being tested in court.** We are not aware of a major ruling on how a liability cap applies when an AI tool fails. The closest high-profile test involves security software. After a faulty CrowdStrike update crashed Windows computers worldwide in July 2024, Delta Air Lines sued CrowdStrike in Georgia state court. CrowdStrike has argued that its agreement caps its liability at an amount tied to the fees Delta paid. In May 2025 the trial court allowed some of Delta's claims, including gross negligence, to go forward, a theory that may get around a contractual cap if proved. As of this writing the case has not been resolved, and no court has decided whether Delta can recover beyond the cap.[^30]
 :::
 
 ## A Breach and Remedies Checklist
@@ -468,13 +441,13 @@ Use this after the [Contracts: Formation](contract-formation){.book-link} checkl
 
 **2. Material or minor?** Decide whether each breach is likely material or minor, and what the injured party can do: (a) a web designer delivers on time but with the client's logo in the wrong shade of blue; (b) a wedding photographer misses the ceremony and arrives for the reception; (c) a developer delivers an app that crashes when more than 20 users log in, for a client expecting 5,000.
 
-**3. Damages calculation: the broken supply contract.** Harbor Coffee Roasters contracts on March 1 to buy 4,000 pounds of green coffee from Altamira Imports at $4.50 a pound, for delivery June 1. Harbor tells Altamira in the contract that the beans are for a new private-label blend Harbor has agreed to supply to a regional grocery chain beginning July 1. On May 15 Altamira emails, "We will not be able to deliver your order. Our supplier has sold the lot elsewhere."
+**3. Damages calculation: the broken supply contract.** Harbor Coffee Roasters contracts on March 1 to buy 4,000 pounds of green coffee from Altamira Imports at $4.50 a pound, for delivery June 1. The contract states that the beans are for a private-label blend Harbor will supply to a grocery chain starting July 1. On May 15 Altamira emails, "We will not be able to deliver your order. Our supplier has sold the lot elsewhere."
 
-a. Is Altamira's email an anticipatory repudiation? What could Harbor do on May 15?
-b. Harbor buys 4,000 pounds of comparable beans from another importer on May 20 at $5.10 a pound and pays $350 for rush freight. What are Harbor's compensatory and incidental damages?
-c. Despite the substitute purchase, Harbor's first shipment to the grocery chain is a week late, and the chain imposes a $2,000 late-delivery charge under its contract with Harbor. Can Harbor recover that charge from Altamira? What fact in the problem helps Harbor most?
-d. Suppose instead that Harbor didn't look for substitute beans and lost the grocery account, a loss of $40,000 in profit. How would the duty to mitigate affect Harbor's claim?
-e. If Altamira's contract said, "Seller shall not be liable for incidental or consequential damages of any kind," how would your answers to b through d change? Could Altamira argue commercial impracticability instead?
+a. Is the email an anticipatory repudiation? What could Harbor do on May 15?
+b. On May 20 Harbor buys comparable beans elsewhere at $5.10 a pound and pays $350 for rush freight. Calculate Harbor's compensatory and incidental damages.
+c. Harbor's first shipment to the grocery chain is still a week late, and the chain imposes a $2,000 late charge. Can Harbor recover it from Altamira? Which fact helps Harbor most?
+d. Suppose instead Harbor never looked for substitute beans and lost the grocery account, $40,000 in profit. How does the duty to mitigate affect its claim?
+e. How would your answers change if the contract excluded "incidental or consequential damages of any kind"? Could Altamira claim commercial impracticability?
 
 **4. Drafting: force majeure and liquidated damages.** Lakeside Events, a small company that runs outdoor concerts, rents a city park amphitheater each summer. Its current contract contains these two clauses:
 
@@ -484,21 +457,21 @@ e. If Altamira's contract said, "Seller shall not be liable for incidental or co
 
 The rental fee for each event is $8,000, and the city rarely rebooks the amphitheater on short notice.
 
-a. List three events that might prevent a concert and that the force majeure clause may not cover. Using the questions in the force majeure section, redraft the clause to protect Lakeside fairly, and explain one change the city would likely ask for.
-b. Is the $100,000 late-cancellation clause likely to be enforced? Redraft it so it is more likely to survive a challenge, and explain your reasoning using the two-question test for liquidated damages.
+a. List three events that could stop a concert but that the force majeure clause may not cover. Using the questions in the force majeure section, redraft the clause, and name one change the city would likely ask for.
+b. Is the $100,000 clause likely to be enforced? Redraft it to survive the two-question test for liquidated damages.
 
 **5. Remedies.** Choose the most appropriate remedy and explain why: (a) a seller backs out of a contract to sell a lakefront cabin; (b) a famous chef breaks a two-year contract to run a restaurant's kitchen and goes to work for a competitor across the street; (c) a written contract for a delivery van lists the price as $3,800 instead of the $38,000 both parties agreed on.
 
 **6. The AI vendor contract.** A 40-person accounting firm subscribes to an AI tool that drafts client emails and summarizes tax documents. The vendor's terms include: (1) a 99.5 percent monthly uptime SLA, with a 10 percent service credit as "Customer's sole and exclusive remedy" for any miss; (2) an exclusion of all consequential damages, including lost profits and loss of data; (3) a cap on total liability equal to the fees paid in the prior 12 months, with no carve-outs; and (4) an indemnity against third-party copyright claims based on outputs, which applies only if the customer "has not disabled any content filters."
 
-a. During tax season the tool is down for three days, and the firm misses two client filing deadlines. Walk through what the firm can recover, clause by clause. How does *Hadley v. Baxendale* fit in, and why might it not matter?
-b. A data breach at the vendor exposes clients' tax documents. What does the firm's recovery look like under these terms? Which carve-out would you most want to negotiate?
-c. The firm's managing partner wants to paste the vendor's terms into a public AI chatbot and ask whether they are "fair." Is that a reasonable first step? Using this book's rules for using AI on legal questions, explain what the partner should and shouldn't rely on the answer for, and what to ask a lawyer.
+a. During tax season the tool is down for three days, and the firm misses two client deadlines. Walk through what the firm can recover, clause by clause. How does *Hadley v. Baxendale* fit in, and why might it not matter?
+b. A breach at the vendor exposes clients' tax documents. What can the firm recover, and which carve-out would you most want to negotiate?
+c. The managing partner wants to paste the vendor's terms into a public AI chatbot and ask whether they are "fair." Using this book's rules for using AI on legal questions, explain what the partner can and can't rely on the answer for, and what to ask a lawyer.
 
 ## Short Case Summaries
 
-- ***Lawrence v. Fox*, 20 N.Y. 268 (1859).** A creditor could enforce a promise made by the defendant to the debtor to pay the debtor's debt, even though the creditor was not a party to the contract. *(Third-party beneficiaries)*
-- ***Jacob & Youngs, Inc. v. Kent*, 230 N.Y. 239, 129 N.E. 889 (1921).** A builder who installed pipe of equal quality from a different manufacturer than specified, by an innocent oversight, had substantially performed; the owner's damages were the difference in value (nominal), not the cost of replacement. *(Performance and breach)*
+- ***Lawrence v. Fox*, 20 N.Y. 268 (1859).** A creditor could enforce the defendant's promise to the debtor to pay the debtor's debt, though the creditor was not a party to the contract. *(Third-party beneficiaries)*
+- ***Jacob & Youngs, Inc. v. Kent*, 230 N.Y. 239, 129 N.E. 889 (1921).** A builder who by innocent oversight installed equal-quality pipe from a different manufacturer had substantially performed; the owner's damages were the difference in value, not the cost of replacement. *(Performance and breach)*
 - ***Taylor v. Caldwell*, (1863) 3 B. & S. 826, 122 Eng. Rep. 309.** A music hall rented for concerts burned down before the performances; both parties were excused because performance had become impossible. *(Discharge: impossibility)*
 - ***JN Contemporary Art LLC v. Phillips Auctioneers LLC*, 29 F.4th 118 (2d Cir. 2022).** An auction house could terminate a consignment agreement under a force majeure clause covering circumstances beyond the parties' reasonable control when the COVID-19 pandemic and New York's shutdown orders forced it to postpone its auction. *(Discharge: force majeure)*
 - ***Hawkins v. McGee*, 84 N.H. 114, 146 A. 641 (1929).** A patient promised a "perfect hand" was entitled to the difference between the value of the promised hand and the hand he got, not damages for pain and suffering. *(Compensatory damages)*
@@ -511,9 +484,9 @@ Contracts can reach beyond the two parties who sign them. Most rights can be ass
 
 A party's duty may depend on conditions. Substantial performance in good faith earns the contract price less damages for defects. A material breach excuses the other party's performance, while a minor breach allows only damages, and a clear advance refusal to perform is an anticipatory repudiation. Duties also end by agreement and by operation of law. Impossibility, impracticability, and frustration of purpose excuse performance only in narrow cases, which is why businesses rely on force majeure clauses.
 
-Contract damages aim to put the injured party where it would have been if the contract had been performed. Compensatory and incidental damages are the core. Consequential damages, such as lost profits, are recoverable only if they were foreseeable when the contract was made, the rule of *Hadley v. Baxendale*, and only if they are proved with reasonable certainty. Punitive damages are generally unavailable, and the injured party must take reasonable steps to mitigate. Liquidated damages clauses are enforced when they reasonably estimate losses that were hard to predict, and struck down as penalties when they don't.
+Contract damages aim to put the injured party where performance would have put it. Consequential damages, such as lost profits, are recoverable only if they were foreseeable when the contract was made, the rule of *Hadley v. Baxendale*, and proved with reasonable certainty. Punitive damages are generally unavailable, the injured party must mitigate, and liquidated damages are enforced only if they are a reasonable estimate rather than a penalty.
 
-When money isn't enough, courts can order rescission and restitution, specific performance for land and unique goods, or reformation of a mistaken writing, and quasi contract can prevent unjust enrichment when there is no enforceable contract. Many business contracts limit these remedies by excluding consequential damages, capping liability, or providing an exclusive remedy, and courts usually enforce those limits between businesses unless the clause was never part of the deal, is unconscionable, or tries to excuse misconduct the law won't excuse. For AI and other software tools, service credits, caps, and indemnities decide in advance who bears the loss when the tool fails, and how far those limits reach is still being tested in court.
+When money isn't enough, courts can order rescission and restitution, specific performance for land and unique goods, or reformation, and quasi contract can prevent unjust enrichment. Contracts often limit these remedies with exclusions, caps, and exclusive remedies, which courts usually enforce between businesses unless the clause was never part of the deal, is unconscionable, or excuses misconduct the law won't excuse. For AI tools, service credits, caps, and indemnities decide in advance who bears the loss, and how far those limits reach is still being tested.
 
 The next chapter, [Sales, Leases, and Warranties under the UCC](sales-and-ucc){.book-link}, applies these ideas to sales of goods, where Article 2 supplies its own rules for performance, warranties, and the buyer's and seller's remedies.
 

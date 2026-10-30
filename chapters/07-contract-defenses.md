@@ -204,9 +204,9 @@ Over the past eighteen months, Keisha Dawson bought three items through the phon
 ::: interviewee
 You are Keisha Dawson, thirty-four, a home health aide who drives between clients all day for an agency. You are not a real person. You have two kids: Marcus, fourteen, who uses the laptop for school, and Lila, six. Child support from your ex comes when it comes.
 
-You needed the laptop when Marcus's school moved assignments online. Then the old couch fell apart, and last spring your used washer died and the laundromat was eating forty dollars a week. Each time you used the HomeEase app because it said "No credit needed" and approved you on your phone, usually on a break or in a parking lot between clients. Your English is fine and you're good with your phone. You clicked through the terms without reading them: "Who reads those? Nobody reads those."
+You needed the laptop when Marcus's school moved assignments online. Then the old couch fell apart, and last spring your used washer died and the laundromat was eating forty dollars a week. Each time you used the HomeEase app because it said "No credit needed," usually on a break or in a parking lot between clients. Your English is fine and you're good with your phone. You clicked through the terms without reading them: "Who reads those? Nobody reads those."
 
-You believe the laptop is basically paid off and the couch is close, so you can't see how they can take those. You feel cheated and embarrassed, and underneath you're scared, mostly about Marcus losing the laptop mid-semester. A coworker told you "they can't take stuff you already paid for, that's illegal," and you half believe it. Your cousin said to stop answering their calls. You get defensive if you feel blamed: "I'm not trying to get out of paying. I just need them to leave the laptop alone."
+You believe the laptop is basically paid off, so you can't see how they can take it. You feel cheated and embarrassed, and underneath you're scared of Marcus losing the laptop mid-semester. A coworker told you "they can't take stuff you already paid for, that's illegal," and you half believe it. Your cousin said to stop answering their calls. You get defensive if you feel blamed: "I'm not trying to get out of paying. I just need them to leave the laptop alone."
 
 You talk fast and warmly, with nervous humor. You call everything "their fine print." You don't know words like "unconscionable" or "cross-collateral," and if the volunteer uses jargon without explaining it, you say, "Okay, you lost me." You press for a promise ("So they can't do it, right?") but accept an honest "I don't know yet" if it comes with a next step. Partway through, a text arrives from HomeEase ("Reminder: pickup Saturday 9-1. Reply PAY to avoid pickup"), and you read it aloud. Later your agency calls about a schedule change and you take it briefly. You have the app open and can scroll through your account if asked.
 :::
@@ -221,7 +221,7 @@ You talk fast and warmly, with nervous humor. You call everything "their fine pr
 :::
 
 ::: record
-**Williams v. Walker-Thomas Furniture Co., 350 F.2d 445 (D.C. Cir. 1965).** From 1957 to 1962, Ora Lee Williams bought household items on installment credit from Walker-Thomas, a Washington, D.C., furniture store, signing a printed form contract each time. A fine-print clause credited each payment pro rata to all of her outstanding purchases, so a balance remained on every item until the balance on all of them was paid. In 1962 she bought a stereo for $514.95. She had bought about $1,800 in goods and paid about $1,400, leaving $164 owed on earlier items. The store knew she supported herself and seven children on $218 a month in public assistance. When she defaulted, the store sought to repossess everything she had bought since 1957. The lower courts ruled for the store. The D.C. Circuit, in an opinion by Judge J. Skelly Wright, reversed and remanded. It held that a court may refuse to enforce a contract that was unconscionable when made, and that unconscionability "has generally been recognized to include an absence of meaningful choice on the part of one of the parties together with contract terms which are unreasonably favorable to the other party." Lack of meaningful choice can come from gross inequality of bargaining power or from terms hidden in fine print that a party with little education had no reasonable opportunity to understand. Terms are judged in light of the general commercial background and the needs of the particular trade. The court did not decide whether Williams's contract was unconscionable; it remanded because the record was insufficient. Judge Danaher dissented, warning about the effect on credit for low-income buyers.
+**Williams v. Walker-Thomas Furniture Co., 350 F.2d 445 (D.C. Cir. 1965).** From 1957 to 1962, Ora Lee Williams bought household items on installment credit from Walker-Thomas, a Washington, D.C., furniture store, signing a printed form contract each time. A fine-print clause credited each payment pro rata to all of her outstanding purchases, so a balance remained on every item until all were paid. In 1962 she bought a stereo for $514.95, having by then bought about $1,800 in goods and paid about $1,400. The store knew she supported herself and seven children on $218 a month in public assistance. When she defaulted, the store sought to repossess everything she had bought since 1957. The lower courts ruled for the store. The D.C. Circuit, in an opinion by Judge J. Skelly Wright, reversed and remanded. It held that a court may refuse to enforce a contract that was unconscionable when made, and that unconscionability "has generally been recognized to include an absence of meaningful choice on the part of one of the parties together with contract terms which are unreasonably favorable to the other party." Lack of meaningful choice can come from gross inequality of bargaining power or from terms hidden in fine print that a party had no reasonable opportunity to understand. The court did not decide whether Williams's contract was unconscionable; it remanded because the record was insufficient. Judge Danaher dissented, warning about the effect on credit for low-income buyers.
 
 Keisha's facts differ in ways the volunteer should notice. She clicked "Agree & Continue" in an app, which courts usually treat as clear assent, so the question is unconscionability, not whether she agreed. Her English and phone skills cut against procedural unconscionability, but the time pressure, the countdown, and her rejections elsewhere support it. The "Key Terms" email flagged the clause, which hurts her. Prices far above retail support substantive unconscionability. Many states regulate lease-to-own deals by statute, which may matter more than common-law doctrine. And *Williams* is a 1965 D.C. Circuit case; her own state's law applies, and the clinic's attorney decides what to argue.
 :::
@@ -245,25 +245,25 @@ You are an intake volunteer, not a lawyer. Your job is to gather facts, explain 
 :::
 
 ::: debrief
-This exercise practices fact-gathering at intake and explaining a doctrine without overpromising. Give the most attention to which procedural and substantive facts the student never asked about, especially the "Key Terms" email and the earlier late payments, which hurt her, and to whether the student ever promised or implied an outcome. Quote any jargon the student used, such as "unconscionable," "procedural unconscionability," "cross-collateralization," "adhesion contract," or "pro rata," with a plainer alternative ("so unfair a court won't enforce it," "unfair in how the deal was made," "a clause that ties all your items together," "a take-it-or-leave-it form," "split evenly across everything").
+This exercise practices fact-gathering at intake and explaining a doctrine without overpromising. Give the most attention to which procedural and substantive facts the student never asked about, especially the "Key Terms" email and the earlier late payments, which hurt her, and to whether the student ever promised or implied an outcome. Quote any jargon the student used, such as "unconscionable," "cross-collateralization," or "pro rata," with a plainer alternative ("so unfair a court won't enforce it," "a clause that ties all your items together," "split across everything").
 :::
 
 :::
 
 ## Genuine Assent
 
-A contract requires that each party actually agreed. Under the objective theory, the outward signs of agreement usually settle the question. But sometimes a party who seemed to agree did so because of a serious mistake, because they were deceived, or because they were pressured in ways the law won't accept. Contracts made without **genuine assent** are generally voidable by the party whose assent was not real.
+Under the objective theory, the outward signs of agreement usually settle whether the parties agreed. But a party who seemed to agree may have done so because of a serious mistake, deception, or improper pressure. A contract made without **genuine assent** is generally voidable by the party whose assent wasn't real.
 
 ### Mistake
 
-Courts distinguish mistakes of **fact** from mistakes of **value**. A mistake of value, such as paying $5,000 for a painting that turns out to be worth $500, gives no relief. Each party takes the risk that they've misjudged what something is worth. A mistake about a basic fact may.
+Courts distinguish mistakes of **fact** from mistakes of **value**. A mistake of value, such as paying $5,000 for a painting worth $500, gives no relief; each party takes that risk. A mistake about a basic fact may.
 
 **Unilateral mistake.** When only one party is mistaken, the contract is generally enforced anyway. A contractor who underbids a job because they forgot to include the cost of the roof is usually stuck with the bid. Courts allow relief in two situations:
 
 - the other party **knew or should have known** of the mistake (a bid that is half of every other bid should raise a red flag), or
 - the mistake was a significant **clerical or arithmetic error** made without gross negligence, and enforcing it would be unconscionable.
 
-**Bilateral (mutual) mistake.** When both parties are mistaken about a basic assumption of fact on which the contract was made, and the mistake has a material effect on the exchange, the adversely affected party can usually rescind. In [*Sherwood v. Walker*](https://www.courtlistener.com/opinion/3532643/sherwood-v-walker/) (1887), the Walkers agreed to sell Sherwood a purebred cow named Rose 2d of Aberlone for about $80. Both sides believed she was barren and worth only her meat. Before delivery, the Walkers discovered she was pregnant and worth, by the testimony, $750 to $1,000. They refused to deliver her. The Michigan Supreme Court held that they could rescind: the mistake went to "the very nature of the thing," because a barren cow and a breeding cow were substantially different animals. One justice dissented, arguing that the buyer had believed all along that she might breed, so there was no mutual mistake at all.[^11]
+**Bilateral (mutual) mistake.** When both parties are mistaken about a basic assumption of fact on which the contract was made, and the mistake has a material effect on the exchange, the adversely affected party can usually rescind. In [*Sherwood v. Walker*](https://www.courtlistener.com/opinion/3532643/sherwood-v-walker/) (1887), the Walkers agreed to sell Sherwood a purebred cow named Rose 2d of Aberlone for about $80. Both sides believed she was barren and worth only her meat. Before delivery, the Walkers discovered she was pregnant and worth $750 to $1,000, and refused to deliver her. The Michigan Supreme Court held that they could rescind: the mistake went to "the very nature of the thing," because a barren cow and a breeding cow were substantially different animals. One justice dissented, arguing that the buyer had believed all along that she might breed, so there was no mutual mistake at all.[^11]
 
 Courts also ask who bore the risk. If a contract says goods are sold "as is," or a party knew it had limited information but went ahead anyway, the court may find that party assumed the risk of a mistake.
 
@@ -273,11 +273,11 @@ Courts also ask who bore the risk. If a contract says goods are sold "as is," or
 
 ### Fraudulent Misrepresentation
 
-**Fraud** occurs when one party deliberately deceives the other into a contract. The deceived party can rescind the contract or keep it and sue for damages. The elements are:
+**Fraud** is deliberate deception that induces a contract. The deceived party can rescind or keep the contract and sue for damages. The elements are:
 
 1. **A misrepresentation of a material fact.** A false statement, or conduct that creates a false impression (such as turning back a car's odometer), about something that would matter to a reasonable person's decision.
 2. **Intent to deceive** (*scienter*). The speaker knew the statement was false, or made it recklessly without caring whether it was true.
-3. **Justifiable reliance.** The deceived party relied on the statement, and it was reasonable to do so. Relying on an obviously false statement, or on a claim the party could easily have checked, may not be justifiable.
+3. **Justifiable reliance.** The deceived party reasonably relied on the statement. Relying on an obviously false claim may not be justifiable.
 4. **Injury.** To recover damages (not just rescind), the deceived party must show actual harm.
 
 **Opinions and puffery.** Statements of opinion ("this is the best location in town") and sales talk generally aren't statements of fact and can't be fraud. The exception is a speaker with superior knowledge. In [*Vokes v. Arthur Murray, Inc.*](https://www.courtlistener.com/opinion/1101421/vokes-v-arthur-murray-inc/) (1968), a fifty-one-year-old widow was sold more than 2,300 hours of dance lessons for over $31,000 after instructors repeatedly praised her "grace and poise" and progress, though she had no dancing ability. The Florida appeals court let her fraud claim proceed, reasoning that an opinion can be treated as a statement of fact when the speaker has superior knowledge of the subject.[^12]
@@ -338,23 +338,23 @@ Students often remember the categories with the mnemonic **MY LEGS**:
 
 Courts enforce some oral contracts in these categories anyway:
 
-- **Partial performance.** For a sale of land, courts will often enforce an oral contract if the buyer has paid part of the price and taken possession or made substantial improvements, conduct that only makes sense if there was a deal. Under the UCC, an oral contract for goods is enforceable to the extent the goods have been paid for and accepted, or received and accepted.
+- **Partial performance.** Courts often enforce an oral land sale if the buyer has paid part of the price and taken possession or made improvements. Under the UCC, an oral contract for goods is enforceable to the extent the goods have been paid for or received and accepted.
 - **Admissions.** If the party denying the contract admits in court documents or testimony that it was made, the contract is enforceable (under the UCC, up to the quantity admitted).
-- **Promissory estoppel.** Some courts will enforce an oral promise when the other party relied on it in a substantial, foreseeable way and injustice can be avoided only by enforcing it. (See [Contracts: Formation](contract-formation){.book-link}.)
-- **Specially manufactured goods.** Under the UCC, an oral contract for goods made specially for the buyer and not suitable for sale to others is enforceable once the seller has substantially started making them.
-- **Merchant's confirmation.** Between merchants, if one sends a written confirmation of an oral deal within a reasonable time and the other has reason to know its contents, the recipient is bound unless they object in writing within ten days.
+- **Promissory estoppel.** Some courts enforce an oral promise that the other party relied on in a substantial, foreseeable way.
+- **Specially manufactured goods.** Under the UCC, an oral contract for goods made specially for the buyer is enforceable once the seller has substantially started making them.
+- **Merchant's confirmation.** Between merchants, a written confirmation of an oral deal binds the recipient unless they object in writing within ten days.
 
 ### What Counts as a Sufficient Writing
 
 The writing doesn't have to be a formal contract. A memo, letter, invoice, email, or text, or several documents read together, can be enough if it:
 
 1. is **signed by the party against whom enforcement is sought** (the other party's signature doesn't matter), and
-2. contains the **essential terms**: at common law, usually the parties, subject matter, price, and other material terms. Under the UCC, much less is needed: the writing must show that a contract was made and state a **quantity**. A writing that leaves out the price or delivery terms can still satisfy the UCC, because the code fills those gaps.
+2. contains the **essential terms**: at common law, usually the parties, subject matter, price, and other material terms. Under the UCC, the writing need only show that a contract was made and state a **quantity**; the code fills other gaps.
 
 **Electronic records.** The E-SIGN Act and UETA, covered in [Contracts: Formation](contract-formation){.book-link}, provide that an electronic record satisfies a law requiring a writing and an electronic signature satisfies a signature requirement.[^14] Courts have found emails with a typed name sufficient, and some have accepted text messages; the question is usually whether the person intended to sign. A business negotiating by email should say plainly when a message is not an acceptance ("subject to a final signed agreement").
 
 ::: {.caution}
-> The Statute of Frauds is about enforceability, not formation. An oral deal for land is still a contract, and a party who fully performs it can usually keep what they received. The safer lesson for business is simpler: if a deal matters, put it in a signed writing that states all the terms, whether or not the law requires it.
+> Don't plan around the exceptions. If a deal matters, put it in a signed writing that states all the terms, whether or not the law requires it.
 :::
 
 ## The Parol Evidence Rule and Contract Interpretation
@@ -393,19 +393,19 @@ When the parties disagree about what an enforceable contract means, courts apply
 - **Against the drafter.** An ambiguous term is read against the party who wrote it (*contra proferentem*).[^16]
 
 ::: {.tip}
-> Every one of these rules is a reason to draft carefully. Define key terms, use the same word for the same thing throughout, write out important amounts in words and numbers that match, and put any promise you're relying on into the written contract. If you're the drafter, remember that every ambiguity will be read against you.
+> Each of these rules is a reason to draft carefully. Define key terms, make amounts in words and numbers match, and put every promise you're relying on into the written contract. If you're the drafter, every ambiguity will be read against you.
 :::
 
 ::: {.note}
 > **Tech Focus: Contracts Drafted by AI, Signed Without Review**
 >
-> Generative AI tools can produce a professional-looking employment agreement or lease in seconds, and many small businesses now use them in place of a lawyer. The defenses in this chapter show why looking professional isn't enough.
+> Generative AI tools can produce a professional-looking employment agreement or lease in seconds, and many small businesses use them in place of a lawyer. The defenses in this chapter show why that's risky.
 >
-> **Missing or wrong state-specific terms.** Contract law is mostly state law, and AI drafts tend to follow general national patterns. A draft may omit a clause a state requires or include one it forbids. An AI-drafted employment agreement with a standard two-year, nationwide non-compete would be void for a worker in California or Minnesota, and California makes it unlawful even to include a void non-compete in an employment contract. In Florida the same clause could be enforceable only if it meets the CHOICE Act's requirements, such as written notice of the right to consult a lawyer, which a generic draft is unlikely to include. An AI tool trained on older data may also describe the 2024 FTC rule as if it were in force. As of October 2026, it is not.
+> **Missing or wrong state-specific terms.** Contract law is mostly state law, and AI drafts tend to follow generic patterns, so a draft may omit a clause a state requires or include one it forbids. An AI-drafted employment agreement with a standard two-year, nationwide non-compete would be void for a worker in California or Minnesota, and California makes it unlawful even to include a void non-compete in an employment contract. In Florida the same clause could be enforceable only if it meets the CHOICE Act's requirements, such as written notice of the right to consult a lawyer, which a generic draft is unlikely to include. An AI tool trained on older data may also describe the 2024 FTC rule as if it were in force. As of October 2026, it is not.
 >
-> **Overbroad clauses that fail entirely.** AI drafts tend toward maximum protection: waivers of "any and all liability," non-competes with no geographic limit, penalties far above any likely harm. Those are exactly the terms courts strike, and in a state that won't blue-pencil, the business may be left with nothing.
+> **Overbroad clauses.** AI drafts tend toward maximum protection: waivers of "any and all liability" and non-competes with no geographic limit. Courts strike exactly those terms, and in a state that won't blue-pencil, the business is left with nothing.
 >
-> **Writing and signature problems.** E-SIGN and UETA let an e-signed contract satisfy the Statute of Frauds. They also mean that an email with a typed name can be a signed writing. A business that lets an AI assistant send emails for it could find that the assistant "confirmed" a deal no person approved. Whether a court would treat such a message as the business's signature hasn't been settled, but a business is generally bound by the electronic agents it chooses to use (see [Contracts: Formation](contract-formation){.book-link}).
+> **Writing and signature problems.** E-SIGN and UETA let an e-signed contract satisfy the Statute of Frauds, and an email with a typed name can be a signed writing. A business that lets an AI assistant send emails for it could find the assistant has "confirmed" a deal no person approved. Whether a court would treat such a message as the business's signature hasn't been settled, but a business is generally bound by the electronic agents it chooses to use (see [Contracts: Formation](contract-formation){.book-link}).
 >
 > **Who bears the risk of the AI's mistake?** If an AI draft misstates the price and the business signs it, that is the business's **unilateral mistake**, which usually gives no relief unless the other party knew of the error. If the contract has a merger clause, the parol evidence rule may also keep out the emails showing what the deal was supposed to say. As of this writing, no court has created a special rule for AI-drafted contracts.
 >
@@ -418,24 +418,24 @@ When the parties disagree about what an enforceable contract means, courts apply
 
 [Contracts: Formation](contract-formation){.book-link} ended with a checklist whose steps 1 through 8 ask whether a contract was formed. If it was, continue here:
 
-9. **Did both parties have capacity?** Was either party a minor, intoxicated to the point of not understanding the deal, or mentally incompetent? If so, has the protected party disaffirmed, or ratified the contract after the incapacity ended? Was the contract for necessaries or one a statute makes binding?
-10. **Is the purpose legal?** Does the contract violate a statute (usury, gambling, licensing)? Does it violate public policy? If so, is the illegal part severable, and is either party less at fault or in a protected class?
+9. **Did both parties have capacity?** Was either party a minor, too intoxicated to understand the deal, or mentally incompetent? If so, has that party disaffirmed or ratified? Was the contract for necessaries or made binding by statute?
+10. **Is the purpose legal?** Does the contract violate a statute (usury, gambling, licensing) or public policy? If so, is the illegal part severable, and is either party less at fault or in a protected class?
 11. **Are restrictive or one-sided clauses enforceable?**
     - *Non-compete:* Is there a legitimate interest? Are the time, area, and scope reasonable? Which state's law applies, and does that state ban or limit non-competes?
     - *Exculpatory clause:* Is it clear and conspicuous? Does it try to excuse gross negligence or intentional harm? Does the service affect the public interest?
     - *Unconscionability:* Was there an absence of meaningful choice (procedural)? Are the terms unreasonably favorable to one side (substantive)?
-12. **Was assent genuine?** Was there a mutual mistake of a basic fact, or a unilateral mistake the other party knew of? Was there a misrepresentation of material fact, and was it intentional and justifiably relied on? Was there undue influence or duress?
+12. **Was assent genuine?** Was there a mutual mistake of a basic fact, or a unilateral mistake the other party knew of? A knowing misrepresentation of material fact that was justifiably relied on? Undue influence or duress?
 13. **Does the Statute of Frauds apply?** Does the contract fall into a MY LEGS category? If so, is there a writing signed by the party resisting enforcement, with the essential terms (or, for goods, a quantity)? Does an exception apply?
-14. **What do the terms mean?** Is the written contract fully or partially integrated? Is someone trying to add terms from before signing, and does an exception to the parol evidence rule apply? Which rules of interpretation resolve any ambiguity?
+14. **What do the terms mean?** Is the writing fully or partially integrated? Does an exception to the parol evidence rule let in outside evidence? Which rules of interpretation resolve any ambiguity?
 15. **If a defense applies, what is the result?** Is the contract void (no one can enforce it), voidable (one party may choose to cancel it), or unenforceable (valid, but a court won't enforce it as made)? Does a party have to return what they received?
 
 If no defense applies, the contract is enforceable. The next chapter takes it from there.
 
 ## Exercises
 
-**1. The graduation car.** Jaylen, age seventeen, buys a used car from a dealer for $9,000, paying cash from his savings. He drives it for ten months, turns eighteen, keeps driving it for two more months, and then dents the fender. He now wants to return the car and get his money back. Can he disaffirm? What effect does his conduct after turning eighteen have? How would the result differ in a state that follows *Dodson v. Shrader*?
+**1. The graduation car.** Jaylen, age seventeen, pays a dealer $9,000 cash for a used car. He drives it for ten months, turns eighteen, keeps driving it for two more months, dents the fender, and now wants his money back. Can he disaffirm? What effect does his conduct after turning eighteen have? How would the result differ in a state that follows *Dodson v. Shrader*?
 
-**2. Clause review: a sample employment agreement.** A small fitness studio with two locations in one city has an owner who drafted the following agreement for a new personal trainer using an AI tool and plans to use it in every state where it may expand. Identify every provision that could be unenforceable or that you would flag for a lawyer, explain why using the doctrines in this chapter, and propose a revision for each.
+**2. Clause review.** The owner of a small fitness studio used an AI tool to draft an employment agreement for a new personal trainer and plans to use it in every state where the studio expands. Identify each provision you would flag for a lawyer, explain why using this chapter's doctrines, and propose a revision.
 
 > **4. Non-Competition.** For a period of five (5) years after the end of Employee's employment for any reason, Employee shall not, anywhere in the United States, directly or indirectly engage in, be employed by, or provide services to any business offering fitness, wellness, nutrition, or health-related services.
 >
@@ -445,19 +445,18 @@ If no defense applies, the contract is enforceable. The next chapter takes it fr
 >
 > **9. Entire Agreement.** This Agreement is the entire agreement between the parties and supersedes all prior discussions, including any promises regarding commissions or scheduling.
 
-*(Hints: consider the reasonableness factors, the states that ban non-competes, the limits on exculpatory clauses and on waiving claims an employee can't legally waive, the rule on words versus numbers, and what Section 9 means for a trainer who was promised a commission in the interview.)*
+*(Hints: consider the reasonableness factors, the states that ban non-competes, the limits on exculpatory clauses and on waiving claims an employee can't legally waive, the rule on words versus numbers, and what Section 9 means for a trainer who was promised a commission during the job interview.)*
 
-**3. The prize heifer, updated.** A collector sells a used acoustic guitar at a garage sale for $150. Both the seller and the buyer believe it is a common factory model. The buyer later learns it is a rare 1950s model worth $40,000. Is this a mutual mistake of fact, as in *Sherwood v. Walker*, or a mistake of value? Does it matter that the buyer is a guitar dealer? Would the seller's argument be stronger or weaker if the sale was marked "all items sold as is"?
+**3. The prize heifer, updated.** At a garage sale, a seller sells a guitar for $150. Both seller and buyer believe it is a common factory model, but it is a rare 1950s model worth $40,000. Is this a mutual mistake of fact, as in *Sherwood v. Walker*, or a mistake of value? Does it matter that the buyer is a guitar dealer? Would the seller's argument be stronger or weaker if the sale was marked "all items sold as is"?
 
 **4. Must it be in writing?** For each of the following oral agreements, decide whether the Statute of Frauds applies and, if so, whether an exception might save the agreement:
 
 a. A software developer agrees to a two-year consulting contract.
 b. A restaurant owner agrees to buy 300 custom-printed menus for $1,200 from a print shop, which has already printed them.
 c. A business owner tells a bank, "Lend my company $100,000 for the new kitchen, and if the company doesn't pay, I will."
-d. A landlord agrees to an eight-month lease of retail space.
-e. A buyer and seller agree by text message on the sale of a vacant lot; the seller's last text says, "Deal. — Pat."
+d. A buyer and seller agree by text message on the sale of a vacant lot; the seller's last text says, "Deal. — Pat."
 
-**5. Discussion: fine print on a phone.** Choose an app you use that offers financing, a subscription, or buy-now-pay-later. Walk through its checkout up to the point of payment and take screenshots. Using the procedural and substantive halves of the *Williams* test, write a short memo assessing whether its most one-sided term could be challenged as unconscionable. Then suggest two design changes the business could make that would reduce that risk without hurting sales.
+**5. Fine print on a phone.** Choose an app that offers financing, a subscription, or buy-now-pay-later, and screenshot its checkout up to the point of payment. Using both halves of the *Williams* test, write a short memo on whether its most one-sided term could be challenged as unconscionable, and suggest two design changes that would reduce that risk.
 
 **6. The AI-drafted lease.** A startup's founder asks an AI tool to draft a three-year lease for office space and a non-compete for the company's first salesperson, who will work remotely from Minnesota. The founder signs the lease after the AI-generated draft lists the rent as "$4,500 per month," although the landlord had agreed in an email to $4,000. The lease contains a merger clause.
 

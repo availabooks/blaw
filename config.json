@@ -85,6 +85,7 @@
   "system": "dev",
   "chapterLabel": "Chapter",
   "subject": "Business",
+  "description": "Business law for future managers and entrepreneurs, from courts, contracts, and torts to employment, business organizations, and intellectual property, with real court cases, practice interviews, and AI as a recurring theme.",
   "audioEnabled": true,
   "narration": {
     "headingVoice": "en-US-MichelleNeural",

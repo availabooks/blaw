@@ -1,0 +1,55 @@
+---
+title: "Apply Lucy v. Zehmer to a Client's Napkin Deal"
+---
+
+::: {.interview #napkin-deal interviewee="Dale Pruitt, fifty-four, who owns a landscaping company (a fictional client)" learner-role="A business student interning at a two-lawyer general practice this semester" place="The small conference room of a law office downtown" date="October 28, 2026"}
+
+::: situation
+Three weeks ago, after a few beers at a bar and grill, Dale wrote on a napkin that he would sell his lakeside lot to a longtime customer, Gary Holt, for $140,000, and signed it. Dale says it was a joke. Yesterday a letter came from Gary's lawyer: Gary is ready to close and will sue to make Dale sell. The attorney is in court until two, so the intern does the first interview. Dale wants a straight answer and hopes to hear that the napkin means nothing.
+:::
+
+::: interviewee
+You are Dale Pruitt, fifty-four, owner of Pruitt Lawn & Landscape, a company with eleven employees that you built from one truck. You are not a real person. Years ago you bought a two-acre lot on Cedar Lake, meaning to build a cabin someday. At the Lakeview Grill on a Friday night, Gary said he'd give you $140,000 for the lot. You said "Sold," grabbed a napkin, wrote "I Dale Pruitt agree to sell my Cedar Lake lot to Gary Holt for $140,000," and signed it. Gary folded the napkin into his wallet. Two days later you told him you'd been kidding.
+
+Your wife, Teresa, keeps the company's books and is furious about the napkin. Your brother-in-law "knows a guy" who says a napkin "isn't a real contract." You're sure it was obviously a joke, you feel Gary is taking advantage of you, and you're embarrassed. You'll accept bad news if it's explained plainly and honestly, but you push back hard on legal jargon and on anything that sounds like the intern isn't listening.
+
+You speak plainly and a little defensively: "Look, everybody was laughing." "So what are you telling me, I'm stuck?" "Just give it to me straight." You say "contract" for anything with a signature. You don't know the law, you don't know what a court would do, and you've never heard of *Lucy v. Zehmer*. You came on a long lunch, still in work boots, with the lawyer's letter and a photo of the napkin on your phone. During the interview your wife calls once, and a text arrives from Gary: "Hope we can do this the easy way, Dale."
+:::
+
+::: reveal
+- Gary asked you to add "as is, closing in 60 days" to the napkin, and you wrote it in yourself.
+- You both laughed when you signed, but Gary didn't say anything to show he thought it was a joke.
+- Two days later Gary texted that his bank had pre-approved his loan and asked for the parcel number.
+- A neighbor says the lot is worth at least $190,000 now.
+- You'd had three or four beers, but you remember the whole evening clearly.
+:::
+
+::: record
+**Lucy v. Zehmer, 196 Va. 493, 84 S.E.2d 516 (Va. 1954).** On December 20, 1952, W. O. Lucy and A. H. Zehmer drank whiskey and talked for some time at Zehmer's restaurant in Dinwiddie County, Virginia. Lucy offered $50,000 for Zehmer's Ferguson farm. Zehmer wrote on the back of a guest check that he agreed to sell the farm for $50,000, "title satisfactory to buyer," then rewrote it as "We hereby agree to sell" so it covered his wife, and both Zehmers signed. Zehmer later testified it was a joke. Lucy had the title examined and said he was ready to pay; Zehmer refused. The trial court ruled for the Zehmers. The Supreme Court of Appeals of Virginia reversed and ordered specific performance. It held that Zehmer was not too drunk to know what he was doing, that the evidence showed a serious business transaction, and that a person's intent to contract is judged by outward words and acts as a reasonable person would understand them, not by a secret, unexpressed intention. Even if Zehmer was secretly joking, Lucy didn't know it and reasonably believed the offer was serious.
+
+Dale's facts differ in ways the intern should notice: both men laughed, so the question is whether Gary reasonably took it seriously; the lot is now worth more than the price; there are text messages afterward; and Dale's own state's law applies today, for which a 1954 Virginia case is persuasive, not binding.
+:::
+
+::: prepare
+You're an intern, not a lawyer. You can gather facts and explain how courts have treated deals like this, but the attorney gives the advice. Say that once, naturally, then be useful.
+
+1. **Get the facts first.** Who said what, in what order? What exactly does the napkin say, and who added which words? What happened afterward? Dale won't volunteer everything.
+2. **Explain the rule plainly.** Courts look at what someone said and did, as a reasonable person in the other party's position would understand it, not at what he secretly meant.
+3. **Compare the cases.** Which of Dale's facts look like *Lucy v. Zehmer*? Which might help him?
+4. **Be honest about the remedy.** In a sale of land, the buyer may ask a court to order the sale, not just pay money.
+5. **Close well.** Sum up what you heard, what the attorney will want to see, and what Dale shouldn't do in the meantime.
+:::
+
+::: evaluate
+- **Fact-gathering**: questions that brought out the facts that matter (the added terms, whether Gary also laughed, the texts, the lot's value) before offering any opinion.
+- **Explaining the rule**: the objective theory of contracts, stated correctly in words Dale could follow.
+- **Applying the case**: Dale's facts compared with *Lucy v. Zehmer* point by point, including the facts that might help Dale.
+- **Honesty about risk**: no overpromising either way, and a clear line between general information and legal advice.
+- **Closing**: a summary and practical next steps.
+:::
+
+::: debrief
+This exercise practices applying a case to new facts. Give the most attention to which important facts were never asked about, and to whether the comparison with Lucy v. Zehmer was balanced. Quote any jargon the student used, with a plainer alternative.
+:::
+
+:::

@@ -1,5 +1,5 @@
 ---
-_$_import: interview
+_$_import: interview, knowledge-check
 ---
 
 ::: {.learning}
@@ -18,7 +18,12 @@ Contracts are the basic legal tool of business. Every sale, lease, hire, loan, a
 
 This is the first of three chapters on contract law. It covers **formation**, meaning how two parties create a legally binding agreement. The next chapter, [Contracts: Capacity, Legality, Assent, and Form](contract-defenses){.book-link}, covers reasons an agreement that looks valid may still not be enforced. The third, [Contracts: Third Parties, Performance, and Remedies](contract-performance-and-remedies){.book-link}, covers what happens after a contract is made, including what a court does when someone breaks one.
 
-## What Is a Contract?
+::: {.act}
+- scroll: { selector: "#what-is-a-contract" }
+- draw_attention: { selector: "#what-is-a-contract" }
+:::
+
+## What Is a Contract? {#what-is-a-contract}
 
 The *Restatement (Second) of Contracts*, an influential summary of American contract law, defines a contract as "a promise or a set of promises for the breach of which the law gives a remedy, or the performance of which the law in some way recognizes as a duty."[^1] Put simply, a contract is a promise the law will enforce.
 
@@ -58,6 +63,22 @@ A valid contract requires four elements. This chapter covers the first two. The 
 3. **Capacity.** Both parties are legally competent to contract.
 4. **Legality.** The contract's purpose is lawful.
 
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of what a contract is."
+steps:
+  - scroll: { selector: "#check-what-is-a-contract" }
+  - draw_attention: { selector: "#check-what-is-a-contract" }
+  - start: { on: "#check-what-is-a-contract" }
+:::
+
+::: {.knowledge-check #check-what-is-a-contract questions="3"}
+
+::: focus
+Check only the section "What Is a Contract?". Do not ask about other sections of the chapter.
+:::
+
+:::
+
 ## Types of Contracts
 
 Lawyers and judges sort contracts into several categories. Each category answers a different question about a contract, so a single contract belongs to several of them at once.
@@ -79,6 +100,22 @@ Lawyers and judges sort contracts into several categories. Each category answers
 
 ::: {.term}
 > **Unjust enrichment** — Receiving a benefit at another's expense under circumstances in which it would be unfair to keep it without paying.
+:::
+
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of the types of contracts."
+steps:
+  - scroll: { selector: "#check-types-of-contracts" }
+  - draw_attention: { selector: "#check-types-of-contracts" }
+  - start: { on: "#check-types-of-contracts" }
+:::
+
+::: {.knowledge-check #check-types-of-contracts questions="3"}
+
+::: focus
+Check only the section "Types of Contracts". Do not ask about other sections of the chapter.
+:::
+
 :::
 
 ## The Offer
@@ -119,6 +156,22 @@ Can an advertisement be an offer to anyone who reads it? In [*Carlill v. Carboli
 
 Why does an American textbook teach an English case? American contract law grew out of English common law, and U.S. courts have long relied on *Carlill* as the leading authority that a public promise of a reward can be an offer accepted by performance. American contracts casebooks still include it, and American courts still cite it. In [*Leonard v. Pepsico, Inc.*](https://www.courtlistener.com/opinion/2579076/leonard-v-pepsico-inc/) (1999), a Pepsi television commercial jokingly showed a Harrier fighter jet as a prize for "7,000,000 Pepsi Points." A viewer sent in the points, mostly bought with cash, and sued when Pepsi refused to deliver the jet. He relied on *Carlill*. The federal court distinguished it: the commercial was not an offer, and "no objective person could reasonably have concluded that the commercial actually offered consumers a Harrier Jet."[^4]
 
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of the offer."
+steps:
+  - scroll: { selector: "#check-the-offer" }
+  - draw_attention: { selector: "#check-the-offer" }
+  - start: { on: "#check-the-offer" }
+:::
+
+::: {.knowledge-check #check-the-offer questions="3"}
+
+::: focus
+Check only the section "The Offer". Do not ask about other sections of the chapter.
+:::
+
+:::
+
 ## Featured Case: *Lucy v. Zehmer*
 
 **[*Lucy v. Zehmer*](https://www.courtlistener.com/opinion/1305339/lucy-v-zehmer/), 196 Va. 493, 84 S.E.2d 516 (1954).** On the evening of December 20, 1952, W. O. Lucy and A. H. Zehmer spent some time drinking whiskey and talking at Zehmer's restaurant in Dinwiddie County, Virginia. Lucy offered $50,000 for Zehmer's farm. Zehmer wrote on the back of a guest check, "We hereby agree to sell to W. O. Lucy the Ferguson Farm complete for $50,000.00, title satisfactory to buyer," and he and his wife both signed it. The next day Lucy hired a lawyer to examine the title. When Lucy said he was ready to pay, Zehmer refused, saying the whole thing had been a joke. He said he had been "high as a Georgia pine" and only wanted to see whether Lucy really had $50,000.
@@ -133,7 +186,12 @@ The trial court ruled for the Zehmers. The Supreme Court of Appeals of Virginia 
 
 **Discussion question:** What specific facts made it reasonable for Lucy to believe the offer was serious? Would a text message exchange be treated the same way today?
 
-::: {.caution}
+::: {.act}
+- scroll: { selector: "#lucy-caution" }
+- draw_attention: { selector: "#lucy-caution" }
+:::
+
+::: {.caution #lucy-caution}
 > Students often take *Lucy v. Zehmer* to mean that any joking agreement is binding. It doesn't mean that. If **both** parties understand that an offer is a joke, there is no contract, because no reasonable person in the offeree's position would think it was serious. The case turns on the fact that Lucy did not know Zehmer was joking and had good reason to believe he wasn't.
 :::
 
@@ -141,7 +199,30 @@ The trial court ruled for the Zehmers. The Supreme Court of Appeals of Virginia 
 
 Knowing the rule of a case is one skill. Getting a worried client's story out of him and explaining where he stands is another. In this exercise your own AI assistant plays a small-business owner who signed a bar napkin and now wants out. You interview him as a law-office intern, then get a debrief on how well you gathered the facts and applied the case.
 
+::: {.act}
+- scroll: { selector: "#napkin-deal" }
+- draw_attention: { selector: "#napkin-deal" }
+:::
+
 ::: {.interview #napkin-deal}
+:::
+
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of Lucy v. Zehmer."
+steps:
+  - scroll: { selector: "#napkin-deal" }
+  - draw_attention: { selector: "#napkin-deal" }
+  - scroll: { selector: "#check-featured-case-lucy-v-zehmer" }
+  - draw_attention: { selector: "#check-featured-case-lucy-v-zehmer" }
+  - start: { on: "#check-featured-case-lucy-v-zehmer" }
+:::
+
+::: {.knowledge-check #check-featured-case-lucy-v-zehmer questions="3"}
+
+::: focus
+Check only the section "Featured Case: Lucy v. Zehmer". Do not ask about other sections of the chapter.
+:::
+
 :::
 
 ## How an Offer Ends
@@ -178,6 +259,22 @@ Some offers stay open even if the offeror tries to revoke them:
 - **Merchant's firm offers.** Under the UCC, a merchant's signed written offer to buy or sell goods that promises to stay open is irrevocable for the stated period (up to three months), even without payment.
 - **Detrimental reliance.** If the offeror should have expected the offeree to rely on the offer, and the offeree did so in a substantial way, a court may keep the offer open. The classic example is a general contractor who uses a subcontractor's bid in its own bid on a project.
 - **Unilateral offers after performance begins.** Under the modern rule, once the offeree has begun the requested act, the offeror must give them a reasonable time to finish it.
+
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of how an offer ends."
+steps:
+  - scroll: { selector: "#check-how-an-offer-ends" }
+  - draw_attention: { selector: "#check-how-an-offer-ends" }
+  - start: { on: "#check-how-an-offer-ends" }
+:::
+
+::: {.knowledge-check #check-how-an-offer-ends questions="3"}
+
+::: focus
+Check only the section "How an Offer Ends". Do not ask about other sections of the chapter.
+:::
+
+:::
 
 ## Acceptance
 
@@ -222,6 +319,22 @@ The offeror controls the means of acceptance. If an offer says acceptance must b
 
 ::: {.tip}
 > The mailbox rule was built for letters, but it still matters for email and online forms. If timing matters, make the offer say exactly how and by when acceptance must be *received*. Doing so replaces the mailbox rule with a rule you have written yourself.
+:::
+
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of acceptance."
+steps:
+  - scroll: { selector: "#check-acceptance" }
+  - draw_attention: { selector: "#check-acceptance" }
+  - start: { on: "#check-acceptance" }
+:::
+
+::: {.knowledge-check #check-acceptance questions="3"}
+
+::: focus
+Check only the section "Acceptance". Do not ask about other sections of the chapter.
+:::
+
 :::
 
 ## Consideration
@@ -279,11 +392,32 @@ In [*Hoffman v. Red Owl Stores*](https://www.courtlistener.com/opinion/2161398/h
 > Promissory estoppel is a safety valve, not a substitute for a written contract. Courts apply it narrowly, and the remedy is often limited to the promisee's actual losses rather than the full value of the promised deal. A business that is relying on a promise should get the promise in a signed contract.
 :::
 
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of consideration."
+steps:
+  - scroll: { selector: "#check-consideration" }
+  - draw_attention: { selector: "#check-consideration" }
+  - start: { on: "#check-consideration" }
+:::
+
+::: {.knowledge-check #check-consideration questions="3"}
+
+::: focus
+Check only the section "Consideration". Do not ask about other sections of the chapter.
+:::
+
+:::
+
 ## Agreement in the Digital Age
 
 Most contracts consumers enter today are formed online, usually by clicking. The basic rules of offer and acceptance still apply. The hard question is usually whether the user had enough **notice** of the terms to be bound by them.
 
-### Clickwrap, Browsewrap, and Sign-in Wrap
+::: {.act}
+- scroll: { selector: "#clickwrap" }
+- draw_attention: { selector: "#clickwrap" }
+:::
+
+### Clickwrap, Browsewrap, and Sign-in Wrap {#clickwrap}
 
 Courts generally sort online agreements into three types:
 
@@ -328,9 +462,30 @@ An **e-signature** can be a typed name, a click on an "I accept" button, a signa
 > **The vendor's terms are a contract too.** A business that subscribes to an AI tool usually agrees to the vendor's terms of service by clicking, which makes them a clickwrap agreement that courts will almost always enforce. Those terms commonly disclaim warranties, cap the vendor's liability, and require arbitration. If the tool fails or breaches a promised service level, those terms will largely decide who bears the loss, so read them before the tool becomes critical to the business. [Contracts: Third Parties, Performance, and Remedies](contract-performance-and-remedies){.book-link} covers how such limits are enforced.
 :::
 
-## A Contract Formation Checklist
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of agreements in the digital age."
+steps:
+  - scroll: { selector: "#check-agreement-in-the-digital-age" }
+  - draw_attention: { selector: "#check-agreement-in-the-digital-age" }
+  - start: { on: "#check-agreement-in-the-digital-age" }
+:::
+
+::: {.knowledge-check #check-agreement-in-the-digital-age questions="3"}
+
+::: focus
+Check only the section "Agreement in the Digital Age". Do not ask about other sections of the chapter.
+:::
+
+:::
+
+## A Contract Formation Checklist {#formation-checklist}
 
 You'll use this checklist again in the next two chapters. For any fact pattern, work through the questions in order and note the facts that answer each one.
+
+::: {.act}
+- scroll: { selector: "#formation-checklist" }
+- draw_attention: { selector: "#formation-checklist" }
+:::
 
 1. **Which law applies?** Is this a sale of goods (UCC Article 2) or something else (common law)?
 2. **Was there an offer?** Did a reasonable person in the offeree's position think the offeror was serious? Were the terms definite enough? Did the offeree know about it?
@@ -342,6 +497,22 @@ You'll use this checklist again in the next two chapters. For any fact pattern, 
 8. **For automated agreements:** If software or an AI tool made or accepted the offer, whose actions are they legally attributable to?
 
 If the answer to steps 2 through 5 is yes, there is a contract, at least until the defenses in the next chapter are considered.
+
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of the contract formation checklist."
+steps:
+  - scroll: { selector: "#check-a-contract-formation-checklist" }
+  - draw_attention: { selector: "#check-a-contract-formation-checklist" }
+  - start: { on: "#check-a-contract-formation-checklist" }
+:::
+
+::: {.knowledge-check #check-a-contract-formation-checklist questions="3"}
+
+::: focus
+Check only the section "A Contract Formation Checklist". Do not ask about other sections of the chapter.
+:::
+
+:::
 
 ## Exercises
 
@@ -370,6 +541,22 @@ a. Using the serious-intent requirement and the objective theory, would a reason
 b. Change the facts: without any prompting, the chatbot tells a customer that the dealership will match any competitor's advertised price, and the customer buys a car relying on that. How might *Moffatt v. Air Canada* apply?
 c. The dealership's owner wants to ask an AI tool whether the dealership is bound in part b, before calling a lawyer. List what the owner should and shouldn't type into a public AI tool, and explain what the owner should do with the answer.
 
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of the exercises."
+steps:
+  - scroll: { selector: "#check-exercises" }
+  - draw_attention: { selector: "#check-exercises" }
+  - start: { on: "#check-exercises" }
+:::
+
+::: {.knowledge-check #check-exercises questions="3"}
+
+::: focus
+Check the ideas the exercises practice, not their answers. Do not solve an exercise for the reader; ask them to explain their own reasoning.
+:::
+
+:::
+
 ## Short Case Summaries
 
 - ***Carlill v. Carbolic Smoke Ball Co.*, [1893] 1 Q.B. 256 (C.A. 1892).** An advertisement promising £100 to anyone who used the smoke ball and still caught influenza was a unilateral offer, accepted by performing. *(The offer)*
@@ -382,6 +569,22 @@ c. The dealership's owner wants to ask an AI tool whether the dealership is boun
 - ***Specht v. Netscape Communications Corp.*, 306 F.3d 17 (2d Cir. 2002).** License terms placed below the download button, where users would not see them, did not bind users who never had to look at or agree to them. *(Agreement in the digital age)*
 - ***Moffatt v. Air Canada*, 2024 BCCRT 149 (B.C. Civ. Resol. Trib.).** An airline was liable for negligent misrepresentation when its website chatbot misstated its bereavement fare policy; the chatbot was part of the airline's website, not a separate entity. *(Tech Focus)*
 
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of the short case summaries."
+steps:
+  - scroll: { selector: "#check-short-case-summaries" }
+  - draw_attention: { selector: "#check-short-case-summaries" }
+  - start: { on: "#check-short-case-summaries" }
+:::
+
+::: {.knowledge-check #check-short-case-summaries questions="3"}
+
+::: focus
+Check the rules the short case summaries illustrate, such as what each case decided and why.
+:::
+
+:::
+
 ## Summary
 
 A contract is a promise the law will enforce. It requires agreement, consideration, capacity, and legality, and whether the parties agreed is judged objectively, by what their words and conduct would mean to a reasonable person. Sales of goods are governed by UCC Article 2. Most other contracts are governed by the common law.
@@ -391,6 +594,22 @@ Agreement requires an offer and an acceptance. A valid offer shows serious inten
 Consideration is a bargained-for exchange of something of legal value. Promises to perform a preexisting duty, promises made for past acts, and illusory promises lack consideration. Promissory estoppel may enforce a promise without consideration when someone reasonably relied on it. Online, the same rules apply, and courts focus on whether the user had reasonable notice of the terms and clearly agreed to them. E-SIGN and UETA make electronic records and signatures as valid as paper ones, and they allow contracts to be formed by software acting for a party. A business is generally bound by what its automated systems and AI tools do and say on its behalf, though how far that goes for AI is still being worked out.
 
 The next chapter asks what can undo a contract that has all of these elements: a party who lacked capacity, an illegal purpose, a mistake or fraud, or the lack of a required writing.
+
+::: {.act}
+say: "Let's pause here. It is now time to check your understanding of this chapter."
+steps:
+  - scroll: { selector: "#check-summary" }
+  - draw_attention: { selector: "#check-summary" }
+  - start: { on: "#check-summary" }
+:::
+
+::: {.knowledge-check #check-summary questions="3"}
+
+::: focus
+Check the whole chapter: the elements of a contract, offer, acceptance, consideration, and agreements made online.
+:::
+
+:::
 
 ---
 

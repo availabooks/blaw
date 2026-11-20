@@ -1,5 +1,5 @@
 ---
-_$_import: interview
+_$_import: interview, recap
 ---
 
 ::: {.learning}
@@ -58,6 +58,14 @@ A valid contract requires four elements. This chapter covers the first two. The 
 3. **Capacity.** Both parties are legally competent to contract.
 4. **Legality.** The contract's purpose is lawful.
 
+::: {.recap #what-is-a-contract-recap scope="section" questions="4"}
+
+::: focus
+Check that they can explain the objective theory of contracts: intent is judged by outward words and conduct as a reasonable person would read them, not by secret intentions. Make sure they can tell when the UCC (sale of goods) rather than the common law applies, and can list the four elements of a valid contract. A common slip is calling a pure service or real estate deal a UCC contract; probe for it.
+:::
+
+:::
+
 ## Types of Contracts
 
 Lawyers and judges sort contracts into several categories. Each category answers a different question about a contract, so a single contract belongs to several of them at once.
@@ -79,6 +87,14 @@ Lawyers and judges sort contracts into several categories. Each category answers
 
 ::: {.term}
 > **Unjust enrichment** — Receiving a benefit at another's expense under circumstances in which it would be unfair to keep it without paying.
+:::
+
+::: {.recap #types-of-contracts-recap scope="section" questions="4"}
+
+::: focus
+Focus on sorting a single contract into several categories at once: bilateral or unilateral, express or implied-in-fact, and valid, void, voidable, or unenforceable. Probe the common confusion that a quasi contract is a kind of contract; it is a remedy for unjust enrichment when there is no agreement. Readers also mix up void and voidable, so test that difference.
+:::
+
 :::
 
 ## The Offer
@@ -119,6 +135,14 @@ Can an advertisement be an offer to anyone who reads it? In [*Carlill v. Carboli
 
 Why does an American textbook teach an English case? American contract law grew out of English common law, and U.S. courts have long relied on *Carlill* as the leading authority that a public promise of a reward can be an offer accepted by performance. American contracts casebooks still include it, and American courts still cite it. In [*Leonard v. Pepsico, Inc.*](https://www.courtlistener.com/opinion/2579076/leonard-v-pepsico-inc/) (1999), a Pepsi television commercial jokingly showed a Harrier fighter jet as a prize for "7,000,000 Pepsi Points." A viewer sent in the points, mostly bought with cash, and sued when Pepsi refused to deliver the jet. He relied on *Carlill*. The federal court distinguished it: the commercial was not an offer, and "no objective person could reasonably have concluded that the commercial actually offered consumers a Harrier Jet."[^4]
 
+::: {.recap #the-offer-recap scope="section" questions="5"}
+
+::: focus
+Check the three requirements of an offer (serious intent, definite terms, communication) and that they can tell an offer from an invitation to negotiate, including why most ads are not offers and why the Lefkowitz ad was. Probe auctions, where readers often think the auctioneer makes the offer. For Apply, consider a store's online ad or a posted reward.
+:::
+
+:::
+
 ## Featured Case: *Lucy v. Zehmer*
 
 **[*Lucy v. Zehmer*](https://www.courtlistener.com/opinion/1305339/lucy-v-zehmer/), 196 Va. 493, 84 S.E.2d 516 (1954).** On the evening of December 20, 1952, W. O. Lucy and A. H. Zehmer spent some time drinking whiskey and talking at Zehmer's restaurant in Dinwiddie County, Virginia. Lucy offered $50,000 for Zehmer's farm. Zehmer wrote on the back of a guest check, "We hereby agree to sell to W. O. Lucy the Ferguson Farm complete for $50,000.00, title satisfactory to buyer," and he and his wife both signed it. The next day Lucy hired a lawyer to examine the title. When Lucy said he was ready to pay, Zehmer refused, saying the whole thing had been a joke. He said he had been "high as a Georgia pine" and only wanted to see whether Lucy really had $50,000.
@@ -142,6 +166,14 @@ The trial court ruled for the Zehmers. The Supreme Court of Appeals of Virginia 
 Knowing the rule of a case is one skill. Getting a worried client's story out of him and explaining where he stands is another. In this exercise your own AI assistant plays a small-business owner who signed a bar napkin and now wants out. You interview him as a law-office intern, then get a debrief on how well you gathered the facts and applied the case.
 
 ::: {.interview #napkin-deal}
+:::
+
+::: {.recap #lucy-v-zehmer-recap scope="section" questions="3"}
+
+::: focus
+Make sure they can name the facts that made Zehmer's offer look serious to a reasonable person and explain why his secret intent didn't matter. Probe the common misreading that any joking agreement is binding; if both parties know it's a joke, there is no contract.
+:::
+
 :::
 
 ## How an Offer Ends
@@ -178,6 +210,14 @@ Some offers stay open even if the offeror tries to revoke them:
 - **Merchant's firm offers.** Under the UCC, a merchant's signed written offer to buy or sell goods that promises to stay open is irrevocable for the stated period (up to three months), even without payment.
 - **Detrimental reliance.** If the offeror should have expected the offeree to rely on the offer, and the offeree did so in a substantial way, a court may keep the offer open. The classic example is a general contractor who uses a subcontractor's bid in its own bid on a project.
 - **Unilateral offers after performance begins.** Under the modern rule, once the offeree has begun the requested act, the offeror must give them a reasonable time to finish it.
+
+::: {.recap #how-an-offer-ends-recap scope="section" questions="5"}
+
+::: focus
+Check that they can tell revocation, rejection, and counteroffer apart, know when each takes effect, and can distinguish a counteroffer from a mere inquiry. Cover the ways an offer ends by operation of law and the offers that can't be revoked (option contracts, merchant's firm offers, detrimental reliance, unilateral offers once performance begins). Readers often think a promise to keep an offer open always binds the offeror; probe that.
+:::
+
+:::
 
 ## Acceptance
 
@@ -222,6 +262,14 @@ The offeror controls the means of acceptance. If an offer says acceptance must b
 
 ::: {.tip}
 > The mailbox rule was built for letters, but it still matters for email and online forms. If timing matters, make the offer say exactly how and by when acceptance must be *received*. Doing so replaces the mailbox rule with a rule you have written yourself.
+:::
+
+::: {.recap #acceptance-recap scope="section" questions="5"}
+
+::: focus
+Focus on the mirror image rule (and that the UCC relaxes it for goods), why silence is generally not acceptance and its narrow exceptions, and the mailbox rule with the timing table. Probe the frequent mistake of treating an acceptance as effective only when it arrives, and the difference for option contracts. For Apply, consider an exchange of emails about a price where timing matters.
+:::
+
 :::
 
 ## Consideration
@@ -279,6 +327,14 @@ In [*Hoffman v. Red Owl Stores*](https://www.courtlistener.com/opinion/2161398/h
 > Promissory estoppel is a safety valve, not a substitute for a written contract. Courts apply it narrowly, and the remedy is often limited to the promisee's actual losses rather than the full value of the promised deal. A business that is relying on a promise should get the promise in a signed contract.
 :::
 
+::: {.recap #consideration-recap scope="section" questions="6"}
+
+::: focus
+Check that they can explain legally sufficient value (including forbearance, as in Hamer v. Sidway) and bargained-for exchange as what separates a contract from a gift. Make sure they can spot agreements that lack consideration: preexisting duty, past consideration, and illusory promises, and tell accord and satisfaction on an unliquidated debt from paying less on a liquidated one. Probe the belief that courts will undo a bad bargain, and test the elements of promissory estoppel.
+:::
+
+:::
+
 ## Agreement in the Digital Age
 
 Most contracts consumers enter today are formed online, usually by clicking. The basic rules of offer and acceptance still apply. The hard question is usually whether the user had enough **notice** of the terms to be bound by them.
@@ -326,6 +382,14 @@ An **e-signature** can be a typed name, a click on an "I accept" button, a signa
 > **AI-drafted contracts.** Generative AI tools can produce a professional-looking contract in seconds. A business that signs one without legal review takes on real risks: the draft may leave out a clause the state requires, include terms that don't match the actual deal, or use language with no settled legal meaning. Pasting a deal's confidential terms into a public AI tool to get a draft can also expose them. Treat an AI draft as a starting point for a lawyer's review, not a finished contract.
 >
 > **The vendor's terms are a contract too.** A business that subscribes to an AI tool usually agrees to the vendor's terms of service by clicking, which makes them a clickwrap agreement that courts will almost always enforce. Those terms commonly disclaim warranties, cap the vendor's liability, and require arbitration. If the tool fails or breaches a promised service level, those terms will largely decide who bears the loss, so read them before the tool becomes critical to the business. [Contracts: Third Parties, Performance, and Remedies](contract-performance-and-remedies){.book-link} covers how such limits are enforced.
+:::
+
+::: {.recap #agreement-in-the-digital-age-recap scope="section" questions="4"}
+
+::: focus
+Focus on why notice decides online agreements: clickwrap is almost always enforced, browsewrap often isn't, and sign-in wrap turns on screen design. Check that they know E-SIGN and UETA give electronic signatures and records legal effect, and that a business is bound by what its software agents do. Probe the assumption that any terms linked somewhere on a site bind the user. For Apply, consider a checkout page or a chatbot's promise to a customer.
+:::
+
 :::
 
 ## A Contract Formation Checklist

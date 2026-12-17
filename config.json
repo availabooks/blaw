@@ -93,7 +93,8 @@
     "bodyVoice": "en-US-AndrewMultilingualNeural",
     "rate": "+0%",
     "voices": {
-      "heading": "voicewave:academic_logic_depths"
+      "heading": "voicewave:academic_logic_depths",
+      "body": "voicewave:academic_philosopher_professor"
     }
   }
 }

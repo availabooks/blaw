@@ -91,6 +91,9 @@
   "narration": {
     "headingVoice": "en-US-MichelleNeural",
     "bodyVoice": "en-US-AndrewMultilingualNeural",
-    "rate": "+0%"
+    "rate": "+0%",
+    "voices": {
+      "heading": "voicewave:academic_logic_depths"
+    }
   }
 }

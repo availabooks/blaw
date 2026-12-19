@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Business Organizations</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="jwo4jv" data-audio-id="jwo4jv">Chapter 12: Business Organizations</h1><div class="learning" data-block-id="1le3lb" data-audio-id="1le3lb">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Compare sole proprietorships, general and limited partnerships, LLCs, and corporations on formation, liability, taxation, management, and transferability.</li>
+<li>Explain the rights and duties of partners and how partnerships dissolve and wind up.</li>
+<li>Describe how an LLC is formed and managed, and why it has become the most popular choice for small businesses.</li>
+<li>Explain how a corporation is formed and financed, the roles of directors, officers, and shareholders, and when courts will pierce the corporate veil.</li>
+<li>Apply the fiduciary duties of care and loyalty and the business judgment rule, and outline the basics of securities regulation.</li>
+<li>Explain how directors' oversight duties apply to a company's use of AI, and why false claims about AI can violate securities law.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="9cae5d" data-audio-id="9cae5d">Choosing a business form is one of the first legal decisions an entrepreneur makes, and one of the hardest to undo. The form decides who is personally on the hook when the business can't pay its debts, how profits are taxed, who makes decisions, and whether investors will put money in. Two friends who start a food truck on a handshake have already chosen a form, whether they know it or not. The law treats them as partners.</p>
+<p data-block-id="qj1fcr" data-audio-id="qj1fcr">The form also shapes what the owners owe each other. Co-owners are not strangers dealing at arm's length. They are <strong>fiduciaries</strong>, bound to put the business ahead of themselves in matters that belong to it. Most fights between business partners turn on that duty, and most could have been prevented by a written agreement signed before anyone was angry.</p>
+<p data-block-id="6xzyfb" data-audio-id="6xzyfb">This chapter builds on <a href="10.html#agency" class="book-link">Chapter 10. Agency</a>: every partner is an agent of the partnership, and every officer is an agent of the corporation. It surveys each major form, spends the most time on the corporation and the duties of the people who run it, and closes with an overview of securities law.</p>
+<h2 data-number="12.1" id="the-main-forms-at-a-glance" data-block-id="6s4718" data-audio-id="6s4718"><span class="header-section-number">12.1</span> The Main Forms at a Glance</h2>
+<p data-block-id="aubd1k" data-audio-id="aubd1k">Keep this table handy. An exercise at the end of the chapter asks you to use it to advise a startup.</p>
+<table style="width:99%;" data-block-id="s0f9uc" data-audio-id="s0f9uc">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Sole proprietorship</th>
+<th>General partnership</th>
+<th>Limited partnership</th>
+<th>LLC</th>
+<th>Corporation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>How it's formed</strong></td>
+<td>Automatically, by doing business alone</td>
+<td>Automatically, when two or more people co-own a business for profit</td>
+<td>Filing a certificate with the state</td>
+<td>Filing articles of organization with the state</td>
+<td>Filing articles of incorporation with the state</td>
+</tr>
+<tr>
+<td><strong>Owners' liability for business debts</strong></td>
+<td>Unlimited</td>
+<td>Unlimited, joint and several</td>
+<td>General partners unlimited; limited partners limited to their investment</td>
+<td>Limited to investment</td>
+<td>Limited to investment</td>
+</tr>
+<tr>
+<td><strong>Taxation (default)</strong></td>
+<td>Pass-through to owner</td>
+<td>Pass-through to partners</td>
+<td>Pass-through</td>
+<td>Pass-through (can elect corporate taxation)</td>
+<td>Taxed as a C corporation; can elect S status if eligible</td>
+</tr>
+<tr>
+<td><strong>Management</strong></td>
+<td>Owner</td>
+<td>All partners equally, unless agreed otherwise</td>
+<td>General partners</td>
+<td>Members, or managers if the LLC chooses</td>
+<td>Board of directors, which appoints officers</td>
+</tr>
+<tr>
+<td><strong>Transferring ownership</strong></td>
+<td>Sell the assets</td>
+<td>Needs consent of all partners to admit a new partner</td>
+<td>Restricted by agreement</td>
+<td>Restricted by operating agreement</td>
+<td>Shares freely transferable unless restricted</td>
+</tr>
+<tr>
+<td><strong>Life of the business</strong></td>
+<td>Ends with the owner</td>
+<td>Can end when a partner leaves, unless agreed otherwise</td>
+<td>Set by agreement</td>
+<td>Perpetual unless agreed otherwise</td>
+<td>Perpetual</td>
+</tr>
+<tr>
+<td><strong>Formality and cost</strong></td>
+<td>Lowest</td>
+<td>Low</td>
+<td>Moderate</td>
+<td>Moderate</td>
+<td>Highest</td>
+</tr>
+</tbody>
+</table>
+<div class="tip" data-block-id="qdiexa" data-audio-id="qdiexa">
+<blockquote>
+<p>"Pass-through" taxation means the business pays no federal income tax; profits and losses flow through to the owners' returns. A C corporation pays tax on its profits, and shareholders pay again on dividends. Avoiding this <strong>double taxation</strong> is a major reason small businesses choose LLCs.</p>
+</blockquote>
+</div>
+<h2 data-number="12.2" id="sole-proprietorships-and-franchises" data-block-id="izmq3p" data-audio-id="izmq3p"><span class="header-section-number">12.2</span> Sole Proprietorships and Franchises</h2>
+<h3 data-number="12.2.1" id="sole-proprietorships" data-block-id="c4b8ly" data-audio-id="c4b8ly"><span class="header-section-number">12.2.1</span> Sole Proprietorships</h3>
+<p data-block-id="r3wvut" data-audio-id="r3wvut">A <strong>sole proprietorship</strong> is a business owned by one person who has not formed an entity. It is the simplest and most common form in the United States. Nothing needs to be filed beyond the local licenses and assumed-name ("doing business as") registration any business needs. The owner makes every decision, keeps every dollar of profit, and reports the income on their personal tax return.</p>
+<p data-block-id="39zjzk" data-audio-id="39zjzk">The disadvantage is <strong>unlimited personal liability</strong>. The law sees no difference between the owner and the business. If the delivery van injures someone or a supplier goes unpaid, the creditor can reach the owner's house and savings. Raising money is also hard, because the owner can't sell a share of the business without turning it into some other form.</p>
+<div class="term" data-block-id="in28lu" data-audio-id="in28lu">
+<blockquote>
+<p><strong>Sole proprietorship</strong> — A business owned and run by one person, with no legal separation between the owner and the business. The owner is personally liable for all of its debts.</p>
+</blockquote>
+</div>
+<h3 data-number="12.2.2" id="franchises" data-block-id="1svtn4" data-audio-id="1svtn4"><span class="header-section-number">12.2.2</span> Franchises</h3>
+<p data-block-id="n7yl77" data-audio-id="n7yl77">A <strong>franchise</strong> is an arrangement in which the owner of a trademark or business system (the <strong>franchisor</strong>) licenses others (the <strong>franchisees</strong>) to use it in exchange for fees and royalties. The franchisee owns and runs its own business, usually as an LLC or corporation, but sells under the franchisor's brand and follows its rules. Franchising lets a successful business expand using other people's money and labor.</p>
+<p data-block-id="rfilpc" data-audio-id="rfilpc">The common types are <strong>distributorships</strong> (a car dealer selling a manufacturer's cars in a territory), <strong>chain-style operations</strong> (most fast-food restaurants and hotels), and <strong>manufacturing arrangements</strong> (a soft-drink bottler making product from the franchisor's syrup).</p>
+<p data-block-id="o4kcb2" data-audio-id="o4kcb2"><strong>The FTC Franchise Rule.</strong> Because franchise buyers often invest their life savings, the Federal Trade Commission requires franchisors to give prospective franchisees a <strong>Franchise Disclosure Document (FDD)</strong> at least 14 calendar days before the buyer signs a binding agreement or pays any money.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The FDD covers 23 items, including the franchisor's litigation and bankruptcy history, all fees, the required investment, territory rights, and any claims about what franchisees earn. Many states add their own registration and disclosure laws.</p>
+<p data-block-id="qwy52t" data-audio-id="qwy52t"><strong>The franchise agreement and franchisor liability.</strong> The contract sets the fees and royalties, the territory, quality standards, required suppliers, the term, and how the relationship ends. Many states limit termination without good cause. A franchisor is generally not liable for a franchisee's torts or contracts, because the franchisee is an independent business. The exception is control: if the franchisor controls day-to-day operations, such as hiring or how the work is done, a court may treat the franchisee as its agent. <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a> discusses the related "joint employer" question.</p>
+<div class="term" data-block-id="m4jm4k" data-audio-id="m4jm4k">
+<blockquote>
+<p><strong>Franchise</strong> — A licensing arrangement in which a franchisor allows an independent franchisee to sell goods or services under the franchisor's trademark and business system, in exchange for fees.</p>
+</blockquote>
+</div>
+<h2 data-number="12.3" id="partnerships" data-block-id="31qyuh" data-audio-id="31qyuh"><span class="header-section-number">12.3</span> Partnerships</h2>
+<h3 data-number="12.3.1" id="general-partnerships" data-block-id="0n5l0g" data-audio-id="0n5l0g"><span class="header-section-number">12.3.1</span> General Partnerships</h3>
+<p data-block-id="bjf4zz" data-audio-id="bjf4zz">A <strong>general partnership</strong> is an association of two or more persons to carry on as co-owners a business for profit.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Most states have adopted the <strong>Revised Uniform Partnership Act (RUPA)</strong>, and this section follows it.</p>
+<p data-block-id="3qyc9k" data-audio-id="3qyc9k">No filing, written agreement, or intent to form a partnership is required. If two people share the profits of a business they co-own, the law presumes they are partners, even if they never used the word. Sharing gross revenue (as a landlord who charges a percentage of sales does) is not enough, and neither is receiving profits as wages, loan interest, or rent. Under RUPA, a partnership is an <strong>entity</strong> that can own property and sue in its own name, but for tax purposes it is a pass-through.</p>
+<p data-block-id="h5uwd7" data-audio-id="h5uwd7"><strong>Partnership by estoppel.</strong> If someone who is not a partner holds themselves out as one, or lets others do so, and a third party reasonably relies on that and extends credit, the person can be liable as if they were a partner.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> A retired founder who tells a lender "we're partners" may end up paying the firm's debt.</p>
+<div class="term" data-block-id="vx02ox" data-audio-id="vx02ox">
+<blockquote>
+<p><strong>General partnership</strong> — An association of two or more persons to carry on as co-owners a business for profit. It forms automatically, and every partner has unlimited personal liability.</p>
+</blockquote>
+</div>
+<h3 data-number="12.3.2" id="partners-rights" data-block-id="5c2r53" data-audio-id="5c2r53"><span class="header-section-number">12.3.2</span> Partners' Rights</h3>
+<p data-block-id="f6lxkz" data-audio-id="f6lxkz">Unless the partners agree otherwise, RUPA gives each partner:<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<ul>
+<li data-block-id="9f0a2z" data-audio-id="9f0a2z"><strong>An equal share of profits and losses</strong>, regardless of how much each put in. Partners who contributed $90,000 and $10,000 still split profits 50/50 unless they agreed otherwise.</li>
+<li data-block-id="qmwx5z" data-audio-id="qmwx5z"><strong>An equal voice in management.</strong> Ordinary decisions are made by majority vote. Decisions outside the ordinary course, and changes to the agreement, require unanimous consent.</li>
+<li data-block-id="kpyhks" data-audio-id="kpyhks"><strong>Access to the books and records.</strong></li>
+<li data-block-id="x1n6nt" data-audio-id="x1n6nt"><strong>A transferable interest</strong> in distributions, which a partner can sell. The buyer gets distributions but does not become a partner or get a vote.</li>
+</ul>
+<p data-block-id="wjvfzg" data-audio-id="wjvfzg">Partners are not entitled to a salary unless they agree to one. A partner who works 60 hours a week while the other works 10 still splits profits equally by default.</p>
+<h3 data-number="12.3.3" id="partners-fiduciary-duties" data-block-id="i82l1w" data-audio-id="i82l1w"><span class="header-section-number">12.3.3</span> Partners' Fiduciary Duties</h3>
+<p data-block-id="jrtz08" data-audio-id="jrtz08">Every partner owes the partnership and the other partners two fiduciary duties:<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<ul>
+<li data-block-id="wx4xa4" data-audio-id="wx4xa4"><strong>The duty of loyalty.</strong> A partner must account to the partnership for any benefit derived from partnership business or partnership property, including <strong>the appropriation of a partnership opportunity</strong>. A partner must not deal with the partnership on behalf of someone with an adverse interest, and must not compete with the partnership before it dissolves.</li>
+<li data-block-id="3eyimp" data-audio-id="3eyimp"><strong>The duty of care.</strong> A partner must not engage in grossly negligent or reckless conduct, intentional misconduct, or a knowing violation of law in running the business.</li>
+</ul>
+<p data-block-id="9lpz0v" data-audio-id="9lpz0v">Partners must also act with <strong>good faith and fair dealing</strong>. A partnership agreement can define and narrow these duties, but RUPA does not let it eliminate them. The featured case, <a href="https://www.courtlistener.com/opinion/3629080/meinhard-v-salmon/"><em>Meinhard v. Salmon</em></a>, is the classic statement of the duty of loyalty between co-owners.</p>
+<h3 data-number="12.3.4" id="partners-liability" data-block-id="8fz1t6" data-audio-id="8fz1t6"><span class="header-section-number">12.3.4</span> Partners' Liability</h3>
+<p data-block-id="g40w22" data-audio-id="g40w22">Partners are personally liable for all of the partnership's obligations, and the liability is <strong>joint and several</strong>.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> A creditor can collect the full amount of a partnership debt from any one partner, who must then seek contribution from the others. RUPA makes the creditor go after the partnership's assets first, but in the end each partner's personal assets are at risk. Because each partner is an agent of the firm, one partner can bind every partner to contracts in the ordinary course of business, under the authority rules covered in <a href="10.html#agency" class="book-link">Chapter 10. Agency</a>.</p>
+<div class="term" data-block-id="79ylm5" data-audio-id="79ylm5">
+<blockquote>
+<p><strong>Joint and several liability</strong> — Liability shared by a group in which each member can be held responsible for the entire obligation, leaving that member to seek repayment from the others.</p>
+</blockquote>
+</div>
+<h3 data-number="12.3.5" id="dissociation-dissolution-and-winding-up" data-block-id="hkjde8" data-audio-id="hkjde8"><span class="header-section-number">12.3.5</span> Dissociation, Dissolution, and Winding Up</h3>
+<p data-block-id="kd8apx" data-audio-id="kd8apx">When a partner leaves, RUPA calls it <strong>dissociation</strong>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> It happens when a partner withdraws, dies, goes bankrupt, or is expelled. A partner always has the <em>power</em> to withdraw but not always the <em>right</em>; one who leaves early in breach of the agreement is liable for the damage the exit causes. Dissociation doesn't necessarily end the business. Usually the others continue and buy out the departing partner, who stays liable for debts incurred while a partner.</p>
+<p data-block-id="nxzp4w" data-audio-id="nxzp4w"><strong>Dissolution</strong> starts the end of the partnership. It occurs when a partner in a partnership at will gives notice of withdrawal, at the end of a fixed term or project, by agreement, or by court order (for example, when the partners are too deadlocked to carry on). <strong>Winding up</strong> follows: the partners finish pending business, sell the assets, and pay creditors first, including partners who lent money. Anything left goes to the partners. Then the partnership is <strong>terminated</strong>.</p>
+<div class="tip" data-block-id="9l4cjf" data-audio-id="9l4cjf">
+<blockquote>
+<p>Every partnership needs a written agreement, even between best friends, and especially between relatives. It should cover contributions, profit splits, salaries, who decides what, what happens when a partner wants out or dies, how the buyout price is set, and how disputes are resolved.</p>
+</blockquote>
+</div>
+<h3 data-number="12.3.6" id="limited-partnerships-and-limited-liability-partnerships" data-block-id="lcb223" data-audio-id="lcb223"><span class="header-section-number">12.3.6</span> Limited Partnerships and Limited Liability Partnerships</h3>
+<p data-block-id="kt9fx8" data-audio-id="kt9fx8">A <strong>limited partnership (LP)</strong>, formed by filing with the state, has at least one <strong>general partner</strong>, who manages and has unlimited liability, and at least one <strong>limited partner</strong>, who invests and is liable only up to that investment. LPs are common for real estate ventures and investment funds, where the general partner is often itself an LLC, so no human has unlimited liability.</p>
+<p data-block-id="fycxqd" data-audio-id="fycxqd">A <strong>limited liability partnership (LLP)</strong> is a general partnership that has filed with the state to shield its partners from personal liability for the firm's obligations. Partners generally remain liable for their own malpractice, but not for a fellow partner's. Accounting and law firms commonly use LLPs.</p>
+<div class="term" data-block-id="lkulhi" data-audio-id="lkulhi">
+<blockquote>
+<p><strong>Limited partnership</strong> — A partnership with at least one general partner, who manages the business and has unlimited liability, and at least one limited partner, whose liability is limited to their investment.</p>
+</blockquote>
+</div>
+<h2 data-number="12.4" id="limited-liability-companies" data-block-id="3zs7pe" data-audio-id="3zs7pe"><span class="header-section-number">12.4</span> Limited Liability Companies</h2>
+<p data-block-id="jmwjky" data-audio-id="jmwjky">The <strong>limited liability company (LLC)</strong> combines the corporation's limited liability with the partnership's pass-through taxation and flexibility. Every state allows LLCs, and today far more new businesses form as LLCs than as corporations. For a small business with a handful of owners, an LLC is usually the default choice.</p>
+<h3 data-number="12.4.1" id="formation-and-the-operating-agreement" data-block-id="aws0c7" data-audio-id="aws0c7"><span class="header-section-number">12.4.1</span> Formation and the Operating Agreement</h3>
+<p data-block-id="2zf7hs" data-audio-id="2zf7hs">An LLC is formed by filing short <strong>articles of organization</strong> (or a certificate of formation) with the secretary of state, giving its name and registered agent. The owners are called <strong>members</strong>, and an LLC can have just one.</p>
+<p data-block-id="k4sv2n" data-audio-id="k4sv2n">The real governing document is the <strong>operating agreement</strong>, the members' contract covering contributions, profit splits, voting, management, transfers, buyouts, and dissolution. Most states don't require a written one, but without it the state's default rules apply, and those may not be what the members expected.</p>
+<div class="term" data-block-id="8cds7e" data-audio-id="8cds7e">
+<blockquote>
+<p><strong>Limited liability company (LLC)</strong> — A business entity, formed by filing with the state, that gives its members limited liability and, by default, pass-through taxation.</p>
+<p><strong>Operating agreement</strong> — The contract among an LLC's members that governs how the company is owned, managed, and ended.</p>
+</blockquote>
+</div>
+<h3 data-number="12.4.2" id="member-managed-and-manager-managed-llcs" data-block-id="rhdzt6" data-audio-id="rhdzt6"><span class="header-section-number">12.4.2</span> Member-Managed and Manager-Managed LLCs</h3>
+<p data-block-id="alca2m" data-audio-id="alca2m">In a <strong>member-managed</strong> LLC, the default in most states, all members run the business together, much as general partners do, and each is an agent of the company. In a <strong>manager-managed</strong> LLC, the members appoint managers to run it, and the other members act more like shareholders. Manager-managed LLCs suit businesses with passive investors.</p>
+<h3 data-number="12.4.3" id="taxation" data-block-id="j4uoem" data-audio-id="j4uoem"><span class="header-section-number">12.4.3</span> Taxation</h3>
+<p data-block-id="w4ymc8" data-audio-id="w4ymc8">By default, a multi-member LLC is taxed as a partnership, and a single-member LLC's income is reported on the owner's return. An LLC can instead elect to be taxed as a corporation, including as an S corporation, a choice best made with an accountant.</p>
+<h3 data-number="12.4.4" id="members-duties" data-block-id="ijmozs" data-audio-id="ijmozs"><span class="header-section-number">12.4.4</span> Members' Duties</h3>
+<p data-block-id="dpyfu1" data-audio-id="dpyfu1">Members of a member-managed LLC, and managers of a manager-managed LLC, generally owe the company fiduciary duties of loyalty and care like those of partners. Under the Revised Uniform Limited Liability Company Act, the duty of loyalty includes accounting to the company for any benefit derived from <strong>the appropriation of a limited liability company opportunity</strong>, refraining from dealing with the company on behalf of an adverse party, and refraining from competing with the company.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p data-block-id="06a2go" data-audio-id="06a2go">States differ on how far an operating agreement can change these duties. The uniform act lets the agreement narrow and define them but not eliminate them. Delaware goes further: an LLC agreement may expand, restrict, or even eliminate fiduciary duties, although it cannot eliminate the implied contractual covenant of good faith and fair dealing.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> For founders, the lesson is to read what they sign. A template operating agreement downloaded from the internet may contain a clause that waives duties a member assumed they had, or one that imposes duties they never expected.</p>
+<div class="caution" data-block-id="brx67s" data-audio-id="brx67s">
+<blockquote>
+<p>An LLC protects members from the company's debts, not from their own wrongs. A member who personally causes a car accident, commits fraud, or signs a personal guarantee for the company's lease is liable for it. And a court can pierce an LLC's veil just as it can a corporation's, as discussed below.</p>
+</blockquote>
+</div>
+<h3 data-number="12.4.5" id="dissociation-and-dissolution" data-block-id="u3r93m" data-audio-id="u3r93m"><span class="header-section-number">12.4.5</span> Dissociation and Dissolution</h3>
+<p data-block-id="6udp9n" data-audio-id="6udp9n">Under most modern statutes, a member's departure does not dissolve the LLC, and the company is not automatically required to buy the member out. Without a buyout clause, a departing member may be stuck with an interest they can't sell. An LLC dissolves on an event the operating agreement names, on the members' consent, or by court order, and then winds up much as a partnership does.</p>
+<h3 data-number="12.4.6" id="newer-forms" data-block-id="lc9ehi" data-audio-id="lc9ehi"><span class="header-section-number">12.4.6</span> Newer Forms</h3>
+<p data-block-id="fcicex" data-audio-id="fcicex"><strong>Series LLCs.</strong> Some states, including Delaware, let one LLC create separate "series," each with its own assets and each shielded from the others' liabilities.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> A landlord might put each building in its own series. Not every state recognizes them, so they call for careful legal advice.</p>
+<p data-block-id="9vrwt5" data-audio-id="9vrwt5"><strong>Benefit corporations.</strong> A <strong>benefit corporation</strong> (Delaware calls it a <strong>public benefit corporation</strong>) is a for-profit corporation whose charter commits it to a stated public benefit alongside profit. Its directors must balance shareholders' financial interests with the stated benefit and the interests of those affected by its conduct.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> Being a benefit corporation is a legal status. Being a "B Corp" is a private certification.</p>
+<h2 data-number="12.5" id="corporations" data-block-id="h7a7ou" data-audio-id="h7a7ou"><span class="header-section-number">12.5</span> Corporations</h2>
+<p data-block-id="vbvicf" data-audio-id="vbvicf">A <strong>corporation</strong> is a legal entity created under state law, separate from the people who own it. It can own property, make contracts, sue and be sued, and live forever. Its owners, the <strong>shareholders</strong>, are not personally liable for its debts, and they can usually sell their shares freely. These features make the corporation the standard form for businesses that plan to raise money from many investors or go public.</p>
+<h3 data-number="12.5.1" id="classifications" data-block-id="b68scb" data-audio-id="b68scb"><span class="header-section-number">12.5.1</span> Classifications</h3>
+<ul>
+<li data-block-id="uteeel" data-audio-id="uteeel"><strong>Domestic, foreign, and alien.</strong> A corporation is <em>domestic</em> in its state of incorporation, <em>foreign</em> in every other state, and <em>alien</em> if formed in another country. It must register to do business in each state where it operates as a foreign corporation. Most large U.S. public companies are incorporated in Delaware, which is why Delaware cases dominate this chapter.</li>
+<li data-block-id="evctu7" data-audio-id="evctu7"><strong>Public and close.</strong> A <em>public</em> corporation's shares trade on a stock exchange. A <em>close</em> corporation has few shareholders, often family or co-founders, and often restricts share transfers.</li>
+<li data-block-id="qviodd" data-audio-id="qviodd"><strong>C and S corporations.</strong> By default, a corporation is a <em>C corporation</em> that pays its own income tax. An eligible corporation can elect <em>S corporation</em> status and be taxed as a pass-through, if it has no more than 100 shareholders, generally U.S. individuals, and one class of stock.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></li>
+<li data-block-id="83fi7s" data-audio-id="83fi7s"><strong>Professional corporations.</strong> Doctors, lawyers, and accountants may form professional corporations (P.C.), which shield them from the firm's business debts but not their own malpractice.</li>
+</ul>
+<h3 data-number="12.5.2" id="promoters-and-preincorporation-contracts" data-block-id="vo2kxl" data-audio-id="vo2kxl"><span class="header-section-number">12.5.2</span> Promoters and Preincorporation Contracts</h3>
+<p data-block-id="52deq6" data-audio-id="52deq6">A <strong>promoter</strong> takes the first steps to form a corporation, such as leasing space and lining up investors before the corporation exists. Promoters are generally <strong>personally liable</strong> on contracts they sign before incorporation, because a nonexistent corporation can't be a party. The corporation becomes liable only if it later <strong>adopts</strong> the contract, and even then the promoter stays liable unless the other party agrees to a <strong>novation</strong> releasing them.</p>
+<h3 data-number="12.5.3" id="incorporation-procedures" data-block-id="02kyyi" data-audio-id="02kyyi"><span class="header-section-number">12.5.3</span> Incorporation Procedures</h3>
+<p data-block-id="gereqr" data-audio-id="gereqr">Incorporating means filing <strong>articles of incorporation</strong> (also called a certificate of incorporation or charter) with the chosen state and paying a fee. The articles typically state the corporation's name, its purpose (usually "any lawful business"), the number and classes of shares it may issue, its registered agent, and its incorporators. The incorporators or initial directors then hold an <strong>organizational meeting</strong> to adopt <strong>bylaws</strong> (the internal rules), elect officers, and issue shares. Owners who skip these steps put their limited liability at risk.</p>
+<div class="term" data-block-id="15k416" data-audio-id="15k416">
+<blockquote>
+<p><strong>Articles of incorporation</strong> — The document filed with the state to create a corporation, stating its name, purpose, authorized shares, registered agent, and incorporators.</p>
+</blockquote>
+</div>
+<div class="note" data-block-id="2mt3s7" data-audio-id="2mt3s7">
+<blockquote>
+<p><strong>Beneficial ownership reporting: where it stands.</strong> The Corporate Transparency Act, enacted in 2021, required most small corporations and LLCs to report their "beneficial owners" (the people who own or control them) to the Treasury Department's Financial Crimes Enforcement Network (FinCEN).<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> In March 2025, FinCEN issued an interim final rule exempting all companies formed in the United States and their U.S. owners, leaving only foreign companies registered to do business in a state with a duty to report. A final rule effective August 14, 2026, made that change permanent, and FinCEN said it would delete previously reported information about U.S. persons. As of this writing, a U.S. startup forming an LLC or corporation does not need to file a beneficial ownership report with FinCEN. The statute itself remains on the books, so check the current rules before relying on this.</p>
+</blockquote>
+</div>
+<h3 data-number="12.5.4" id="corporate-powers" data-block-id="7at1yo" data-audio-id="7at1yo"><span class="header-section-number">12.5.4</span> Corporate Powers</h3>
+<p data-block-id="gg84i1" data-audio-id="gg84i1">A corporation has the powers its statute and articles give it, which today means nearly anything a person can do for business purposes. An act beyond those powers is <strong>ultra vires</strong>. Because modern articles state broad purposes, such claims are rare.</p>
+<h3 data-number="12.5.5" id="piercing-the-corporate-veil" data-block-id="mp9kv0" data-audio-id="mp9kv0"><span class="header-section-number">12.5.5</span> Piercing the Corporate Veil</h3>
+<p data-block-id="qotex9" data-audio-id="qotex9">Courts honor limited liability almost all the time. In rare cases, though, a court will <strong>pierce the corporate veil</strong> and hold shareholders personally liable, usually because the owners treated the corporation as their alter ego and respecting the form would promote fraud or injustice. Courts look at <strong>commingling</strong> personal and business funds, <strong>ignoring formalities</strong>, <strong>undercapitalization</strong> (far too little money or insurance for foreseeable obligations), <strong>using the corporation to commit fraud</strong> or dodge an existing debt, and <strong>domination</strong> of the corporation as a purely personal tool. No single factor is usually enough.</p>
+<p data-block-id="atmosg" data-audio-id="atmosg">In <a href="https://law.justia.com/cases/new-york/court-of-appeals/1966/18-n-y-2d-414-1966.html"><em>Walkovszky v. Carlton</em></a> (1966), a pedestrian hit by a New York City taxi sued the shareholder behind the cab company. He alleged that the shareholder had divided a fleet among ten corporations, each owning two cabs and carrying only the minimum insurance the law required. The New York Court of Appeals dismissed the claim against the shareholder personally. Carrying the legal minimum of insurance wasn't fraud, and if that minimum was too low to protect the public, the remedy was for the legislature. The court said the outcome would be different if the shareholder were shown to be running the business as his own, shuttling personal funds in and out of the corporations "without regard to formality."<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p data-block-id="zyethj" data-audio-id="zyethj">The same doctrine applies to LLCs, and small companies with one or two owners are the most common targets.</p>
+<div class="tip" data-block-id="o5djxi" data-audio-id="o5djxi">
+<blockquote>
+<p>To keep the veil intact: keep a separate business bank account and never pay personal expenses from it, sign contracts in the company's name with your title ("Oak Street Bakery LLC, by Jordan Lee, Manager"), keep basic records of major decisions, carry adequate insurance, and don't strip the company of cash when it has bills coming due.</p>
+</blockquote>
+</div>
+<div class="term" data-block-id="vfjk1c" data-audio-id="vfjk1c">
+<blockquote>
+<p><strong>Piercing the corporate veil</strong> — A court's decision to disregard a corporation's or LLC's separate existence and hold its owners personally liable for its obligations, usually because the owners abused the form.</p>
+</blockquote>
+</div>
+<h3 data-number="12.5.6" id="financing-the-corporation" data-block-id="0vcutz" data-audio-id="0vcutz"><span class="header-section-number">12.5.6</span> Financing the Corporation</h3>
+<p data-block-id="nyqjmy" data-audio-id="nyqjmy">Corporations raise money in two basic ways.</p>
+<p data-block-id="ck21ne" data-audio-id="ck21ne"><strong>Debt financing</strong> means borrowing, through loans or by issuing <strong>bonds</strong> or notes. Lenders don't own the company. They are entitled to interest and repayment whether or not it is profitable, and they are paid before shareholders if it fails.</p>
+<p data-block-id="tmrsix" data-audio-id="tmrsix"><strong>Equity financing</strong> means selling shares. <strong>Common stock</strong> carries the right to vote, to receive dividends if the board declares them, and to share in what's left after creditors are paid. <strong>Preferred stock</strong> has priority for dividends and on liquidation but usually limited voting rights. Venture capital investors typically buy preferred stock that converts into common.</p>
+<p data-block-id="vcflm3" data-audio-id="vcflm3">Startups often move from the founders' own money to friends and family, <strong>angel investors</strong>, <strong>venture capital</strong>, and perhaps an initial public offering. Every sale of stock along the way is a sale of securities, governed by the laws discussed later in this chapter.</p>
+<h2 data-number="12.6" id="corporate-governance" data-block-id="ajoxer" data-audio-id="ajoxer"><span class="header-section-number">12.6</span> Corporate Governance</h2>
+<p data-block-id="mcs9uc" data-audio-id="mcs9uc">Corporate governance decides who controls a corporation and how they are held accountable. Shareholders elect directors, directors set policy and appoint officers, and officers run the business.</p>
+<h3 data-number="12.6.1" id="directors" data-block-id="r5uvb4" data-audio-id="r5uvb4"><span class="header-section-number">12.6.1</span> Directors</h3>
+<p data-block-id="sep7ey" data-audio-id="sep7ey">The <strong>board of directors</strong> manages, or directs the management of, the business. It sets policy, approves major transactions such as mergers, declares dividends, and hires and fires senior officers. Directors act as a body, at meetings with a quorum or by unanimous written consent. <strong>Inside directors</strong> are also officers or employees; <strong>independent directors</strong> have no such ties. Stock exchange rules require most public companies to have a majority of independent directors.</p>
+<h3 data-number="12.6.2" id="officers" data-block-id="uvk8r3" data-audio-id="uvk8r3"><span class="header-section-number">12.6.2</span> Officers</h3>
+<p data-block-id="r4344s" data-audio-id="r4344s"><strong>Officers</strong>, such as the CEO, CFO, and secretary, are appointed by the board and run the business day to day. They are agents of the corporation and owe fiduciary duties like directors'.</p>
+<h3 data-number="12.6.3" id="shareholders" data-block-id="lmm264" data-audio-id="lmm264"><span class="header-section-number">12.6.3</span> Shareholders</h3>
+<p data-block-id="ex758j" data-audio-id="ex758j">Shareholders own the corporation but don't run it. They vote to elect and remove directors and to approve fundamental changes, such as mergers, the sale of substantially all assets, charter amendments, and dissolution. Most public-company shareholders vote by <strong>proxy</strong>. Under <strong>straight voting</strong>, a majority shareholder elects the whole board; under <strong>cumulative voting</strong>, minority shareholders can concentrate their votes to win a seat. Shareholders can also inspect books and records for a proper purpose and receive dividends once declared, but they can't force the board to declare them.</p>
+<p data-block-id="g9e438" data-audio-id="g9e438"><strong>Derivative suits.</strong> When directors or officers harm the corporation, the corporation has a claim against them, but the people who decide whether to sue are often the wrongdoers. A <strong>derivative suit</strong> lets a shareholder sue on the corporation's behalf, and any recovery goes to the corporation. The shareholder must usually first <strong>demand</strong> that the board sue, or show that demand would be <strong>futile</strong> because most of the board can't consider it impartially. A <strong>direct suit</strong> is for harm to the shareholder's own rights, such as being denied a vote.</p>
+<div class="term" data-block-id="g6cpv9" data-audio-id="g6cpv9">
+<blockquote>
+<p><strong>Derivative suit</strong> — A lawsuit brought by a shareholder on behalf of the corporation to remedy a wrong done to the corporation, usually by its own directors or officers. Any recovery belongs to the corporation.</p>
+</blockquote>
+</div>
+<h3 data-number="12.6.4" id="the-duty-of-care-and-the-business-judgment-rule" data-block-id="axqj2h" data-audio-id="axqj2h"><span class="header-section-number">12.6.4</span> The Duty of Care and the Business Judgment Rule</h3>
+<p data-block-id="gdjtkn" data-audio-id="gdjtkn">Directors and officers must act in good faith, with the care an ordinarily prudent person would use in a similar position, and in a way they reasonably believe serves the corporation. That is the <strong>duty of care</strong>. In practice it is mostly about <em>process</em>: being informed, asking questions, and relying on qualified experts where appropriate.</p>
+<p data-block-id="5zxjky" data-audio-id="5zxjky">Under the <strong>business judgment rule</strong>, a court presumes that directors acted on an informed basis, in good faith, and in the honest belief that their decision served the company. Unless a challenger overcomes that presumption, the court won't ask whether the decision was wise. A board whose new product flops is protected if it acted in good faith and on an informed basis.</p>
+<p data-block-id="n1yzlt" data-audio-id="n1yzlt">The protection is lost when directors were not informed. In <a href="https://www.courtlistener.com/opinion/1479784/smith-v-van-gorkom/"><em>Smith v. Van Gorkom</em></a> (1985), the board of Trans Union Corporation approved a cash-out merger at $55 a share after a meeting of about two hours, relying on the CEO's oral presentation without a valuation study or any inquiry into how he had arrived at the price. The Delaware Supreme Court held that the directors were grossly negligent in failing to inform themselves and therefore breached their duty of care, even though the price was well above the market price of the stock.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></p>
+<p data-block-id="6fjp4j" data-audio-id="6fjp4j">The decision alarmed boards, and Delaware's legislature responded. Delaware now lets a corporation's charter <strong>exculpate</strong> directors, and since 2022 certain senior officers, from money damages for breaches of the duty of care, but not for breaches of loyalty, bad faith, intentional misconduct, knowing violations of law, or improper personal benefits.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> Most states have similar laws, so directors are rarely held personally liable for carelessness alone. Plaintiffs focus instead on loyalty and good faith.</p>
+<div class="term" data-block-id="l87epo" data-audio-id="l87epo">
+<blockquote>
+<p><strong>Duty of care</strong> — The fiduciary duty of directors and officers to act in good faith, on an informed basis, and with the care an ordinarily prudent person would use in a similar position.</p>
+<p><strong>Business judgment rule</strong> — The presumption that directors made a business decision on an informed basis, in good faith, and in the honest belief that it served the corporation. If the presumption holds, courts won't second-guess the decision.</p>
+</blockquote>
+</div>
+<h3 data-number="12.6.5" id="the-duty-of-loyalty-conflicts-of-interest-and-corporate-opportunities" data-block-id="4ogy0w" data-audio-id="4ogy0w"><span class="header-section-number">12.6.5</span> The Duty of Loyalty, Conflicts of Interest, and Corporate Opportunities</h3>
+<p data-block-id="ua4xx8" data-audio-id="ua4xx8">The <strong>duty of loyalty</strong> requires directors, officers, and controlling shareholders to put the corporation's interests ahead of their own. It arises most often in two settings.</p>
+<p data-block-id="i95npz" data-audio-id="i95npz"><strong>Conflicts of interest (self-dealing).</strong> A director who sells the corporation a building they own has a conflict. The deal isn't automatically void. Under most state statutes, it is protected if the director fully discloses the conflict and disinterested directors or shareholders approve it, or if it is shown to be fair. Otherwise the director must prove <strong>entire fairness</strong>: both fair dealing and a fair price.</p>
+<p data-block-id="0m2jny" data-audio-id="0m2jny"><strong>Corporate opportunities.</strong> A director or officer may not take for themselves a business opportunity that belongs to the corporation. The leading case is <a href="https://www.courtlistener.com/opinion/6680302/guth-v-loft-inc/"><em>Guth v. Loft, Inc.</em></a> (1939). Charles Guth was president of Loft, a candy and restaurant chain that sold soft drinks at its fountains. When the Pepsi-Cola business came up for sale, Guth acquired it for himself and built it up using Loft's money, facilities, and employees. The Delaware Supreme Court held that the opportunity belonged to Loft and that Guth held his Pepsi interest in trust for the company.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p data-block-id="xmfexe" data-audio-id="xmfexe">Courts applying <em>Guth</em> generally ask:</p>
+<ol type="1">
+<li data-block-id="er2yu7" data-audio-id="er2yu7">Is the corporation <strong>financially able</strong> to take the opportunity?</li>
+<li data-block-id="bbmp2x" data-audio-id="bbmp2x">Is the opportunity <strong>in the corporation's line of business</strong>?</li>
+<li data-block-id="lxo1fk" data-audio-id="lxo1fk">Does the corporation have an <strong>interest or expectancy</strong> in it?</li>
+<li data-block-id="om84ay" data-audio-id="om84ay">Would taking it put the fiduciary's own interests <strong>in conflict</strong> with the corporation's?</li>
+</ol>
+<p data-block-id="tjtpou" data-audio-id="tjtpou">A fiduciary who isn't sure should present the opportunity to the company first, disclose everything, and take it personally only if the disinterested directors (or, in a two-owner company, the other owner) decline. A company can also renounce classes of opportunities in advance in its charter or operating agreement. What a fiduciary cannot do is decide privately that the company wouldn't have wanted it.</p>
+<div class="term" data-block-id="6qhcqt" data-audio-id="6qhcqt">
+<blockquote>
+<p><strong>Duty of loyalty</strong> — The fiduciary duty to put the business's interests ahead of one's own, including by avoiding undisclosed conflicts of interest and not taking business opportunities that belong to the business.</p>
+</blockquote>
+</div>
+<div class="caution" data-block-id="5jan97" data-audio-id="5jan97">
+<blockquote>
+<p>The corporate opportunity doctrine doesn't forbid a director from ever starting another business. <em>Guth</em> itself says a director may run an independent, even competing, business so long as they violate no legal or moral duty to the corporation. The doctrine covers opportunities that belong to the company: ones that came to the fiduciary because of their position, fall in the company's line of business, or that the company had an expectancy in.</p>
+</blockquote>
+</div>
+<h3 data-number="12.6.6" id="the-duty-of-oversight-caremark" data-block-id="e64dya" data-audio-id="e64dya"><span class="header-section-number">12.6.6</span> The Duty of Oversight (<em>Caremark</em>)</h3>
+<p data-block-id="2znxq5"><span class="audio-chunk" data-audio-id="7c2apc">A board can breach its duties not only by deciding badly but by failing to pay attention. In <a href="https://www.courtlistener.com/opinion/1968607/in-re-caremark-intern-inc-deriv-lit/"><em>In re Caremark International Inc. Derivative Litigation</em></a> (1996), shareholders sued a health care company's directors after the company paid about $250 million to resolve charges that it had violated federal laws against kickbacks for patient referrals. In approving a settlement, the Delaware Court of Chancery explained that directors must make a good faith effort to ensure that the company has an adequate system for reporting information and legal compliance to the board. </span><span class="audio-chunk" data-audio-id="fnk4rd">Liability would require "a sustained or systematic failure of the board to exercise oversight," which made such claims "possibly the most difficult theory in corporation law upon which a plaintiff might hope to win a judgment."<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></span></p>
+<p data-block-id="0o2y08" data-audio-id="0o2y08">The Delaware Supreme Court adopted that standard in <a href="https://www.courtlistener.com/opinion/2334726/stone-v-ritter/"><em>Stone v. Ritter</em></a> (2006), a suit over a bank's failure to file required anti-money-laundering reports. Oversight liability requires either (1) an utter failure to implement any reporting system or controls, or (2) a conscious failure to monitor a system once in place. Because the failure must be in bad faith, the court placed the oversight duty under the duty of loyalty, so exculpation clauses don't protect against it.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<p data-block-id="2oxosp" data-audio-id="2oxosp">For years almost all <em>Caremark</em> claims were dismissed. <a href="https://www.courtlistener.com/opinion/4630577/marchand-v-barnhill/"><em>Marchand v. Barnhill</em></a> (2019) showed that the claim has teeth. Blue Bell Creameries, an ice cream maker, suffered a 2015 listeria outbreak that killed three people and forced a recall of all its products. Shareholders alleged that the board had no committee on food safety and no regular process for receiving food-safety reports, even as warning signs mounted. The Delaware Supreme Court let the claim proceed. Food safety was "mission critical" for a company like Blue Bell, and the board had to make a good faith effort to put in place a board-level system for monitoring it. Routine regulatory compliance by management was not enough.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
+<div class="term" data-block-id="8hexl6" data-audio-id="8hexl6">
+<blockquote>
+<p><strong>Duty of oversight</strong> — Under <em>Caremark</em>, the directors' obligation to make a good faith effort to put in place, and then monitor, a system for reporting the company's key legal and compliance risks to the board.</p>
+</blockquote>
+</div>
+<h3 data-number="12.6.7" id="sarbanes-oxley-and-modern-governance-concerns" data-block-id="8akgmf" data-audio-id="8akgmf"><span class="header-section-number">12.6.7</span> Sarbanes-Oxley and Modern Governance Concerns</h3>
+<p data-block-id="253tzq" data-audio-id="253tzq">After the accounting frauds at Enron and WorldCom, Congress passed the <strong>Sarbanes-Oxley Act of 2002 (SOX)</strong>.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> For public companies, it requires the CEO and CFO to <strong>certify</strong> personally that financial reports are accurate, with criminal penalties for knowingly false certifications; requires management and auditors to assess <strong>internal controls</strong> over financial reporting; requires <strong>independent audit committees</strong>; limits the non-audit services auditors can sell to their clients; and protects <strong>whistleblowers</strong> who report securities fraud.</p>
+<p data-block-id="6xhiwx" data-audio-id="6xhiwx">Governance debates have since widened. <strong>ESG</strong> (environmental, social, and governance) concerns, such as climate risk and workforce issues, became a major investor topic and then a politically contested one. Whatever one thinks of the label, the <em>Caremark</em> cases make the underlying point unavoidable: a board must have a system for learning about the risks central to its business. For a growing number of companies, one of those risks is artificial intelligence.</p>
+<h2 data-number="12.7" id="featured-case-meinhard-v.-salmon" data-block-id="7dc9li" data-audio-id="7dc9li"><span class="header-section-number">12.7</span> Featured Case: <em>Meinhard v. Salmon</em></h2>
+<p data-block-id="34qkln" data-audio-id="34qkln"><strong><a href="https://www.courtlistener.com/opinion/3629080/meinhard-v-salmon/"><em>Meinhard v. Salmon</em></a>, 249 N.Y. 458, 164 N.E. 545 (1928).</strong> In 1902, Walter Salmon leased the Hotel Bristol, at Fifth Avenue and 42nd Street in Manhattan, from its owner, Elbridge Gerry, for 20 years. Salmon planned to convert the building into shops and offices. He needed money, and Morton Meinhard supplied half of what it took to alter and run the property. The two agreed to share profits and losses. Salmon had sole power to manage the building. Only Salmon's name was on the lease.</p>
+<p data-block-id="yfrm47" data-audio-id="yfrm47">The venture was profitable. Near the end of the lease, Gerry, who now also owned the neighboring lots, wanted to redevelop the block. In January 1922, a few months before the old lease ran out, he leased the larger tract to a company Salmon controlled, for up to 80 years, on condition that the hotel be torn down and replaced. Salmon never told Meinhard. Meinhard learned of the new lease after it was signed and sued for a share of it.</p>
+<p data-block-id="jpg3vl" data-audio-id="jpg3vl">The New York Court of Appeals, in an opinion by Judge Benjamin Cardozo, held for Meinhard over a dissent by Judge Andrews. The court made these key points:</p>
+<ul>
+<li data-block-id="rdw97f" data-audio-id="rdw97f"><strong>Co-venturers are fiduciaries.</strong> Joint adventurers, like partners, owe each other "the duty of the finest loyalty." In the opinion's most famous passage: "Many forms of conduct permissible in a workaday world for those acting at arm's length, are forbidden to those bound by fiduciary ties. A trustee is held to something stricter than the morals of the market place. Not honesty alone, but the punctilio of an honor the most sensitive, is then the standard of behavior."</li>
+<li data-block-id="jg1vht" data-audio-id="jg1vht"><strong>The opportunity came out of the venture.</strong> Gerry approached Salmon because Salmon managed the existing venture on that very property. The new lease was an extension and enlargement of the old one.</li>
+<li data-block-id="4sqln2" data-audio-id="4sqln2"><strong>The breach was silence.</strong> Salmon did not lie. His wrong was keeping the opportunity to himself, depriving Meinhard of the chance to compete for it or share in it. As manager, Salmon had an even heavier duty to disclose.</li>
+<li data-block-id="lnqlmv" data-audio-id="lnqlmv"><strong>The remedy was a share of the new deal.</strong> The court gave Meinhard an interest of about half in the new lease, structured so that Salmon, as manager, kept control.</li>
+</ul>
+<p data-block-id="xt2vv4" data-audio-id="xt2vv4">Judge Andrews, dissenting, saw the new lease as a separate, much larger transaction made after the original venture had run its course.</p>
+<p data-block-id="70ciox" data-audio-id="70ciox"><strong>Why this case:</strong> It is the classic statement of fiduciary duty among business co-owners. Its reasoning carries over to partners, LLC members, and corporate directors, and the corporate opportunity doctrine builds on it.</p>
+<p data-block-id="nc4u6h" data-audio-id="nc4u6h"><strong>Discussion question:</strong> Salmon never lied. Was keeping quiet really a breach? How would a well-drafted partnership or operating agreement have changed the outcome?</p>
+<div class="caution" data-block-id="bt8gv9" data-audio-id="bt8gv9">
+<blockquote>
+<p>A common misreading is that <em>Meinhard</em> required Salmon to share the new lease no matter what. It didn't. The duty was to <strong>disclose</strong> the opportunity so Meinhard had a fair chance to compete for it or join in. Had Meinhard been told and declined, Salmon could likely have taken the deal himself. And the case turned on its facts: the new lease grew out of the old venture, on the same property. The dissent shows that judges can disagree about where one venture ends and the next begins.</p>
+</blockquote>
+</div>
+<h3 data-number="12.7.1" id="practice-apply-meinhard-v.-salmon-to-a-food-truck-co-founders-new-restaurant" data-block-id="xrstjs" data-audio-id="xrstjs"><span class="header-section-number">12.7.1</span> Practice: Apply <em>Meinhard v. Salmon</em> to a Food-Truck Co-Founder's New Restaurant</h3>
+<p data-block-id="s7u7rz" data-audio-id="s7u7rz">Telling someone they may have betrayed their business partner is harder than explaining a rule. In this exercise your own AI assistant plays a food-truck co-founder who signed a restaurant lease on the side and doesn't think he did anything wrong. As an intern at a small-business development center, you find out how the opportunity came about, what the paperwork says, and what was disclosed, then explain where he stands and what to do next. Afterward you get a debrief.</p>
+<div id="cofounder-opportunity" class="interview">
+</div>
+<h2 data-number="12.8" id="securities-regulation-overview" data-block-id="qjd1dc" data-audio-id="qjd1dc"><span class="header-section-number">12.8</span> Securities Regulation Overview</h2>
+<p data-block-id="wh3ot6" data-audio-id="wh3ot6">The federal securities laws, passed after the 1929 crash, rest on a simple idea: investors should get the truth. The government doesn't decide whether an investment is good. It requires companies to disclose what investors need to decide for themselves, and it punishes fraud.</p>
+<h3 data-number="12.8.1" id="what-is-a-security" data-block-id="tz7scj" data-audio-id="tz7scj"><span class="header-section-number">12.8.1</span> What Is a Security?</h3>
+<p data-block-id="6hmrvj" data-audio-id="6hmrvj">The definition of <strong>security</strong> is much broader than stocks and bonds. It includes any "investment contract," and the Supreme Court defined that term in <a href="https://supreme.justia.com/cases/federal/us/328/293/"><em>SEC v. W.J. Howey Co.</em></a> (1946). The Howey Company sold strips of a Florida citrus grove to buyers, most of whom lived far away and knew nothing about farming, together with a service contract under which a Howey affiliate tended the trees and marketed the fruit. The Court held that the package was an investment contract and therefore a security, which had to be registered.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+<p data-block-id="uuxlhn" data-audio-id="uuxlhn">The <strong>Howey test</strong> asks whether there is:</p>
+<ol type="1">
+<li data-block-id="w5dkba" data-audio-id="w5dkba">An <strong>investment of money</strong>,</li>
+<li data-block-id="93nxej" data-audio-id="93nxej">In a <strong>common enterprise</strong>,</li>
+<li data-block-id="y98e6x" data-audio-id="y98e6x">With an <strong>expectation of profits</strong>,</li>
+<li data-block-id="6sozih" data-audio-id="6sozih">To come <strong>from the efforts of others</strong> (the promoter or a third party).</li>
+</ol>
+<p data-block-id="drq7sy" data-audio-id="drq7sy">The test looks at economic reality, not labels. If a founder sells strangers a "membership" in a venture and promises returns from the founder's work, the founder is likely selling securities, whatever the paperwork calls it.</p>
+<div class="term" data-block-id="qdc3dj" data-audio-id="qdc3dj">
+<blockquote>
+<p><strong>Security</strong> — A stock, bond, or other investment interest, including any investment contract in which a person invests money in a common enterprise expecting profits from the efforts of others.</p>
+</blockquote>
+</div>
+<h3 data-number="12.8.2" id="the-securities-act-of-1933" data-block-id="4l5lb3" data-audio-id="4l5lb3"><span class="header-section-number">12.8.2</span> The Securities Act of 1933</h3>
+<p data-block-id="b0i8lo" data-audio-id="b0i8lo">The <strong>Securities Act of 1933</strong> governs a company's initial sale of securities. Under Section 5, a company may not offer or sell a security unless it has filed a <strong>registration statement</strong> with the Securities and Exchange Commission (SEC) or qualifies for an exemption.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> The registration statement includes a <strong>prospectus</strong> describing the business, its risks, its management, and its audited financials. Registration is expensive and slow.</p>
+<p data-block-id="hdrh88" data-audio-id="hdrh88">Most small businesses use <strong>exemptions</strong>:</p>
+<ul>
+<li data-block-id="o2po65" data-audio-id="o2po65"><strong>Private placements.</strong> Sales "not involving any public offering" are exempt.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> Under the SEC's Regulation D, Rule 506(b) allows unlimited raises from <strong>accredited investors</strong> (generally wealthy individuals and institutions) plus up to 35 sophisticated non-accredited investors, without general advertising. Rule 506(c) allows advertising if every buyer is a verified accredited investor.</li>
+<li data-block-id="kl3mgw" data-audio-id="kl3mgw"><strong>Crowdfunding.</strong> Regulation Crowdfunding lets a company raise up to $5 million in 12 months from the public through an SEC-registered online portal, with limits on what non-accredited individuals can invest.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></li>
+<li data-block-id="sshzbf" data-audio-id="sshzbf"><strong>Intrastate offerings and Regulation A</strong>, a scaled-down public offering.</li>
+</ul>
+<p data-block-id="73r4a1" data-audio-id="73r4a1">Exempt offerings are still subject to the antifraud rules. A startup that lies to its angel investors commits securities fraud even though it registered nothing.</p>
+<h3 data-number="12.8.3" id="the-securities-exchange-act-of-1934" data-block-id="3w10iu" data-audio-id="3w10iu"><span class="header-section-number">12.8.3</span> The Securities Exchange Act of 1934</h3>
+<p data-block-id="62pgos" data-audio-id="62pgos">The <strong>Securities Exchange Act of 1934</strong> governs trading after securities are issued. It created the SEC, regulates exchanges and brokers, and requires public companies to file annual (10-K), quarterly (10-Q), and current (8-K) reports.</p>
+<p data-block-id="fgg1gb" data-audio-id="fgg1gb"><strong>Rule 10b-5.</strong> The SEC's <strong>Rule 10b-5</strong>, under Section 10(b) of the Act, makes it unlawful, in connection with buying or selling any security, to make an untrue statement of a <strong>material</strong> fact (one a reasonable investor would consider important), to omit a material fact needed to keep a statement from misleading, or to engage in any scheme to defraud.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> Investors who sue must prove, among other things, <strong>scienter</strong> (intent to deceive or recklessness), reliance, and loss caused by the misstatement.</p>
+<p data-block-id="qlx368" data-audio-id="qlx368"><strong>Insider trading.</strong> Rule 10b-5 also prohibits <strong>insider trading</strong>: trading on material, nonpublic information in breach of a duty of trust or confidence. Insiders must disclose the information or not trade. The rule also reaches <strong>tippees</strong> who trade on a tip from an insider who breached a duty for a personal benefit, and outsiders such as lawyers who misuse confidential information. Separately, Section 16(b) makes officers, directors, and 10 percent shareholders of public companies give back any profits from buying and selling the company's stock within six months, whether or not they used inside information.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a></p>
+<div class="term" data-block-id="o4kzpg" data-audio-id="o4kzpg">
+<blockquote>
+<p><strong>Insider trading</strong> — Buying or selling securities on the basis of material, nonpublic information, in breach of a duty of trust or confidence owed to the company, its shareholders, or the source of the information.</p>
+</blockquote>
+</div>
+<div class="note" data-block-id="vdw9ge" data-audio-id="vdw9ge">
+<blockquote>
+<p><strong>Tech Focus: Boards, AI Risk, and AI-Washing</strong></p>
+<p>AI raises two governance questions. Must a board oversee the AI its company uses? And what happens when a company tells investors more about its AI than is true?</p>
+<p><strong>Oversight duties apply to AI.</strong> Nothing in Delaware law singles out AI, but the <em>Caremark</em> framework fits it closely. <em>Marchand v. Barnhill</em> holds that "mission critical" risks need board-level attention, not just management attention. For a company whose product depends on AI, or that uses AI to make decisions about hiring, lending, insurance, or patient care, AI failures can be that kind of risk: biased outcomes that violate anti-discrimination law, privacy breaches, or false outputs given to customers. A board that has never asked how the company's AI is tested, who is accountable for it, or how problems get reported is roughly where Blue Bell's board was on food safety. As of this writing, we have found no reported Delaware decision imposing <em>Caremark</em> liability specifically for failing to oversee AI, and such claims remain hard to win. But the duty is established, and shareholder lawyers have every reason to test it.</p>
+<p><strong>What board-level AI governance looks like.</strong> Common steps include assigning AI oversight to a specific committee and writing it into the committee's charter; keeping an inventory of where the company uses AI and which uses are high-risk; requiring regular management reports on AI incidents, testing, and compliance; making sure some directors understand the technology well enough to ask hard questions; and keeping minutes that show the board actually discussed AI risk. In <em>Marchand</em>, the absence of any board-level reporting was what let the claim proceed.</p>
+<p><strong>AI-washing.</strong> Overstating what a company's AI does is called <strong>AI-washing</strong>. On March 18, 2024, the SEC announced settled charges against two investment advisers, Delphia (USA) Inc. and Global Predictions Inc., for making false and misleading statements about their use of AI. The SEC found that Delphia claimed it used AI and machine learning on its clients' data to improve its investment advice when it did not, and that Global Predictions falsely called itself the "first regulated AI financial advisor." Without admitting or denying the findings, the firms agreed to pay a combined $400,000 in civil penalties: $225,000 by Delphia and $175,000 by Global Predictions. The SEC's chair at the time put it plainly: "Investment advisers should not mislead the public by saying they are using an AI model when they are not."<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> Those cases arose under the Investment Advisers Act, but the SEC's enforcement director warned that public companies must also avoid material misstatements about AI. For an issuer, a false claim about its AI in a filing, press release, or earnings call is judged like any other misstatement under Rule 10b-5: was it false, and was it material?</p>
+<p><strong>What remains unsettled.</strong> How much a board must know about AI to meet its duty of care, whether courts will treat AI as "mission critical" for companies outside the technology sector, and how aggressively the SEC will pursue AI-washing under its current leadership are all open questions as of fall 2026. Foreign rules such as the EU AI Act add obligations for companies doing business abroad; <a href="14.html#government-regulation-and-international-business" class="book-link">Chapter 14. Government Regulation and International Business</a> takes them up. The safest course for a board is the old one: get informed, build a reporting system, and make sure the company's public statements about its AI match what it actually does.</p>
+</blockquote>
+</div>
+<h2 data-number="12.9" id="choosing-and-running-a-business-form-a-checklist" data-block-id="lwdt6n" data-audio-id="lwdt6n"><span class="header-section-number">12.9</span> Choosing and Running a Business Form: A Checklist</h2>
+<p data-block-id="3rgjhy" data-audio-id="3rgjhy">Use this checklist when advising a founder on which form to choose, and again when a dispute arises among co-owners.</p>
+<p data-block-id="hr5ug5" data-audio-id="hr5ug5"><strong>Choosing a form</strong></p>
+<ol type="1">
+<li data-block-id="ggup5h" data-audio-id="ggup5h"><strong>How many owners, and will there be outside investors?</strong> One owner can be a sole proprietor or single-member LLC. A business that plans to raise venture capital usually needs a corporation, most often a Delaware C corporation.</li>
+<li data-block-id="7e2gpf" data-audio-id="7e2gpf"><strong>How much personal risk is there?</strong> If the business could injure people or take on large debts, avoid unlimited personal liability.</li>
+<li data-block-id="ls2zeq" data-audio-id="ls2zeq"><strong>How should profits be taxed?</strong> Pass-through (LLC, partnership, S corporation) or corporate? Ask an accountant.</li>
+<li data-block-id="e24jwk" data-audio-id="e24jwk"><strong>Who will manage?</strong> All owners (member-managed LLC, general partnership), or some passive investors (manager-managed LLC, LP, corporation)?</li>
+<li data-block-id="8c0b8d" data-audio-id="8c0b8d"><strong>Is it a franchise?</strong> Was the FDD delivered at least 14 days before signing or paying?</li>
+<li data-block-id="15zlfm" data-audio-id="15zlfm"><strong>Is there a social mission to protect?</strong> Consider a benefit corporation.</li>
+</ol>
+<p data-block-id="mj5w02" data-audio-id="mj5w02"><strong>Running it, and preventing disputes</strong></p>
+<ol start="7" type="1">
+<li data-block-id="ayzgrg" data-audio-id="ayzgrg"><strong>Is there a written agreement</strong> covering contributions, profit splits, salaries, decisions, outside businesses and opportunities, buyouts, death or disability, and disputes?</li>
+<li data-block-id="a4we7o" data-audio-id="a4we7o"><strong>Are the formalities kept?</strong> Separate accounts, contracts in the company's name, adequate insurance, basic records.</li>
+<li data-block-id="anfepu" data-audio-id="anfepu"><strong>Has an opportunity come along?</strong> Did it come through the business or in the owner's role? Is it in the business's line of work? If in doubt, disclose it first and get any waiver in writing.</li>
+<li data-block-id="1kz1et" data-audio-id="1kz1et"><strong>Is a director or manager conflicted?</strong> Disclose and get approval from disinterested decision-makers.</li>
+<li data-block-id="2qukqk" data-audio-id="2qukqk"><strong>Is the business raising money?</strong> Identify the securities exemption before taking a dollar, and tell investors the truth, including about the company's technology.</li>
+<li data-block-id="7kircv" data-audio-id="7kircv"><strong>Does the board oversee mission-critical risks, including AI,</strong> through a reporting system it actually uses?</li>
+</ol>
+<h2 data-number="12.10" id="exercises" data-block-id="oss7zf" data-audio-id="oss7zf"><span class="header-section-number">12.10</span> Exercises</h2>
+<p data-block-id="2yqrm9" data-audio-id="2yqrm9"><strong>1. What form are they in?</strong> For each situation, identify the business form and who is personally liable for the debt described:</p>
+<ol type="a">
+<li data-block-id="ea6mfb" data-audio-id="ea6mfb">Jamal sells handmade furniture at weekend markets under the name "Oak &amp; Iron." A customer's chair collapses, and the customer sues.</li>
+<li data-block-id="b7lsam" data-audio-id="b7lsam">Rosa and Lin open a bakery together. They never file anything with the state. They split the profits evenly. Lin signs a $30,000 equipment lease for the bakery, and the bakery can't pay.</li>
+<li data-block-id="44qz3b" data-audio-id="44qz3b">Three engineers form a corporation, never hold a board meeting, run its expenses through one founder's personal credit card, and keep $500 in its account while signing a $200,000 supply contract.</li>
+</ol>
+<p data-block-id="b3vgnp" data-audio-id="b3vgnp"><strong>2. The capstone: advising three founders.</strong> Priya, Marcus, and Dee are starting a business that will design and sell a meal-planning app.</p>
+<ul>
+<li data-block-id="6w3a0r" data-audio-id="6w3a0r">Priya will work full time, has $15,000 to invest, and is willing to take risks but wants control of product decisions.</li>
+<li data-block-id="6mvfq1" data-audio-id="6mvfq1">Marcus has $150,000 to invest, wants no management role, and is worried about personal liability because he owns a house and has young children.</li>
+<li data-block-id="josc1z" data-audio-id="josc1z">Dee will work part time as the developer, has no money to invest, and wants equity that grows as the company grows. In two years, the founders hope to raise venture capital.</li>
+</ul>
+<p data-block-id="jazo43" data-audio-id="jazo43">Using the comparison table and the checklist, recommend a business form. Address liability, taxes, management, how each founder's contribution should be reflected, and what their written agreement must cover. How would your answer change if they never planned to take outside investment?</p>
+<p data-block-id="5v8w34" data-audio-id="5v8w34"><strong>3. Clause review: the outside-business clause.</strong> A two-member LLC's template operating agreement contains this clause:</p>
+<blockquote data-block-id="31cwbb" data-audio-id="31cwbb">
+<p><em>"Each Member may engage in or possess an interest in other business ventures of every nature and description, independently or with others, and neither the Company nor any other Member shall have any right in or to such ventures or the income or profits derived therefrom."</em></p>
+</blockquote>
+<ol type="a">
+<li data-block-id="4yh9n2" data-audio-id="4yh9n2">Read the clause closely. Does it say anything about business <em>opportunities</em> that come to a member because of the company? About using company money or property?</li>
+<li data-block-id="0n5o3b" data-audio-id="0n5o3b">Applying the chapter's discussion of LLC members' duties, explain why this clause might not protect a member who quietly takes a lease that was offered to them while they were doing the company's business, as in the practice interview.</li>
+<li data-block-id="gipg8d" data-audio-id="gipg8d">Rewrite the clause so that it clearly tells members what they must do when an opportunity related to the company's business comes to them. Include a disclosure requirement and a deadline for the company to decide whether to take the opportunity.</li>
+</ol>
+<p data-block-id="bt6sgs" data-audio-id="bt6sgs"><strong>4. Duty of care or loyalty?</strong> For each situation, identify which duty is at issue and whether the business judgment rule is likely to protect the directors:</p>
+<ol type="a">
+<li data-block-id="4j6z01" data-audio-id="4j6z01">A board approves the acquisition of a competitor after three meetings, a banker's fairness opinion, and a due diligence report. A year later, the acquisition is a failure.</li>
+<li data-block-id="6hxjx8" data-audio-id="6hxjx8">A director votes to have the company buy software from a firm owned by her husband, without telling the other directors about the connection.</li>
+<li data-block-id="44fg6c" data-audio-id="44fg6c">The CEO learns that a supplier the company has long wanted to acquire is for sale, and buys it himself through a family trust.</li>
+</ol>
+<p data-block-id="01yp60" data-audio-id="01yp60"><strong>5. Is it a security?</strong> A founder of a coffee roastery sells "Roaster Shares" to 200 customers through an Instagram campaign. Each share costs $500 and promises 5 percent of the roastery's annual profits. Buyers have no role in running the business. Apply the <em>Howey</em> test. If these are securities, what options did the founder have for selling them lawfully?</p>
+<p data-block-id="emabee" data-audio-id="emabee"><strong>6. The AI board meeting.</strong> You are an aide to the board of a regional bank that has just started using an AI model to help decide which small-business loan applications to approve. The marketing team has drafted an investor presentation that says the bank's "proprietary AI eliminates bias and outperforms human underwriters."</p>
+<ol type="a">
+<li data-block-id="hk72hk" data-audio-id="hk72hk">Using <em>Caremark</em>, <em>Stone v. Ritter</em>, and <em>Marchand v. Barnhill</em>, explain why the board should treat the loan model as a risk it must oversee, and list three things the board should put in place.</li>
+<li data-block-id="9mpnzj" data-audio-id="9mpnzj">Using the Delphia and Global Predictions actions and Rule 10b-5, identify the problems with the marketing team's statement and suggest how to revise it.</li>
+<li data-block-id="lzxr7q" data-audio-id="lzxr7q">A director proposes pasting the bank's model documentation and recent loan data into a public AI chatbot and asking whether the bank complies with fair lending law. What's wrong with that plan, and how could the director use an AI tool better to prepare for the board's discussion with counsel?</li>
+</ol>
+<p data-block-id="g877a3" data-audio-id="g877a3"><strong>7. Discussion.</strong> Cardozo wrote that fiduciaries are held to "something stricter than the morals of the market place." Is that standard realistic for co-founders of a small business who are also friends, spouses, or siblings? What are the costs of a strict standard, and what are the costs of a looser one?</p>
+<h2 data-number="12.11" id="short-case-summaries" data-block-id="603msm" data-audio-id="603msm"><span class="header-section-number">12.11</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="oam8bu" data-audio-id="oam8bu"><strong><em>Walkovszky v. Carlton</em>, 18 N.Y.2d 414, 223 N.E.2d 6 (1966).</strong> A shareholder who split a taxi fleet among many thinly capitalized corporations, each carrying the minimum insurance, was not personally liable without allegations that he ran the corporations as his own business. <em>(Piercing the corporate veil)</em></li>
+<li data-block-id="819t9j" data-audio-id="819t9j"><strong><em>Smith v. Van Gorkom</em>, 488 A.2d 858 (Del. 1985).</strong> Directors who approved a cash-out merger after a two-hour meeting, without adequate information, breached their duty of care and lost the protection of the business judgment rule. <em>(Duty of care)</em></li>
+<li data-block-id="bsacsa" data-audio-id="bsacsa"><strong><em>Guth v. Loft, Inc.</em>, 5 A.2d 503 (Del. 1939).</strong> A corporate president who took the Pepsi-Cola business for himself, using the corporation's money and staff, usurped a corporate opportunity and held his interest in trust for the corporation. <em>(Corporate opportunities)</em></li>
+<li data-block-id="fua3qa" data-audio-id="fua3qa"><strong><em>In re Caremark International Inc. Derivative Litigation</em>, 698 A.2d 959 (Del. Ch. 1996).</strong> Directors must make a good faith effort to ensure the corporation has an adequate system for reporting compliance information to the board; only a sustained or systematic failure of oversight establishes liability. <em>(Duty of oversight)</em></li>
+<li data-block-id="5a4pl4" data-audio-id="5a4pl4"><strong><em>Stone v. Ritter</em>, 911 A.2d 362 (Del. 2006).</strong> The Delaware Supreme Court adopted the <em>Caremark</em> standard and held that oversight liability, which requires bad faith, falls under the duty of loyalty. <em>(Duty of oversight)</em></li>
+<li data-block-id="2zykae" data-audio-id="2zykae"><strong><em>Marchand v. Barnhill</em>, 212 A.3d 805 (Del. 2019).</strong> A complaint alleging that an ice cream maker's board had no system for monitoring food safety, a mission-critical risk, stated a <em>Caremark</em> claim after a deadly listeria outbreak. <em>(Duty of oversight; Tech Focus)</em></li>
+<li data-block-id="dxg5nd" data-audio-id="dxg5nd"><strong><em>Meinhard v. Salmon</em>, 249 N.Y. 458, 164 N.E. 545 (1928).</strong> A managing co-venturer who secretly took for himself a new lease that grew out of the joint venture breached his duty of loyalty; co-venturers owe each other "the punctilio of an honor the most sensitive." <em>(Featured case: duty of loyalty)</em></li>
+<li data-block-id="5z7dqd" data-audio-id="5z7dqd"><strong><em>SEC v. W.J. Howey Co.</em>, 328 U.S. 293 (1946).</strong> Sales of citrus grove plots bundled with service contracts were "investment contracts," and therefore securities, under the <em>Howey</em> test. <em>(Securities regulation)</em></li>
+</ul>
+<h2 data-number="12.12" id="summary" data-block-id="l52a5x" data-audio-id="l52a5x"><span class="header-section-number">12.12</span> Summary</h2>
+<p data-block-id="d4ml60" data-audio-id="d4ml60">Business forms differ on formation, personal liability, taxation, management, and transferability. Sole proprietorships and general partnerships form automatically and leave owners personally liable; general partners are jointly and severally liable for the firm's debts. Limited partnerships, LLPs, LLCs, and corporations require a state filing and give some or all owners limited liability. Franchising lets a business expand through independent franchisees, under a franchise agreement and the FTC's disclosure rule.</p>
+<p data-block-id="4hxn2b" data-audio-id="4hxn2b">Partners share profits and management equally by default, act as agents of the firm, and owe each other duties of loyalty and care. A departing partner is usually bought out; a dissolved partnership winds up and pays creditors before partners. The LLC combines limited liability with pass-through taxation, and its operating agreement does much of the governing. Members and managers owe fiduciary duties, which some states let the agreement narrow or even eliminate.</p>
+<p data-block-id="dudqj5" data-audio-id="dudqj5">A corporation is formed by filing articles of incorporation, financed through debt and equity, and governed by shareholders who elect directors, who appoint officers. Courts pierce the veil only when owners abuse the form. Directors owe a duty of care, protected by the business judgment rule if their process was informed (<em>Smith v. Van Gorkom</em>), and a duty of loyalty that forbids undisclosed self-dealing and taking opportunities that belong to the business (<em>Guth v. Loft</em> and, between co-owners, <em>Meinhard v. Salmon</em>). Under <em>Caremark</em> and <em>Marchand v. Barnhill</em>, directors must also make a good faith effort to oversee mission-critical risks, which for many companies now include AI.</p>
+<p data-block-id="yb5uj1" data-audio-id="yb5uj1">Companies that sell securities, broadly defined by the <em>Howey</em> test, must register or use an exemption, and fraud and insider trading are prohibited in every sale and purchase. Overstating a company's AI is a new form of an old violation, as the SEC's AI-washing actions show. Meanwhile, beneficial ownership reporting under the Corporate Transparency Act now applies only to foreign companies registered in the United States.</p>
+<p data-block-id="oz7yin" data-audio-id="oz7yin">A business's most valuable assets are often things it cannot hold in its hand: its brand, its recipes, its software. <a href="13.html#property-and-intellectual-property" class="book-link">Chapter 13. Property and Intellectual Property</a> covers how the law protects real property, personal property, and the intellectual property businesses depend on.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Disclosure Requirements and Prohibitions Concerning Franchising, 16 C.F.R. pt. 436 (2026).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Unif. P'ship Act § 202(a) (Unif. L. Comm'n 1997).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Unif. P'ship Act § 308 (Unif. L. Comm'n 1997).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Unif. P'ship Act §§ 401, 403 (Unif. L. Comm'n 1997).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Unif. P'ship Act § 404 (Unif. L. Comm'n 1997).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Unif. P'ship Act §§ 306, 307 (Unif. L. Comm'n 1997).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Unif. P'ship Act §§ 601–603, 701, 801 (Unif. L. Comm'n 1997).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Rev. Unif. Ltd. Liab. Co. Act § 409(b) (Unif. L. Comm'n 2006).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Del. Code Ann. tit. 6, § 18-1101(c).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Del. Code Ann. tit. 6, § 18-215.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Del. Code Ann. tit. 8, §§ 362, 365, 366.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>26 U.S.C. § 1361(b).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>31 U.S.C. § 5336; Press Release, U.S. Dep't of the Treasury, FinCEN Permanently Ends Beneficial Ownership Reporting Requirements for Millions of Small Business Owners (Aug. 11, 2026).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Walkovszky v. Carlton</em>, 18 N.Y.2d 414, 223 N.E.2d 6, 276 N.Y.S.2d 585 (1966).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>Smith v. Van Gorkom</em>, 488 A.2d 858 (Del. 1985).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Del. Code Ann. tit. 8, § 102(b)(7).<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><em>Guth v. Loft, Inc.</em>, 23 Del. Ch. 255, 5 A.2d 503 (Del. 1939).<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><em>In re Caremark Int'l Inc. Derivative Litig.</em>, 698 A.2d 959 (Del. Ch. 1996).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Stone v. Ritter</em>, 911 A.2d 362 (Del. 2006).<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>Marchand v. Barnhill</em>, 212 A.3d 805 (Del. 2019).<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>Sarbanes-Oxley Act of 2002, Pub. L. No. 107-204, 116 Stat. 745 (codified as amended in scattered sections of 15 and 18 U.S.C.).<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p><em>SEC v. W.J. Howey Co.</em>, 328 U.S. 293 (1946).<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>Securities Act of 1933 § 5, 15 U.S.C. § 77e.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>15 U.S.C. § 77d(a)(2); 17 C.F.R. §§ 230.500–.508 (Regulation D).<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>15 U.S.C. § 77d(a)(6); 17 C.F.R. pt. 227 (Regulation Crowdfunding).<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>Securities Exchange Act of 1934 § 10(b), 15 U.S.C. § 78j(b); 17 C.F.R. § 240.10b-5.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>15 U.S.C. § 78p(b).<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>Press Release No. 2024-36, U.S. Sec. &amp; Exch. Comm'n, SEC Charges Two Investment Advisers with Making False and Misleading Statements About Their Use of Artificial Intelligence (Mar. 18, 2024).<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"jwo4jv","src":"/audio/blaw/jwo4jv.mp3"},{"id":"1le3lb","src":"/audio/blaw/1le3lb.mp3"},{"id":"9cae5d","src":"/audio/blaw/9cae5d.mp3"},{"id":"qj1fcr","src":"/audio/blaw/qj1fcr.mp3"},{"id":"6xzyfb","src":"/audio/blaw/6xzyfb.mp3"},{"id":"6s4718","src":"/audio/blaw/6s4718.mp3"},{"id":"aubd1k","src":"/audio/blaw/aubd1k.mp3"},{"id":"s0f9uc","src":"/audio/blaw/s0f9uc.mp3"},{"id":"qdiexa","src":"/audio/blaw/qdiexa.mp3"},{"id":"izmq3p","src":"/audio/blaw/izmq3p.mp3"},{"id":"c4b8ly","src":"/audio/blaw/c4b8ly.mp3"},{"id":"r3wvut","src":"/audio/blaw/r3wvut.mp3"},{"id":"39zjzk","src":"/audio/blaw/39zjzk.mp3"},{"id":"in28lu","src":"/audio/blaw/in28lu.mp3"},{"id":"1svtn4","src":"/audio/blaw/1svtn4.mp3"},{"id":"n7yl77","src":"/audio/blaw/n7yl77.mp3"},{"id":"rfilpc","src":"/audio/blaw/rfilpc.mp3"},{"id":"o4kcb2","src":"/audio/blaw/o4kcb2.mp3"},{"id":"qwy52t","src":"/audio/blaw/qwy52t.mp3"},{"id":"m4jm4k","src":"/audio/blaw/m4jm4k.mp3"},{"id":"31qyuh","src":"/audio/blaw/31qyuh.mp3"},{"id":"0n5l0g","src":"/audio/blaw/0n5l0g.mp3"},{"id":"bjf4zz","src":"/audio/blaw/bjf4zz.mp3"},{"id":"3qyc9k","src":"/audio/blaw/3qyc9k.mp3"},{"id":"h5uwd7","src":"/audio/blaw/h5uwd7.mp3"},{"id":"vx02ox","src":"/audio/blaw/vx02ox.mp3"},{"id":"5c2r53","src":"/audio/blaw/5c2r53.mp3"},{"id":"f6lxkz","src":"/audio/blaw/f6lxkz.mp3"},{"id":"9f0a2z","src":"/audio/blaw/9f0a2z.mp3"},{"id":"qmwx5z","src":"/audio/blaw/qmwx5z.mp3"},{"id":"kpyhks","src":"/audio/blaw/kpyhks.mp3"},{"id":"x1n6nt","src":"/audio/blaw/x1n6nt.mp3"},{"id":"wjvfzg","src":"/audio/blaw/wjvfzg.mp3"},{"id":"i82l1w","src":"/audio/blaw/i82l1w.mp3"},{"id":"jrtz08","src":"/audio/blaw/jrtz08.mp3"},{"id":"wx4xa4","src":"/audio/blaw/wx4xa4.mp3"},{"id":"3eyimp","src":"/audio/blaw/3eyimp.mp3"},{"id":"9lpz0v","src":"/audio/blaw/9lpz0v.mp3"},{"id":"8fz1t6","src":"/audio/blaw/8fz1t6.mp3"},{"id":"g40w22","src":"/audio/blaw/g40w22.mp3"},{"id":"79ylm5","src":"/audio/blaw/79ylm5.mp3"},{"id":"hkjde8","src":"/audio/blaw/hkjde8.mp3"},{"id":"kd8apx","src":"/audio/blaw/kd8apx.mp3"},{"id":"nxzp4w","src":"/audio/blaw/nxzp4w.mp3"},{"id":"9l4cjf","src":"/audio/blaw/9l4cjf.mp3"},{"id":"lcb223","src":"/audio/blaw/lcb223.mp3"},{"id":"kt9fx8","src":"/audio/blaw/kt9fx8.mp3"},{"id":"fycxqd","src":"/audio/blaw/fycxqd.mp3"},{"id":"lkulhi","src":"/audio/blaw/lkulhi.mp3"},{"id":"3zs7pe","src":"/audio/blaw/3zs7pe.mp3"},{"id":"jmwjky","src":"/audio/blaw/jmwjky.mp3"},{"id":"aws0c7","src":"/audio/blaw/aws0c7.mp3"},{"id":"2zf7hs","src":"/audio/blaw/2zf7hs.mp3"},{"id":"k4sv2n","src":"/audio/blaw/k4sv2n.mp3"},{"id":"8cds7e","src":"/audio/blaw/8cds7e.mp3"},{"id":"rhdzt6","src":"/audio/blaw/rhdzt6.mp3"},{"id":"alca2m","src":"/audio/blaw/alca2m.mp3"},{"id":"j4uoem","src":"/audio/blaw/j4uoem.mp3"},{"id":"w4ymc8","src":"/audio/blaw/w4ymc8.mp3"},{"id":"ijmozs","src":"/audio/blaw/ijmozs.mp3"},{"id":"dpyfu1","src":"/audio/blaw/dpyfu1.mp3"},{"id":"06a2go","src":"/audio/blaw/06a2go.mp3"},{"id":"brx67s","src":"/audio/blaw/brx67s.mp3"},{"id":"u3r93m","src":"/audio/blaw/u3r93m.mp3"},{"id":"6udp9n","src":"/audio/blaw/6udp9n.mp3"},{"id":"lc9ehi","src":"/audio/blaw/lc9ehi.mp3"},{"id":"fcicex","src":"/audio/blaw/fcicex.mp3"},{"id":"9vrwt5","src":"/audio/blaw/9vrwt5.mp3"},{"id":"h7a7ou","src":"/audio/blaw/h7a7ou.mp3"},{"id":"vbvicf","src":"/audio/blaw/vbvicf.mp3"},{"id":"b68scb","src":"/audio/blaw/b68scb.mp3"},{"id":"uteeel","src":"/audio/blaw/uteeel.mp3"},{"id":"evctu7","src":"/audio/blaw/evctu7.mp3"},{"id":"qviodd","src":"/audio/blaw/qviodd.mp3"},{"id":"83fi7s","src":"/audio/blaw/83fi7s.mp3"},{"id":"vo2kxl","src":"/audio/blaw/vo2kxl.mp3"},{"id":"52deq6","src":"/audio/blaw/52deq6.mp3"},{"id":"02kyyi","src":"/audio/blaw/02kyyi.mp3"},{"id":"gereqr","src":"/audio/blaw/gereqr.mp3"},{"id":"15k416","src":"/audio/blaw/15k416.mp3"},{"id":"2mt3s7","src":"/audio/blaw/2mt3s7.mp3"},{"id":"7at1yo","src":"/audio/blaw/7at1yo.mp3"},{"id":"gg84i1","src":"/audio/blaw/gg84i1.mp3"},{"id":"mp9kv0","src":"/audio/blaw/mp9kv0.mp3"},{"id":"qotex9","src":"/audio/blaw/qotex9.mp3"},{"id":"atmosg","src":"/audio/blaw/atmosg.mp3"},{"id":"zyethj","src":"/audio/blaw/zyethj.mp3"},{"id":"o5djxi","src":"/audio/blaw/o5djxi.mp3"},{"id":"vfjk1c","src":"/audio/blaw/vfjk1c.mp3"},{"id":"0vcutz","src":"/audio/blaw/0vcutz.mp3"},{"id":"nyqjmy","src":"/audio/blaw/nyqjmy.mp3"},{"id":"ck21ne","src":"/audio/blaw/ck21ne.mp3"},{"id":"tmrsix","src":"/audio/blaw/tmrsix.mp3"},{"id":"vcflm3","src":"/audio/blaw/vcflm3.mp3"},{"id":"ajoxer","src":"/audio/blaw/ajoxer.mp3"},{"id":"mcs9uc","src":"/audio/blaw/mcs9uc.mp3"},{"id":"r5uvb4","src":"/audio/blaw/r5uvb4.mp3"},{"id":"sep7ey","src":"/audio/blaw/sep7ey.mp3"},{"id":"uvk8r3","src":"/audio/blaw/uvk8r3.mp3"},{"id":"r4344s","src":"/audio/blaw/r4344s.mp3"},{"id":"lmm264","src":"/audio/blaw/lmm264.mp3"},{"id":"ex758j","src":"/audio/blaw/ex758j.mp3"},{"id":"g9e438","src":"/audio/blaw/g9e438.mp3"},{"id":"g6cpv9","src":"/audio/blaw/g6cpv9.mp3"},{"id":"axqj2h","src":"/audio/blaw/axqj2h.mp3"},{"id":"gdjtkn","src":"/audio/blaw/gdjtkn.mp3"},{"id":"5zxjky","src":"/audio/blaw/5zxjky.mp3"},{"id":"n1yzlt","src":"/audio/blaw/n1yzlt.mp3"},{"id":"6fjp4j","src":"/audio/blaw/6fjp4j.mp3"},{"id":"l87epo","src":"/audio/blaw/l87epo.mp3"},{"id":"4ogy0w","src":"/audio/blaw/4ogy0w.mp3"},{"id":"ua4xx8","src":"/audio/blaw/ua4xx8.mp3"},{"id":"i95npz","src":"/audio/blaw/i95npz.mp3"},{"id":"0m2jny","src":"/audio/blaw/0m2jny.mp3"},{"id":"xmfexe","src":"/audio/blaw/xmfexe.mp3"},{"id":"er2yu7","src":"/audio/blaw/er2yu7.mp3"},{"id":"bbmp2x","src":"/audio/blaw/bbmp2x.mp3"},{"id":"lxo1fk","src":"/audio/blaw/lxo1fk.mp3"},{"id":"om84ay","src":"/audio/blaw/om84ay.mp3"},{"id":"tjtpou","src":"/audio/blaw/tjtpou.mp3"},{"id":"6qhcqt","src":"/audio/blaw/6qhcqt.mp3"},{"id":"5jan97","src":"/audio/blaw/5jan97.mp3"},{"id":"e64dya","src":"/audio/blaw/e64dya.mp3"},{"id":"7c2apc","src":"/audio/blaw/7c2apc.mp3"},{"id":"fnk4rd","src":"/audio/blaw/fnk4rd.mp3"},{"id":"0o2y08","src":"/audio/blaw/0o2y08.mp3"},{"id":"2oxosp","src":"/audio/blaw/2oxosp.mp3"},{"id":"8hexl6","src":"/audio/blaw/8hexl6.mp3"},{"id":"8akgmf","src":"/audio/blaw/8akgmf.mp3"},{"id":"253tzq","src":"/audio/blaw/253tzq.mp3"},{"id":"6xhiwx","src":"/audio/blaw/6xhiwx.mp3"},{"id":"7dc9li","src":"/audio/blaw/7dc9li.mp3"},{"id":"34qkln","src":"/audio/blaw/34qkln.mp3"},{"id":"yfrm47","src":"/audio/blaw/yfrm47.mp3"},{"id":"jpg3vl","src":"/audio/blaw/jpg3vl.mp3"},{"id":"rdw97f","src":"/audio/blaw/rdw97f.mp3"},{"id":"jg1vht","src":"/audio/blaw/jg1vht.mp3"},{"id":"4sqln2","src":"/audio/blaw/4sqln2.mp3"},{"id":"lnqlmv","src":"/audio/blaw/lnqlmv.mp3"},{"id":"xt2vv4","src":"/audio/blaw/xt2vv4.mp3"},{"id":"70ciox","src":"/audio/blaw/70ciox.mp3"},{"id":"nc4u6h","src":"/audio/blaw/nc4u6h.mp3"},{"id":"bt8gv9","src":"/audio/blaw/bt8gv9.mp3"},{"id":"xrstjs","src":"/audio/blaw/xrstjs.mp3"},{"id":"s7u7rz","src":"/audio/blaw/s7u7rz.mp3"},{"id":"qjd1dc","src":"/audio/blaw/qjd1dc.mp3"},{"id":"wh3ot6","src":"/audio/blaw/wh3ot6.mp3"},{"id":"tz7scj","src":"/audio/blaw/tz7scj.mp3"},{"id":"6hmrvj","src":"/audio/blaw/6hmrvj.mp3"},{"id":"uuxlhn","src":"/audio/blaw/uuxlhn.mp3"},{"id":"w5dkba","src":"/audio/blaw/w5dkba.mp3"},{"id":"93nxej","src":"/audio/blaw/93nxej.mp3"},{"id":"y98e6x","src":"/audio/blaw/y98e6x.mp3"},{"id":"6sozih","src":"/audio/blaw/6sozih.mp3"},{"id":"drq7sy","src":"/audio/blaw/drq7sy.mp3"},{"id":"qdc3dj","src":"/audio/blaw/qdc3dj.mp3"},{"id":"4l5lb3","src":"/audio/blaw/4l5lb3.mp3"},{"id":"b0i8lo","src":"/audio/blaw/b0i8lo.mp3"},{"id":"hdrh88","src":"/audio/blaw/hdrh88.mp3"},{"id":"o2po65","src":"/audio/blaw/o2po65.mp3"},{"id":"kl3mgw","src":"/audio/blaw/kl3mgw.mp3"},{"id":"sshzbf","src":"/audio/blaw/sshzbf.mp3"},{"id":"73r4a1","src":"/audio/blaw/73r4a1.mp3"},{"id":"3w10iu","src":"/audio/blaw/3w10iu.mp3"},{"id":"62pgos","src":"/audio/blaw/62pgos.mp3"},{"id":"fgg1gb","src":"/audio/blaw/fgg1gb.mp3"},{"id":"qlx368","src":"/audio/blaw/qlx368.mp3"},{"id":"o4kzpg","src":"/audio/blaw/o4kzpg.mp3"},{"id":"vdw9ge","src":"/audio/blaw/vdw9ge.mp3"},{"id":"lwdt6n","src":"/audio/blaw/lwdt6n.mp3"},{"id":"3rgjhy","src":"/audio/blaw/3rgjhy.mp3"},{"id":"hr5ug5","src":"/audio/blaw/hr5ug5.mp3"},{"id":"ggup5h","src":"/audio/blaw/ggup5h.mp3"},{"id":"7e2gpf","src":"/audio/blaw/7e2gpf.mp3"},{"id":"ls2zeq","src":"/audio/blaw/ls2zeq.mp3"},{"id":"e24jwk","src":"/audio/blaw/e24jwk.mp3"},{"id":"8c0b8d","src":"/audio/blaw/8c0b8d.mp3"},{"id":"15zlfm","src":"/audio/blaw/15zlfm.mp3"},{"id":"mj5w02","src":"/audio/blaw/mj5w02.mp3"},{"id":"ayzgrg","src":"/audio/blaw/ayzgrg.mp3"},{"id":"a4we7o","src":"/audio/blaw/a4we7o.mp3"},{"id":"anfepu","src":"/audio/blaw/anfepu.mp3"},{"id":"1kz1et","src":"/audio/blaw/1kz1et.mp3"},{"id":"2qukqk","src":"/audio/blaw/2qukqk.mp3"},{"id":"7kircv","src":"/audio/blaw/7kircv.mp3"},{"id":"oss7zf","src":"/audio/blaw/oss7zf.mp3"},{"id":"2yqrm9","src":"/audio/blaw/2yqrm9.mp3"},{"id":"ea6mfb","src":"/audio/blaw/ea6mfb.mp3"},{"id":"b7lsam","src":"/audio/blaw/b7lsam.mp3"},{"id":"44qz3b","src":"/audio/blaw/44qz3b.mp3"},{"id":"b3vgnp","src":"/audio/blaw/b3vgnp.mp3"},{"id":"6w3a0r","src":"/audio/blaw/6w3a0r.mp3"},{"id":"6mvfq1","src":"/audio/blaw/6mvfq1.mp3"},{"id":"josc1z","src":"/audio/blaw/josc1z.mp3"},{"id":"jazo43","src":"/audio/blaw/jazo43.mp3"},{"id":"5v8w34","src":"/audio/blaw/5v8w34.mp3"},{"id":"31cwbb","src":"/audio/blaw/31cwbb.mp3"},{"id":"4yh9n2","src":"/audio/blaw/4yh9n2.mp3"},{"id":"0n5o3b","src":"/audio/blaw/0n5o3b.mp3"},{"id":"gipg8d","src":"/audio/blaw/gipg8d.mp3"},{"id":"bt6sgs","src":"/audio/blaw/bt6sgs.mp3"},{"id":"4j6z01","src":"/audio/blaw/4j6z01.mp3"},{"id":"6hxjx8","src":"/audio/blaw/6hxjx8.mp3"},{"id":"44fg6c","src":"/audio/blaw/44fg6c.mp3"},{"id":"01yp60","src":"/audio/blaw/01yp60.mp3"},{"id":"emabee","src":"/audio/blaw/emabee.mp3"},{"id":"hk72hk","src":"/audio/blaw/hk72hk.mp3"},{"id":"9mpnzj","src":"/audio/blaw/9mpnzj.mp3"},{"id":"lzxr7q","src":"/audio/blaw/lzxr7q.mp3"},{"id":"g877a3","src":"/audio/blaw/g877a3.mp3"},{"id":"603msm","src":"/audio/blaw/603msm.mp3"},{"id":"oam8bu","src":"/audio/blaw/oam8bu.mp3"},{"id":"819t9j","src":"/audio/blaw/819t9j.mp3"},{"id":"bsacsa","src":"/audio/blaw/bsacsa.mp3"},{"id":"fua3qa","src":"/audio/blaw/fua3qa.mp3"},{"id":"5a4pl4","src":"/audio/blaw/5a4pl4.mp3"},{"id":"2zykae","src":"/audio/blaw/2zykae.mp3"},{"id":"dxg5nd","src":"/audio/blaw/dxg5nd.mp3"},{"id":"5z7dqd","src":"/audio/blaw/5z7dqd.mp3"},{"id":"l52a5x","src":"/audio/blaw/l52a5x.mp3"},{"id":"d4ml60","src":"/audio/blaw/d4ml60.mp3"},{"id":"4hxn2b","src":"/audio/blaw/4hxn2b.mp3"},{"id":"dudqj5","src":"/audio/blaw/dudqj5.mp3"},{"id":"yb5uj1","src":"/audio/blaw/yb5uj1.mp3"},{"id":"oz7yin","src":"/audio/blaw/oz7yin.mp3"}]</script></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Contracts: Capacity, Legality, Assent, and Form</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="h9na7r" data-audio-id="h9na7r">Chapter 7: Contracts: Capacity, Legality, Assent, and Form</h1><div class="learning" data-block-id="y8j0mj" data-audio-id="y8j0mj">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain the capacity limits that apply to minors, intoxicated persons, and persons with mental incompetence, and the effect of disaffirmance and ratification.</li>
+<li>Identify contracts that are illegal or against public policy, including covenants not to compete and exculpatory clauses, and explain when courts will enforce them.</li>
+<li>Analyze defenses based on lack of genuine assent: mistake, fraudulent misrepresentation, undue influence, and duress.</li>
+<li>Determine which contracts must be in writing under the Statute of Frauds, and what the writing must contain.</li>
+<li>Apply the parol evidence rule and its exceptions, and describe the main rules courts use to interpret contracts.</li>
+<li>Identify the risks of signing an AI-drafted contract without legal review, including missing state-required terms, unenforceable non-competes, and writing and signature problems.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="hog79g" data-audio-id="hog79g">An agreement can have a clear offer, a matching acceptance, and solid consideration and still not be enforced. A seventeen-year-old who buys a car can return it. A non-compete that a business relied on for years can turn out to be void. A customer who clicked "I agree" can walk away from terms a court finds shocking. And a handshake deal for a building, however clear, may be worth nothing if nobody put it in writing.</p>
+<p data-block-id="k7xa0s" data-audio-id="k7xa0s"><a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> listed four elements of a valid contract and covered the first two, agreement and consideration. This chapter covers the other two, <strong>capacity</strong> and <strong>legality</strong>, and then the defenses that can undo a contract that has all four: a lack of <strong>genuine assent</strong> (mistake, fraud, undue influence, or duress) and a lack of the required <strong>form</strong> (the Statute of Frauds). It ends with the parol evidence rule and the rules courts use to read a contract. The next chapter, <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a>, covers what happens after an enforceable contract is made.</p>
+<p data-block-id="8duebx" data-audio-id="8duebx">For a business, these defenses cut both ways: they are what a customer, employee, or supplier will argue to get out of a deal, and what the business may need when it signed something it shouldn't have. Most can be prevented at the drafting stage, which is why this chapter keeps returning to how contracts are written, including by AI tools.</p>
+<h2 data-number="7.1" id="capacity" data-block-id="b9ibfm" data-audio-id="b9ibfm"><span class="header-section-number">7.1</span> Capacity</h2>
+<p data-block-id="vodbea" data-audio-id="vodbea"><strong>Capacity</strong> is the legal ability to enter a contract. Most adults have it. The law protects three groups who may not be able to look after their own interests in a bargain: minors, intoxicated persons, and persons with a mental impairment.</p>
+<div class="term" data-block-id="ks1u60" data-audio-id="ks1u60">
+<blockquote>
+<p><strong>Capacity</strong> — The legal ability to enter into a binding contract.</p>
+</blockquote>
+</div>
+<h3 data-number="7.1.1" id="minors" data-block-id="4cq8qp" data-audio-id="4cq8qp"><span class="header-section-number">7.1.1</span> Minors</h3>
+<p data-block-id="iftd42" data-audio-id="iftd42">In most states, a <strong>minor</strong> is anyone under eighteen. A minor can make a contract, and the adult on the other side is bound by it. But the contract is <strong>voidable</strong> at the minor's option: the minor can cancel it, and the adult cannot. Canceling is called <strong>disaffirmance</strong>. A minor can disaffirm at any time before turning eighteen and for a reasonable time afterward, by words or by conduct such as returning the goods.</p>
+<div class="term" data-block-id="17rljq" data-audio-id="17rljq">
+<blockquote>
+<p><strong>Disaffirmance</strong> — A minor's legal act of canceling a contract, which they may do at any time during minority and for a reasonable time after reaching the age of majority.</p>
+</blockquote>
+</div>
+<p data-block-id="8lqs4g" data-audio-id="8lqs4g">When a minor disaffirms, they must return whatever they still have from the deal. What happens if the goods are damaged or used up varies by state:</p>
+<ul>
+<li data-block-id="pw8ymt" data-audio-id="pw8ymt"><strong>The majority rule.</strong> The minor need only return what remains, in whatever condition, and gets a full refund. A minor who wrecked the car can return the wreck.</li>
+<li data-block-id="vzisxq" data-audio-id="vzisxq"><strong>The modern trend.</strong> Some states let the adult deduct for the minor's use of the goods and for damage. In <a href="https://www.courtlistener.com/opinion/2430190/dodson-by-dodson-v-shrader/"><em>Dodson v. Shrader</em></a> (1992), a sixteen-year-old paid $4,900 cash for a used pickup truck. Months later the engine failed, and a hit-and-run driver then damaged the parked truck. He sought his full $4,900 back for a truck worth about $500. The Tennessee Supreme Court held that when the seller dealt fairly and the minor got the benefit of the bargain, the refund can be reduced for the minor's use and the truck's depreciation.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
+</ul>
+<p data-block-id="4cibp0" data-audio-id="4cibp0">Businesses that sell expensive items to young customers often require an adult co-signer.</p>
+<p data-block-id="bvy5ik" data-audio-id="bvy5ik"><strong>Exceptions.</strong> Some contracts can't be disaffirmed:</p>
+<ul>
+<li data-block-id="0vd8hm" data-audio-id="0vd8hm"><strong>Necessaries.</strong> A minor who contracts for food, clothing, shelter, or medical care that their parents aren't providing is liable for the <em>reasonable value</em> of what they received, which may be less than the contract price.</li>
+<li data-block-id="l5q0b9" data-audio-id="l5q0b9"><strong>Contracts made enforceable by statute.</strong> Many states make certain contracts binding on minors, such as student loans, insurance, and court-approved entertainment contracts.</li>
+<li data-block-id="b5gvg5" data-audio-id="b5gvg5"><strong>Misrepresenting age.</strong> In most states a minor who lies about their age can still disaffirm, though some states bar it or let the adult sue for fraud.</li>
+</ul>
+<p data-block-id="1o6r93" data-audio-id="1o6r93"><strong>Ratification.</strong> After reaching majority, a former minor can <strong>ratify</strong> the contract, making it fully binding. Ratification can be <strong>express</strong> ("I'll keep the car and finish paying for it") or <strong>implied</strong>, as when they keep using the goods and making payments, or simply fail to disaffirm within a reasonable time.</p>
+<div class="term" data-block-id="fw5ad9" data-audio-id="fw5ad9">
+<blockquote>
+<p><strong>Ratification</strong> — An act by which a party who could have avoided a contract (such as a former minor) agrees to be bound by it, expressly or through conduct.</p>
+<p><strong>Necessaries</strong> — Basic items such as food, clothing, shelter, and medical care. A minor who contracts for them is liable for their reasonable value.</p>
+</blockquote>
+</div>
+<p data-block-id="5x14xi" data-audio-id="5x14xi"><strong>Parents' liability.</strong> Parents generally aren't liable for their children's contracts unless they co-signed (and a co-signer stays bound even if the minor disaffirms) or the contract was for necessaries they failed to provide.</p>
+<h3 data-number="7.1.2" id="intoxication" data-block-id="w2xrpd" data-audio-id="w2xrpd"><span class="header-section-number">7.1.2</span> Intoxication</h3>
+<p data-block-id="j319dd" data-audio-id="j319dd">A person so intoxicated that they couldn't understand the nature of the transaction can usually avoid the contract, if they disaffirm promptly after sobering up and return what they received. If they understood what they were doing, the contract stands even if their judgment was poor. Courts are skeptical of this defense. In <em>Lucy v. Zehmer</em> (see <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>), Zehmer remembered the evening in detail and had rewritten the agreement, so he was not too drunk to contract. Some courts also require that the other party had reason to know of the intoxication.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<h3 data-number="7.1.3" id="mental-incompetence" data-block-id="9nec7y" data-audio-id="9nec7y"><span class="header-section-number">7.1.3</span> Mental Incompetence</h3>
+<p data-block-id="lvrzf4" data-audio-id="lvrzf4">If a court has <strong>adjudged</strong> a person mentally incompetent and appointed a guardian, the person's own contracts are <strong>void</strong>; only the guardian can contract for them. Without such a ruling, the contract is <strong>voidable</strong> if the person couldn't understand the nature and consequences of the deal, but a person who signed during a <strong>lucid interval</strong> is bound. Either way, the person is usually liable for the reasonable value of necessaries.</p>
+<table data-block-id="f4ptrl" data-audio-id="f4ptrl">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>Party</th>
+<th>Status of contract</th>
+<th>Can the other party enforce it?</th>
+<th>Key exceptions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minor</td>
+<td>Voidable by the minor</td>
+<td>Not against a minor who disaffirms</td>
+<td>Necessaries, statutory contracts, ratification after majority</td>
+</tr>
+<tr>
+<td>Intoxicated person</td>
+<td>Voidable if they couldn't understand the deal</td>
+<td>Yes, if they understood it or failed to disaffirm promptly</td>
+<td>Must return what they received</td>
+</tr>
+<tr>
+<td>Person adjudged incompetent</td>
+<td>Void</td>
+<td>No</td>
+<td>Guardian can contract for them</td>
+</tr>
+<tr>
+<td>Person incompetent but not adjudged</td>
+<td>Voidable if they couldn't understand the deal</td>
+<td>Yes, if signed in a lucid interval</td>
+<td>Necessaries</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.2" id="legality" data-block-id="h9b97a" data-audio-id="h9b97a"><span class="header-section-number">7.2</span> Legality</h2>
+<p data-block-id="ilhg0w" data-audio-id="ilhg0w">A contract must have a lawful purpose. An agreement to do something a statute forbids, or something courts consider against public policy, is generally <strong>void</strong>: neither party can enforce it, and a court won't help either one.</p>
+<h3 data-number="7.2.1" id="contracts-that-violate-statutes" data-block-id="rvpcjw" data-audio-id="rvpcjw"><span class="header-section-number">7.2.1</span> Contracts That Violate Statutes</h3>
+<p data-block-id="egnc2n" data-audio-id="egnc2n"><strong>Usury.</strong> Every state limits the interest rate on at least some loans. Charging more than the legal maximum is <strong>usury</strong>. Depending on the state, the lender may lose the excess interest, all interest, or even the principal. The caps have many exceptions; banks, credit card issuers, and many business loans fall under separate rules.</p>
+<p data-block-id="375vy9" data-audio-id="375vy9"><strong>Gambling.</strong> Gambling contracts are void unless the state has authorized the activity, as with state lotteries, licensed casinos, and licensed sports betting. A business running a sweepstakes should have it reviewed, because a promotion that requires entrants to pay to play can be an illegal lottery.</p>
+<p data-block-id="fzrhxm" data-audio-id="fzrhxm"><strong>Licensing statutes.</strong> States license many occupations, such as contractors, real estate brokers, and electricians. Whether an unlicensed person can collect for their work depends on why the license exists:</p>
+<ul>
+<li data-block-id="n1iihe" data-audio-id="n1iihe">If the license is <strong>regulatory</strong>, meant to protect the public from unqualified people, a contract with an unlicensed person is generally unenforceable. An unlicensed contractor usually can't sue to collect for the work.</li>
+<li data-block-id="vy2xna" data-audio-id="vy2xna">If the license is only <strong>revenue-raising</strong>, such as a general business license that anyone can get by paying a fee, the contract is usually enforceable.</li>
+</ul>
+<div class="term" data-block-id="9xf3ry" data-audio-id="9xf3ry">
+<blockquote>
+<p><strong>Usury</strong> — Charging interest above the maximum rate the law allows.</p>
+</blockquote>
+</div>
+<h3 data-number="7.2.2" id="contracts-against-public-policy" data-block-id="61jogv" data-audio-id="61jogv"><span class="header-section-number">7.2.2</span> Contracts Against Public Policy</h3>
+<p data-block-id="go1iie" data-audio-id="go1iie">Some contracts break no statute but harm the public in ways courts won't support, such as a contract to influence a public official or an agreement to restrain trade. Two kinds matter most to businesses: covenants not to compete and exculpatory clauses.</p>
+<h3 data-number="7.2.3" id="covenants-not-to-compete" data-block-id="alerm1" data-audio-id="alerm1"><span class="header-section-number">7.2.3</span> Covenants Not to Compete</h3>
+<p data-block-id="h567z2" data-audio-id="h567z2">A <strong>covenant not to compete</strong> (a <em>non-compete</em>) is a promise not to compete with another party, usually for a stated time and within a stated area. Most states enforce non-competes only if they are <strong>reasonable</strong> and protect a legitimate business interest. Courts readily enforce a reasonable non-compete in the <strong>sale of a business</strong>, such as a bakery owner's promise not to open a competing bakery across the street, because the buyer paid for the goodwill. They look harder at <strong>employment</strong> non-competes, because the employee usually has less bargaining power and the restriction can keep them from earning a living.</p>
+<p data-block-id="2iyw9p" data-audio-id="2iyw9p">To decide whether an employee non-compete is reasonable, courts typically ask:</p>
+<ol type="1">
+<li data-block-id="6nrnul" data-audio-id="6nrnul"><strong>Is there a legitimate interest to protect?</strong> Trade secrets, confidential customer information, and goodwill count. Simply avoiding competition does not.</li>
+<li data-block-id="2hlyfp" data-audio-id="2hlyfp"><strong>Are the time and area reasonable?</strong> Six months to two years, limited to where the employer actually does business, is common. Five years nationwide is hard to defend for most employees.</li>
+<li data-block-id="4smr5k" data-audio-id="4smr5k"><strong>Is the scope of restricted work reasonable?</strong> Barring a salesperson from selling competing products is different from barring them from the whole industry.</li>
+<li data-block-id="7skkjg" data-audio-id="7skkjg"><strong>Is it fair to the employee and the public?</strong> Courts weigh hardship to the worker and the public's need for their services.</li>
+</ol>
+<p data-block-id="c123lo" data-audio-id="c123lo">When a non-compete goes too far, some courts strike it entirely, some use the <strong>blue pencil</strong> doctrine to cross out the unreasonable words, and some <strong>reform</strong> it to a reasonable scope. A business shouldn't count on a court to fix an overbroad clause.</p>
+<div class="term" data-block-id="sh7oo1" data-audio-id="sh7oo1">
+<blockquote>
+<p><strong>Covenant not to compete</strong> — A promise not to compete with another party, usually limited to a certain time, place, and line of business. Courts enforce it only if it is reasonable and protects a legitimate interest.</p>
+</blockquote>
+</div>
+<p data-block-id="juxepl" data-audio-id="juxepl"><strong>Federal and state developments.</strong> In April 2024 the Federal Trade Commission (FTC) issued a rule banning most employee non-competes nationwide. It never took effect. In <a href="https://www.courtlistener.com/opinion/10205745/ryan-llc-v-federal-trade-commission/"><em>Ryan, LLC v. FTC</em></a>, a federal district court in Texas set the rule aside on August 20, 2024, holding that the FTC had exceeded its statutory authority and that the rule was arbitrary and capricious.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The FTC appealed, but in September 2025, under new leadership, it voted 3–1 to dismiss its appeals and accept the vacatur, and the Fifth Circuit dismissed the appeal.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> As of October 2026, there is no federal ban. The FTC has instead turned to challenging particular employers' non-competes case by case as unfair methods of competition.</p>
+<p data-block-id="pnejk3" data-audio-id="pnejk3">That leaves state law in charge, and the states differ sharply:</p>
+<ul>
+<li data-block-id="s72co0" data-audio-id="s72co0"><strong>California</strong> voids nearly all employee non-competes. Since 2024, it also makes them void no matter where the contract was signed, and it required employers to notify current and many former employees by February 14, 2024, that their non-competes were void.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></li>
+<li data-block-id="kmzkdv" data-audio-id="kmzkdv"><strong>Minnesota</strong> banned new employee non-competes signed on or after July 1, 2023, with narrow exceptions such as the sale of a business.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> North Dakota and Oklahoma have long-standing statutes that sharply limit them.</li>
+<li data-block-id="n3uzbu" data-audio-id="n3uzbu"><strong>Florida</strong> went the other way. Its 2025 CHOICE Act allows enforceable non-competes of up to four years for higher-paid workers who meet the act's requirements, including written notice of the right to consult a lawyer.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></li>
+<li data-block-id="h0yxd6" data-audio-id="h0yxd6">Many other states now bar non-competes for workers who earn below a set income or for particular occupations, such as health care workers.</li>
+</ul>
+<p data-block-id="ayejaz" data-audio-id="ayejaz">A non-compete enforceable in Florida may be void in California or Minnesota, so a single company-wide template is a mistake. <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a> returns to non-competes and the alternatives employers use, such as confidentiality and non-solicitation agreements.</p>
+<div class="caution" data-block-id="t3z9jg" data-audio-id="t3z9jg">
+<blockquote>
+<p>State non-compete law changes almost every year, and courts disagree about which state's law applies when an employee lives in one state and works for a company based in another. Check the current law of each state where your employees work, and don't assume a federal rule will settle the question.</p>
+</blockquote>
+</div>
+<h3 data-number="7.2.4" id="exculpatory-clauses" data-block-id="jh5pkg" data-audio-id="jh5pkg"><span class="header-section-number">7.2.4</span> Exculpatory Clauses</h3>
+<p data-block-id="kvm6si" data-audio-id="kvm6si">An <strong>exculpatory clause</strong> releases a party from liability for harm it causes. Gyms, ski resorts, and parking garages use them constantly. Courts construe them narrowly, against the drafter, and generally won't enforce one that:</p>
+<ul>
+<li data-block-id="qncm4e" data-audio-id="qncm4e">tries to excuse <strong>intentional</strong> wrongs, fraud, or (in most states) <strong>gross negligence</strong> or recklessness;</li>
+<li data-block-id="6ez6pa" data-audio-id="6ez6pa">is hidden or unclear, so the signer didn't knowingly accept the risk; or</li>
+<li data-block-id="ke87hq" data-audio-id="ke87hq">covers a service that <strong>affects the public interest</strong>.</li>
+</ul>
+<p data-block-id="y23ibe" data-audio-id="y23ibe">The leading case on the last point is <a href="https://www.courtlistener.com/opinion/1149237/tunkl-v-regents-of-university-of-california/"><em>Tunkl v. Regents of University of California</em></a> (1963). As a condition of admission to the UCLA Medical Center, Hugo Tunkl signed a form releasing the hospital from liability for its employees' negligence. The California Supreme Court held the release invalid: hospital care is an essential service, and the patient was in no position to bargain or go elsewhere. The court listed features of transactions affecting the public interest, among them an essential service, superior bargaining power, and a standard form with no option to pay more for protection against negligence.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> By contrast, courts generally enforce clear releases for voluntary recreation, because no one needs to go skydiving.</p>
+<div class="term" data-block-id="xcgz1g" data-audio-id="xcgz1g">
+<blockquote>
+<p><strong>Exculpatory clause</strong> — A contract term that releases one party from liability for harm it causes the other, usually for its own negligence.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="ultrsg" data-audio-id="ultrsg">
+<blockquote>
+<p>If your business uses a liability waiver, make it a separate, clearly titled section in plain language, name the risks specifically, and never try to waive liability for gross negligence or intentional harm. A clause that overreaches may be thrown out entirely.</p>
+</blockquote>
+</div>
+<h3 data-number="7.2.5" id="unconscionability-and-adhesion-contracts" data-block-id="1kk1fy" data-audio-id="1kk1fy"><span class="header-section-number">7.2.5</span> Unconscionability and Adhesion Contracts</h3>
+<p data-block-id="dqh90j" data-audio-id="dqh90j">An <strong>adhesion contract</strong> is a standard form offered on a take-it-or-leave-it basis. Insurance policies, apartment leases, and app terms are adhesion contracts. They aren't illegal, and courts enforce them routinely, but because the customer couldn't negotiate, courts look harder at their most one-sided terms.</p>
+<p data-block-id="1smpve" data-audio-id="1smpve">The main tool is <strong>unconscionability</strong>. A court may refuse to enforce a contract, or a single clause, that is so one-sided it "shocks the conscience." For sales of goods, UCC §2-302 expressly authorizes this.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Most courts require both of two elements, though many use a sliding scale, so that more of one requires less of the other:</p>
+<ul>
+<li data-block-id="rzowpl" data-audio-id="rzowpl"><strong>Procedural unconscionability</strong> concerns <em>how the deal was made</em>. Was the term buried in fine print? Was there a large gap in bargaining power or sophistication? Was there time to read? Did the weaker party have any real alternative?</li>
+<li data-block-id="5ph22o" data-audio-id="5ph22o"><strong>Substantive unconscionability</strong> concerns <em>what the deal says</em>. Are the terms unreasonably favorable to one side, such as a price several times market value or a clause that strips away basic remedies?</li>
+</ul>
+<div class="term" data-block-id="n4afk9" data-audio-id="n4afk9">
+<blockquote>
+<p><strong>Unconscionability</strong> — A doctrine allowing a court to refuse to enforce a contract or term that is so unfair, both in how it was made and in what it says, that enforcement would be unjust.</p>
+<p><strong>Adhesion contract</strong> — A standard-form contract drafted by one party and offered on a take-it-or-leave-it basis.</p>
+</blockquote>
+</div>
+<h3 data-number="7.2.6" id="the-effect-of-illegality" data-block-id="q3oh86" data-audio-id="q3oh86"><span class="header-section-number">7.2.6</span> The Effect of Illegality</h3>
+<p data-block-id="0itv40" data-audio-id="0itv40">The general rule is that a court leaves the parties to an illegal contract where it finds them: a party who has paid can't get the money back, and one who has performed can't collect. The exceptions:</p>
+<ul>
+<li data-block-id="ee1x29" data-audio-id="ee1x29"><strong>Parties not equally at fault.</strong> A party who was justifiably ignorant of the illegal facts, or who was induced to enter the deal by fraud, duress, or undue influence, may recover what they paid.</li>
+<li data-block-id="w4gjsi" data-audio-id="w4gjsi"><strong>Protected classes.</strong> When a statute protects a group, such as borrowers under a usury law, a member of that group can usually recover even though the other side can't.</li>
+<li data-block-id="yambin" data-audio-id="yambin"><strong>Severable contracts.</strong> If the illegal part can be separated, a court may enforce the lawful rest. Many contracts include a <strong>severability clause</strong> saying so.</li>
+</ul>
+<h2 data-number="7.3" id="featured-case-williams-v.-walker-thomas-furniture-co." data-block-id="3pqwj3" data-audio-id="3pqwj3"><span class="header-section-number">7.3</span> Featured Case: <em>Williams v. Walker-Thomas Furniture Co.</em></h2>
+<p data-block-id="hd7g7j" data-audio-id="hd7g7j"><strong><a href="https://www.courtlistener.com/opinion/269048/ora-lee-williams-v-walker-thomas-furniture-company-william-thorne-v/"><em>Williams v. Walker-Thomas Furniture Co.</em></a>, 350 F.2d 445 (D.C. Cir. 1965).</strong> From 1957 to 1962, Ora Lee Williams bought a series of household items on installment credit from Walker-Thomas, a Washington, D.C., furniture store, signing a printed form contract each time. A fine-print clause credited each payment pro rata to <em>all</em> of her outstanding purchases, so a balance stayed on every item until the balance on every item was paid. In 1962 she bought a stereo for $514.95. By then she had bought about $1,800 in goods and paid about $1,400. The store knew that she supported herself and seven children on $218 a month in public assistance. When she fell behind, the store sought to repossess everything she had bought since 1957.</p>
+<p data-block-id="oaxuhb" data-audio-id="oaxuhb">The local courts ruled for the store. The U.S. Court of Appeals for the D.C. Circuit reversed and sent the case back, making three key points:</p>
+<ul>
+<li data-block-id="d89w62" data-audio-id="d89w62"><strong>Courts can refuse to enforce unconscionable contracts.</strong> Congress had adopted UCC §2-302 for the District of Columbia after these contracts were signed. The court held that courts already had this power under the common law, and the statute confirmed it.</li>
+<li data-block-id="uvleaw" data-audio-id="uvleaw"><strong>The test has two parts.</strong> "Unconscionability has generally been recognized to include an absence of meaningful choice on the part of one of the parties together with contract terms which are unreasonably favorable to the other party."<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> Meaningful choice may be missing because of gross inequality of bargaining power, or because important terms were "hidden in a maze of fine print and minimized by deceptive sales practices."</li>
+<li data-block-id="285scs" data-audio-id="285scs"><strong>Signing is not always enough.</strong> Ordinarily a person who signs without reading is bound. But when a party with little bargaining power and no real choice signs a commercially unreasonable contract with little knowledge of its terms, it is "hardly likely" that they consented to all of them.</li>
+</ul>
+<p data-block-id="8h7o7s" data-audio-id="8h7o7s">The court did not decide that Williams's contract was unconscionable; the record was too thin, so it remanded. Judge Danaher dissented, warning that the decision could make credit harder to get for the people who most needed it.</p>
+<p data-block-id="c37moz" data-audio-id="c37moz"><strong>Why this case:</strong> It gives the standard definition of unconscionability and introduces its procedural and substantive sides. It also raises a hard question for any business: how to sell to customers with few options without taking unfair advantage of them.</p>
+<p data-block-id="609jzc" data-audio-id="609jzc"><strong>Discussion question:</strong> The clause was legal, and Williams signed the contract. Should courts protect people from agreements they willingly signed? Where should the line be? And if courts refuse to enforce terms like this, as Judge Danaher asked, what will sellers do?</p>
+<div class="caution" data-block-id="wu56yo" data-audio-id="wu56yo">
+<blockquote>
+<p><em>Williams</em> is often misread as holding that the cross-collateral clause <em>was</em> unconscionable, or that Williams won. Neither is right. The court held only that a court <em>may</em> refuse to enforce an unconscionable contract, set out the test, and sent the case back. A high price or a hard bargain alone is not unconscionable. Courts look for unfairness in both how the deal was made and what it says.</p>
+</blockquote>
+</div>
+<h3 data-number="7.3.1" id="practice-intake-for-a-cross-collateral-repossession" data-block-id="81sdyk" data-audio-id="81sdyk"><span class="header-section-number">7.3.1</span> Practice: Intake for a Cross-Collateral Repossession</h3>
+<p data-block-id="ovzoq0" data-audio-id="ovzoq0">Intake, the first conversation that gets a person's story out in order, is a core skill in clinics, nonprofits, and businesses alike. In this exercise your own AI assistant plays a working parent whose lease-to-own account is about to cost them everything they bought. You conduct the intake as a clinic volunteer, then get a debrief on how well you drew out the facts that matter and explained unconscionability without promising an outcome.</p>
+<div id="installment-contract" class="interview">
+</div>
+<h2 data-number="7.4" id="genuine-assent" data-block-id="1s1z0a" data-audio-id="1s1z0a"><span class="header-section-number">7.4</span> Genuine Assent</h2>
+<p data-block-id="n4xqt5" data-audio-id="n4xqt5">Under the objective theory, the outward signs of agreement usually settle whether the parties agreed. But a party who seemed to agree may have done so because of a serious mistake, deception, or improper pressure. A contract made without <strong>genuine assent</strong> is generally voidable by the party whose assent wasn't real.</p>
+<h3 data-number="7.4.1" id="mistake" data-block-id="bq41yr" data-audio-id="bq41yr"><span class="header-section-number">7.4.1</span> Mistake</h3>
+<p data-block-id="1e3flf" data-audio-id="1e3flf">Courts distinguish mistakes of <strong>fact</strong> from mistakes of <strong>value</strong>. A mistake of value, such as paying $5,000 for a painting worth $500, gives no relief; each party takes that risk. A mistake about a basic fact may.</p>
+<p data-block-id="w4sfb5" data-audio-id="w4sfb5"><strong>Unilateral mistake.</strong> When only one party is mistaken, the contract is generally enforced anyway. A contractor who underbids a job because they forgot to include the cost of the roof is usually stuck with the bid. Courts allow relief in two situations:</p>
+<ul>
+<li data-block-id="cuutc2" data-audio-id="cuutc2">the other party <strong>knew or should have known</strong> of the mistake (a bid that is half of every other bid should raise a red flag), or</li>
+<li data-block-id="rhe9z6" data-audio-id="rhe9z6">the mistake was a significant <strong>clerical or arithmetic error</strong> made without gross negligence, and enforcing it would be unconscionable.</li>
+</ul>
+<p data-block-id="nc3fol" data-audio-id="nc3fol"><strong>Bilateral (mutual) mistake.</strong> When both parties are mistaken about a basic assumption of fact on which the contract was made, and the mistake has a material effect on the exchange, the adversely affected party can usually rescind. In <a href="https://www.courtlistener.com/opinion/3532643/sherwood-v-walker/"><em>Sherwood v. Walker</em></a> (1887), the Walkers agreed to sell Sherwood a purebred cow named Rose 2d of Aberlone for about $80. Both sides believed she was barren and worth only her meat. Before delivery, the Walkers discovered she was pregnant and worth $750 to $1,000, and refused to deliver her. The Michigan Supreme Court held that they could rescind: the mistake went to "the very nature of the thing," because a barren cow and a breeding cow were substantially different animals. One justice dissented, arguing that the buyer had believed all along that she might breed, so there was no mutual mistake at all.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p data-block-id="x4q9n4" data-audio-id="x4q9n4">Courts also ask who bore the risk. If a contract says goods are sold "as is," or a party knew it had limited information but went ahead anyway, the court may find that party assumed the risk of a mistake.</p>
+<div class="term" data-block-id="8j1b92" data-audio-id="8j1b92">
+<blockquote>
+<p><strong>Mutual mistake</strong> — A mistake by both parties about a basic fact on which the contract was based. It allows the adversely affected party to rescind the contract.</p>
+</blockquote>
+</div>
+<h3 data-number="7.4.2" id="fraudulent-misrepresentation" data-block-id="j6a6pz" data-audio-id="j6a6pz"><span class="header-section-number">7.4.2</span> Fraudulent Misrepresentation</h3>
+<p data-block-id="p2fk92" data-audio-id="p2fk92"><strong>Fraud</strong> is deliberate deception that induces a contract. The deceived party can rescind or keep the contract and sue for damages. The elements are:</p>
+<ol type="1">
+<li data-block-id="ee464z" data-audio-id="ee464z"><strong>A misrepresentation of a material fact.</strong> A false statement, or conduct that creates a false impression (such as turning back a car's odometer), about something that would matter to a reasonable person's decision.</li>
+<li data-block-id="4zgzs5" data-audio-id="4zgzs5"><strong>Intent to deceive</strong> (<em>scienter</em>). The speaker knew the statement was false, or made it recklessly without caring whether it was true.</li>
+<li data-block-id="h91eo5" data-audio-id="h91eo5"><strong>Justifiable reliance.</strong> The deceived party reasonably relied on the statement. Relying on an obviously false claim may not be justifiable.</li>
+<li data-block-id="t4rd9y" data-audio-id="t4rd9y"><strong>Injury.</strong> To recover damages (not just rescind), the deceived party must show actual harm.</li>
+</ol>
+<p data-block-id="i8ozsy" data-audio-id="i8ozsy"><strong>Opinions and puffery.</strong> Statements of opinion ("this is the best location in town") and sales talk generally aren't statements of fact and can't be fraud. The exception is a speaker with superior knowledge. In <a href="https://www.courtlistener.com/opinion/1101421/vokes-v-arthur-murray-inc/"><em>Vokes v. Arthur Murray, Inc.</em></a> (1968), a fifty-one-year-old widow was sold more than 2,300 hours of dance lessons for over $31,000 after instructors repeatedly praised her "grace and poise" and progress, though she had no dancing ability. The Florida appeals court let her fraud claim proceed, reasoning that an opinion can be treated as a statement of fact when the speaker has superior knowledge of the subject.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<p data-block-id="m11rvc" data-audio-id="m11rvc"><strong>Fraud by silence.</strong> Generally a party has no duty to volunteer information. But silence can be fraud when a seller knows of a serious <strong>latent defect</strong> the buyer couldn't reasonably discover (a cracked foundation behind new drywall), when the parties have a <strong>fiduciary</strong> relationship, when a party tells a misleading <strong>half-truth</strong>, or when a statute requires disclosure.</p>
+<p data-block-id="yh3xbv" data-audio-id="yh3xbv"><strong>Innocent and negligent misrepresentation.</strong> A false statement made honestly is not fraud, but the deceived party can usually still rescind. A false statement made carelessly, without reasonable care to check it, is <strong>negligent misrepresentation</strong> and may support damages as well.</p>
+<div class="term" data-block-id="bl6za5" data-audio-id="bl6za5">
+<blockquote>
+<p><strong>Fraudulent misrepresentation</strong> — A knowingly false statement of material fact, made with intent to deceive and justifiably relied on by the other party.</p>
+</blockquote>
+</div>
+<h3 data-number="7.4.3" id="undue-influence" data-block-id="n120gt" data-audio-id="n120gt"><span class="header-section-number">7.4.3</span> Undue Influence</h3>
+<p data-block-id="9xniwv" data-audio-id="9xniwv"><strong>Undue influence</strong> arises when one person takes advantage of a relationship of trust or dominance to persuade another into a contract that benefits the persuader, as with a caregiver and an elderly patient or a financial adviser and a client. Courts ask whether the weaker party was dependent on the other, had independent advice, and got an unusually bad deal. A contract made through undue influence is voidable.</p>
+<h3 data-number="7.4.4" id="duress" data-block-id="7bzwfr" data-audio-id="7bzwfr"><span class="header-section-number">7.4.4</span> Duress</h3>
+<p data-block-id="ccnix7" data-audio-id="ccnix7"><strong>Duress</strong> is an improper threat that leaves the victim no reasonable alternative but to agree. A threat of physical harm is the classic example. <strong>Economic duress</strong> can also qualify, as when a supplier refuses to deliver goods a buyer desperately needs unless the buyer pays twice the contract price. Hard bargaining is not duress, and neither is threatening to do something you have a legal right to do, such as filing a good-faith lawsuit. A contract made under duress is voidable.</p>
+<div class="term" data-block-id="sz8ugp" data-audio-id="sz8ugp">
+<blockquote>
+<p><strong>Duress</strong> — An improper threat that leaves the other party no reasonable alternative but to agree to a contract.</p>
+</blockquote>
+</div>
+<table data-block-id="cp0rka" data-audio-id="cp0rka">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Defense</th>
+<th>What happened</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unilateral mistake</td>
+<td>One party was mistaken</td>
+<td>Usually enforceable, unless the other knew or the error was clerical</td>
+</tr>
+<tr>
+<td>Mutual mistake of fact</td>
+<td>Both were mistaken about a basic fact</td>
+<td>Voidable by the adversely affected party</td>
+</tr>
+<tr>
+<td>Fraud</td>
+<td>Knowing deception about a material fact</td>
+<td>Voidable; damages available</td>
+</tr>
+<tr>
+<td>Innocent or negligent misrepresentation</td>
+<td>False statement without intent to deceive</td>
+<td>Usually voidable; damages for negligence</td>
+</tr>
+<tr>
+<td>Undue influence</td>
+<td>Abuse of a relationship of trust</td>
+<td>Voidable</td>
+</tr>
+<tr>
+<td>Duress</td>
+<td>Improper threat, no reasonable alternative</td>
+<td>Voidable</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="7.5" id="the-statute-of-frauds" data-block-id="ujif6d" data-audio-id="ujif6d"><span class="header-section-number">7.5</span> The Statute of Frauds</h2>
+<p data-block-id="qu9uy0" data-audio-id="qu9uy0">Most contracts don't need to be in writing. An oral agreement to cater a wedding is as enforceable as a written one, though harder to prove. But every state has a <strong>Statute of Frauds</strong>, descended from a 1677 English law, that requires certain contracts to be evidenced by a signed writing. An oral contract in one of these categories isn't void; it is <strong>unenforceable</strong> if the other party raises the defense.</p>
+<div class="term" data-block-id="e5d2d7" data-audio-id="e5d2d7">
+<blockquote>
+<p><strong>Statute of Frauds</strong> — A state law requiring certain contracts to be evidenced by a writing signed by the party against whom enforcement is sought.</p>
+</blockquote>
+</div>
+<h3 data-number="7.5.1" id="which-contracts-must-be-in-writing" data-block-id="2hvch6" data-audio-id="2hvch6"><span class="header-section-number">7.5.1</span> Which Contracts Must Be in Writing</h3>
+<p data-block-id="h2frrx" data-audio-id="h2frrx">Students often remember the categories with the mnemonic <strong>MY LEGS</strong>:</p>
+<ul>
+<li data-block-id="kton8t" data-audio-id="kton8t"><strong>Marriage.</strong> Promises made <em>in consideration of</em> marriage, such as a prenuptial agreement or a promise to give property if someone marries. (A simple mutual promise to marry is not covered.)</li>
+<li data-block-id="p8nqs4" data-audio-id="p8nqs4"><strong>Year.</strong> Contracts that <strong>cannot possibly be performed within one year</strong> of the day they are made. The test is whether performance is <em>possible</em> within a year, not likely. A three-year employment contract is covered. A contract for "lifetime" employment usually isn't, because the employee could die within the year, fully performing it.</li>
+<li data-block-id="8v36qm" data-audio-id="8v36qm"><strong>Land.</strong> Contracts for the sale of land or any <strong>interest in land</strong>, including mortgages, easements, and leases longer than one year.</li>
+<li data-block-id="zerx5w" data-audio-id="zerx5w"><strong>Executor.</strong> An executor's promise to pay the estate's debts out of their <strong>own</strong> pocket.</li>
+<li data-block-id="b8zwx9" data-audio-id="b8zwx9"><strong>Goods.</strong> Contracts for the <strong>sale of goods for $500 or more</strong>, under UCC §2-201.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></li>
+<li data-block-id="6fjb9q" data-audio-id="6fjb9q"><strong>Suretyship.</strong> <strong>Collateral promises</strong> to pay another person's debt if that person doesn't. "Lend my son $20,000, and if he doesn't pay, I will" must be in writing. Under the <strong>main purpose rule</strong>, a guarantee made mainly for the guarantor's own business benefit need not be.</li>
+</ul>
+<div class="term" data-block-id="1f62qd" data-audio-id="1f62qd">
+<blockquote>
+<p><strong>Collateral promise</strong> — A promise to pay another person's debt if that person fails to pay. It must generally be in writing.</p>
+</blockquote>
+</div>
+<h3 data-number="7.5.2" id="exceptions" data-block-id="beumqc" data-audio-id="beumqc"><span class="header-section-number">7.5.2</span> Exceptions</h3>
+<p data-block-id="dheah3" data-audio-id="dheah3">Courts enforce some oral contracts in these categories anyway:</p>
+<ul>
+<li data-block-id="0demor" data-audio-id="0demor"><strong>Partial performance.</strong> Courts often enforce an oral land sale if the buyer has paid part of the price and taken possession or made improvements. Under the UCC, an oral contract for goods is enforceable to the extent the goods have been paid for or received and accepted.</li>
+<li data-block-id="u4smb9" data-audio-id="u4smb9"><strong>Admissions.</strong> If the party denying the contract admits in court documents or testimony that it was made, the contract is enforceable (under the UCC, up to the quantity admitted).</li>
+<li data-block-id="r6q7rd" data-audio-id="r6q7rd"><strong>Promissory estoppel.</strong> Some courts enforce an oral promise that the other party relied on in a substantial, foreseeable way.</li>
+<li data-block-id="fz7rvn" data-audio-id="fz7rvn"><strong>Specially manufactured goods.</strong> Under the UCC, an oral contract for goods made specially for the buyer is enforceable once the seller has substantially started making them.</li>
+<li data-block-id="54yr2c" data-audio-id="54yr2c"><strong>Merchant's confirmation.</strong> Between merchants, a written confirmation of an oral deal binds the recipient unless they object in writing within ten days.</li>
+</ul>
+<h3 data-number="7.5.3" id="what-counts-as-a-sufficient-writing" data-block-id="geggd3" data-audio-id="geggd3"><span class="header-section-number">7.5.3</span> What Counts as a Sufficient Writing</h3>
+<p data-block-id="jncsw4" data-audio-id="jncsw4">The writing doesn't have to be a formal contract. A memo, letter, invoice, email, or text, or several documents read together, can be enough if it:</p>
+<ol type="1">
+<li data-block-id="yhjehc" data-audio-id="yhjehc">is <strong>signed by the party against whom enforcement is sought</strong> (the other party's signature doesn't matter), and</li>
+<li data-block-id="zucx6x" data-audio-id="zucx6x">contains the <strong>essential terms</strong>: at common law, usually the parties, subject matter, price, and other material terms. Under the UCC, the writing need only show that a contract was made and state a <strong>quantity</strong>; the code fills other gaps.</li>
+</ol>
+<p data-block-id="a6cogg" data-audio-id="a6cogg"><strong>Electronic records.</strong> The E-SIGN Act and UETA, covered in <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>, provide that an electronic record satisfies a law requiring a writing and an electronic signature satisfies a signature requirement.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> Courts have found emails with a typed name sufficient, and some have accepted text messages; the question is usually whether the person intended to sign. A business negotiating by email should say plainly when a message is not an acceptance ("subject to a final signed agreement").</p>
+<div class="caution" data-block-id="nfj2o7" data-audio-id="nfj2o7">
+<blockquote>
+<p>Don't plan around the exceptions. If a deal matters, put it in a signed writing that states all the terms, whether or not the law requires it.</p>
+</blockquote>
+</div>
+<h2 data-number="7.6" id="the-parol-evidence-rule-and-contract-interpretation" data-block-id="2izwbd" data-audio-id="2izwbd"><span class="header-section-number">7.6</span> The Parol Evidence Rule and Contract Interpretation</h2>
+<p data-block-id="rnom95" data-audio-id="rnom95">Once the parties have put their deal in writing, can either side argue that they also agreed to something the writing leaves out? The <strong>parol evidence rule</strong> answers, mostly, no.</p>
+<h3 data-number="7.6.1" id="the-parol-evidence-rule" data-block-id="9j7oq2" data-audio-id="9j7oq2"><span class="header-section-number">7.6.1</span> The Parol Evidence Rule</h3>
+<p data-block-id="gsb29f" data-audio-id="gsb29f">The rule says that when the parties intended a written contract to be the <strong>final and complete</strong> expression of their agreement (a <strong>fully integrated</strong> contract), a court won't consider evidence of earlier or same-time agreements, oral or written, that add to, change, or contradict it.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> If a written contract for a used truck says nothing about a warranty, the buyer generally can't testify that the seller promised one before they signed. A <strong>merger clause</strong> stating that the document is the entire agreement is strong evidence of full integration. A <strong>partially integrated</strong> contract is final only on the terms it covers, so consistent additional terms can be proved.</p>
+<div class="term" data-block-id="6kx59j" data-audio-id="6kx59j">
+<blockquote>
+<p><strong>Parol evidence rule</strong> — The rule that evidence of prior or contemporaneous agreements can't be used to change or contradict the terms of a written contract the parties intended as their final agreement.</p>
+</blockquote>
+</div>
+<h3 data-number="7.6.2" id="when-outside-evidence-is-allowed" data-block-id="xxpd9d" data-audio-id="xxpd9d"><span class="header-section-number">7.6.2</span> When Outside Evidence Is Allowed</h3>
+<p data-block-id="5zrn5q" data-audio-id="5zrn5q">The rule has well-established exceptions. Outside evidence is admissible to show:</p>
+<ul>
+<li data-block-id="9x8ptb" data-audio-id="9x8ptb"><strong>Later modifications</strong>, since the rule covers only agreements made before or at signing.</li>
+<li data-block-id="ndfhrt" data-audio-id="ndfhrt"><strong>That the contract is void or voidable</strong> because of fraud, duress, mistake, or incapacity. A merger clause doesn't protect a party who lied to get the signature.</li>
+<li data-block-id="zw2649" data-audio-id="zw2649"><strong>The meaning of an ambiguous term</strong>, or terms missing from an obviously incomplete writing.</li>
+<li data-block-id="26h5wg" data-audio-id="26h5wg"><strong>A condition precedent</strong>, such as an agreement that the deal depended on the buyer getting financing.</li>
+<li data-block-id="3ili3v" data-audio-id="3ili3v"><strong>Course of dealing, course of performance, and usage of trade</strong>, especially under the UCC.</li>
+<li data-block-id="vw89zz" data-audio-id="vw89zz"><strong>An obvious clerical error</strong>, such as monthly rent of "$15" instead of "$1,500."</li>
+</ul>
+<h3 data-number="7.6.3" id="rules-of-interpretation" data-block-id="80rv2o" data-audio-id="80rv2o"><span class="header-section-number">7.6.3</span> Rules of Interpretation</h3>
+<p data-block-id="aqikbw" data-audio-id="aqikbw">When the parties disagree about what an enforceable contract means, courts apply standard rules:</p>
+<ul>
+<li data-block-id="7pi804" data-audio-id="7pi804"><strong>Plain meaning.</strong> Clear, unambiguous words are applied as written, without outside evidence.</li>
+<li data-block-id="6k4mc6" data-audio-id="6k4mc6"><strong>The whole contract.</strong> Each term is read in light of the entire document, preferring a reading that gives effect to every term.</li>
+<li data-block-id="7s039k" data-audio-id="7s039k"><strong>Specific over general.</strong> A clause about delivery dates controls over a general clause about timing.</li>
+<li data-block-id="nrdq58" data-audio-id="nrdq58"><strong>Handwritten over typed, typed over printed.</strong> Terms the parties added are better evidence of intent than the printed form.</li>
+<li data-block-id="v65nos" data-audio-id="v65nos"><strong>Words over numbers.</strong> When "five thousand dollars" conflicts with "$50,000," the words generally control.</li>
+<li data-block-id="34uqb8" data-audio-id="34uqb8"><strong>Express terms first</strong>, then course of performance, course of dealing, and usage of trade.</li>
+<li data-block-id="3rjjmp" data-audio-id="3rjjmp"><strong>Against the drafter.</strong> An ambiguous term is read against the party who wrote it (<em>contra proferentem</em>).<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></li>
+</ul>
+<div class="tip" data-block-id="mzn5pj" data-audio-id="mzn5pj">
+<blockquote>
+<p>Each of these rules is a reason to draft carefully. Define key terms, make amounts in words and numbers match, and put every promise you're relying on into the written contract. If you're the drafter, every ambiguity will be read against you.</p>
+</blockquote>
+</div>
+<div class="note" data-block-id="we357w" data-audio-id="we357w">
+<blockquote>
+<p><strong>Tech Focus: Contracts Drafted by AI, Signed Without Review</strong></p>
+<p>Generative AI tools can produce a professional-looking employment agreement or lease in seconds, and many small businesses use them in place of a lawyer. The defenses in this chapter show why that's risky.</p>
+<p><strong>Missing or wrong state-specific terms.</strong> Contract law is mostly state law, and AI drafts tend to follow generic patterns, so a draft may omit a clause a state requires or include one it forbids. An AI-drafted employment agreement with a standard two-year, nationwide non-compete would be void for a worker in California or Minnesota, and California makes it unlawful even to include a void non-compete in an employment contract. In Florida the same clause could be enforceable only if it meets the CHOICE Act's requirements, such as written notice of the right to consult a lawyer, which a generic draft is unlikely to include. An AI tool trained on older data may also describe the 2024 FTC rule as if it were in force. As of October 2026, it is not.</p>
+<p><strong>Overbroad clauses.</strong> AI drafts tend toward maximum protection: waivers of "any and all liability" and non-competes with no geographic limit. Courts strike exactly those terms, and in a state that won't blue-pencil, the business is left with nothing.</p>
+<p><strong>Writing and signature problems.</strong> E-SIGN and UETA let an e-signed contract satisfy the Statute of Frauds, and an email with a typed name can be a signed writing. A business that lets an AI assistant send emails for it could find the assistant has "confirmed" a deal no person approved. Whether a court would treat such a message as the business's signature hasn't been settled, but a business is generally bound by the electronic agents it chooses to use (see <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>).</p>
+<p><strong>Who bears the risk of the AI's mistake?</strong> If an AI draft misstates the price and the business signs it, that is the business's <strong>unilateral mistake</strong>, which usually gives no relief unless the other party knew of the error. If the contract has a merger clause, the parol evidence rule may also keep out the emails showing what the deal was supposed to say. As of this writing, no court has created a special rule for AI-drafted contracts.</p>
+<p><strong>Apps and unconscionability.</strong> Whether countdown timers and other pressure tactics in an app, or algorithmically personalized terms, can support a finding of procedural unconscionability is an open question. <em>Williams</em> was decided over a paper form, but its questions about meaningful choice apply to a phone screen.</p>
+<p>The practical rule follows the book's general advice on AI: use the tool for a first draft and a list of questions, keep confidential terms out of public tools, and have a lawyer licensed in the relevant state review anything you intend to sign.</p>
+</blockquote>
+</div>
+<h2 data-number="7.7" id="a-contract-defenses-checklist" data-block-id="ma7jm5" data-audio-id="ma7jm5"><span class="header-section-number">7.7</span> A Contract Defenses Checklist</h2>
+<p data-block-id="d373n2" data-audio-id="d373n2"><a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> ended with a checklist whose steps 1 through 8 ask whether a contract was formed. If it was, continue here:</p>
+<ol start="9" type="1">
+<li data-block-id="ndtdg3" data-audio-id="ndtdg3"><strong>Did both parties have capacity?</strong> Was either party a minor, too intoxicated to understand the deal, or mentally incompetent? If so, has that party disaffirmed or ratified? Was the contract for necessaries or made binding by statute?</li>
+<li data-block-id="lscta0" data-audio-id="lscta0"><strong>Is the purpose legal?</strong> Does the contract violate a statute (usury, gambling, licensing) or public policy? If so, is the illegal part severable, and is either party less at fault or in a protected class?</li>
+<li data-block-id="c71ob7" data-audio-id="c71ob7"><strong>Are restrictive or one-sided clauses enforceable?</strong>
+<ul>
+<li><em>Non-compete:</em> Is there a legitimate interest? Are the time, area, and scope reasonable? Which state's law applies, and does that state ban or limit non-competes?</li>
+<li><em>Exculpatory clause:</em> Is it clear and conspicuous? Does it try to excuse gross negligence or intentional harm? Does the service affect the public interest?</li>
+<li><em>Unconscionability:</em> Was there an absence of meaningful choice (procedural)? Are the terms unreasonably favorable to one side (substantive)?</li>
+</ul></li>
+<li data-block-id="2xdusb" data-audio-id="2xdusb"><strong>Was assent genuine?</strong> Was there a mutual mistake of a basic fact, or a unilateral mistake the other party knew of? A knowing misrepresentation of material fact that was justifiably relied on? Undue influence or duress?</li>
+<li data-block-id="r8artl" data-audio-id="r8artl"><strong>Does the Statute of Frauds apply?</strong> Does the contract fall into a MY LEGS category? If so, is there a writing signed by the party resisting enforcement, with the essential terms (or, for goods, a quantity)? Does an exception apply?</li>
+<li data-block-id="lym51k" data-audio-id="lym51k"><strong>What do the terms mean?</strong> Is the writing fully or partially integrated? Does an exception to the parol evidence rule let in outside evidence? Which rules of interpretation resolve any ambiguity?</li>
+<li data-block-id="9ejstz" data-audio-id="9ejstz"><strong>If a defense applies, what is the result?</strong> Is the contract void (no one can enforce it), voidable (one party may choose to cancel it), or unenforceable (valid, but a court won't enforce it as made)? Does a party have to return what they received?</li>
+</ol>
+<p data-block-id="puxlfl" data-audio-id="puxlfl">If no defense applies, the contract is enforceable. The next chapter takes it from there.</p>
+<h2 data-number="7.8" id="exercises" data-block-id="kt0vtb" data-audio-id="kt0vtb"><span class="header-section-number">7.8</span> Exercises</h2>
+<p data-block-id="bwazoo" data-audio-id="bwazoo"><strong>1. The graduation car.</strong> Jaylen, age seventeen, pays a dealer $9,000 cash for a used car. He drives it for ten months, turns eighteen, keeps driving it for two more months, dents the fender, and now wants his money back. Can he disaffirm? What effect does his conduct after turning eighteen have? How would the result differ in a state that follows <em>Dodson v. Shrader</em>?</p>
+<p data-block-id="933b3z" data-audio-id="933b3z"><strong>2. Clause review.</strong> The owner of a small fitness studio used an AI tool to draft an employment agreement for a new personal trainer and plans to use it in every state where the studio expands. Identify each provision you would flag for a lawyer, explain why using this chapter's doctrines, and propose a revision.</p>
+<blockquote data-block-id="tgv2yx" data-audio-id="tgv2yx">
+<p><strong>4. Non-Competition.</strong> For a period of five (5) years after the end of Employee's employment for any reason, Employee shall not, anywhere in the United States, directly or indirectly engage in, be employed by, or provide services to any business offering fitness, wellness, nutrition, or health-related services.</p>
+<p><strong>5. Release of Liability.</strong> Employee releases Studio, its owners, and its agents from any and all claims of any kind arising from Employee's employment, including claims arising from Studio's negligence, gross negligence, or intentional misconduct.</p>
+<p><strong>6. Liquidated Damages.</strong> If Employee breaches Section 4, Employee shall pay Studio fifty thousand dollars ($5,000) for each client Employee serves.</p>
+<p><strong>9. Entire Agreement.</strong> This Agreement is the entire agreement between the parties and supersedes all prior discussions, including any promises regarding commissions or scheduling.</p>
+</blockquote>
+<p data-block-id="tbsfp0" data-audio-id="tbsfp0"><em>(Hints: consider the reasonableness factors, the states that ban non-competes, the limits on exculpatory clauses and on waiving claims an employee can't legally waive, the rule on words versus numbers, and what Section 9 means for a trainer who was promised a commission during the job interview.)</em></p>
+<p data-block-id="6vmseo" data-audio-id="6vmseo"><strong>3. The prize heifer, updated.</strong> At a garage sale, a seller sells a guitar for $150. Both seller and buyer believe it is a common factory model, but it is a rare 1950s model worth $40,000. Is this a mutual mistake of fact, as in <em>Sherwood v. Walker</em>, or a mistake of value? Does it matter that the buyer is a guitar dealer? Would the seller's argument be stronger or weaker if the sale was marked "all items sold as is"?</p>
+<p data-block-id="dogtww" data-audio-id="dogtww"><strong>4. Must it be in writing?</strong> For each of the following oral agreements, decide whether the Statute of Frauds applies and, if so, whether an exception might save the agreement:</p>
+<ol type="a">
+<li data-block-id="za7uz2" data-audio-id="za7uz2">A software developer agrees to a two-year consulting contract.</li>
+<li data-block-id="kubcp9" data-audio-id="kubcp9">A restaurant owner agrees to buy 300 custom-printed menus for $1,200 from a print shop, which has already printed them.</li>
+<li data-block-id="uxyms7" data-audio-id="uxyms7">A business owner tells a bank, "Lend my company $100,000 for the new kitchen, and if the company doesn't pay, I will."</li>
+<li data-block-id="e8kmup" data-audio-id="e8kmup">A buyer and seller agree by text message on the sale of a vacant lot; the seller's last text says, "Deal. — Pat."</li>
+</ol>
+<p data-block-id="2uvz45" data-audio-id="2uvz45"><strong>5. Fine print on a phone.</strong> Choose an app that offers financing, a subscription, or buy-now-pay-later, and screenshot its checkout up to the point of payment. Using both halves of the <em>Williams</em> test, write a short memo on whether its most one-sided term could be challenged as unconscionable, and suggest two design changes that would reduce that risk.</p>
+<p data-block-id="v49ssr" data-audio-id="v49ssr"><strong>6. The AI-drafted lease.</strong> A startup's founder asks an AI tool to draft a three-year lease for office space and a non-compete for the company's first salesperson, who will work remotely from Minnesota. The founder signs the lease after the AI-generated draft lists the rent as "$4,500 per month," although the landlord had agreed in an email to $4,000. The lease contains a merger clause.</p>
+<ol type="a">
+<li data-block-id="cmylnj" data-audio-id="cmylnj">Is the lease required to be in writing? Was the landlord's email a sufficient writing?</li>
+<li data-block-id="6li4es" data-audio-id="6li4es">Can the founder use the landlord's earlier email to prove the rent was supposed to be $4,000? Which exceptions to the parol evidence rule might help, and which doctrine of mistake applies?</li>
+<li data-block-id="c5cdoe" data-audio-id="c5cdoe">Is the non-compete enforceable? What would a lawyer licensed in Minnesota likely tell the founder?</li>
+<li data-block-id="1goshf" data-audio-id="1goshf">List three things the founder should have done differently when using the AI tool, and explain what the founder should and shouldn't have typed into a public AI tool.</li>
+</ol>
+<h2 data-number="7.9" id="short-case-summaries" data-block-id="opxw2n" data-audio-id="opxw2n"><span class="header-section-number">7.9</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="8l9mhp" data-audio-id="8l9mhp"><strong><em>Dodson v. Shrader</em>, 824 S.W.2d 545 (Tenn. 1992).</strong> A minor who disaffirmed the purchase of a pickup truck could recover the purchase price only after a deduction for his use of the truck and its depreciation, where the seller had dealt fairly. <em>(Capacity: minors)</em></li>
+<li data-block-id="x53dxh" data-audio-id="x53dxh"><strong><em>Tunkl v. Regents of University of California</em>, 60 Cal. 2d 92, 383 P.2d 441 (1963).</strong> A hospital's release from liability for negligence, signed as a condition of admission, was invalid because the hospital-patient relationship affects the public interest. <em>(Legality: exculpatory clauses)</em></li>
+<li data-block-id="h5gwns" data-audio-id="h5gwns"><strong><em>Ryan, LLC v. FTC</em>, No. 3:24-cv-00986 (N.D. Tex. Aug. 20, 2024).</strong> The FTC's rule banning most employee non-competes was set aside because the agency exceeded its statutory authority and the rule was arbitrary and capricious; the FTC dropped its appeal in 2025. <em>(Legality: covenants not to compete)</em></li>
+<li data-block-id="lnk6m8" data-audio-id="lnk6m8"><strong><em>Williams v. Walker-Thomas Furniture Co.</em>, 350 F.2d 445 (D.C. Cir. 1965).</strong> Courts may refuse to enforce an unconscionable contract, meaning one involving an absence of meaningful choice by one party together with terms unreasonably favorable to the other; the case was remanded to apply that standard to a cross-collateral installment contract. <em>(Legality: unconscionability)</em></li>
+<li data-block-id="yezh2g" data-audio-id="yezh2g"><strong><em>Sherwood v. Walker</em>, 66 Mich. 568, 33 N.W. 919 (1887).</strong> A cow sold for beef because both parties believed she was barren turned out to be pregnant and worth roughly ten times as much. The seller could rescind for mutual mistake about the basic nature of what was sold. <em>(Genuine assent: mistake)</em></li>
+<li data-block-id="qyg98f" data-audio-id="qyg98f"><strong><em>Vokes v. Arthur Murray, Inc.</em>, 212 So. 2d 906 (Fla. Dist. Ct. App. 1968).</strong> A dance student who was repeatedly flattered into buying more than $31,000 in lessons could pursue a fraud claim, because opinions from a party with superior knowledge can be treated as statements of fact. <em>(Genuine assent: fraud)</em></li>
+</ul>
+<h2 data-number="7.10" id="summary" data-block-id="cqhanw" data-audio-id="cqhanw"><span class="header-section-number">7.10</span> Summary</h2>
+<p data-block-id="yt2n8p" data-audio-id="yt2n8p">A contract with offer, acceptance, and consideration can still fail. A minor's contract is voidable at the minor's option, subject to exceptions for necessaries and certain statutory contracts, and can be ratified after the minor reaches majority. Contracts made by someone too intoxicated or impaired to understand the deal are voidable, and those of a person adjudged incompetent are void.</p>
+<p data-block-id="8ah7dt" data-audio-id="8ah7dt">A contract must also be legal. Contracts that violate statutes such as usury, gambling, and regulatory licensing laws, or that violate public policy, are generally void. Non-competes are enforced only if reasonable in time, area, and scope and if they protect a legitimate interest. With the FTC's rule set aside in 2024 and the FTC's appeal abandoned in 2025, non-competes remain a matter of state law, which runs from near-total bans in California and Minnesota to Florida's employer-friendly CHOICE Act. Exculpatory clauses can't excuse gross negligence or intentional harm or cover services affecting the public interest. Under <em>Williams v. Walker-Thomas Furniture Co.</em>, a court may refuse to enforce an unconscionable contract, one with both an absence of meaningful choice and unreasonably favorable terms.</p>
+<p data-block-id="1z8xkv" data-audio-id="1z8xkv">A contract is voidable if assent wasn't genuine: a mutual mistake about a basic fact, fraud, undue influence, or duress. A unilateral mistake generally gives no relief unless the other party knew of it. Some contracts must be evidenced by a signed writing under the Statute of Frauds, and electronic records and signatures can satisfy that requirement. Once a contract is in a final writing, the parol evidence rule bars earlier agreements that contradict it, and courts read the writing by its plain meaning, as a whole, and against the drafter. These are exactly the places where an AI-drafted contract signed without review tends to fail.</p>
+<p data-block-id="pq9cey" data-audio-id="pq9cey">With an enforceable contract in hand, the next chapter asks what happens next: who besides the parties can enforce it, when performance is excused, and what a court does when someone breaks a contract.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Dodson ex rel. Dodson v. Shrader</em>, 824 S.W.2d 545 (Tenn. 1992).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Restatement (Second) of Contracts</em> §§ 15–16 (Am. L. Inst. 1981).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>Ryan, LLC v. FTC</em>, No. 3:24-cv-00986 (N.D. Tex. Aug. 20, 2024).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Press Release, Fed. Trade Comm'n, Federal Trade Commission Files to Accede to Vacatur of Non-Compete Clause Rule (Sept. 5, 2025); <em>Ryan, LLC v. FTC</em>, No. 24-10951 (5th Cir. 2025) (appeal dismissed).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Cal. Bus. &amp; Prof. Code §§ 16600, 16600.1, 16600.5.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Minn. Stat. § 181.988.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Florida Contracts Honoring Opportunity, Investment, Confidentiality, and Economic Growth (CHOICE) Act (2025), supplementing Fla. Stat. § 542.335.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>Tunkl v. Regents of Univ. of Cal.</em>, 60 Cal. 2d 92, 383 P.2d 441 (1963).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>U.C.C. § 2-302 (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><em>Williams v. Walker-Thomas Furniture Co.</em>, 350 F.2d 445, 449 (D.C. Cir. 1965).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><em>Sherwood v. Walker</em>, 66 Mich. 568, 33 N.W. 919 (1887).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><em>Vokes v. Arthur Murray, Inc.</em>, 212 So. 2d 906 (Fla. Dist. Ct. App. 1968).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>U.C.C. § 2-201 (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>15 U.S.C. § 7001(a); Unif. Elec. Transactions Act § 7 (Unif. L. Comm'n 1999).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>Restatement (Second) of Contracts</em> §§ 209–216 (Am. L. Inst. 1981); U.C.C. § 2-202 (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><em>Restatement (Second) of Contracts</em> §§ 203, 206 (Am. L. Inst. 1981).<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"h9na7r","src":"/audio/blaw/h9na7r.mp3"},{"id":"y8j0mj","src":"/audio/blaw/y8j0mj.mp3"},{"id":"hog79g","src":"/audio/blaw/hog79g.mp3"},{"id":"k7xa0s","src":"/audio/blaw/k7xa0s.mp3"},{"id":"8duebx","src":"/audio/blaw/8duebx.mp3"},{"id":"b9ibfm","src":"/audio/blaw/b9ibfm.mp3"},{"id":"vodbea","src":"/audio/blaw/vodbea.mp3"},{"id":"ks1u60","src":"/audio/blaw/ks1u60.mp3"},{"id":"4cq8qp","src":"/audio/blaw/4cq8qp.mp3"},{"id":"iftd42","src":"/audio/blaw/iftd42.mp3"},{"id":"17rljq","src":"/audio/blaw/17rljq.mp3"},{"id":"8lqs4g","src":"/audio/blaw/8lqs4g.mp3"},{"id":"pw8ymt","src":"/audio/blaw/pw8ymt.mp3"},{"id":"vzisxq","src":"/audio/blaw/vzisxq.mp3"},{"id":"4cibp0","src":"/audio/blaw/4cibp0.mp3"},{"id":"bvy5ik","src":"/audio/blaw/bvy5ik.mp3"},{"id":"0vd8hm","src":"/audio/blaw/0vd8hm.mp3"},{"id":"l5q0b9","src":"/audio/blaw/l5q0b9.mp3"},{"id":"b5gvg5","src":"/audio/blaw/b5gvg5.mp3"},{"id":"1o6r93","src":"/audio/blaw/1o6r93.mp3"},{"id":"fw5ad9","src":"/audio/blaw/fw5ad9.mp3"},{"id":"5x14xi","src":"/audio/blaw/5x14xi.mp3"},{"id":"w2xrpd","src":"/audio/blaw/w2xrpd.mp3"},{"id":"j319dd","src":"/audio/blaw/j319dd.mp3"},{"id":"9nec7y","src":"/audio/blaw/9nec7y.mp3"},{"id":"lvrzf4","src":"/audio/blaw/lvrzf4.mp3"},{"id":"f4ptrl","src":"/audio/blaw/f4ptrl.mp3"},{"id":"h9b97a","src":"/audio/blaw/h9b97a.mp3"},{"id":"ilhg0w","src":"/audio/blaw/ilhg0w.mp3"},{"id":"rvpcjw","src":"/audio/blaw/rvpcjw.mp3"},{"id":"egnc2n","src":"/audio/blaw/egnc2n.mp3"},{"id":"375vy9","src":"/audio/blaw/375vy9.mp3"},{"id":"fzrhxm","src":"/audio/blaw/fzrhxm.mp3"},{"id":"n1iihe","src":"/audio/blaw/n1iihe.mp3"},{"id":"vy2xna","src":"/audio/blaw/vy2xna.mp3"},{"id":"9xf3ry","src":"/audio/blaw/9xf3ry.mp3"},{"id":"61jogv","src":"/audio/blaw/61jogv.mp3"},{"id":"go1iie","src":"/audio/blaw/go1iie.mp3"},{"id":"alerm1","src":"/audio/blaw/alerm1.mp3"},{"id":"h567z2","src":"/audio/blaw/h567z2.mp3"},{"id":"2iyw9p","src":"/audio/blaw/2iyw9p.mp3"},{"id":"6nrnul","src":"/audio/blaw/6nrnul.mp3"},{"id":"2hlyfp","src":"/audio/blaw/2hlyfp.mp3"},{"id":"4smr5k","src":"/audio/blaw/4smr5k.mp3"},{"id":"7skkjg","src":"/audio/blaw/7skkjg.mp3"},{"id":"c123lo","src":"/audio/blaw/c123lo.mp3"},{"id":"sh7oo1","src":"/audio/blaw/sh7oo1.mp3"},{"id":"juxepl","src":"/audio/blaw/juxepl.mp3"},{"id":"pnejk3","src":"/audio/blaw/pnejk3.mp3"},{"id":"s72co0","src":"/audio/blaw/s72co0.mp3"},{"id":"kmzkdv","src":"/audio/blaw/kmzkdv.mp3"},{"id":"n3uzbu","src":"/audio/blaw/n3uzbu.mp3"},{"id":"h0yxd6","src":"/audio/blaw/h0yxd6.mp3"},{"id":"ayejaz","src":"/audio/blaw/ayejaz.mp3"},{"id":"t3z9jg","src":"/audio/blaw/t3z9jg.mp3"},{"id":"jh5pkg","src":"/audio/blaw/jh5pkg.mp3"},{"id":"kvm6si","src":"/audio/blaw/kvm6si.mp3"},{"id":"qncm4e","src":"/audio/blaw/qncm4e.mp3"},{"id":"6ez6pa","src":"/audio/blaw/6ez6pa.mp3"},{"id":"ke87hq","src":"/audio/blaw/ke87hq.mp3"},{"id":"y23ibe","src":"/audio/blaw/y23ibe.mp3"},{"id":"xcgz1g","src":"/audio/blaw/xcgz1g.mp3"},{"id":"ultrsg","src":"/audio/blaw/ultrsg.mp3"},{"id":"1kk1fy","src":"/audio/blaw/1kk1fy.mp3"},{"id":"dqh90j","src":"/audio/blaw/dqh90j.mp3"},{"id":"1smpve","src":"/audio/blaw/1smpve.mp3"},{"id":"rzowpl","src":"/audio/blaw/rzowpl.mp3"},{"id":"5ph22o","src":"/audio/blaw/5ph22o.mp3"},{"id":"n4afk9","src":"/audio/blaw/n4afk9.mp3"},{"id":"q3oh86","src":"/audio/blaw/q3oh86.mp3"},{"id":"0itv40","src":"/audio/blaw/0itv40.mp3"},{"id":"ee1x29","src":"/audio/blaw/ee1x29.mp3"},{"id":"w4gjsi","src":"/audio/blaw/w4gjsi.mp3"},{"id":"yambin","src":"/audio/blaw/yambin.mp3"},{"id":"3pqwj3","src":"/audio/blaw/3pqwj3.mp3"},{"id":"hd7g7j","src":"/audio/blaw/hd7g7j.mp3"},{"id":"oaxuhb","src":"/audio/blaw/oaxuhb.mp3"},{"id":"d89w62","src":"/audio/blaw/d89w62.mp3"},{"id":"uvleaw","src":"/audio/blaw/uvleaw.mp3"},{"id":"285scs","src":"/audio/blaw/285scs.mp3"},{"id":"8h7o7s","src":"/audio/blaw/8h7o7s.mp3"},{"id":"c37moz","src":"/audio/blaw/c37moz.mp3"},{"id":"609jzc","src":"/audio/blaw/609jzc.mp3"},{"id":"wu56yo","src":"/audio/blaw/wu56yo.mp3"},{"id":"81sdyk","src":"/audio/blaw/81sdyk.mp3"},{"id":"ovzoq0","src":"/audio/blaw/ovzoq0.mp3"},{"id":"1s1z0a","src":"/audio/blaw/1s1z0a.mp3"},{"id":"n4xqt5","src":"/audio/blaw/n4xqt5.mp3"},{"id":"bq41yr","src":"/audio/blaw/bq41yr.mp3"},{"id":"1e3flf","src":"/audio/blaw/1e3flf.mp3"},{"id":"w4sfb5","src":"/audio/blaw/w4sfb5.mp3"},{"id":"cuutc2","src":"/audio/blaw/cuutc2.mp3"},{"id":"rhe9z6","src":"/audio/blaw/rhe9z6.mp3"},{"id":"nc3fol","src":"/audio/blaw/nc3fol.mp3"},{"id":"x4q9n4","src":"/audio/blaw/x4q9n4.mp3"},{"id":"8j1b92","src":"/audio/blaw/8j1b92.mp3"},{"id":"j6a6pz","src":"/audio/blaw/j6a6pz.mp3"},{"id":"p2fk92","src":"/audio/blaw/p2fk92.mp3"},{"id":"ee464z","src":"/audio/blaw/ee464z.mp3"},{"id":"4zgzs5","src":"/audio/blaw/4zgzs5.mp3"},{"id":"h91eo5","src":"/audio/blaw/h91eo5.mp3"},{"id":"t4rd9y","src":"/audio/blaw/t4rd9y.mp3"},{"id":"i8ozsy","src":"/audio/blaw/i8ozsy.mp3"},{"id":"m11rvc","src":"/audio/blaw/m11rvc.mp3"},{"id":"yh3xbv","src":"/audio/blaw/yh3xbv.mp3"},{"id":"bl6za5","src":"/audio/blaw/bl6za5.mp3"},{"id":"n120gt","src":"/audio/blaw/n120gt.mp3"},{"id":"9xniwv","src":"/audio/blaw/9xniwv.mp3"},{"id":"7bzwfr","src":"/audio/blaw/7bzwfr.mp3"},{"id":"ccnix7","src":"/audio/blaw/ccnix7.mp3"},{"id":"sz8ugp","src":"/audio/blaw/sz8ugp.mp3"},{"id":"cp0rka","src":"/audio/blaw/cp0rka.mp3"},{"id":"ujif6d","src":"/audio/blaw/ujif6d.mp3"},{"id":"qu9uy0","src":"/audio/blaw/qu9uy0.mp3"},{"id":"e5d2d7","src":"/audio/blaw/e5d2d7.mp3"},{"id":"2hvch6","src":"/audio/blaw/2hvch6.mp3"},{"id":"h2frrx","src":"/audio/blaw/h2frrx.mp3"},{"id":"kton8t","src":"/audio/blaw/kton8t.mp3"},{"id":"p8nqs4","src":"/audio/blaw/p8nqs4.mp3"},{"id":"8v36qm","src":"/audio/blaw/8v36qm.mp3"},{"id":"zerx5w","src":"/audio/blaw/zerx5w.mp3"},{"id":"b8zwx9","src":"/audio/blaw/b8zwx9.mp3"},{"id":"6fjb9q","src":"/audio/blaw/6fjb9q.mp3"},{"id":"1f62qd","src":"/audio/blaw/1f62qd.mp3"},{"id":"beumqc","src":"/audio/blaw/beumqc.mp3"},{"id":"dheah3","src":"/audio/blaw/dheah3.mp3"},{"id":"0demor","src":"/audio/blaw/0demor.mp3"},{"id":"u4smb9","src":"/audio/blaw/u4smb9.mp3"},{"id":"r6q7rd","src":"/audio/blaw/r6q7rd.mp3"},{"id":"fz7rvn","src":"/audio/blaw/fz7rvn.mp3"},{"id":"54yr2c","src":"/audio/blaw/54yr2c.mp3"},{"id":"geggd3","src":"/audio/blaw/geggd3.mp3"},{"id":"jncsw4","src":"/audio/blaw/jncsw4.mp3"},{"id":"yhjehc","src":"/audio/blaw/yhjehc.mp3"},{"id":"zucx6x","src":"/audio/blaw/zucx6x.mp3"},{"id":"a6cogg","src":"/audio/blaw/a6cogg.mp3"},{"id":"nfj2o7","src":"/audio/blaw/nfj2o7.mp3"},{"id":"2izwbd","src":"/audio/blaw/2izwbd.mp3"},{"id":"rnom95","src":"/audio/blaw/rnom95.mp3"},{"id":"9j7oq2","src":"/audio/blaw/9j7oq2.mp3"},{"id":"gsb29f","src":"/audio/blaw/gsb29f.mp3"},{"id":"6kx59j","src":"/audio/blaw/6kx59j.mp3"},{"id":"xxpd9d","src":"/audio/blaw/xxpd9d.mp3"},{"id":"5zrn5q","src":"/audio/blaw/5zrn5q.mp3"},{"id":"9x8ptb","src":"/audio/blaw/9x8ptb.mp3"},{"id":"ndfhrt","src":"/audio/blaw/ndfhrt.mp3"},{"id":"zw2649","src":"/audio/blaw/zw2649.mp3"},{"id":"26h5wg","src":"/audio/blaw/26h5wg.mp3"},{"id":"3ili3v","src":"/audio/blaw/3ili3v.mp3"},{"id":"vw89zz","src":"/audio/blaw/vw89zz.mp3"},{"id":"80rv2o","src":"/audio/blaw/80rv2o.mp3"},{"id":"aqikbw","src":"/audio/blaw/aqikbw.mp3"},{"id":"7pi804","src":"/audio/blaw/7pi804.mp3"},{"id":"6k4mc6","src":"/audio/blaw/6k4mc6.mp3"},{"id":"7s039k","src":"/audio/blaw/7s039k.mp3"},{"id":"nrdq58","src":"/audio/blaw/nrdq58.mp3"},{"id":"v65nos","src":"/audio/blaw/v65nos.mp3"},{"id":"34uqb8","src":"/audio/blaw/34uqb8.mp3"},{"id":"3rjjmp","src":"/audio/blaw/3rjjmp.mp3"},{"id":"mzn5pj","src":"/audio/blaw/mzn5pj.mp3"},{"id":"we357w","src":"/audio/blaw/we357w.mp3"},{"id":"ma7jm5","src":"/audio/blaw/ma7jm5.mp3"},{"id":"d373n2","src":"/audio/blaw/d373n2.mp3"},{"id":"ndtdg3","src":"/audio/blaw/ndtdg3.mp3"},{"id":"lscta0","src":"/audio/blaw/lscta0.mp3"},{"id":"c71ob7","src":"/audio/blaw/c71ob7.mp3"},{"id":"2xdusb","src":"/audio/blaw/2xdusb.mp3"},{"id":"r8artl","src":"/audio/blaw/r8artl.mp3"},{"id":"lym51k","src":"/audio/blaw/lym51k.mp3"},{"id":"9ejstz","src":"/audio/blaw/9ejstz.mp3"},{"id":"puxlfl","src":"/audio/blaw/puxlfl.mp3"},{"id":"kt0vtb","src":"/audio/blaw/kt0vtb.mp3"},{"id":"bwazoo","src":"/audio/blaw/bwazoo.mp3"},{"id":"933b3z","src":"/audio/blaw/933b3z.mp3"},{"id":"tgv2yx","src":"/audio/blaw/tgv2yx.mp3"},{"id":"tbsfp0","src":"/audio/blaw/tbsfp0.mp3"},{"id":"6vmseo","src":"/audio/blaw/6vmseo.mp3"},{"id":"dogtww","src":"/audio/blaw/dogtww.mp3"},{"id":"za7uz2","src":"/audio/blaw/za7uz2.mp3"},{"id":"kubcp9","src":"/audio/blaw/kubcp9.mp3"},{"id":"uxyms7","src":"/audio/blaw/uxyms7.mp3"},{"id":"e8kmup","src":"/audio/blaw/e8kmup.mp3"},{"id":"2uvz45","src":"/audio/blaw/2uvz45.mp3"},{"id":"v49ssr","src":"/audio/blaw/v49ssr.mp3"},{"id":"cmylnj","src":"/audio/blaw/cmylnj.mp3"},{"id":"6li4es","src":"/audio/blaw/6li4es.mp3"},{"id":"c5cdoe","src":"/audio/blaw/c5cdoe.mp3"},{"id":"1goshf","src":"/audio/blaw/1goshf.mp3"},{"id":"opxw2n","src":"/audio/blaw/opxw2n.mp3"},{"id":"8l9mhp","src":"/audio/blaw/8l9mhp.mp3"},{"id":"x53dxh","src":"/audio/blaw/x53dxh.mp3"},{"id":"h5gwns","src":"/audio/blaw/h5gwns.mp3"},{"id":"lnk6m8","src":"/audio/blaw/lnk6m8.mp3"},{"id":"yezh2g","src":"/audio/blaw/yezh2g.mp3"},{"id":"qyg98f","src":"/audio/blaw/qyg98f.mp3"},{"id":"cqhanw","src":"/audio/blaw/cqhanw.mp3"},{"id":"yt2n8p","src":"/audio/blaw/yt2n8p.mp3"},{"id":"8ah7dt","src":"/audio/blaw/8ah7dt.mp3"},{"id":"1z8xkv","src":"/audio/blaw/1z8xkv.mp3"},{"id":"pq9cey","src":"/audio/blaw/pq9cey.mp3"}]</script></div>
+</div>
+</body>
+</html>

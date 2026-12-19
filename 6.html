@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/recap.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Contracts: Formation</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="hoxg32" data-audio-id="hoxg32">Chapter 6: Contracts: Formation</h1><div class="learning" data-block-id="t4gxgt" data-audio-id="t4gxgt">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Define a contract and classify contracts as bilateral or unilateral, express or implied, and valid, void, voidable, or unenforceable.</li>
+<li>Determine whether a valid offer has been made, and explain how an offer can end before acceptance.</li>
+<li>Apply the rules for valid acceptance, including the mirror image rule and the mailbox rule.</li>
+<li>Explain consideration, identify agreements that lack it, and describe promissory estoppel.</li>
+<li>Apply contract formation rules to online agreements such as clickwrap and browsewrap terms, to e-signatures, and to agreements made or drafted by software and AI tools.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="jeabhb" data-audio-id="jeabhb">Contracts are the basic legal tool of business. Every sale, lease, hire, loan, and partnership rests on one. Most of the time nobody thinks about the law behind them: a customer pays, a supplier delivers, an employee shows up and gets paid. Contract law matters on the day something goes wrong, and on that day the first question is usually whether there was a contract at all.</p>
+<p data-block-id="vpgj6e" data-audio-id="vpgj6e">This is the first of three chapters on contract law. It covers <strong>formation</strong>, meaning how two parties create a legally binding agreement. The next chapter, <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a>, covers reasons an agreement that looks valid may still not be enforced. The third, <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a>, covers what happens after a contract is made, including what a court does when someone breaks one.</p>
+<h2 data-number="6.1" id="what-is-a-contract" data-block-id="k1uhel" data-audio-id="k1uhel"><span class="header-section-number">6.1</span> What Is a Contract?</h2>
+<p data-block-id="btq5db" data-audio-id="btq5db">The <em>Restatement (Second) of Contracts</em>, an influential summary of American contract law, defines a contract as "a promise or a set of promises for the breach of which the law gives a remedy, or the performance of which the law in some way recognizes as a duty."<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Put simply, a contract is a promise the law will enforce.</p>
+<p data-block-id="aug466" data-audio-id="aug466">That definition has an important consequence. Not every promise is a contract. A promise to meet a friend for lunch, to help a neighbor move, or to give a nephew a car for his birthday is usually not enforceable, however sincerely it was made. Contract law sorts the promises courts will enforce from the ones they won't.</p>
+<div class="term" data-block-id="orx2qh" data-audio-id="orx2qh">
+<blockquote>
+<p><strong>Contract</strong> — A promise, or set of promises, that the law will enforce.</p>
+</blockquote>
+</div>
+<h3 data-number="6.1.1" id="the-objective-theory-of-contracts" data-block-id="suds42" data-audio-id="suds42"><span class="header-section-number">6.1.1</span> The Objective Theory of Contracts</h3>
+<p data-block-id="zv90m7" data-audio-id="zv90m7">Courts cannot read minds. When parties disagree about whether they made a deal, a court does not ask what each one privately intended. It asks what their <strong>words and conduct</strong> would mean to a reasonable person in the other party's position. This is the <strong>objective theory of contracts</strong>, and it runs through the whole chapter. A party who seemed to agree is usually bound, even if they now say they meant something else, or meant nothing at all.</p>
+<div class="term" data-block-id="xir9ld" data-audio-id="xir9ld">
+<blockquote>
+<p><strong>Objective theory of contracts</strong> — The principle that a party's intent to contract is judged by outward words and conduct, as a reasonable person would understand them, not by secret or unexpressed intentions.</p>
+</blockquote>
+</div>
+<h3 data-number="6.1.2" id="where-contract-law-comes-from" data-block-id="pmgzny" data-audio-id="pmgzny"><span class="header-section-number">6.1.2</span> Where Contract Law Comes From</h3>
+<p data-block-id="05b4a6" data-audio-id="05b4a6">Two bodies of law govern most contracts in the United States:</p>
+<ul>
+<li data-block-id="c5ga2f" data-audio-id="c5ga2f"><strong>The common law</strong> covers contracts for services, employment, real estate, insurance, and most other agreements that are not sales of goods. It is made by state courts, case by case, and it varies somewhat from state to state.</li>
+<li data-block-id="2qplvu" data-audio-id="2qplvu"><strong>Article 2 of the Uniform Commercial Code (UCC)</strong> covers contracts for the <strong>sale of goods</strong>, meaning movable, tangible things. Every state except Louisiana has adopted Article 2, in some cases with minor changes. The UCC relaxes several common-law formation rules to make commercial deals easier, especially between merchants.</li>
+</ul>
+<p data-block-id="a0uizg" data-audio-id="a0uizg">Throughout this chapter, notes mark the places where the UCC changes a common-law rule. <a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a> covers Article 2 in depth.</p>
+<div class="tip" data-block-id="0rwpmb" data-audio-id="0rwpmb">
+<blockquote>
+<p>The <em>Restatement</em> is not law. It is written by the American Law Institute, a private organization of judges, lawyers, and scholars. Courts cite it so often, though, that its sections work almost like law in many states. When you see "Restatement §" in a court opinion, the court is usually treating that section as the general rule.</p>
+</blockquote>
+</div>
+<h3 data-number="6.1.3" id="the-elements-of-a-valid-contract" data-block-id="8d9yx8" data-audio-id="8d9yx8"><span class="header-section-number">6.1.3</span> The Elements of a Valid Contract</h3>
+<p data-block-id="fbx52e" data-audio-id="fbx52e">A valid contract requires four elements. This chapter covers the first two. The next chapter covers the other two, along with the defenses that can undo a contract that appears valid.</p>
+<ol type="1">
+<li data-block-id="rjz5a1" data-audio-id="rjz5a1"><strong>Agreement.</strong> One party makes an offer and the other accepts it.</li>
+<li data-block-id="yfu28h" data-audio-id="yfu28h"><strong>Consideration.</strong> Each side gives something of legal value in exchange for what the other side gives.</li>
+<li data-block-id="bwgo61" data-audio-id="bwgo61"><strong>Capacity.</strong> Both parties are legally competent to contract.</li>
+<li data-block-id="n7cv9r" data-audio-id="n7cv9r"><strong>Legality.</strong> The contract's purpose is lawful.</li>
+</ol>
+<div id="what-is-a-contract-recap" class="recap" scope="section" data-questions="4" data-pagefind-ignore="">
+<div class="focus">
+<p>Check that they can explain the objective theory of contracts: intent is judged by outward words and conduct as a reasonable person would read them, not by secret intentions. Make sure they can tell when the UCC (sale of goods) rather than the common law applies, and can list the four elements of a valid contract. A common slip is calling a pure service or real estate deal a UCC contract; probe for it.</p>
+</div>
+</div>
+<h2 data-number="6.2" id="types-of-contracts" data-block-id="hxc1mf" data-audio-id="hxc1mf"><span class="header-section-number">6.2</span> Types of Contracts</h2>
+<p data-block-id="ogzwu0" data-audio-id="ogzwu0">Lawyers and judges sort contracts into several categories. Each category answers a different question about a contract, so a single contract belongs to several of them at once.</p>
+<p data-block-id="1gkp3o" data-audio-id="1gkp3o"><strong>Bilateral or unilateral: how is the offer accepted?</strong> In a <strong>bilateral contract</strong>, a promise is exchanged for a promise ("I'll paint your house for $6,000," "I agree"). The contract exists the moment the promises are exchanged, before anyone has done any work. In a <strong>unilateral contract</strong>, a promise is exchanged for an act: "I'll pay $500 to whoever returns my lost dog." Nobody is obligated to search, and the contract forms only when someone actually returns the dog. Most business contracts are bilateral. Reward offers and some sales contests are typical unilateral contracts.</p>
+<p data-block-id="ci0v6o" data-audio-id="ci0v6o"><strong>Express or implied: how were the terms shown?</strong> In an <strong>express contract</strong>, the terms are stated in words, spoken or written. In an <strong>implied-in-fact contract</strong>, the terms are inferred from the parties' conduct. A patient who walks into a dentist's office and sits for a cleaning has agreed to pay for it, even though nobody mentioned a price.</p>
+<p data-block-id="tetjsk" data-audio-id="tetjsk"><strong>Quasi contract: is there a contract at all?</strong> A <strong>quasi contract</strong> (or <em>implied-in-law</em> contract) is not a contract. It is a remedy courts use to prevent <strong>unjust enrichment</strong> when there is no agreement. A doctor who stops at a car accident and treats an unconscious driver can recover the reasonable value of that care, even though the driver never agreed to anything.</p>
+<p data-block-id="u7dbi7" data-audio-id="u7dbi7"><strong>Valid, void, voidable, or unenforceable: what is its legal effect?</strong></p>
+<ul>
+<li data-block-id="2xs7ij" data-audio-id="2xs7ij">A <strong>valid</strong> contract has all four elements and is fully enforceable.</li>
+<li data-block-id="0lunej" data-audio-id="0lunej">A <strong>void</strong> contract was never a contract at all, such as an agreement to commit a crime. Neither party can enforce it.</li>
+<li data-block-id="rnp9lh" data-audio-id="rnp9lh">A <strong>voidable</strong> contract is valid, but one party has the option to cancel it. Contracts made by minors and contracts induced by fraud are typical examples.</li>
+<li data-block-id="bdj1un" data-audio-id="bdj1un">An <strong>unenforceable</strong> contract is valid, but a court will not enforce it because of a legal technicality, most commonly that the law required it to be in writing and it wasn't.</li>
+</ul>
+<p data-block-id="35hpb5" data-audio-id="35hpb5"><strong>Executed or executory: has it been performed?</strong> An <strong>executed</strong> contract has been fully performed by both sides. An <strong>executory</strong> contract still has performance left to do.</p>
+<div class="term" data-block-id="82pcfp" data-audio-id="82pcfp">
+<blockquote>
+<p><strong>Unjust enrichment</strong> — Receiving a benefit at another's expense under circumstances in which it would be unfair to keep it without paying.</p>
+</blockquote>
+</div>
+<div id="types-of-contracts-recap" class="recap" scope="section" data-questions="4" data-pagefind-ignore="">
+<div class="focus">
+<p>Focus on sorting a single contract into several categories at once: bilateral or unilateral, express or implied-in-fact, and valid, void, voidable, or unenforceable. Probe the common confusion that a quasi contract is a kind of contract; it is a remedy for unjust enrichment when there is no agreement. Readers also mix up void and voidable, so test that difference.</p>
+</div>
+</div>
+<h2 data-number="6.3" id="the-offer" data-block-id="0i1xbk" data-audio-id="0i1xbk"><span class="header-section-number">6.3</span> The Offer</h2>
+<p data-block-id="xy9byw" data-audio-id="xy9byw">An <strong>offer</strong> is a proposal that gives the person receiving it the power to create a contract simply by accepting. The person who makes the offer is the <strong>offeror</strong>. The person to whom it is made is the <strong>offeree</strong>. At common law, a valid offer has three requirements: serious intent, reasonably definite terms, and communication to the offeree.</p>
+<div class="term" data-block-id="valqxw" data-audio-id="valqxw">
+<blockquote>
+<p><strong>Offeror</strong> — The party who makes an offer.</p>
+<p><strong>Offeree</strong> — The party to whom an offer is made, who has the power to accept it.</p>
+</blockquote>
+</div>
+<h3 data-number="6.3.1" id="serious-intent" data-block-id="gb00bc" data-audio-id="gb00bc"><span class="header-section-number">6.3.1</span> Serious Intent</h3>
+<p data-block-id="i5qrhn" data-audio-id="i5qrhn">The offeror must appear to be serious about entering a binding agreement. Under the objective theory, the question is not whether the offeror <em>was</em> serious but whether a reasonable person in the offeree's position would have <em>thought</em> so. Statements made in obvious anger or jest, statements of opinion ("this car will last you forever"), and statements of future intention ("I'm thinking of selling my boat next year") are generally not offers.</p>
+<p data-block-id="djapkk" data-audio-id="djapkk">Preliminary negotiations are not offers either. A request for a price quote, an invitation to submit bids, and most advertisements are <strong>invitations to negotiate</strong>. They ask the other side to make an offer.</p>
+<p data-block-id="4b8xf2" data-audio-id="4b8xf2">Advertisements are a frequent source of confusion. A newspaper ad, catalog, or website listing a product at a price is generally treated as an invitation to negotiate, not an offer. Otherwise a store would be bound to sell to every customer who showed up, even after it ran out of stock. The exception is an ad so specific that it leaves nothing to negotiate. In <a href="https://www.courtlistener.com/opinion/1289586/lefkowitz-v-great-minneapolis-surplus-store-inc/"><em>Lefkowitz v. Great Minneapolis Surplus Store</em></a>, a store advertised "1 Black Lapin Stole, Beautiful, worth $139.50 . . . $1.00, First Come First Served." The court held that the ad was an offer, because it stated a definite quantity and price and told readers exactly how to accept. The first customer to arrive with a dollar had accepted it.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<h3 data-number="6.3.2" id="definiteness" data-block-id="c60fqs" data-audio-id="c60fqs"><span class="header-section-number">6.3.2</span> Definiteness</h3>
+<p data-block-id="paw634" data-audio-id="paw634">An offer must be definite enough that a court could tell what each side promised and decide whether a contract was broken. At common law, the essential terms are usually the parties, the subject matter, the price, the quantity, and the time for performance. An agreement to "buy some lumber at a fair price someday" is too vague to enforce.</p>
+<p data-block-id="k6vo2v" data-audio-id="k6vo2v">The UCC is more forgiving for sales of goods. A contract for goods does not fail just because terms such as price, delivery, or payment are left open. As long as the parties intended to make a contract and quantity is stated, the UCC supplies "gap-filling" terms such as a reasonable price at the time of delivery.</p>
+<h3 data-number="6.3.3" id="communication" data-block-id="alubij" data-audio-id="alubij"><span class="header-section-number">6.3.3</span> Communication</h3>
+<p data-block-id="gnvty6" data-audio-id="gnvty6">The offeree must know about the offer. A person who returns a lost dog without ever having seen the reward poster has not accepted the offer of a reward, because they cannot accept an offer they don't know exists.</p>
+<h3 data-number="6.3.4" id="auctions-and-requests-for-bids" data-block-id="udrj4c" data-audio-id="udrj4c"><span class="header-section-number">6.3.4</span> Auctions and Requests for Bids</h3>
+<p data-block-id="6pcje9" data-audio-id="6pcje9">At an ordinary auction, the auctioneer is not making an offer to sell. Unless the auction is announced as being "without reserve," the auctioneer is inviting bids. Each bid is an offer, which the auctioneer accepts by the fall of the hammer. Until then, the bidder can withdraw the bid and the auctioneer can withdraw the goods. Requests for bids from government agencies and private businesses work the same way: the request is an invitation, each bid is an offer, and the agency or business decides whether to accept one.</p>
+<h3 data-number="6.3.5" id="the-offer-to-the-whole-world" data-block-id="grdd5p" data-audio-id="grdd5p"><span class="header-section-number">6.3.5</span> The Offer to the Whole World</h3>
+<p data-block-id="ig4vne" data-audio-id="ig4vne">Can an advertisement be an offer to anyone who reads it? In <a href="https://www.bailii.org/ew/cases/EWCA/Civ/1892/1.html"><em>Carlill v. Carbolic Smoke Ball Co.</em></a> (1892), an English company advertised that it would pay £100 to anyone who used its smoke ball as directed and still caught influenza, and it said it had deposited £1,000 with a bank "shewing our sincerity in the matter." Mrs. Carlill used the ball, caught the flu, and sued. The company argued that the ad was mere puffery and that she had never told the company she accepted. The court held that the ad was a unilateral offer to anyone who performed the conditions, and that performing them was the acceptance. The bank deposit showed the company meant it.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p data-block-id="po4qnw" data-audio-id="po4qnw">Why does an American textbook teach an English case? American contract law grew out of English common law, and U.S. courts have long relied on <em>Carlill</em> as the leading authority that a public promise of a reward can be an offer accepted by performance. American contracts casebooks still include it, and American courts still cite it. In <a href="https://www.courtlistener.com/opinion/2579076/leonard-v-pepsico-inc/"><em>Leonard v. Pepsico, Inc.</em></a> (1999), a Pepsi television commercial jokingly showed a Harrier fighter jet as a prize for "7,000,000 Pepsi Points." A viewer sent in the points, mostly bought with cash, and sued when Pepsi refused to deliver the jet. He relied on <em>Carlill</em>. The federal court distinguished it: the commercial was not an offer, and "no objective person could reasonably have concluded that the commercial actually offered consumers a Harrier Jet."<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<div id="the-offer-recap" class="recap" scope="section" data-questions="5" data-pagefind-ignore="">
+<div class="focus">
+<p>Check the three requirements of an offer (serious intent, definite terms, communication) and that they can tell an offer from an invitation to negotiate, including why most ads are not offers and why the Lefkowitz ad was. Probe auctions, where readers often think the auctioneer makes the offer. For Apply, consider a store's online ad or a posted reward.</p>
+</div>
+</div>
+<h2 data-number="6.4" id="featured-case-lucy-v.-zehmer" data-block-id="dyu25p" data-audio-id="dyu25p"><span class="header-section-number">6.4</span> Featured Case: <em>Lucy v. Zehmer</em></h2>
+<p data-block-id="ilrp67" data-audio-id="ilrp67"><strong><a href="https://www.courtlistener.com/opinion/1305339/lucy-v-zehmer/"><em>Lucy v. Zehmer</em></a>, 196 Va. 493, 84 S.E.2d 516 (1954).</strong> On the evening of December 20, 1952, W. O. Lucy and A. H. Zehmer spent some time drinking whiskey and talking at Zehmer's restaurant in Dinwiddie County, Virginia. Lucy offered $50,000 for Zehmer's farm. Zehmer wrote on the back of a guest check, "We hereby agree to sell to W. O. Lucy the Ferguson Farm complete for $50,000.00, title satisfactory to buyer," and he and his wife both signed it. The next day Lucy hired a lawyer to examine the title. When Lucy said he was ready to pay, Zehmer refused, saying the whole thing had been a joke. He said he had been "high as a Georgia pine" and only wanted to see whether Lucy really had $50,000.</p>
+<p data-block-id="goydw5" data-audio-id="goydw5">The trial court ruled for the Zehmers. The Supreme Court of Appeals of Virginia reversed and ordered Zehmer to complete the sale. The court made three key points:</p>
+<ul>
+<li data-block-id="6ji1eg" data-audio-id="6ji1eg"><strong>Zehmer was not too drunk to contract.</strong> He remembered the evening in detail, rewrote the agreement to include his wife, and discussed the terms.</li>
+<li data-block-id="vq70ww" data-audio-id="vq70ww"><strong>The circumstances looked like a serious business deal.</strong> The parties discussed the price for some time, the writing was redrafted, title was addressed, and both owners signed.</li>
+<li data-block-id="fj3eih" data-audio-id="fj3eih"><strong>Secret intent does not matter.</strong> As the court put it, "We must look to the outward expression of a person as manifesting his intention rather than to his secret and unexpressed intention." Even if Zehmer was joking, Lucy had no reason to know it, and he reasonably believed the offer was serious.</li>
+</ul>
+<p data-block-id="bsslw7" data-audio-id="bsslw7"><strong>Why this case:</strong> It is the standard illustration of the objective theory of contracts and of serious intent in an offer. The facts are memorable, and the opinion is short enough to read in full.</p>
+<p data-block-id="yzai19" data-audio-id="yzai19"><strong>Discussion question:</strong> What specific facts made it reasonable for Lucy to believe the offer was serious? Would a text message exchange be treated the same way today?</p>
+<div class="caution" data-block-id="5d4d1l" data-audio-id="5d4d1l">
+<blockquote>
+<p>Students often take <em>Lucy v. Zehmer</em> to mean that any joking agreement is binding. It doesn't mean that. If <strong>both</strong> parties understand that an offer is a joke, there is no contract, because no reasonable person in the offeree's position would think it was serious. The case turns on the fact that Lucy did not know Zehmer was joking and had good reason to believe he wasn't.</p>
+</blockquote>
+</div>
+<h3 data-number="6.4.1" id="practice-apply-lucy-v.-zehmer-to-a-clients-napkin-deal" data-block-id="vex7c7" data-audio-id="vex7c7"><span class="header-section-number">6.4.1</span> Practice: Apply <em>Lucy v. Zehmer</em> to a Client's Napkin Deal</h3>
+<p data-block-id="n5zrg1" data-audio-id="n5zrg1">Knowing the rule of a case is one skill. Getting a worried client's story out of him and explaining where he stands is another. In this exercise your own AI assistant plays a small-business owner who signed a bar napkin and now wants out. You interview him as a law-office intern, then get a debrief on how well you gathered the facts and applied the case.</p>
+<div id="napkin-deal" class="interview">
+</div>
+<div id="lucy-v-zehmer-recap" class="recap" scope="section" data-questions="3" data-pagefind-ignore="">
+<div class="focus">
+<p>Make sure they can name the facts that made Zehmer's offer look serious to a reasonable person and explain why his secret intent didn't matter. Probe the common misreading that any joking agreement is binding; if both parties know it's a joke, there is no contract.</p>
+</div>
+</div>
+<h2 data-number="6.5" id="how-an-offer-ends" data-block-id="41iv8a" data-audio-id="41iv8a"><span class="header-section-number">6.5</span> How an Offer Ends</h2>
+<p data-block-id="xn5dy3" data-audio-id="xn5dy3">An offer does not stay open forever. Once it ends, the offeree's power to accept ends with it, and an attempted "acceptance" is at most a new offer. An offer can end through action by the parties or by operation of law.</p>
+<h3 data-number="6.5.1" id="by-action-of-the-parties" data-block-id="wx9bzs" data-audio-id="wx9bzs"><span class="header-section-number">6.5.1</span> By Action of the Parties</h3>
+<p data-block-id="lfdeka" data-audio-id="lfdeka"><strong>Revocation.</strong> The offeror can generally withdraw, or <strong>revoke</strong>, an offer at any time before it is accepted, even if they promised to keep it open. A revocation takes effect when the offeree receives it. It can also be indirect: if the offeree learns from a reliable source that the offeror has sold the item to someone else, the offer is revoked. An offer made to the general public is revoked by giving the revocation the same publicity as the offer.</p>
+<p data-block-id="moviu5" data-audio-id="moviu5"><strong>Rejection.</strong> When the offeree rejects an offer, the offer ends. The offeree cannot change their mind the next day and accept. A rejection takes effect when the offeror receives it.</p>
+<p data-block-id="vu1oma" data-audio-id="vu1oma"><strong>Counteroffer.</strong> A <strong>counteroffer</strong> is a rejection of the original offer combined with a new offer. If a seller offers a used truck for $20,000 and the buyer replies, "I'll give you $18,000," the $20,000 offer is gone. If the seller refuses the counteroffer, the buyer cannot go back and accept at $20,000. However, a mere <em>inquiry</em> ("Would you take $18,000?") is not a counteroffer and leaves the original offer open.</p>
+<div class="term" data-block-id="mtu8yy" data-audio-id="mtu8yy">
+<blockquote>
+<p><strong>Counteroffer</strong> — An offeree's response that changes the terms of an offer. It rejects the original offer and makes a new one.</p>
+</blockquote>
+</div>
+<h3 data-number="6.5.2" id="by-operation-of-law" data-block-id="7mk6af" data-audio-id="7mk6af"><span class="header-section-number">6.5.2</span> By Operation of Law</h3>
+<p data-block-id="zklrr5" data-audio-id="zklrr5"><strong>Lapse of time.</strong> An offer ends when the time stated in it expires, or after a reasonable time if no time is stated. What is reasonable depends on the subject matter: an offer to sell fresh strawberries lapses far sooner than an offer to sell farmland.</p>
+<p data-block-id="1thyxg" data-audio-id="1thyxg"><strong>Destruction of the subject matter.</strong> If the barn being sold burns down before the offer is accepted, the offer ends.</p>
+<p data-block-id="opz555" data-audio-id="opz555"><strong>Death or incompetence of either party.</strong> An ordinary offer ends when the offeror or offeree dies or is found legally incompetent, even if the other party doesn't know it.</p>
+<p data-block-id="fjnc2i" data-audio-id="fjnc2i"><strong>Supervening illegality.</strong> If a new law makes the proposed contract illegal, the offer ends.</p>
+<h3 data-number="6.5.3" id="offers-that-cannot-be-revoked" data-block-id="55gdbd" data-audio-id="55gdbd"><span class="header-section-number">6.5.3</span> Offers That Cannot Be Revoked</h3>
+<p data-block-id="sl8wsl" data-audio-id="sl8wsl">Some offers stay open even if the offeror tries to revoke them:</p>
+<ul>
+<li data-block-id="k860pk" data-audio-id="k860pk"><strong>Option contracts.</strong> If the offeree pays the offeror to keep the offer open ("Here's $500 to hold the price for 30 days"), the promise to keep it open is itself a contract and cannot be revoked during the option period.</li>
+<li data-block-id="ot7fwl" data-audio-id="ot7fwl"><strong>Merchant's firm offers.</strong> Under the UCC, a merchant's signed written offer to buy or sell goods that promises to stay open is irrevocable for the stated period (up to three months), even without payment.</li>
+<li data-block-id="nvbg35" data-audio-id="nvbg35"><strong>Detrimental reliance.</strong> If the offeror should have expected the offeree to rely on the offer, and the offeree did so in a substantial way, a court may keep the offer open. The classic example is a general contractor who uses a subcontractor's bid in its own bid on a project.</li>
+<li data-block-id="ycr10k" data-audio-id="ycr10k"><strong>Unilateral offers after performance begins.</strong> Under the modern rule, once the offeree has begun the requested act, the offeror must give them a reasonable time to finish it.</li>
+</ul>
+<div id="how-an-offer-ends-recap" class="recap" scope="section" data-questions="5" data-pagefind-ignore="">
+<div class="focus">
+<p>Check that they can tell revocation, rejection, and counteroffer apart, know when each takes effect, and can distinguish a counteroffer from a mere inquiry. Cover the ways an offer ends by operation of law and the offers that can't be revoked (option contracts, merchant's firm offers, detrimental reliance, unilateral offers once performance begins). Readers often think a promise to keep an offer open always binds the offeror; probe that.</p>
+</div>
+</div>
+<h2 data-number="6.6" id="acceptance" data-block-id="o72gan" data-audio-id="o72gan"><span class="header-section-number">6.6</span> Acceptance</h2>
+<p data-block-id="d71u1n" data-audio-id="d71u1n">An <strong>acceptance</strong> is the offeree's expression of agreement to the terms of the offer. When an offer is accepted, a contract is formed.</p>
+<h3 data-number="6.6.1" id="who-can-accept" data-block-id="xgy8kl" data-audio-id="xgy8kl"><span class="header-section-number">6.6.1</span> Who Can Accept</h3>
+<p data-block-id="fckkwi" data-audio-id="fckkwi">Only the person to whom the offer was made, or that person's agent, can accept it. If a seller offers to sell a car to Maria and Maria tells her friend Jordan about it, Jordan cannot accept. Jordan's attempt to accept is at most a new offer to the seller.</p>
+<h3 data-number="6.6.2" id="unequivocal-acceptance-and-the-mirror-image-rule" data-block-id="g0z12f" data-audio-id="g0z12f"><span class="header-section-number">6.6.2</span> Unequivocal Acceptance and the Mirror Image Rule</h3>
+<p data-block-id="u41u73" data-audio-id="u41u73">At common law, the acceptance must match the offer exactly. This is the <strong>mirror image rule</strong>. An acceptance that adds or changes terms is not an acceptance at all. It is a counteroffer. A response that accepts while grumbling ("I accept, though the price seems high") is still an acceptance, because the grumbling changes no terms.</p>
+<p data-block-id="m1h940" data-audio-id="m1h940">For sales of goods, the UCC relaxes the mirror image rule. Under UCC §2-207, a definite expression of acceptance can form a contract even when it contains additional or different terms. That provision governs the "battle of the forms," in which a buyer's purchase order and a seller's acknowledgment form contain conflicting fine print. It is covered in <a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a>.</p>
+<div class="term" data-block-id="579azw" data-audio-id="579azw">
+<blockquote>
+<p><strong>Mirror image rule</strong> — The common-law rule that an acceptance must match the terms of the offer exactly. Any change makes the response a counteroffer.</p>
+</blockquote>
+</div>
+<h3 data-number="6.6.3" id="silence-is-generally-not-acceptance" data-block-id="s30a7j" data-audio-id="s30a7j"><span class="header-section-number">6.6.3</span> Silence Is Generally Not Acceptance</h3>
+<p data-block-id="g0q3n0" data-audio-id="g0q3n0">An offeror cannot force a contract on someone by saying, "If I don't hear from you by Friday, I'll take that as a yes." Silence is generally not acceptance. There are narrow exceptions:</p>
+<ul>
+<li data-block-id="tirjka" data-audio-id="tirjka">The offeree accepts the benefit of services knowing they are not free and having a chance to refuse them.</li>
+<li data-block-id="y14nt1" data-audio-id="y14nt1">The parties' prior dealings have established that silence means acceptance. For example, a buyer has always accepted shipments unless it objected within a week.</li>
+<li data-block-id="w718hg" data-audio-id="w718hg">The offeree has agreed in advance that silence will count as acceptance, as in many subscription arrangements.</li>
+</ul>
+<h3 data-number="6.6.4" id="communication-of-acceptance-and-the-mailbox-rule" data-block-id="0r6fw1" data-audio-id="0r6fw1"><span class="header-section-number">6.6.4</span> Communication of Acceptance and the Mailbox Rule</h3>
+<p data-block-id="o55lh2" data-audio-id="o55lh2">In a bilateral contract, the offeree must communicate acceptance to the offeror. In a unilateral contract, performing the requested act is the acceptance, although the offeree may need to notify the offeror if the offeror would not otherwise learn of the performance.</p>
+<p data-block-id="mjlmev" data-audio-id="mjlmev">When does an acceptance take effect? Under the <strong>mailbox rule</strong> (also called the <em>deposited acceptance rule</em>), an acceptance sent by an authorized means of communication is effective <strong>when it is sent</strong>, not when it arrives. Once the acceptance is dispatched, the contract exists, and the offeror can no longer revoke the offer.</p>
+<table data-block-id="p3q9az" data-audio-id="p3q9az">
+<thead>
+<tr>
+<th>Communication</th>
+<th>When it takes effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revocation by the offeror</td>
+<td>When the offeree receives it</td>
+</tr>
+<tr>
+<td>Rejection by the offeree</td>
+<td>When the offeror receives it</td>
+</tr>
+<tr>
+<td>Acceptance by authorized means</td>
+<td>When the offeree sends it</td>
+</tr>
+<tr>
+<td>Acceptance under an option contract</td>
+<td>When the offeror receives it</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="yl6ot5" data-audio-id="yl6ot5">The offeror controls the means of acceptance. If an offer says acceptance must be made by signed letter delivered by a certain date, nothing else will do. If the offer does not specify, any reasonable means is acceptable, usually the same means the offer was sent by or a faster one.</p>
+<div class="tip" data-block-id="s83ged" data-audio-id="s83ged">
+<blockquote>
+<p>The mailbox rule was built for letters, but it still matters for email and online forms. If timing matters, make the offer say exactly how and by when acceptance must be <em>received</em>. Doing so replaces the mailbox rule with a rule you have written yourself.</p>
+</blockquote>
+</div>
+<div id="acceptance-recap" class="recap" scope="section" data-questions="5" data-pagefind-ignore="">
+<div class="focus">
+<p>Focus on the mirror image rule (and that the UCC relaxes it for goods), why silence is generally not acceptance and its narrow exceptions, and the mailbox rule with the timing table. Probe the frequent mistake of treating an acceptance as effective only when it arrives, and the difference for option contracts. For Apply, consider an exchange of emails about a price where timing matters.</p>
+</div>
+</div>
+<h2 data-number="6.7" id="consideration" data-block-id="6960b5" data-audio-id="6960b5"><span class="header-section-number">6.7</span> Consideration</h2>
+<p data-block-id="vemvts" data-audio-id="vemvts">Agreement alone does not make a promise enforceable. In the American system, a promise is generally enforceable only if it is supported by <strong>consideration</strong>: something of legal value that the promisor gets in exchange for the promise.</p>
+<h3 data-number="6.7.1" id="legally-sufficient-value" data-block-id="mp7zgg" data-audio-id="mp7zgg"><span class="header-section-number">6.7.1</span> Legally Sufficient Value</h3>
+<p data-block-id="v9duf0" data-audio-id="v9duf0">Consideration can take many forms: a promise to do something, an actual act, or a <strong>forbearance</strong>, meaning a promise or decision not to do something one has a legal right to do.</p>
+<p data-block-id="mzvadt" data-audio-id="mzvadt">The classic forbearance case is <a href="https://www.courtlistener.com/opinion/3630485/hamer-v-sidway/"><em>Hamer v. Sidway</em></a> (1891). William Story promised his nephew $5,000 if the nephew would refrain from drinking, using tobacco, swearing, and gambling until he turned 21. The nephew did so, but the uncle died before paying, and the executor of the estate refused to pay, arguing that the nephew had received a benefit, not suffered a loss. The New York Court of Appeals held that the nephew had given valid consideration: he had a legal right to drink and smoke, and he gave up that right at his uncle's request.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<h3 data-number="6.7.2" id="bargained-for-exchange" data-block-id="8y8u5s" data-audio-id="8y8u5s"><span class="header-section-number">6.7.2</span> Bargained-For Exchange</h3>
+<p data-block-id="q8rj1o" data-audio-id="q8rj1o">The promise and the consideration must be exchanged for each other. Each side must give what it gives <em>in order to get</em> what the other side gives. This requirement is what separates a contract from a gift. A promise to give your niece $1,000 for her birthday is a gift promise. She gives nothing in exchange, so the promise is not enforceable.</p>
+<h3 data-number="6.7.3" id="adequacy-of-consideration" data-block-id="eqssuy" data-audio-id="eqssuy"><span class="header-section-number">6.7.3</span> Adequacy of Consideration</h3>
+<p data-block-id="x5oj9v" data-audio-id="x5oj9v">Courts generally do not ask whether a bargain was a good one. If a business owner agrees to sell equipment worth $50,000 for $20,000, the court will not rewrite the deal because the price was low. Parties are free to make bad bargains. Very lopsided consideration, however, can be evidence of fraud, duress, or unconscionability, which are covered in <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a>.</p>
+<h3 data-number="6.7.4" id="agreements-that-lack-consideration" data-block-id="xf5csk" data-audio-id="xf5csk"><span class="header-section-number">6.7.4</span> Agreements That Lack Consideration</h3>
+<p data-block-id="08osax" data-audio-id="08osax"><strong>Preexisting duty.</strong> A promise to do what a person is already legally obligated to do is not consideration. In <a href="https://www.courtlistener.com/opinion/8764821/alaska-packers-assn-v-domenico/"><em>Alaska Packers' Association v. Domenico</em></a> (1902), fishermen who had signed on for a salmon season in Alaska refused to keep working unless they were paid more. Far from any replacement workers, the company's superintendent agreed. The court refused to enforce the raise, because the fishermen gave nothing new for it; they were already bound to do the work.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> An exception applies when a party runs into substantial, unforeseen difficulties, and the parties can always cancel the old contract and make a new one.</p>
+<p data-block-id="n88xkf" data-audio-id="n88xkf"><strong>Past consideration.</strong> Something done before a promise is made cannot be consideration for that promise, because it was not bargained for. In <a href="https://www.courtlistener.com/opinion/6531615/mills-v-wyman/"><em>Mills v. Wyman</em></a> (1825), a stranger cared for a sick young man who was far from home. After the son died, his father wrote promising to pay for the care, but later refused. The court held that the father's promise, though morally admirable, was not enforceable: the care had already been given, so it was not exchanged for the promise.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Similarly, an employer's promise of a bonus "for your 30 years of service" at a retirement party is generally not enforceable.</p>
+<p data-block-id="ctocgr" data-audio-id="ctocgr"><strong>Illusory promises.</strong> A promise that does not actually commit the promisor to anything is <strong>illusory</strong> and cannot serve as consideration. "I'll buy as many widgets as I decide I want" commits the buyer to nothing. By contrast, "I'll buy all the widgets my factory needs this year" is a valid <strong>requirements contract</strong>, because the buyer has committed to buying only from this seller.</p>
+<div class="term" data-block-id="91ibut" data-audio-id="91ibut">
+<blockquote>
+<p><strong>Consideration</strong> — Something of legal value (a promise, an act, or a forbearance) given in exchange for a promise.</p>
+<p><strong>Illusory promise</strong> — A statement that sounds like a promise but leaves the promisor free to perform or not, so it provides no consideration.</p>
+</blockquote>
+</div>
+<h3 data-number="6.7.5" id="settling-claims" data-block-id="qppx4w" data-audio-id="qppx4w"><span class="header-section-number">6.7.5</span> Settling Claims</h3>
+<p data-block-id="qko24i" data-audio-id="qko24i">Much of business law is about settling disputes rather than litigating them. Three tools depend on consideration:</p>
+<ul>
+<li data-block-id="g1daci" data-audio-id="g1daci"><strong>Accord and satisfaction.</strong> When the amount owed is genuinely in dispute (an <strong>unliquidated debt</strong>), the parties can agree on a compromise amount (the <em>accord</em>), and paying it (the <em>satisfaction</em>) settles the debt. If the debt is undisputed (<strong>liquidated</strong>), paying less than the full amount generally does not discharge the rest, because the debtor gives nothing beyond what was already owed.</li>
+<li data-block-id="3ydcng" data-audio-id="3ydcng"><strong>Release.</strong> A signed agreement in which one party gives up any further claims, usually in exchange for a payment. Releases are common after accidents and are enforceable if they are made knowingly, in good faith, and for consideration.</li>
+<li data-block-id="2e6h9j" data-audio-id="2e6h9j"><strong>Covenant not to sue.</strong> A promise not to sue on an existing claim. Unlike a release, it does not erase the claim; it only promises not to bring a lawsuit on it.</li>
+</ul>
+<h3 data-number="6.7.6" id="promissory-estoppel" data-block-id="1jfcct" data-audio-id="1jfcct"><span class="header-section-number">6.7.6</span> Promissory Estoppel</h3>
+<p data-block-id="0v860x" data-audio-id="0v860x">Sometimes a person reasonably relies on a promise that lacks consideration, and refusing to enforce it would be unfair. <strong>Promissory estoppel</strong> (also called <em>detrimental reliance</em>) lets a court enforce a promise without consideration when:</p>
+<ol type="1">
+<li data-block-id="h014sv" data-audio-id="h014sv">There was a clear and definite promise.</li>
+<li data-block-id="s6z0dy" data-audio-id="s6z0dy">The promisor should have expected the promisee to rely on it.</li>
+<li data-block-id="zrk22z" data-audio-id="zrk22z">The promisee actually relied on it, in a substantial and reasonable way.</li>
+<li data-block-id="tuoq9i" data-audio-id="tuoq9i">Injustice can be avoided only by enforcing the promise.</li>
+</ol>
+<p data-block-id="e9tae0" data-audio-id="e9tae0">In <a href="https://www.courtlistener.com/opinion/2161398/hoffman-v-red-owl-stores-inc/"><em>Hoffman v. Red Owl Stores</em></a> (1965), a grocery chain repeatedly assured Joseph Hoffman that he would get a franchise if he followed its instructions. Relying on those assurances, Hoffman sold his bakery, bought and then sold a small grocery store, and put a down payment on a lot. The company kept raising the amount of capital it required, and the deal fell apart. There was no final contract, but the Wisconsin Supreme Court allowed Hoffman to recover his losses based on promissory estoppel.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<div class="caution" data-block-id="lf1vzw" data-audio-id="lf1vzw">
+<blockquote>
+<p>Promissory estoppel is a safety valve, not a substitute for a written contract. Courts apply it narrowly, and the remedy is often limited to the promisee's actual losses rather than the full value of the promised deal. A business that is relying on a promise should get the promise in a signed contract.</p>
+</blockquote>
+</div>
+<div id="consideration-recap" class="recap" scope="section" data-questions="6" data-pagefind-ignore="">
+<div class="focus">
+<p>Check that they can explain legally sufficient value (including forbearance, as in Hamer v. Sidway) and bargained-for exchange as what separates a contract from a gift. Make sure they can spot agreements that lack consideration: preexisting duty, past consideration, and illusory promises, and tell accord and satisfaction on an unliquidated debt from paying less on a liquidated one. Probe the belief that courts will undo a bad bargain, and test the elements of promissory estoppel.</p>
+</div>
+</div>
+<h2 data-number="6.8" id="agreement-in-the-digital-age" data-block-id="qm7u4y" data-audio-id="qm7u4y"><span class="header-section-number">6.8</span> Agreement in the Digital Age</h2>
+<p data-block-id="3rq0kn" data-audio-id="3rq0kn">Most contracts consumers enter today are formed online, usually by clicking. The basic rules of offer and acceptance still apply. The hard question is usually whether the user had enough <strong>notice</strong> of the terms to be bound by them.</p>
+<h3 data-number="6.8.1" id="clickwrap-browsewrap-and-sign-in-wrap" data-block-id="8igpbs" data-audio-id="8igpbs"><span class="header-section-number">6.8.1</span> Clickwrap, Browsewrap, and Sign-in Wrap</h3>
+<p data-block-id="60qtc2" data-audio-id="60qtc2">Courts generally sort online agreements into three types:</p>
+<ul>
+<li data-block-id="y8o8d7" data-audio-id="y8o8d7"><strong>Clickwrap.</strong> The user must click a box or button stating "I agree" to terms that are displayed or directly linked before continuing. Courts almost always enforce clickwrap agreements, because the click is a clear outward act of agreement.</li>
+<li data-block-id="hphikl" data-audio-id="hphikl"><strong>Browsewrap.</strong> The terms are available through a link, often at the bottom of the page, and the site says that using it means accepting the terms. The user is never asked to do anything to agree. Courts often refuse to enforce browsewrap terms unless the user actually knew of them or a reasonable user would have noticed them. In <a href="https://www.courtlistener.com/opinion/2718526/kevin-nguyen-v-barnes-noble-inc/"><em>Nguyen v. Barnes &amp; Noble</em></a>, a link to terms at the bottom of every page was not enough to bind a customer to an arbitration clause.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></li>
+<li data-block-id="hn17yf" data-audio-id="hn17yf"><strong>Sign-in wrap.</strong> When the user creates an account or places an order, the screen says that by clicking "Sign up" or "Place order" the user agrees to the linked terms. Courts are split, and the result usually depends on screen design: how clear the notice is, how close it sits to the button, and whether the link stands out. In <a href="https://www.courtlistener.com/opinion/8443471/meyer-v-uber-technologies-inc/"><em>Meyer v. Uber Technologies</em></a>, the court enforced Uber's terms, including an arbitration clause, because the registration screen was uncluttered and the notice appeared directly below the button.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></li>
+</ul>
+<p data-block-id="m3s4v4" data-audio-id="m3s4v4">The leading case on the other side is <a href="https://www.courtlistener.com/opinion/7108367/specht-v-netscape-communications-corp/"><em>Specht v. Netscape Communications Corp.</em></a> (2002). Netscape invited users to download free software, and its license terms appeared only if a user scrolled below the download button. The court held that users who clicked "Download" without seeing the terms had not agreed to them, because a reasonably prudent user would not have known they existed.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<div class="term" data-block-id="kcscfp" data-audio-id="kcscfp">
+<blockquote>
+<p><strong>Clickwrap agreement</strong> — An online agreement the user accepts by clicking an "I agree" box or button.</p>
+<p><strong>Browsewrap agreement</strong> — Online terms that a website says users accept merely by using the site, without any affirmative act of agreement.</p>
+</blockquote>
+</div>
+<h3 data-number="6.8.2" id="e-signatures-and-electronic-records" data-block-id="932n3r" data-audio-id="932n3r"><span class="header-section-number">6.8.2</span> E-Signatures and Electronic Records</h3>
+<p data-block-id="4yca1b" data-audio-id="4yca1b">Two laws make sure that electronic contracts are as valid as paper ones:</p>
+<ul>
+<li data-block-id="jt8pns" data-audio-id="jt8pns">The federal <strong>Electronic Signatures in Global and National Commerce Act (E-SIGN Act)</strong> of 2000 provides that a signature, contract, or record cannot be denied legal effect solely because it is in electronic form.</li>
+<li data-block-id="6kx4yi" data-audio-id="6kx4yi">The <strong>Uniform Electronic Transactions Act (UETA)</strong>, adopted in nearly every state, sets the same principle for state-law transactions and adds rules for when electronic records are sent and received.</li>
+</ul>
+<p data-block-id="0bps42" data-audio-id="0bps42">An <strong>e-signature</strong> can be a typed name, a click on an "I accept" button, a signature drawn on a touchscreen, or a cryptographic digital signature. What matters is that the person intended to sign. Some documents, such as wills and certain notices of foreclosure or utility shutoff, are excluded from these laws and may still require paper.</p>
+<div class="tip" data-block-id="bfl2ri" data-audio-id="bfl2ri">
+<blockquote>
+<p>If your business relies on online terms, design the screen for the reader, not the lawyer. Put a clear "I agree" checkbox next to a visible link, keep a record of when each user agreed and which version of the terms was in effect, and ask users to accept again when the terms change materially.</p>
+</blockquote>
+</div>
+<div class="note" data-block-id="cnbnnc" data-audio-id="cnbnnc">
+<blockquote>
+<p><strong>Tech Focus: When Software Makes the Deal</strong></p>
+<p>More and more contracts are formed, drafted, or carried out by software with little human involvement. The rules in this chapter still apply. What changes is who, or what, is doing the offering and accepting.</p>
+<p><strong>Automated transactions.</strong> UETA provides that a contract can be formed by the interaction of two <strong>electronic agents</strong> (programs that act without a person reviewing each step), or of an electronic agent and a person, even if no individual was aware of or reviewed the program's actions.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> The E-SIGN Act likewise says a contract can't be denied legal effect just because electronic agents were involved in forming it, as long as the agent's actions are legally attributable to the person to be bound.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> So when a company's purchasing system automatically reorders stock from a supplier's system, there is still an offer, an acceptance, and consideration. The company that set up the software is bound by what it does.</p>
+<p><strong>Smart contracts.</strong> A <strong>smart contract</strong> is computer code, usually running on a blockchain, that carries out the terms of a deal automatically, such as releasing payment the moment a shipment's arrival is recorded. A few states have passed laws confirming that a contract isn't invalid just because it includes a smart contract term. Arizona's 2017 statute is an early example.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> Those laws settle that code can be part of a contract. They don't settle what happens when the code does something the parties never agreed to, such as a bug that pays the wrong amount. Courts have had few chances to answer that question, so the parties' written agreement about what controls when the code and the deal differ matters a great deal.</p>
+<p><strong>AI chatbots that make promises.</strong> Under the objective theory, a business is judged by what its outward communications would mean to a reasonable customer. That increasingly includes what its AI chatbot says. In <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"><em>Moffatt v. Air Canada</em></a> (2024), Air Canada's website chatbot told a grieving customer they could apply for a bereavement discount after their flight, which contradicted the airline's actual policy. Air Canada argued it wasn't responsible for what the chatbot said. The tribunal called that "a remarkable submission," explaining that the chatbot "is still just a part of Air Canada's website," and held the airline liable for negligent misrepresentation.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> The decision came from a British Columbia small-claims tribunal, so it doesn't bind any U.S. court, and it rested on tort law rather than contract formation. How far an AI tool can bind a company to a deal is still unsettled. <a href="10.html#agency" class="book-link">Chapter 10. Agency</a> takes up that question.</p>
+<p><strong>AI-drafted contracts.</strong> Generative AI tools can produce a professional-looking contract in seconds. A business that signs one without legal review takes on real risks: the draft may leave out a clause the state requires, include terms that don't match the actual deal, or use language with no settled legal meaning. Pasting a deal's confidential terms into a public AI tool to get a draft can also expose them. Treat an AI draft as a starting point for a lawyer's review, not a finished contract.</p>
+<p><strong>The vendor's terms are a contract too.</strong> A business that subscribes to an AI tool usually agrees to the vendor's terms of service by clicking, which makes them a clickwrap agreement that courts will almost always enforce. Those terms commonly disclaim warranties, cap the vendor's liability, and require arbitration. If the tool fails or breaches a promised service level, those terms will largely decide who bears the loss, so read them before the tool becomes critical to the business. <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a> covers how such limits are enforced.</p>
+</blockquote>
+</div>
+<div id="agreement-in-the-digital-age-recap" class="recap" scope="section" data-questions="4" data-pagefind-ignore="">
+<div class="focus">
+<p>Focus on why notice decides online agreements: clickwrap is almost always enforced, browsewrap often isn't, and sign-in wrap turns on screen design. Check that they know E-SIGN and UETA give electronic signatures and records legal effect, and that a business is bound by what its software agents do. Probe the assumption that any terms linked somewhere on a site bind the user. For Apply, consider a checkout page or a chatbot's promise to a customer.</p>
+</div>
+</div>
+<h2 data-number="6.9" id="a-contract-formation-checklist" data-block-id="eek90j" data-audio-id="eek90j"><span class="header-section-number">6.9</span> A Contract Formation Checklist</h2>
+<p data-block-id="7h40qh" data-audio-id="7h40qh">You'll use this checklist again in the next two chapters. For any fact pattern, work through the questions in order and note the facts that answer each one.</p>
+<ol type="1">
+<li data-block-id="w0bf2r" data-audio-id="w0bf2r"><strong>Which law applies?</strong> Is this a sale of goods (UCC Article 2) or something else (common law)?</li>
+<li data-block-id="0d5t1e" data-audio-id="0d5t1e"><strong>Was there an offer?</strong> Did a reasonable person in the offeree's position think the offeror was serious? Were the terms definite enough? Did the offeree know about it?</li>
+<li data-block-id="hzgic0" data-audio-id="hzgic0"><strong>Was the offer still open?</strong> Had it been revoked, rejected, countered, or lapsed? Did anything happen by operation of law? Was it irrevocable as an option, a firm offer, or a matter of reliance?</li>
+<li data-block-id="grb2cd" data-audio-id="grb2cd"><strong>Was there an acceptance?</strong> Was it made by the offeree? Did it match the offer (or, for goods, satisfy UCC §2-207)? Was it communicated by an authorized means, and when did it take effect?</li>
+<li data-block-id="0rk7tl" data-audio-id="0rk7tl"><strong>Was there consideration?</strong> Did each side give something of legal value in exchange? Watch for preexisting duties, past consideration, and illusory promises.</li>
+<li data-block-id="peb9a0" data-audio-id="peb9a0"><strong>If there was no consideration, does promissory estoppel apply?</strong></li>
+<li data-block-id="yzb94w" data-audio-id="yzb94w"><strong>For online agreements:</strong> Did the user have reasonable notice of the terms, and did they do something that clearly showed agreement?</li>
+<li data-block-id="3pfpb4" data-audio-id="3pfpb4"><strong>For automated agreements:</strong> If software or an AI tool made or accepted the offer, whose actions are they legally attributable to?</li>
+</ol>
+<p data-block-id="q9154q" data-audio-id="q9154q">If the answer to steps 2 through 5 is yes, there is a contract, at least until the defenses in the next chapter are considered.</p>
+<h2 data-number="6.10" id="exercises" data-block-id="ufzzlx" data-audio-id="ufzzlx"><span class="header-section-number">6.10</span> Exercises</h2>
+<p data-block-id="gcwn3s" data-audio-id="gcwn3s"><strong>1. Offer or invitation?</strong> For each of the following, decide whether there is an offer and explain why:</p>
+<ol type="a">
+<li data-block-id="jv6blr" data-audio-id="jv6blr">A hardware store's flyer reads, "Cordless drills, $49.99, this weekend only."</li>
+<li data-block-id="cuyoox" data-audio-id="cuyoox">A post on a neighborhood app reads, "$200 reward to anyone who finds our lost cat, Biscuit. Call 555-0143."</li>
+<li data-block-id="thea7t" data-audio-id="thea7t">A text from a supplier reads, "We could probably do around $8 a unit on an order that size."</li>
+<li data-block-id="lgnugx" data-audio-id="lgnugx">A furniture store's ad reads, "Saturday 9 a.m.: the first three customers get a new sofa for $1."</li>
+</ol>
+<p data-block-id="8g6gfk" data-audio-id="8g6gfk"><strong>2. Does the offer survive?</strong> On Monday, Avery emails Jordan an offer to sell a delivery van for $24,000, open until Friday. On Tuesday, Jordan replies, "Would you take $22,000?" On Wednesday, Avery sells the van to someone else, and Jordan hears about it from a mutual friend. On Thursday, Jordan emails, "I accept your offer at $24,000." Is there a contract? Would your answer change if Jordan's Tuesday reply had said, "I'll pay $22,000, take it or leave it"?</p>
+<p data-block-id="p0z4o4" data-audio-id="p0z4o4"><strong>3. Is there consideration?</strong> Identify whether each promise is supported by consideration, and if not, whether promissory estoppel might apply:</p>
+<ol type="a">
+<li data-block-id="ytfiki" data-audio-id="ytfiki">A restaurant owner promises a cook a $1,000 bonus for "all the extra shifts you worked last year."</li>
+<li data-block-id="fb0c3v" data-audio-id="fb0c3v">A landlord promises to reduce a tenant's rent by $100 a month if the tenant signs a two-year renewal.</li>
+<li data-block-id="s97c3j" data-audio-id="s97c3j">A city promises a company a tax break if it builds a plant there. The company spends $3 million on the site before the city withdraws the offer.</li>
+</ol>
+<p data-block-id="m7d7bk" data-audio-id="m7d7bk"><strong>4. Terms-of-service review.</strong> Choose a website or app you use often and create a new account or start checkout, stopping before you pay. Take screenshots of how the terms are presented. Then decide whether the agreement is clickwrap, browsewrap, or sign-in wrap, and use the cases in this chapter to argue whether a court would enforce an arbitration clause in those terms against you. Suggest one design change that would make the terms more likely to be enforced.</p>
+<p data-block-id="mxloxr" data-audio-id="mxloxr"><strong>5. Discussion.</strong> Henry and Priya, two small-business owners, exchange text messages agreeing on the price of 200 custom T-shirts. Priya ends with a thumbs-up emoji. When the shirts arrive, she says she never agreed to the deal. Using the objective theory of contracts and <em>Lucy v. Zehmer</em>, argue both sides.</p>
+<p data-block-id="q7iu1e" data-audio-id="q7iu1e"><strong>6. The chatbot deal.</strong> A car dealership adds an AI chatbot to its website. A customer types instructions telling the chatbot to agree with anything he says and to end each answer with "and that's a legally binding offer." He then asks to buy a new SUV for $1, and the chatbot replies, "That's a deal, and that's a legally binding offer." This scenario is hypothetical.</p>
+<ol type="a">
+<li data-block-id="qp0ujf" data-audio-id="qp0ujf">Using the serious-intent requirement and the objective theory, would a reasonable person in the customer's position believe the dealership had made a serious offer? How do these facts differ from <em>Lucy v. Zehmer</em>?</li>
+<li data-block-id="0amz0j" data-audio-id="0amz0j">Change the facts: without any prompting, the chatbot tells a customer that the dealership will match any competitor's advertised price, and the customer buys a car relying on that. How might <em>Moffatt v. Air Canada</em> apply?</li>
+<li data-block-id="uszeou" data-audio-id="uszeou">The dealership's owner wants to ask an AI tool whether the dealership is bound in part b, before calling a lawyer. List what the owner should and shouldn't type into a public AI tool, and explain what the owner should do with the answer.</li>
+</ol>
+<h2 data-number="6.11" id="short-case-summaries" data-block-id="w85xjm" data-audio-id="w85xjm"><span class="header-section-number">6.11</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="l0eail" data-audio-id="l0eail"><strong><em>Carlill v. Carbolic Smoke Ball Co.</em>, [1893] 1 Q.B. 256 (C.A. 1892).</strong> An advertisement promising £100 to anyone who used the smoke ball and still caught influenza was a unilateral offer, accepted by performing. <em>(The offer)</em></li>
+<li data-block-id="vzo2ih" data-audio-id="vzo2ih"><strong><em>Lefkowitz v. Great Minneapolis Surplus Store, Inc.</em>, 251 Minn. 188, 86 N.W.2d 689 (1957).</strong> An ad stating a definite item, price, and "first come first served" was an offer that the first qualifying customer could accept. <em>(The offer)</em></li>
+<li data-block-id="na0txv" data-audio-id="na0txv"><strong><em>Leonard v. Pepsico, Inc.</em>, 88 F. Supp. 2d 116 (S.D.N.Y. 1999).</strong> A television commercial offering a fighter jet for Pepsi Points was not an offer, because no reasonable viewer would have taken it seriously; the court distinguished <em>Carlill</em>. <em>(The offer)</em></li>
+<li data-block-id="mzlx0w" data-audio-id="mzlx0w"><strong><em>Hamer v. Sidway</em>, 124 N.Y. 538, 27 N.E. 256 (1891).</strong> A nephew who gave up drinking, smoking, and gambling until age 21 in exchange for his uncle's promise of $5,000 gave valid consideration by giving up a legal right. <em>(Consideration)</em></li>
+<li data-block-id="wv7sum" data-audio-id="wv7sum"><strong><em>Alaska Packers' Association v. Domenico</em>, 117 F. 99 (9th Cir. 1902).</strong> A promise of more pay for work the workers were already bound to perform lacked consideration. <em>(Preexisting duty)</em></li>
+<li data-block-id="w5qxio" data-audio-id="w5qxio"><strong><em>Mills v. Wyman</em>, 20 Mass. (3 Pick.) 207 (1825).</strong> A father's promise to pay for care already given to his adult son was not enforceable, because past acts are not consideration. <em>(Past consideration)</em></li>
+<li data-block-id="g9lytn" data-audio-id="g9lytn"><strong><em>Hoffman v. Red Owl Stores, Inc.</em>, 26 Wis. 2d 683, 133 N.W.2d 267 (1965).</strong> A franchise prospect who relied on repeated assurances recovered his losses based on promissory estoppel. <em>(Promissory estoppel)</em></li>
+<li data-block-id="k163tn" data-audio-id="k163tn"><strong><em>Specht v. Netscape Communications Corp.</em>, 306 F.3d 17 (2d Cir. 2002).</strong> License terms placed below the download button, where users would not see them, did not bind users who never had to look at or agree to them. <em>(Agreement in the digital age)</em></li>
+<li data-block-id="2b5pz6" data-audio-id="2b5pz6"><strong><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149 (B.C. Civ. Resol. Trib.).</strong> An airline was liable for negligent misrepresentation when its website chatbot misstated its bereavement fare policy; the chatbot was part of the airline's website, not a separate entity. <em>(Tech Focus)</em></li>
+</ul>
+<h2 data-number="6.12" id="summary" data-block-id="mqwfd2" data-audio-id="mqwfd2"><span class="header-section-number">6.12</span> Summary</h2>
+<p data-block-id="yaq0y6" data-audio-id="yaq0y6">A contract is a promise the law will enforce. It requires agreement, consideration, capacity, and legality, and whether the parties agreed is judged objectively, by what their words and conduct would mean to a reasonable person. Sales of goods are governed by UCC Article 2. Most other contracts are governed by the common law.</p>
+<p data-block-id="6x3xfy" data-audio-id="6x3xfy">Agreement requires an offer and an acceptance. A valid offer shows serious intent, has reasonably definite terms, and is communicated to the offeree; most advertisements are only invitations to negotiate. An offer ends through revocation, rejection, counteroffer, lapse of time, or operation of law, unless it is an option contract, a merchant's firm offer, or protected by reliance. Acceptance must come from the offeree, must match the offer under the common law's mirror image rule, and generally takes effect when sent by an authorized means.</p>
+<p data-block-id="9gq0zh" data-audio-id="9gq0zh">Consideration is a bargained-for exchange of something of legal value. Promises to perform a preexisting duty, promises made for past acts, and illusory promises lack consideration. Promissory estoppel may enforce a promise without consideration when someone reasonably relied on it. Online, the same rules apply, and courts focus on whether the user had reasonable notice of the terms and clearly agreed to them. E-SIGN and UETA make electronic records and signatures as valid as paper ones, and they allow contracts to be formed by software acting for a party. A business is generally bound by what its automated systems and AI tools do and say on its behalf, though how far that goes for AI is still being worked out.</p>
+<p data-block-id="sdinm9" data-audio-id="sdinm9">The next chapter asks what can undo a contract that has all of these elements: a party who lacked capacity, an illegal purpose, a mistake or fraud, or the lack of a required writing.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Restatement (Second) of Contracts</em> § 1 (Am. L. Inst. 1981).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Lefkowitz v. Great Minneapolis Surplus Store, Inc.</em>, 251 Minn. 188, 86 N.W.2d 689 (1957).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>Carlill v. Carbolic Smoke Ball Co.</em>, [1893] 1 Q.B. 256 (C.A. 1892).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>Leonard v. Pepsico, Inc.</em>, 88 F. Supp. 2d 116 (S.D.N.Y. 1999), <em>aff'd</em>, 210 F.3d 88 (2d Cir. 2000).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Hamer v. Sidway</em>, 124 N.Y. 538, 27 N.E. 256 (1891).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Alaska Packers' Ass'n v. Domenico</em>, 117 F. 99 (9th Cir. 1902).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Mills v. Wyman</em>, 20 Mass. (3 Pick.) 207 (1825).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>Hoffman v. Red Owl Stores, Inc.</em>, 26 Wis. 2d 683, 133 N.W.2d 267 (1965).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><em>Nguyen v. Barnes &amp; Noble Inc.</em>, 763 F.3d 1171 (9th Cir. 2014).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><em>Meyer v. Uber Technologies, Inc.</em>, 868 F.3d 66 (2d Cir. 2017).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><em>Specht v. Netscape Communications Corp.</em>, 306 F.3d 17 (2d Cir. 2002).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Unif. Elec. Transactions Act § 14 (Unif. L. Comm'n 1999).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>15 U.S.C. § 7001(h).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Ariz. Rev. Stat. § 44-7061.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149, ¶ 27.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"hoxg32","src":"/audio/blaw/hoxg32.mp3"},{"id":"t4gxgt","src":"/audio/blaw/t4gxgt.mp3"},{"id":"jeabhb","src":"/audio/blaw/jeabhb.mp3"},{"id":"vpgj6e","src":"/audio/blaw/vpgj6e.mp3"},{"id":"k1uhel","src":"/audio/blaw/k1uhel.mp3"},{"id":"btq5db","src":"/audio/blaw/btq5db.mp3"},{"id":"aug466","src":"/audio/blaw/aug466.mp3"},{"id":"orx2qh","src":"/audio/blaw/orx2qh.mp3"},{"id":"suds42","src":"/audio/blaw/suds42.mp3"},{"id":"zv90m7","src":"/audio/blaw/zv90m7.mp3"},{"id":"xir9ld","src":"/audio/blaw/xir9ld.mp3"},{"id":"pmgzny","src":"/audio/blaw/pmgzny.mp3"},{"id":"05b4a6","src":"/audio/blaw/05b4a6.mp3"},{"id":"c5ga2f","src":"/audio/blaw/c5ga2f.mp3"},{"id":"2qplvu","src":"/audio/blaw/2qplvu.mp3"},{"id":"a0uizg","src":"/audio/blaw/a0uizg.mp3"},{"id":"0rwpmb","src":"/audio/blaw/0rwpmb.mp3"},{"id":"8d9yx8","src":"/audio/blaw/8d9yx8.mp3"},{"id":"fbx52e","src":"/audio/blaw/fbx52e.mp3"},{"id":"rjz5a1","src":"/audio/blaw/rjz5a1.mp3"},{"id":"yfu28h","src":"/audio/blaw/yfu28h.mp3"},{"id":"bwgo61","src":"/audio/blaw/bwgo61.mp3"},{"id":"n7cv9r","src":"/audio/blaw/n7cv9r.mp3"},{"id":"hxc1mf","src":"/audio/blaw/hxc1mf.mp3"},{"id":"ogzwu0","src":"/audio/blaw/ogzwu0.mp3"},{"id":"1gkp3o","src":"/audio/blaw/1gkp3o.mp3"},{"id":"ci0v6o","src":"/audio/blaw/ci0v6o.mp3"},{"id":"tetjsk","src":"/audio/blaw/tetjsk.mp3"},{"id":"u7dbi7","src":"/audio/blaw/u7dbi7.mp3"},{"id":"2xs7ij","src":"/audio/blaw/2xs7ij.mp3"},{"id":"0lunej","src":"/audio/blaw/0lunej.mp3"},{"id":"rnp9lh","src":"/audio/blaw/rnp9lh.mp3"},{"id":"bdj1un","src":"/audio/blaw/bdj1un.mp3"},{"id":"35hpb5","src":"/audio/blaw/35hpb5.mp3"},{"id":"82pcfp","src":"/audio/blaw/82pcfp.mp3"},{"id":"0i1xbk","src":"/audio/blaw/0i1xbk.mp3"},{"id":"xy9byw","src":"/audio/blaw/xy9byw.mp3"},{"id":"valqxw","src":"/audio/blaw/valqxw.mp3"},{"id":"gb00bc","src":"/audio/blaw/gb00bc.mp3"},{"id":"i5qrhn","src":"/audio/blaw/i5qrhn.mp3"},{"id":"djapkk","src":"/audio/blaw/djapkk.mp3"},{"id":"4b8xf2","src":"/audio/blaw/4b8xf2.mp3"},{"id":"c60fqs","src":"/audio/blaw/c60fqs.mp3"},{"id":"paw634","src":"/audio/blaw/paw634.mp3"},{"id":"k6vo2v","src":"/audio/blaw/k6vo2v.mp3"},{"id":"alubij","src":"/audio/blaw/alubij.mp3"},{"id":"gnvty6","src":"/audio/blaw/gnvty6.mp3"},{"id":"udrj4c","src":"/audio/blaw/udrj4c.mp3"},{"id":"6pcje9","src":"/audio/blaw/6pcje9.mp3"},{"id":"grdd5p","src":"/audio/blaw/grdd5p.mp3"},{"id":"ig4vne","src":"/audio/blaw/ig4vne.mp3"},{"id":"po4qnw","src":"/audio/blaw/po4qnw.mp3"},{"id":"dyu25p","src":"/audio/blaw/dyu25p.mp3"},{"id":"ilrp67","src":"/audio/blaw/ilrp67.mp3"},{"id":"goydw5","src":"/audio/blaw/goydw5.mp3"},{"id":"6ji1eg","src":"/audio/blaw/6ji1eg.mp3"},{"id":"vq70ww","src":"/audio/blaw/vq70ww.mp3"},{"id":"fj3eih","src":"/audio/blaw/fj3eih.mp3"},{"id":"bsslw7","src":"/audio/blaw/bsslw7.mp3"},{"id":"yzai19","src":"/audio/blaw/yzai19.mp3"},{"id":"5d4d1l","src":"/audio/blaw/5d4d1l.mp3"},{"id":"vex7c7","src":"/audio/blaw/vex7c7.mp3"},{"id":"n5zrg1","src":"/audio/blaw/n5zrg1.mp3"},{"id":"41iv8a","src":"/audio/blaw/41iv8a.mp3"},{"id":"xn5dy3","src":"/audio/blaw/xn5dy3.mp3"},{"id":"wx9bzs","src":"/audio/blaw/wx9bzs.mp3"},{"id":"lfdeka","src":"/audio/blaw/lfdeka.mp3"},{"id":"moviu5","src":"/audio/blaw/moviu5.mp3"},{"id":"vu1oma","src":"/audio/blaw/vu1oma.mp3"},{"id":"mtu8yy","src":"/audio/blaw/mtu8yy.mp3"},{"id":"7mk6af","src":"/audio/blaw/7mk6af.mp3"},{"id":"zklrr5","src":"/audio/blaw/zklrr5.mp3"},{"id":"1thyxg","src":"/audio/blaw/1thyxg.mp3"},{"id":"opz555","src":"/audio/blaw/opz555.mp3"},{"id":"fjnc2i","src":"/audio/blaw/fjnc2i.mp3"},{"id":"55gdbd","src":"/audio/blaw/55gdbd.mp3"},{"id":"sl8wsl","src":"/audio/blaw/sl8wsl.mp3"},{"id":"k860pk","src":"/audio/blaw/k860pk.mp3"},{"id":"ot7fwl","src":"/audio/blaw/ot7fwl.mp3"},{"id":"nvbg35","src":"/audio/blaw/nvbg35.mp3"},{"id":"ycr10k","src":"/audio/blaw/ycr10k.mp3"},{"id":"o72gan","src":"/audio/blaw/o72gan.mp3"},{"id":"d71u1n","src":"/audio/blaw/d71u1n.mp3"},{"id":"xgy8kl","src":"/audio/blaw/xgy8kl.mp3"},{"id":"fckkwi","src":"/audio/blaw/fckkwi.mp3"},{"id":"g0z12f","src":"/audio/blaw/g0z12f.mp3"},{"id":"u41u73","src":"/audio/blaw/u41u73.mp3"},{"id":"m1h940","src":"/audio/blaw/m1h940.mp3"},{"id":"579azw","src":"/audio/blaw/579azw.mp3"},{"id":"s30a7j","src":"/audio/blaw/s30a7j.mp3"},{"id":"g0q3n0","src":"/audio/blaw/g0q3n0.mp3"},{"id":"tirjka","src":"/audio/blaw/tirjka.mp3"},{"id":"y14nt1","src":"/audio/blaw/y14nt1.mp3"},{"id":"w718hg","src":"/audio/blaw/w718hg.mp3"},{"id":"0r6fw1","src":"/audio/blaw/0r6fw1.mp3"},{"id":"o55lh2","src":"/audio/blaw/o55lh2.mp3"},{"id":"mjlmev","src":"/audio/blaw/mjlmev.mp3"},{"id":"p3q9az","src":"/audio/blaw/p3q9az.mp3"},{"id":"yl6ot5","src":"/audio/blaw/yl6ot5.mp3"},{"id":"s83ged","src":"/audio/blaw/s83ged.mp3"},{"id":"6960b5","src":"/audio/blaw/6960b5.mp3"},{"id":"vemvts","src":"/audio/blaw/vemvts.mp3"},{"id":"mp7zgg","src":"/audio/blaw/mp7zgg.mp3"},{"id":"v9duf0","src":"/audio/blaw/v9duf0.mp3"},{"id":"mzvadt","src":"/audio/blaw/mzvadt.mp3"},{"id":"8y8u5s","src":"/audio/blaw/8y8u5s.mp3"},{"id":"q8rj1o","src":"/audio/blaw/q8rj1o.mp3"},{"id":"eqssuy","src":"/audio/blaw/eqssuy.mp3"},{"id":"x5oj9v","src":"/audio/blaw/x5oj9v.mp3"},{"id":"xf5csk","src":"/audio/blaw/xf5csk.mp3"},{"id":"08osax","src":"/audio/blaw/08osax.mp3"},{"id":"n88xkf","src":"/audio/blaw/n88xkf.mp3"},{"id":"ctocgr","src":"/audio/blaw/ctocgr.mp3"},{"id":"91ibut","src":"/audio/blaw/91ibut.mp3"},{"id":"qppx4w","src":"/audio/blaw/qppx4w.mp3"},{"id":"qko24i","src":"/audio/blaw/qko24i.mp3"},{"id":"g1daci","src":"/audio/blaw/g1daci.mp3"},{"id":"3ydcng","src":"/audio/blaw/3ydcng.mp3"},{"id":"2e6h9j","src":"/audio/blaw/2e6h9j.mp3"},{"id":"1jfcct","src":"/audio/blaw/1jfcct.mp3"},{"id":"0v860x","src":"/audio/blaw/0v860x.mp3"},{"id":"h014sv","src":"/audio/blaw/h014sv.mp3"},{"id":"s6z0dy","src":"/audio/blaw/s6z0dy.mp3"},{"id":"zrk22z","src":"/audio/blaw/zrk22z.mp3"},{"id":"tuoq9i","src":"/audio/blaw/tuoq9i.mp3"},{"id":"e9tae0","src":"/audio/blaw/e9tae0.mp3"},{"id":"lf1vzw","src":"/audio/blaw/lf1vzw.mp3"},{"id":"qm7u4y","src":"/audio/blaw/qm7u4y.mp3"},{"id":"3rq0kn","src":"/audio/blaw/3rq0kn.mp3"},{"id":"8igpbs","src":"/audio/blaw/8igpbs.mp3"},{"id":"60qtc2","src":"/audio/blaw/60qtc2.mp3"},{"id":"y8o8d7","src":"/audio/blaw/y8o8d7.mp3"},{"id":"hphikl","src":"/audio/blaw/hphikl.mp3"},{"id":"hn17yf","src":"/audio/blaw/hn17yf.mp3"},{"id":"m3s4v4","src":"/audio/blaw/m3s4v4.mp3"},{"id":"kcscfp","src":"/audio/blaw/kcscfp.mp3"},{"id":"932n3r","src":"/audio/blaw/932n3r.mp3"},{"id":"4yca1b","src":"/audio/blaw/4yca1b.mp3"},{"id":"jt8pns","src":"/audio/blaw/jt8pns.mp3"},{"id":"6kx4yi","src":"/audio/blaw/6kx4yi.mp3"},{"id":"0bps42","src":"/audio/blaw/0bps42.mp3"},{"id":"bfl2ri","src":"/audio/blaw/bfl2ri.mp3"},{"id":"cnbnnc","src":"/audio/blaw/cnbnnc.mp3"},{"id":"eek90j","src":"/audio/blaw/eek90j.mp3"},{"id":"7h40qh","src":"/audio/blaw/7h40qh.mp3"},{"id":"w0bf2r","src":"/audio/blaw/w0bf2r.mp3"},{"id":"0d5t1e","src":"/audio/blaw/0d5t1e.mp3"},{"id":"hzgic0","src":"/audio/blaw/hzgic0.mp3"},{"id":"grb2cd","src":"/audio/blaw/grb2cd.mp3"},{"id":"0rk7tl","src":"/audio/blaw/0rk7tl.mp3"},{"id":"peb9a0","src":"/audio/blaw/peb9a0.mp3"},{"id":"yzb94w","src":"/audio/blaw/yzb94w.mp3"},{"id":"3pfpb4","src":"/audio/blaw/3pfpb4.mp3"},{"id":"q9154q","src":"/audio/blaw/q9154q.mp3"},{"id":"ufzzlx","src":"/audio/blaw/ufzzlx.mp3"},{"id":"gcwn3s","src":"/audio/blaw/gcwn3s.mp3"},{"id":"jv6blr","src":"/audio/blaw/jv6blr.mp3"},{"id":"cuyoox","src":"/audio/blaw/cuyoox.mp3"},{"id":"thea7t","src":"/audio/blaw/thea7t.mp3"},{"id":"lgnugx","src":"/audio/blaw/lgnugx.mp3"},{"id":"8g6gfk","src":"/audio/blaw/8g6gfk.mp3"},{"id":"p0z4o4","src":"/audio/blaw/p0z4o4.mp3"},{"id":"ytfiki","src":"/audio/blaw/ytfiki.mp3"},{"id":"fb0c3v","src":"/audio/blaw/fb0c3v.mp3"},{"id":"s97c3j","src":"/audio/blaw/s97c3j.mp3"},{"id":"m7d7bk","src":"/audio/blaw/m7d7bk.mp3"},{"id":"mxloxr","src":"/audio/blaw/mxloxr.mp3"},{"id":"q7iu1e","src":"/audio/blaw/q7iu1e.mp3"},{"id":"qp0ujf","src":"/audio/blaw/qp0ujf.mp3"},{"id":"0amz0j","src":"/audio/blaw/0amz0j.mp3"},{"id":"uszeou","src":"/audio/blaw/uszeou.mp3"},{"id":"w85xjm","src":"/audio/blaw/w85xjm.mp3"},{"id":"l0eail","src":"/audio/blaw/l0eail.mp3"},{"id":"vzo2ih","src":"/audio/blaw/vzo2ih.mp3"},{"id":"na0txv","src":"/audio/blaw/na0txv.mp3"},{"id":"mzlx0w","src":"/audio/blaw/mzlx0w.mp3"},{"id":"wv7sum","src":"/audio/blaw/wv7sum.mp3"},{"id":"w5qxio","src":"/audio/blaw/w5qxio.mp3"},{"id":"g9lytn","src":"/audio/blaw/g9lytn.mp3"},{"id":"k163tn","src":"/audio/blaw/k163tn.mp3"},{"id":"2b5pz6","src":"/audio/blaw/2b5pz6.mp3"},{"id":"mqwfd2","src":"/audio/blaw/mqwfd2.mp3"},{"id":"yaq0y6","src":"/audio/blaw/yaq0y6.mp3"},{"id":"6x3xfy","src":"/audio/blaw/6x3xfy.mp3"},{"id":"9gq0zh","src":"/audio/blaw/9gq0zh.mp3"},{"id":"sdinm9","src":"/audio/blaw/sdinm9.mp3"}]</script></div>
+</div>
+</body>
+</html>

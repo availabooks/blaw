@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Torts and Product Liability</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="k64xc6" data-audio-id="k64xc6">Chapter 5: Torts and Product Liability</h1><div class="learning" data-block-id="fhqkz7" data-audio-id="fhqkz7">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain what a tort is and how tort damages (compensatory and punitive) work.</li>
+<li>Identify the elements of the major intentional torts against persons and property, including the business torts.</li>
+<li>Apply the four elements of negligence (duty, breach, causation, and damages) and the defenses to negligence.</li>
+<li>Explain strict liability and the theories of product liability: negligence, misrepresentation, and strict liability for defective products.</li>
+<li>Evaluate tort risks in common business settings and identify ways to reduce them.</li>
+<li>Explain how negligence and product liability rules apply when an AI system causes harm, including the "black box" problem and whether AI is a product or a service.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="w6whop" data-audio-id="w6whop">A customer slips on a wet floor. A sales rep tells a client that a competitor is "about to go bankrupt." A space heater tips over and starts a fire. None of these involves a broken contract, but each can end in a lawsuit. <strong>Tort law</strong> decides who pays when one person's conduct harms another outside a contract, and for most businesses it is the most common source of lawsuits. Every store, restaurant, delivery fleet, and manufacturer carries liability insurance because of it.</p>
+<p data-block-id="mzwzx1" data-audio-id="mzwzx1"><a href="4.html#criminal-law-and-business" class="book-link">Chapter 4. Criminal Law and Business</a> covered wrongs against society that the government prosecutes. Torts are wrongs against individuals, and the injured person sues for money. The same act, such as a punch thrown by a bouncer, can be both. The next chapter, <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>, turns to duties people take on voluntarily. Tort duties are different: the law imposes them on everyone, whether they agreed or not.</p>
+<p data-block-id="y4nxst" data-audio-id="y4nxst">This chapter covers the three kinds of tort liability: <strong>intentional</strong> torts, <strong>negligence</strong>, and <strong>strict liability</strong>. It finishes with <strong>product liability</strong>, one of the largest sources of legal exposure for any company that makes or sells goods, and with a new question: who pays when an AI system causes harm.</p>
+<h2 data-number="5.1" id="tort-basics" data-block-id="rusypy" data-audio-id="rusypy"><span class="header-section-number">5.1</span> Tort Basics</h2>
+<p data-block-id="wdodwu" data-audio-id="wdodwu">A <strong>tort</strong> is a civil wrong, other than a breach of contract, for which the law gives the injured person a remedy, usually money. Tort law has two main purposes: to <strong>compensate</strong> people harmed by others' wrongful conduct, and to <strong>deter</strong> that conduct by making the wrongdoer pay.</p>
+<div class="term" data-block-id="jwt9tv" data-audio-id="jwt9tv">
+<blockquote>
+<p><strong>Tort</strong> — A civil wrong, other than a breach of contract, that causes harm to a person or property and for which a court will award a remedy.</p>
+</blockquote>
+</div>
+<h3 data-number="5.1.1" id="damages" data-block-id="vsgwqg" data-audio-id="vsgwqg"><span class="header-section-number">5.1.1</span> Damages</h3>
+<p data-block-id="gw534n" data-audio-id="gw534n">The injured party is the <strong>plaintiff</strong>. The person sued is the <strong>defendant</strong>, sometimes called the <strong>tortfeasor</strong>. Courts award two kinds of damages.</p>
+<p data-block-id="332upt" data-audio-id="332upt"><strong>Compensatory damages</strong> try to put the plaintiff, as nearly as money can, where they were before the harm. <strong>Special damages</strong> cover losses that can be calculated, such as medical bills, lost wages, and repair costs. <strong>General damages</strong> cover losses that can't be measured precisely, such as pain and suffering and loss of enjoyment of life. A jury puts a number on them.</p>
+<p data-block-id="n12vpp" data-audio-id="n12vpp"><strong>Punitive damages</strong> punish the defendant and deter others. They are awarded only for especially bad conduct, such as intentional, malicious, or recklessly indifferent acts, never for ordinary carelessness. The Supreme Court has held that grossly excessive punitive awards violate due process. In <a href="https://www.law.cornell.edu/supremecourt/text/538/408"><em>State Farm Mutual Automobile Insurance Co. v. Campbell</em></a> (2003), it declined to set a fixed limit but said that "few awards exceeding a single-digit ratio between punitive and compensatory damages" will satisfy due process.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="term" data-block-id="0h543d" data-audio-id="0h543d">
+<blockquote>
+<p><strong>Compensatory damages</strong> — Money awarded to make up for the plaintiff's actual losses, including calculable losses (special damages) and losses such as pain and suffering (general damages).</p>
+<p><strong>Punitive damages</strong> — Money awarded on top of compensatory damages to punish especially bad conduct and deter others.</p>
+</blockquote>
+</div>
+<h3 data-number="5.1.2" id="tort-reform" data-block-id="021ipz" data-audio-id="021ipz"><span class="header-section-number">5.1.2</span> Tort Reform</h3>
+<p data-block-id="ryy86d" data-audio-id="ryy86d">Businesses argue that tort awards are too large and unpredictable; consumer groups answer that liability makes products safer. The result is a patchwork of state <strong>tort reform</strong> laws that may cap punitive or noneconomic damages, shorten the time to sue, or limit what a slightly-at-fault defendant must pay.</p>
+<p data-block-id="2f78p4" data-audio-id="2f78p4">The case most often cited in these debates is <em>Liebeck v. McDonald's Restaurants</em> (1994), the "hot coffee" case.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Stella Liebeck, 79, spilled McDonald's coffee in her lap in a parked car and suffered third-degree burns that required skin grafts. The evidence showed McDonald's served coffee at about 180 to 190 degrees and had received hundreds of earlier burn complaints. A New Mexico jury awarded $200,000 in compensatory damages, reduced to $160,000 because it found her 20 percent at fault, plus $2.7 million in punitive damages, about two days of McDonald's coffee sales. The judge cut the punitive award to $480,000, and the parties settled confidentially. With no appellate opinion, it is a case study, not a precedent. Its business lesson is the one left out of the jokes: the punitive award followed evidence that the company knew of the risk and didn't change.</p>
+<h3 data-number="5.1.3" id="torts-and-crimes" data-block-id="o05vih" data-audio-id="o05vih"><span class="header-section-number">5.1.3</span> Torts and Crimes</h3>
+<p data-block-id="jrc0r9" data-audio-id="jrc0r9">If a store's security guard beats a shoplifting suspect, the state may prosecute the guard for battery, and the suspect may sue the guard and the store for the same battery. The two cases run separately:</p>
+<table data-block-id="k4e50g" data-audio-id="k4e50g">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Criminal case</th>
+<th>Tort case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who brings it</td>
+<td>The government</td>
+<td>The injured person</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Punish and protect society</td>
+<td>Compensate the victim</td>
+</tr>
+<tr>
+<td>Burden of proof</td>
+<td>Beyond a reasonable doubt</td>
+<td>Preponderance of the evidence</td>
+</tr>
+<tr>
+<td>Result if the defendant loses</td>
+<td>Fine, probation, or prison</td>
+<td>Money damages paid to the plaintiff</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="w4ei4g" data-audio-id="w4ei4g">Because the burden of proof is lower, a defendant can be acquitted of a crime and still be found liable in tort for the same act.</p>
+<div class="tip" data-block-id="a6vzon" data-audio-id="a6vzon">
+<blockquote>
+<p>Under <em>respondeat superior</em> ("let the master answer"), an employer is liable for torts its employees commit within the scope of their employment. <a href="10.html#agency" class="book-link">Chapter 10. Agency</a> covers the rule in detail. For tort purposes, assume that what your employees do on the job, you did.</p>
+</blockquote>
+</div>
+<h2 data-number="5.2" id="intentional-torts-against-persons" data-block-id="wi9lfd" data-audio-id="wi9lfd"><span class="header-section-number">5.2</span> Intentional Torts Against Persons</h2>
+<p data-block-id="f6az95" data-audio-id="f6az95">An <strong>intentional tort</strong> requires intent to do the act, not intent to harm. A person who pulls a chair out from under someone as a joke is liable for the fall, even though they never meant to injure anyone. Under <strong>transferred intent</strong>, a person who swings at one person and hits another is liable to the person they hit.</p>
+<h3 data-number="5.2.1" id="assault-and-battery" data-block-id="0r6end" data-audio-id="0r6end"><span class="header-section-number">5.2.1</span> Assault and Battery</h3>
+<p data-block-id="vb05ox" data-audio-id="vb05ox"><strong>Assault</strong> is an act that causes another to reasonably fear an immediate harmful or offensive contact; no contact is needed. <strong>Battery</strong> is the completed harmful or offensive contact. The contact need not injure: an unwanted kiss is a battery. Defenses include <strong>consent</strong> (a hockey player consents to body checks, not to a stick to the head), <strong>self-defense</strong>, <strong>defense of others</strong>, and <strong>defense of property</strong> with reasonable, never deadly, force.</p>
+<h3 data-number="5.2.2" id="false-imprisonment-and-the-shopkeepers-privilege" data-block-id="s73n6d" data-audio-id="s73n6d"><span class="header-section-number">5.2.2</span> False Imprisonment and the Shopkeeper's Privilege</h3>
+<p data-block-id="shpakg" data-audio-id="shpakg"><strong>False imprisonment</strong> is intentionally confining someone without justification, by physical barriers, force, or threats of force. Retailers face this tort daily because they stop suspected shoplifters. Most states give merchants a <strong>shopkeeper's privilege</strong>: a merchant with <strong>probable cause</strong> to believe a person has taken goods may detain them <strong>for a reasonable time</strong> and <strong>in a reasonable manner</strong> to investigate. Holding someone in a locked room for three hours, or on a hunch, falls outside it.</p>
+<div class="caution" data-block-id="u83twz" data-audio-id="u83twz">
+<blockquote>
+<p>The privilege protects a business only when employees follow the rules. Train loss-prevention staff to stop people only on specific observations, use the least force needed, call police promptly, and write down what they saw and when.</p>
+</blockquote>
+</div>
+<h3 data-number="5.2.3" id="intentional-infliction-of-emotional-distress" data-block-id="d1sa9v" data-audio-id="d1sa9v"><span class="header-section-number">5.2.3</span> Intentional Infliction of Emotional Distress</h3>
+<p data-block-id="9wneee" data-audio-id="9wneee"><strong>Intentional infliction of emotional distress</strong> is extreme and outrageous conduct that intentionally or recklessly causes severe emotional distress. Rudeness and ordinary workplace conflict don't qualify. A debt collector who repeatedly calls a debtor's workplace and falsely tells co-workers the debtor has been arrested might.</p>
+<h3 data-number="5.2.4" id="defamation" data-block-id="t7noyq" data-audio-id="t7noyq"><span class="header-section-number">5.2.4</span> Defamation</h3>
+<p data-block-id="u976lm" data-audio-id="u976lm"><strong>Defamation</strong> is a false statement of fact, communicated to a third party, that harms someone's reputation. Written or recorded defamation, including posts and emails, is <strong>libel</strong>; spoken defamation is <strong>slander</strong>. The plaintiff must show a false statement of fact (not opinion), publication to someone else, fault, and harm. For slander, the plaintiff usually must prove money losses, unless the statement is <strong>slander per se</strong>, such as accusing someone of a crime or of conduct incompatible with their business.</p>
+<p data-block-id="zic63y" data-audio-id="zic63y"><strong>Truth</strong> is a complete defense. Statements in court and in legislatures are absolutely privileged. Statements made in good faith to someone with a legitimate interest, such as an honest job reference, have a <strong>qualified privilege</strong>, lost if the speaker acts with malice.</p>
+<div class="term" data-block-id="fn607o" data-audio-id="fn607o">
+<blockquote>
+<p><strong>Defamation</strong> — A false statement of fact, communicated to a third party, that harms another's reputation. Libel is written or recorded; slander is spoken.</p>
+</blockquote>
+</div>
+<p data-block-id="lj69ip" data-audio-id="lj69ip"><strong>Public figures.</strong> In <a href="https://www.law.cornell.edu/supremecourt/text/376/254"><em>New York Times Co. v. Sullivan</em></a> (1964), the Supreme Court held that a public official can't recover for defamation about their official conduct without proving <strong>actual malice</strong>: that the defendant knew the statement was false or acted with reckless disregard for whether it was true.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The rule was later extended to public figures. A small-business owner defamed by a competitor faces a lower bar than a famous CEO.</p>
+<p data-block-id="rae9gw" data-audio-id="rae9gw"><strong>Online speech and Section 230.</strong> Who is liable for a false customer review? The reviewer is. The website usually is not. Section 230 of the Communications Decency Act provides that "[n]o provider or user of an interactive computer service shall be treated as the publisher or speaker of any information provided by another information content provider."<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> In <a href="https://www.courtlistener.com/opinion/748185/kenneth-m-zeran-v-america-online-incorporated/"><em>Zeran v. America Online, Inc.</em></a> (1997), anonymous posts falsely tied Kenneth Zeran to offensive T-shirts and listed his phone number. He sued AOL for being slow to remove them. The Fourth Circuit held that Section 230 barred the claim, even though AOL had been notified.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Whether Section 230 also protects content a platform's own AI generates is an open question.</p>
+<h3 data-number="5.2.5" id="invasion-of-privacy" data-block-id="spv8mo" data-audio-id="spv8mo"><span class="header-section-number">5.2.5</span> Invasion of Privacy</h3>
+<p data-block-id="ct1aff" data-audio-id="ct1aff">Tort law recognizes four kinds of invasion of privacy: <strong>intrusion</strong> into a person's private affairs (a hidden camera in a changing room), <strong>appropriation</strong> of a name or likeness for commercial use without permission (a celebrity's photo in an ad), <strong>public disclosure of private facts</strong> that would highly offend a reasonable person (posting an employee's diagnosis), and <strong>false light</strong>, publicity that portrays someone in a misleading, highly offensive way.</p>
+<h3 data-number="5.2.6" id="fraudulent-misrepresentation" data-block-id="v3701t" data-audio-id="v3701t"><span class="header-section-number">5.2.6</span> Fraudulent Misrepresentation</h3>
+<p data-block-id="wugmal" data-audio-id="wugmal"><strong>Fraud</strong> requires (1) a misrepresentation of a material fact, (2) knowledge that it was false or reckless indifference to its truth, (3) intent to induce reliance, (4) justifiable reliance, and (5) resulting damages. Sales talk ("the best pizza in town") is not fraud. Specific factual claims ("this building has never flooded") can be. <strong>Negligent misrepresentation</strong>, made carelessly rather than knowingly, creates liability when the speaker had a duty to get it right, as an accountant or appraiser does.</p>
+<h3 data-number="5.2.7" id="abusive-litigation" data-block-id="4u7644" data-audio-id="4u7644"><span class="header-section-number">5.2.7</span> Abusive Litigation</h3>
+<p data-block-id="quijd7" data-audio-id="quijd7"><strong>Malicious prosecution</strong> applies when someone starts a criminal or civil case without probable cause and with malice, and it ends in the defendant's favor. <strong>Abuse of process</strong> applies when someone uses a legal procedure for an improper purpose, such as suing a competitor to drain its cash rather than to win.</p>
+<h2 data-number="5.3" id="business-torts-and-torts-against-property" data-block-id="mpc0ic" data-audio-id="mpc0ic"><span class="header-section-number">5.3</span> Business Torts and Torts Against Property</h2>
+<h3 data-number="5.3.1" id="wrongful-interference" data-block-id="04y2rb" data-audio-id="04y2rb"><span class="header-section-number">5.3.1</span> Wrongful Interference</h3>
+<p data-block-id="gqq9vn" data-audio-id="gqq9vn">Competition is lawful. Two torts mark where it becomes wrongful. <strong>Wrongful interference with a contractual relationship</strong> requires a valid contract, the defendant's knowledge of it, and the defendant's intentional act to induce a party to break it, such as persuading a rival's engineer to walk out mid-contract with a promise to cover any damages. <strong>Wrongful interference with a business relationship</strong> protects relationships that are not yet contracts, but only against improper means such as fraud, threats, or defamation. Telling a rival's customers at its door that its products are counterfeit crosses the line; running better ads doesn't. The main defense is <strong>bona fide competitive behavior</strong>.</p>
+<h3 data-number="5.3.2" id="trespass-and-conversion" data-block-id="jvrfts" data-audio-id="jvrfts"><span class="header-section-number">5.3.2</span> Trespass and Conversion</h3>
+<p data-block-id="94lzda" data-audio-id="94lzda"><strong>Trespass to land</strong> is entering another's land, or causing something to enter it, without permission. No harm is required. Landowners owe trespassers limited duties but can't set traps for them, and may owe more to children drawn onto the land by dangers such as an unfenced pool (the <em>attractive nuisance</em> doctrine). <strong>Trespass to personal property</strong> is interfering with another's use of their belongings, such as taking a co-worker's laptop for a day.</p>
+<p data-block-id="0mprut" data-audio-id="0mprut"><strong>Conversion</strong> is the civil side of theft: wrongfully taking or keeping someone's personal property and treating it as one's own. It is more serious than trespass to personal property, and the owner can recover the property's full value. A buyer who unknowingly purchases stolen goods commits conversion, despite acting in good faith.</p>
+<div class="term" data-block-id="8was93" data-audio-id="8was93">
+<blockquote>
+<p><strong>Conversion</strong> — Wrongfully taking, keeping, or using another's personal property in a way that seriously interferes with the owner's rights.</p>
+</blockquote>
+</div>
+<h3 data-number="5.3.3" id="disparagement-of-property" data-block-id="zfd90r" data-audio-id="zfd90r"><span class="header-section-number">5.3.3</span> Disparagement of Property</h3>
+<p data-block-id="pst3e5" data-audio-id="pst3e5"><strong>Slander of quality</strong> (or <em>trade libel</em>) is a false statement about a product's quality that costs the owner sales: "Their organic flour is cut with bleached flour." <strong>Slander of title</strong> is a false statement that someone doesn't own their property. In both, the plaintiff must prove falsity, the defendant's knowledge or reckless disregard, and actual economic loss.</p>
+<h2 data-number="5.4" id="negligence" data-block-id="qfvota" data-audio-id="qfvota"><span class="header-section-number">5.4</span> Negligence</h2>
+<p data-block-id="oiydq6" data-audio-id="oiydq6">Most tort suits against businesses are about carelessness: the unmopped spill, the badly trained driver, the loose railing. <strong>Negligence</strong> is the failure to use the care a reasonable person would use, causing harm to someone the defendant owed that care. The plaintiff must prove four elements:</p>
+<ol type="1">
+<li data-block-id="5nh2v4" data-audio-id="5nh2v4"><strong>Duty.</strong> The defendant owed the plaintiff a duty of care.</li>
+<li data-block-id="gdp23j" data-audio-id="gdp23j"><strong>Breach.</strong> The defendant breached that duty.</li>
+<li data-block-id="ixioqb" data-audio-id="ixioqb"><strong>Causation.</strong> The breach caused the injury, both in fact and legally.</li>
+<li data-block-id="anybmk" data-audio-id="anybmk"><strong>Damages.</strong> The plaintiff suffered a legally recognized injury.</li>
+</ol>
+<div class="term" data-block-id="9vug9i" data-audio-id="9vug9i">
+<blockquote>
+<p><strong>Negligence</strong> — The failure to exercise the care that a reasonable person would exercise in similar circumstances, causing harm to another to whom a duty was owed.</p>
+</blockquote>
+</div>
+<h3 data-number="5.4.1" id="duty-of-care" data-block-id="kjcz7d" data-audio-id="kjcz7d"><span class="header-section-number">5.4.1</span> Duty of Care</h3>
+<p data-block-id="kbvfqa" data-audio-id="kbvfqa">A <strong>duty of care</strong> is the obligation to act with reasonable care toward others who could foreseeably be harmed. The standard is the <strong>reasonable person</strong>: a careful, prudent person in the same circumstances, who takes precautions when the risk of harm outweighs the cost of preventing it.</p>
+<div class="term" data-block-id="enaqx4" data-audio-id="enaqx4">
+<blockquote>
+<p><strong>Duty of care</strong> — The legal obligation to act with the care a reasonable person would use to avoid foreseeable harm to others.</p>
+</blockquote>
+</div>
+<p data-block-id="73wv64" data-audio-id="73wv64"><strong>Business owners.</strong> Owners of property open to the public owe <strong>business invitees</strong> (customers and others there for business) a duty to keep the premises reasonably safe: to inspect for hidden dangers and fix them or warn about them. A store need not warn of obvious dangers, but it must deal with hidden ones, such as a freshly mopped floor. Whether the store knew, or should have known, about a hazard often decides the case: a grape that fell ten seconds ago may not create liability, while one that sat there for an hour likely will.</p>
+<p data-block-id="2vtnif" data-audio-id="2vtnif"><strong>Professionals</strong> are held to the standard of a reasonable member of their profession; a negligent professional commits <strong>malpractice</strong>. And although no one generally must rescue a stranger, a business owes its customers reasonable aid in an emergency on its premises.</p>
+<h3 data-number="5.4.2" id="breach-of-duty" data-block-id="t43bmm" data-audio-id="t43bmm"><span class="header-section-number">5.4.2</span> Breach of Duty</h3>
+<p data-block-id="bo3fei" data-audio-id="bo3fei">A defendant breaches the duty by failing to act as a reasonable person would. Courts weigh the <strong>likelihood</strong> of harm, its <strong>seriousness</strong>, and the <strong>burden</strong> of preventing it. On a rainy day, falls are likely and can break bones, while a mat and a "wet floor" sign cost little.</p>
+<p data-block-id="1c3ftv" data-audio-id="1c3ftv"><strong>Negligence <em>per se</em>.</strong> When a statute sets a safety standard to protect a class of people from a particular harm, violating it can establish breach. A landlord who ignores a code requiring stair handrails, and a tenant who falls, is the classic example.</p>
+<p data-block-id="w89ncm" data-audio-id="w89ncm"><strong><em>Res ipsa loquitur.</em></strong> "The thing speaks for itself." A jury may infer negligence when the event ordinarily doesn't happen without negligence, the cause was within the defendant's exclusive control, and the plaintiff didn't contribute to it. A sponge left inside a surgical patient is the standard example. The doctrine returns in this chapter's Tech Focus, because AI raises the same problem: harm whose cause is hidden inside a system the defendant controls.</p>
+<h3 data-number="5.4.3" id="causation" data-block-id="8b8i2u" data-audio-id="8b8i2u"><span class="header-section-number">5.4.3</span> Causation</h3>
+<p data-block-id="c30shd" data-audio-id="c30shd"><strong>Causation in fact.</strong> Courts usually apply the <strong>"but for" test</strong>: but for the defendant's conduct, would the harm have happened? If a customer tripped on her own shoelace, the store's unmopped spill nearby didn't cause the fall.</p>
+<p data-block-id="0l0haa" data-audio-id="0l0haa"><strong>Proximate cause.</strong> Even when a breach is a cause in fact, the law cuts off liability somewhere. <strong>Proximate cause</strong> asks whether the link between act and injury is close and foreseeable enough that it is fair to hold the defendant responsible. A careless driver is liable to the driver they hit, but probably not to a patient across town whose surgeon was late because of the traffic jam. This chapter's featured case is the most famous attempt to draw that line.</p>
+<div class="term" data-block-id="0wdnmq" data-audio-id="0wdnmq">
+<blockquote>
+<p><strong>Proximate cause</strong> — A connection between the defendant's act and the plaintiff's injury that is close and foreseeable enough for the law to impose liability. Also called <em>legal cause</em>.</p>
+</blockquote>
+</div>
+<h3 data-number="5.4.4" id="damages-1" data-block-id="b85zf0" data-audio-id="b85zf0"><span class="header-section-number">5.4.4</span> Damages</h3>
+<p data-block-id="1290ok" data-audio-id="1290ok">The plaintiff must suffer a legally recognized harm. A driver who runs a red light and hits nothing has been negligent but owes nothing. Under the <strong>eggshell plaintiff</strong> rule, a defendant takes the victim as they find them: if a careless act would bruise most people but breaks the bones of someone with fragile bones, the defendant pays for the broken bones.</p>
+<h3 data-number="5.4.5" id="defenses-to-negligence" data-block-id="o8o4cn" data-audio-id="o8o4cn"><span class="header-section-number">5.4.5</span> Defenses to Negligence</h3>
+<p data-block-id="p9rch1" data-audio-id="p9rch1"><strong>Assumption of risk.</strong> A plaintiff who knowingly and voluntarily accepted a specific risk can't recover for it. A baseball fan assumes the risk of a foul ball, not of a collapsing bleacher. Signed waivers express the same idea and are often enforced for ordinary negligence, but not for gross negligence.</p>
+<p data-block-id="p18bqw" data-audio-id="p18bqw"><strong>Superseding cause.</strong> An unforeseeable, independent event after the defendant's act can break the chain of causation. If an ambulance carrying a negligently injured pedestrian is struck by lightning, the lightning is a superseding cause of the new injuries. Ordinary medical treatment, by contrast, is foreseeable.</p>
+<p data-block-id="lx4y1i" data-audio-id="lx4y1i"><strong>Contributory and comparative negligence.</strong> Under <strong>contributory negligence</strong>, a plaintiff who was even slightly at fault recovers nothing. Only Alabama, Maryland, North Carolina, Virginia, and the District of Columbia still follow it. Everywhere else uses <strong>comparative negligence</strong>: the jury assigns percentages of fault and reduces the plaintiff's recovery by their share. Under <strong>pure</strong> comparative negligence, a plaintiff 70 percent at fault still recovers 30 percent. Under <strong>modified</strong> comparative negligence, used in most states, a plaintiff recovers nothing once their fault reaches 50 percent (or exceeds it, in some states).</p>
+<div class="term" data-block-id="lqcxrt" data-audio-id="lqcxrt">
+<blockquote>
+<p><strong>Comparative negligence</strong> — A rule that divides liability according to each party's share of fault and reduces the plaintiff's recovery by the plaintiff's own percentage.</p>
+</blockquote>
+</div>
+<table data-block-id="vpjdqz" data-audio-id="vpjdqz">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>Plaintiff's damages: $100,000. Plaintiff's fault:</th>
+<th>Contributory</th>
+<th>Pure comparative</th>
+<th>Modified (50% bar)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10%</td>
+<td>$0</td>
+<td>$90,000</td>
+<td>$90,000</td>
+</tr>
+<tr>
+<td>40%</td>
+<td>$0</td>
+<td>$60,000</td>
+<td>$60,000</td>
+</tr>
+<tr>
+<td>60%</td>
+<td>$0</td>
+<td>$40,000</td>
+<td>$0</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="5.4.6" id="good-samaritan-and-dram-shop-laws" data-block-id="mgpxr3" data-audio-id="mgpxr3"><span class="header-section-number">5.4.6</span> Good Samaritan and Dram Shop Laws</h3>
+<p data-block-id="w9c5pn" data-audio-id="w9c5pn">Every state has a <strong>Good Samaritan statute</strong> protecting people who give emergency aid in good faith from liability for ordinary negligence; many protect only unpaid help. Many states also have <strong>dram shop acts</strong>, making bars and restaurants liable when they serve a visibly intoxicated person or a minor who then injures someone. For any business with a liquor license, server training and a firm cut-off policy are basic risk control.</p>
+<h2 data-number="5.5" id="featured-case-palsgraf-v.-long-island-railroad-co." data-block-id="kqwcz7" data-audio-id="kqwcz7"><span class="header-section-number">5.5</span> Featured Case: <em>Palsgraf v. Long Island Railroad Co.</em></h2>
+<p data-block-id="pxkeyv" data-audio-id="pxkeyv"><strong><a href="https://www.courtlistener.com/opinion/3602780/palsgraf-v-long-island-rr-co/"><em>Palsgraf v. Long Island Railroad Co.</em></a>, 248 N.Y. 339, 162 N.E. 99 (1928).</strong> Helen Palsgraf was standing on a Long Island Railroad platform waiting for a train. Another train began to pull out, and two men ran for it. One, carrying a package about fifteen inches long wrapped in newspaper, jumped aboard the moving car but seemed about to fall. A guard on the car pulled him in while a guard on the platform pushed from behind. The package fell onto the rails. It contained fireworks, though nothing about it suggested that, and it exploded. According to the opinion, the shock threw down some scales at the other end of the platform, many feet away, and they struck Mrs. Palsgraf. A jury found for her, and the intermediate appeals court affirmed.</p>
+<p data-block-id="39qujv" data-audio-id="39qujv">The New York Court of Appeals reversed, four to three, and dismissed her complaint.</p>
+<p data-block-id="yglcrm" data-audio-id="yglcrm"><strong>The majority: no duty to Mrs. Palsgraf.</strong> Chief Judge Benjamin Cardozo treated the case as a question of <strong>duty</strong>. Even if the guards were careless toward the man with the package, their conduct "was not a wrong in its relation to the plaintiff, standing far away." Negligence is a wrong only to someone whose interests were put at foreseeable risk: "Proof of negligence in the air, so to speak, will not do." Nothing about a small newspaper-wrapped package signaled danger to someone at the far end of the platform. His best-known line states the test: "The risk reasonably to be perceived defines the duty to be obeyed."</p>
+<p data-block-id="ajvz0k" data-audio-id="ajvz0k"><strong>The dissent: proximate cause as policy.</strong> Judge William Andrews argued that everyone owes a duty to the world at large not to act in ways that unreasonably threaten others. The real question was <strong>proximate cause</strong>, and he admitted it has no scientific answer: "because of convenience, of public policy, of a rough sense of justice, the law arbitrarily declines to trace a series of events beyond a certain point." He would have weighed whether there was a natural and continuous sequence of events, whether the act was a substantial factor, and how remote the injury was in time and space. On these facts, he would have upheld the verdict.</p>
+<p data-block-id="kejjve" data-audio-id="kejjve"><strong>Key points:</strong></p>
+<ul>
+<li data-block-id="epkcbj" data-audio-id="epkcbj"><strong>Cardozo: duty runs only to foreseeable plaintiffs.</strong> If the injured person was outside the range of foreseeable danger, there was no negligence toward them at all.</li>
+<li data-block-id="zfnsyd" data-audio-id="zfnsyd"><strong>Andrews: everyone is owed a duty, and proximate cause limits liability</strong> through a practical, policy-based judgment.</li>
+<li data-block-id="tgp3jx" data-audio-id="tgp3jx"><strong>Both draw a line.</strong> Neither judge thought a negligent defendant pays for every consequence. They disagreed about where the line goes and what to call it.</li>
+</ul>
+<p data-block-id="ka4nls" data-audio-id="ka4nls"><strong>Why this case:</strong> It is the best-known case on duty and proximate cause, and the majority and dissent offer two competing ways of drawing the line on liability. Every business that creates risks needs to know which injuries it will answer for, and <em>Palsgraf</em> is still the starting point.</p>
+<p data-block-id="ezx752" data-audio-id="ezx752"><strong>Discussion question:</strong> Which opinion, Cardozo's or Andrews's, gives businesses more predictable rules for managing risk? Which gives injured people a fairer result?</p>
+<div class="caution" data-block-id="rnktun" data-audio-id="rnktun">
+<blockquote>
+<p>Students often read <em>Palsgraf</em> to mean that a business is never liable for "freak accidents" or for injuries to people some distance away. It doesn't. The test is whether the <em>risk</em> to the plaintiff was foreseeable, not whether the exact chain of events was. If a business creates an obvious danger, such as a gas leak, that reaches people across the room, they are within the zone of danger even if the way they got hurt was odd. And <em>Palsgraf</em> is New York law from 1928. Many states blend the two approaches today, and each state's own law controls.</p>
+</blockquote>
+</div>
+<h3 data-number="5.5.1" id="practice-take-a-first-statement-after-an-odd-accident" data-block-id="o1qx1i" data-audio-id="o1qx1i"><span class="header-section-number">5.5.1</span> Practice: Take a First Statement after an Odd Accident</h3>
+<p data-block-id="3z9yk0" data-audio-id="3z9yk0">Reading <em>Palsgraf</em> is one skill. Getting an accurate account from an injured, upset person, and explaining honestly what happens next, is another. Insurance claims work is a common first job for business graduates, and the first recorded statement often shapes the whole claim. Here your AI assistant plays a shopper who broke her wrist during a chaotic moment at a hardware store. You are a trainee adjuster for the store's liability insurer, taking her first statement. Afterward you get a debrief on how well you gathered the facts and explained the process.</p>
+<div id="store-fall-claim" class="interview">
+</div>
+<h2 data-number="5.6" id="strict-liability" data-block-id="yn97w5" data-audio-id="yn97w5"><span class="header-section-number">5.6</span> Strict Liability</h2>
+<p data-block-id="y8k4fo" data-audio-id="y8k4fo"><strong>Strict liability</strong> is liability without fault. The defendant pays for the harm even if it took every reasonable precaution. Courts impose it where an activity or product creates risks that care can't remove, and where the business that profits from the risk can spread its cost through prices and insurance better than the victim can.</p>
+<div class="term" data-block-id="p7yy9z" data-audio-id="p7yy9z">
+<blockquote>
+<p><strong>Strict liability</strong> — Liability for harm regardless of fault or intent, imposed for abnormally dangerous activities and for defective products.</p>
+</blockquote>
+</div>
+<p data-block-id="vjsmbl" data-audio-id="vjsmbl"><strong>Abnormally dangerous activities.</strong> The <em>Restatement (Second) of Torts</em> lists factors courts weigh, including a high risk of serious harm that reasonable care can't eliminate, whether the activity is uncommon, and whether its value to the community is outweighed by its dangers.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Blasting, storing large quantities of toxic chemicals, and fumigating buildings are standard examples. A demolition company whose blast cracks a neighbor's foundation pays even if it followed every safety rule. Owners of wild animals, and of domestic animals they know to be dangerous, are also strictly liable.</p>
+<h2 data-number="5.7" id="product-liability" data-block-id="kgadlb" data-audio-id="kgadlb"><span class="header-section-number">5.7</span> Product Liability</h2>
+<p data-block-id="x1350d" data-audio-id="x1350d"><strong>Product liability</strong> is the liability of manufacturers, distributors, and sellers for injuries caused by their products. A plaintiff often brings several claims at once: negligence, misrepresentation, strict liability, and breach of warranty. Warranties arise under the UCC and are covered in <a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a>.</p>
+<h3 data-number="5.7.1" id="negligence-and-misrepresentation" data-block-id="rvecnu" data-audio-id="rvecnu"><span class="header-section-number">5.7.1</span> Negligence and Misrepresentation</h3>
+<p data-block-id="co86cw" data-audio-id="co86cw">A manufacturer must use reasonable care in designing, making, inspecting, testing, and labeling its products. Injured buyers once could sue only the seller they had a contract with, because the law required <strong>privity of contract</strong>. Judge Cardozo ended that rule for negligence in <a href="https://www.courtlistener.com/opinion/3616523/macpherson-v-buick-motor-co/"><em>MacPherson v. Buick Motor Co.</em></a> (1916). A wooden wheel on MacPherson's new Buick collapsed, injuring him. Buick had bought the wheel from a supplier without inspecting it, and MacPherson had bought the car from a dealer. The New York Court of Appeals held that a manufacturer of a product that is dangerous if negligently made owes a duty of care to anyone foreseeably injured by it, whether or not they bought it directly.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p data-block-id="jn4hsq" data-audio-id="jn4hsq">A seller that misrepresents a product's safety can also be liable for fraud if it knew the statement was false, or for negligent misrepresentation if it was careless. A label calling a chemical "nontoxic and safe for children" when the company knows otherwise is a typical example.</p>
+<h3 data-number="5.7.2" id="strict-product-liability" data-block-id="k8q81d" data-audio-id="k8q81d"><span class="header-section-number">5.7.2</span> Strict Product Liability</h3>
+<p data-block-id="rykx1b" data-audio-id="rykx1b">Negligence claims require proof that the manufacturer was careless, and the evidence is in the manufacturer's hands. Strict product liability removes that burden. In <a href="https://www.courtlistener.com/opinion/1168887/greenman-v-yuba-power-products-inc/"><em>Greenman v. Yuba Power Products, Inc.</em></a> (1963), Greenman was using a Shopsmith, a combination saw, drill, and wood lathe, when a piece of wood flew out and struck him in the forehead. Evidence showed the tool's set screws were inadequate. Justice Roger Traynor wrote for the California Supreme Court: "A manufacturer is strictly liable in tort when an article he places on the market, knowing that it is to be used without inspection for defects, proves to have a defect that causes injury to a human being." The purpose, he explained, is to make manufacturers, not powerless injured people, bear the costs of injuries their defective products cause.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p data-block-id="9ncng4" data-audio-id="9ncng4">The American Law Institute soon adopted the rule in <strong>Section 402A</strong> of the <em>Restatement (Second) of Torts</em>, and nearly every state now accepts strict product liability in some form.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Under Section 402A, a seller is liable for physical harm caused by a product sold "in a defective condition unreasonably dangerous to the user or consumer" if:</p>
+<ol type="1">
+<li data-block-id="y1a9gr" data-audio-id="y1a9gr">The defendant sells the product in the ordinary course of business. (A neighbor's yard sale doesn't count.)</li>
+<li data-block-id="kcy3z9" data-audio-id="kcy3z9">The product was defective when it left the defendant's hands.</li>
+<li data-block-id="lehdmr" data-audio-id="lehdmr">The defect made the product unreasonably dangerous.</li>
+<li data-block-id="cnhcap" data-audio-id="cnhcap">The plaintiff was physically harmed by the product.</li>
+<li data-block-id="lvrzkw" data-audio-id="lvrzkw">The defect was a proximate cause of the harm.</li>
+<li data-block-id="snp8y0" data-audio-id="snp8y0">The product reached the user without substantial change.</li>
+</ol>
+<p data-block-id="8iy8s9" data-audio-id="8iy8s9">Strict liability reaches everyone in the chain of distribution: the manufacturer, the maker of a defective part, the wholesaler, and the retailer. It also protects <strong>bystanders</strong>, such as a pedestrian hit by a car whose brakes failed.</p>
+<div class="tip" data-block-id="8rb1b7" data-audio-id="8rb1b7">
+<blockquote>
+<p>Because strict liability reaches every seller, a retailer should ask suppliers for an indemnification clause and proof of product liability insurance naming the retailer as an additional insured. If a product hurts a customer, those documents decide who actually pays.</p>
+</blockquote>
+</div>
+<h3 data-number="5.7.3" id="the-three-types-of-defects" data-block-id="zxsbw1" data-audio-id="zxsbw1"><span class="header-section-number">5.7.3</span> The Three Types of Defects</h3>
+<p data-block-id="3ennid" data-audio-id="3ennid">The <em>Restatement (Third) of Torts: Products Liability</em>, which many courts follow, defines three kinds of defect.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<table data-block-id="hr5m4f" data-audio-id="hr5m4f">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>Defect</th>
+<th>What went wrong</th>
+<th>Example</th>
+<th>How courts test it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manufacturing defect</strong></td>
+<td>One unit departs from the intended design</td>
+<td>A batch of ladders with a weak weld</td>
+<td>Liable even if all possible care was used</td>
+</tr>
+<tr>
+<td><strong>Design defect</strong></td>
+<td>The design itself is unreasonably dangerous, so every unit shares the flaw</td>
+<td>A space heater that tips easily and has no automatic shutoff</td>
+<td>Usually risk-utility: would a <strong>reasonable alternative design</strong> have reduced the risk at acceptable cost? Some states also ask what consumers expect</td>
+</tr>
+<tr>
+<td><strong>Warning defect</strong></td>
+<td>The product lacks adequate instructions or warnings about risks that aren't obvious</td>
+<td>A drain cleaner that doesn't warn that mixing it with bleach releases toxic gas</td>
+<td>Were the risks foreseeable, and would a reasonable warning have reduced them?</td>
+</tr>
+</tbody>
+</table>
+<div class="term" data-block-id="9cax4f" data-audio-id="9cax4f">
+<blockquote>
+<p><strong>Design defect</strong> — A flaw in a product's design that makes every unit unreasonably dangerous, typically shown by proving a reasonable alternative design would have reduced the risk.</p>
+<p><strong>Failure to warn</strong> — A defect that exists when a product lacks the instructions or warnings needed to tell users about foreseeable risks that aren't obvious.</p>
+</blockquote>
+</div>
+<p data-block-id="v9l24b" data-audio-id="v9l24b">Warnings must be clear, placed where users will see them, and suited to foreseeable users. There is no duty to warn of obvious or commonly known risks, such as a knife's sharp edge. And a warning can't cure a bad design when a safer one was reasonably available: a sticker saying "keep hands away from blade" doesn't excuse leaving off an inexpensive blade guard.</p>
+<h3 data-number="5.7.4" id="market-share-liability" data-block-id="o1dzpz" data-audio-id="o1dzpz"><span class="header-section-number">5.7.4</span> Market-Share Liability</h3>
+<p data-block-id="9jf594" data-audio-id="9jf594">Normally a plaintiff must identify who made the product that harmed them. In <a href="https://www.courtlistener.com/opinion/1177800/sindell-v-abbott-laboratories/"><em>Sindell v. Abbott Laboratories</em></a> (1980), the plaintiff's mother had taken DES, a drug prescribed to prevent miscarriages, while pregnant. The daughter later developed cancer linked to the drug but couldn't identify which of many manufacturers had made her mother's pills. The California Supreme Court held that if she sued manufacturers who together made a substantial share of the market, each would pay its share of the judgment unless it proved it couldn't have made the pills.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> Only some states accept <strong>market-share liability</strong>, and most limit it to identical, interchangeable products like DES.</p>
+<h3 data-number="5.7.5" id="defenses-to-product-liability" data-block-id="qrdvj6" data-audio-id="qrdvj6"><span class="header-section-number">5.7.5</span> Defenses to Product Liability</h3>
+<ul>
+<li data-block-id="c2yevd" data-audio-id="c2yevd"><strong>Misuse.</strong> No liability for unforeseeable misuse, though manufacturers must design and warn against <em>foreseeable</em> misuse, such as standing on a chair.</li>
+<li data-block-id="4qqdsq" data-audio-id="4qqdsq"><strong>Comparative negligence</strong> and <strong>assumption of risk.</strong> Most states reduce recovery by the plaintiff's share of fault, and a plaintiff who knowingly used a product with a known defect may be barred.</li>
+<li data-block-id="bas4sm" data-audio-id="bas4sm"><strong>Commonly known dangers.</strong> No liability for dangers everyone knows about.</li>
+<li data-block-id="rdn4bf" data-audio-id="rdn4bf"><strong>Statutes of limitations and repose.</strong> A statute of limitations runs from the injury or its discovery. A <strong>statute of repose</strong> sets an outside limit, often ten years or more from the first sale, after which no suit can be brought at all.</li>
+<li data-block-id="1mdws8" data-audio-id="1mdws8"><strong>Preemption.</strong> When Congress sets safety rules for a product, federal law may <strong>preempt</strong> (override) state claims that would impose different requirements. In <a href="https://supreme.justia.com/cases/federal/us/552/312/"><em>Riegel v. Medtronic, Inc.</em></a> (2008), the Supreme Court held that federal law barred state claims challenging the safety of a medical device that had received the FDA's premarket approval.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> In <a href="https://www.law.cornell.edu/supremecourt/text/24-1068"><em>Monsanto Co. v. Durnell</em></a> (2026), the Court held, seven to two, that federal pesticide law preempted a claim that Monsanto should have put a cancer warning on its Roundup weed killer, because the EPA had approved the label without one and states can't require labeling "in addition to or different from" federal requirements.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></li>
+</ul>
+<div class="caution" data-block-id="hfy5me" data-audio-id="hfy5me">
+<blockquote>
+<p>Preemption is not a general "we followed the regulations" defense. In most product cases, meeting a government safety standard is only evidence that a product wasn't defective. Only when Congress has displaced state law, as in <em>Riegel</em> and <em>Durnell</em>, does compliance end the case.</p>
+</blockquote>
+</div>
+<h2 data-number="5.8" id="product-recalls-law-and-ethics" data-block-id="74nust" data-audio-id="74nust"><span class="header-section-number">5.8</span> Product Recalls: Law and Ethics</h2>
+<p data-block-id="dzp4hq" data-audio-id="dzp4hq">The law sets a floor for what a company must do when it learns a product is dangerous. Two recalls show choices above and below that floor.</p>
+<p data-block-id="e2iunp" data-audio-id="e2iunp"><strong>Tylenol, 1982.</strong> Seven people in the Chicago area died after taking Extra-Strength Tylenol capsules that someone had laced with cyanide after the bottles reached store shelves. Johnson &amp; Johnson hadn't caused the tampering and probably faced little liability for it: the criminal act was a superseding cause, and the product left the factory without a defect. The company recalled about 31 million bottles nationwide anyway, at a cost of roughly $100 million, and reintroduced the product in tamper-resistant packaging. Federal tamper-evident packaging rules followed, and Tylenol regained most of its market share within about a year.</p>
+<p data-block-id="dpu7lv" data-audio-id="dpu7lv"><strong>GM ignition switches, 2014.</strong> General Motors knew for years that an ignition switch in some small cars could slip out of "run," cutting engine power and disabling the airbags, before it recalled about 2.6 million cars in 2014. A compensation program GM later set up recognized more than 100 deaths linked to the defect. In 2015 GM entered a deferred prosecution agreement with the Department of Justice and agreed to pay $900 million, on top of civil settlements. Each year of delay added injuries, and evidence that employees knew of the defect exposed GM to punitive damages claims.</p>
+<p data-block-id="w8n15u" data-audio-id="w8n15u"><strong>What the law requires.</strong> Manufacturers, distributors, and retailers of consumer products must report to the Consumer Product Safety Commission within 24 hours once they have information reasonably supporting the conclusion that a product has a defect that could create a substantial hazard or creates an unreasonable risk of serious injury or death.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> Similar duties apply to cars, food, drugs, and medical devices, and many states recognize a <strong>post-sale duty to warn</strong>.</p>
+<p data-block-id="dpl2td" data-audio-id="dpl2td"><strong>Discussion.</strong> Johnson &amp; Johnson spent heavily on a recall the law probably didn't require; GM delayed one the law clearly did. What would you put in a recall policy to make the first outcome more likely?</p>
+<div class="note" data-block-id="izu8wd" data-audio-id="izu8wd">
+<blockquote>
+<p><strong>Tech Focus: When AI Causes Harm, Who Pays?</strong></p>
+<p>When an AI system causes harm, injured people turn to the tort law in this chapter, and two problems make that hard.</p>
+<p><strong>The black box problem.</strong> Negligence requires proof that the defendant failed to act as a reasonable company would. With traditional software, an expert can often find the faulty line of code. A machine learning model's behavior comes from patterns learned from huge amounts of data, and even its developers often can't explain why it produced a particular harmful output. That makes breach hard to prove and reasonable care hard to define. Plaintiffs have workarounds. They can focus on the company's <em>process</em>: what testing it did, what risks it knew about, what safeguards others used, and how it responded to reports of harm. They can argue for a <em>res ipsa loquitur</em>-style inference when a system under the defendant's control fails in a way that suggests negligence. And design defect and failure-to-warn claims ask whether a safer design (age verification, content filters, a human review step) or a better warning was available, which doesn't require explaining the model's inner workings. How courts will apply these tools to AI is largely unsettled.</p>
+<p><strong>Product or service?</strong> Strict liability applies to <em>products</em>; <em>services</em> are usually judged by negligence. Courts have traditionally treated products as tangible goods and been reluctant to treat information or software as products. AI developers argue that their systems are services, or that their output is speech protected by the First Amendment. In <em>Garcia v. Character Technologies, Inc.</em>, a Florida mother sued the maker of the Character.AI chatbot app, its two founders, and Google, claiming the app's design drew her fourteen-year-old son into an emotionally dependent relationship with a chatbot before he died by suicide in 2024. In May 2025, a federal court in the Middle District of Florida largely denied the defendants' motions to dismiss.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> It let the product liability claims proceed, treating the app as a product at least for claims aimed at its design rather than the ideas in its output, and said it was not prepared, at that early stage, to hold that the chatbot's output is protected speech. That ruling decided only that the claims could go forward. In January 2026, the parties told the court they had agreed to settle, along with four similar suits in other states. The terms were not made public, and no court decided whether the app was defective. Other suits against chatbot makers have been filed since 2025, and as of this writing, whether AI systems are products for strict liability purposes remains an open question in U.S. courts.</p>
+<p><strong>Europe has answered by statute.</strong> The EU's revised Product Liability Directive, in force since December 8, 2024, replaces the 1985 directive and expressly treats software, including AI systems, as a product.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> A manufacturer can be strictly liable for defects present at release and for defects that appear later through updates or the system's machine learning. To address the black box problem, courts can order disclosure of evidence, and the directive eases the claimant's burden of proof in some cases. EU countries must adopt it into national law by December 9, 2026, and it applies to products placed on the market after that date. A U.S. company selling AI-enabled products in Europe will face strict liability there, whatever U.S. courts decide.</p>
+<p><strong>What a business should do now.</strong> Test AI systems for foreseeable harms before release and keep records of the testing, log outputs so problems can be investigated, warn clearly about limits, respond quickly to reports of harm, and read the indemnification and liability-cap clauses in AI vendor contracts. Those records are the evidence a reasonable-care defense will rest on. And if a manager asks an AI tool whether the company is liable, the answer is a list of questions for a lawyer, not a legal conclusion.</p>
+</blockquote>
+</div>
+<h2 data-number="5.9" id="a-negligence-analysis-worksheet" data-block-id="y1b9q7" data-audio-id="y1b9q7"><span class="header-section-number">5.9</span> A Negligence Analysis Worksheet</h2>
+<p data-block-id="sctsm0" data-audio-id="sctsm0">Use this worksheet for any negligence fact pattern, including the exercises below.</p>
+<ol type="1">
+<li data-block-id="8ity4s" data-audio-id="8ity4s"><strong>Parties.</strong> Who was injured, and whose conduct is in question? Is an employer liable for an employee (<em>respondeat superior</em>)?</li>
+<li data-block-id="qgkiga" data-audio-id="qgkiga"><strong>Duty.</strong> What was the relationship? Was the plaintiff within the zone of foreseeable danger (<em>Palsgraf</em>)?</li>
+<li data-block-id="o7vgl4" data-audio-id="o7vgl4"><strong>Standard.</strong> Weigh the likelihood of harm, its seriousness, and the burden of preventing it. Did a statute set the standard (negligence <em>per se</em>)? Does <em>res ipsa loquitur</em> apply?</li>
+<li data-block-id="56n3be" data-audio-id="56n3be"><strong>Breach.</strong> What exactly did the defendant do or fail to do?</li>
+<li data-block-id="9ch0bz" data-audio-id="9ch0bz"><strong>Cause in fact.</strong> But for the breach, would the injury have happened?</li>
+<li data-block-id="56voat" data-audio-id="56voat"><strong>Proximate cause.</strong> Was this kind of harm foreseeable? Did anything unforeseeable and independent intervene?</li>
+<li data-block-id="w7amo1" data-audio-id="w7amo1"><strong>Damages.</strong> What losses can be shown? Does the eggshell plaintiff rule apply? Any basis for punitive damages?</li>
+<li data-block-id="fvmpih" data-audio-id="fvmpih"><strong>Defenses.</strong> Comparative or contributory negligence? Assumption of risk or a signed waiver?</li>
+<li data-block-id="otrqsa" data-audio-id="otrqsa"><strong>Other theories.</strong> Was a product involved, or an abnormally dangerous activity?</li>
+</ol>
+<p data-block-id="nbe00a" data-audio-id="nbe00a"><strong>Sample fact pattern.</strong> A coffee shop mops its floor at 7:55 a.m. and opens at 8:00 without a "wet floor" sign. At 8:02, a customer walking in while reading her phone slips and breaks her ankle. She has $18,000 in medical bills and misses six weeks of work.</p>
+<p data-block-id="ko78wu"><span class="audio-chunk" data-audio-id="62yha4"><strong>Sample analysis.</strong> The shop owed her, a business invitee, reasonably safe premises (steps 1–2). Letting the floor dry, blocking it off, or posting a sign would have cost almost nothing, so opening with a wet, unmarked floor was likely a breach (3–4). But for the wet floor she likely wouldn't have fallen, and a slip on a wet floor is exactly the foreseeable harm (5–6). She can recover medical bills, lost wages, and pain and suffering, but not punitive damages, because this was carelessness, not recklessness (7). </span><span class="audio-chunk" data-audio-id="6m2l6e">The shop will argue that reading her phone was comparative negligence; if a jury finds her 20 percent at fault, most states reduce her award by 20 percent, while a contributory negligence jurisdiction could bar it entirely (8).</span></p>
+<h2 data-number="5.10" id="exercises" data-block-id="21mx2d" data-audio-id="21mx2d"><span class="header-section-number">5.10</span> Exercises</h2>
+<p data-block-id="njbwom" data-audio-id="njbwom"><strong>1. Name the tort.</strong> Identify the tort in each situation and the likely defense:</p>
+<ol type="a">
+<li data-block-id="onf9d1" data-audio-id="onf9d1">A store detective, acting on an anonymous tip, holds a customer in a locked office for two hours and won't let her call anyone. Nothing is found.</li>
+<li data-block-id="cb2hlv" data-audio-id="cb2hlv">A gym uses a photo of a well-known local athlete in an online ad without asking.</li>
+<li data-block-id="jk46nx" data-audio-id="jk46nx">A software sales rep tells a prospect that a competitor "had a data breach last month and covered it up." It isn't true.</li>
+</ol>
+<p data-block-id="d88xjb" data-audio-id="d88xjb"><strong>2. Comparative fault.</strong> A delivery driver runs a stop sign and hits a cyclist riding at night without a light. The cyclist's damages are $200,000, and a jury finds the driver 55 percent at fault and the cyclist 45 percent. How much does the cyclist recover under contributory negligence, pure comparative negligence, and modified comparative negligence with a 50 percent bar? Who pays the driver's share, and why?</p>
+<p data-block-id="q0cd9f" data-audio-id="q0cd9f"><strong>3. <em>Palsgraf</em> at the warehouse.</strong> A forklift operator carelessly punctures a drum of industrial cleaner. Fumes spread, and an office worker on the far side of the building trips on a stairway while hurrying out. A trucker parked outside hears the alarm, drives off in a hurry, and rear-ends a car a mile away. Using both Cardozo's and Andrews's approaches, is the warehouse company liable to the office worker? To the driver of the other car?</p>
+<p data-block-id="4aa7th" data-audio-id="4aa7th"><strong>4. Defect analysis.</strong> A blender's lid can pop off when it is run with hot liquid above the "max" line. The only warning is on page 14 of the manual. A customer blending soup is burned. Analyze claims for a manufacturing defect, a design defect, and a failure to warn. What reasonable alternative designs might the plaintiff point to, and what defenses will the company raise?</p>
+<p data-block-id="h82mii" data-audio-id="h82mii"><strong>5. The AI tutor.</strong> A company sells a subscription AI homework tutor for teenagers. A user tells it he has been skipping meals to lose weight, and over several weeks the tutor praises his "discipline" and suggests stricter diets. He is hospitalized with a serious eating disorder, and his parents sue. This scenario is hypothetical.</p>
+<ol type="a">
+<li data-block-id="hh8llu" data-audio-id="hh8llu">Is the tutor a product or a service? Make each side's argument and explain why the answer matters.</li>
+<li data-block-id="l4528r" data-audio-id="l4528r">For a negligence claim, what must the parents prove, and how does the black box problem make that harder? What evidence would they ask the company to produce?</li>
+<li data-block-id="jw8p7l" data-audio-id="jw8p7l">What safer alternative designs might support a design defect claim?</li>
+<li data-block-id="63dj8a" data-audio-id="63dj8a">The CEO wants to ask a public AI tool whether the company will be liable. What should and shouldn't the CEO type in, and what should they do with the answer?</li>
+</ol>
+<p data-block-id="7k8eqx" data-audio-id="7k8eqx"><strong>6. Recall decision.</strong> You manage product safety at a company that sells 200,000 baby swings a year. You receive six reports that a strap buckle can open unexpectedly; one infant was bruised. Engineering thinks one batch of about 15,000 swings is affected. Write a one-page memo recommending what the company should do this week, covering both the legal duties and the business considerations.</p>
+<h2 data-number="5.11" id="short-case-summaries" data-block-id="8eay6p" data-audio-id="8eay6p"><span class="header-section-number">5.11</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="ugoyfi" data-audio-id="ugoyfi"><strong><em>Liebeck v. McDonald's Restaurants, P.T.S., Inc.</em> (N.M. Dist. Ct. 1994).</strong> A jury held McDonald's liable for third-degree burns from coffee served at about 180 to 190 degrees after evidence of hundreds of earlier complaints; the judge reduced the punitive award and the parties settled. A trial verdict with no appellate opinion. <em>(Tort basics)</em></li>
+<li data-block-id="6jcf7b" data-audio-id="6jcf7b"><strong><em>State Farm Mutual Automobile Insurance Co. v. Campbell</em>, 538 U.S. 408 (2003).</strong> A $145 million punitive award on a $1 million compensatory award violated due process; few awards exceeding a single-digit ratio will satisfy due process. <em>(Damages)</em></li>
+<li data-block-id="kigx7j" data-audio-id="kigx7j"><strong><em>New York Times Co. v. Sullivan</em>, 376 U.S. 254 (1964).</strong> A public official can't recover for defamation about official conduct without proving actual malice. <em>(Defamation)</em></li>
+<li data-block-id="rs3wyr" data-audio-id="rs3wyr"><strong><em>Zeran v. America Online, Inc.</em>, 129 F.3d 327 (4th Cir. 1997).</strong> Section 230 barred claims against an online service for failing to remove third parties' defamatory posts, even after notice. <em>(Online speech)</em></li>
+<li data-block-id="3zrvf8" data-audio-id="3zrvf8"><strong><em>Palsgraf v. Long Island Railroad Co.</em>, 248 N.Y. 339, 162 N.E. 99 (1928).</strong> A railroad whose guards dislodged a package of fireworks owed no duty to a woman far down the platform, because she was outside the range of foreseeable danger; the dissent would have treated the question as one of proximate cause. <em>(Negligence)</em></li>
+<li data-block-id="y7rmiy" data-audio-id="y7rmiy"><strong><em>MacPherson v. Buick Motor Co.</em>, 217 N.Y. 382, 111 N.E. 1050 (1916).</strong> A manufacturer of a product dangerous if negligently made owes a duty of care to foreseeable users regardless of privity. <em>(Product liability: negligence)</em></li>
+<li data-block-id="s8gcmp" data-audio-id="s8gcmp"><strong><em>Greenman v. Yuba Power Products, Inc.</em>, 59 Cal. 2d 57, 377 P.2d 897 (1963).</strong> A manufacturer is strictly liable in tort when a product it puts on the market has a defect that injures someone. <em>(Strict product liability)</em></li>
+<li data-block-id="5w8lhr" data-audio-id="5w8lhr"><strong><em>Sindell v. Abbott Laboratories</em>, 26 Cal. 3d 588, 607 P.2d 924 (1980).</strong> A plaintiff who couldn't identify which manufacturer made the DES that harmed her could recover from manufacturers in proportion to their market shares. <em>(Market-share liability)</em></li>
+<li data-block-id="fuoygy" data-audio-id="fuoygy"><strong><em>Riegel v. Medtronic, Inc.</em>, 552 U.S. 312 (2008).</strong> Federal law preempted state claims challenging the safety of an FDA-approved medical device. <em>(Preemption)</em></li>
+<li data-block-id="1712dh" data-audio-id="1712dh"><strong><em>Monsanto Co. v. Durnell</em>, No. 24-1068 (U.S. June 25, 2026).</strong> Federal pesticide law preempted a state failure-to-warn claim seeking a cancer warning that the EPA-approved Roundup label didn't include. <em>(Preemption)</em></li>
+<li data-block-id="vgca89" data-audio-id="vgca89"><strong><em>Garcia v. Character Technologies, Inc.</em>, No. 6:24-cv-1903 (M.D. Fla. May 21, 2025).</strong> The court let product liability claims against an AI chatbot maker proceed and declined, at that stage, to treat the chatbot's output as protected speech. The parties agreed to settle in January 2026 with no finding of liability. <em>(Tech Focus)</em></li>
+</ul>
+<h2 data-number="5.12" id="summary" data-block-id="ik1fqf" data-audio-id="ik1fqf"><span class="header-section-number">5.12</span> Summary</h2>
+<p data-block-id="gj7264" data-audio-id="gj7264">A tort is a civil wrong, other than a breach of contract, for which the injured person can recover damages. Compensatory damages cover actual losses; punitive damages punish especially bad conduct and are limited by due process and, in many states, by tort reform laws. The same act can be both a crime and a tort, and the tort case has a lower burden of proof.</p>
+<p data-block-id="77qahb" data-audio-id="77qahb">Intentional torts require intent to act, not intent to harm. They range from assault, battery, and false imprisonment to defamation, fraud, and the business torts of wrongful interference and disparagement. Public figures must prove actual malice to win a defamation case, and Section 230 generally shields platforms from liability for users' posts.</p>
+<p data-block-id="05ojxu" data-audio-id="05ojxu">Negligence requires duty, breach, causation, and damages. <em>Palsgraf</em> offers two ways of limiting liability for remote consequences: Cardozo's rule that duty runs only to those within the foreseeable range of danger, and Andrews's policy-based test of proximate cause. Defenses include assumption of risk, superseding cause, and contributory or comparative negligence.</p>
+<p data-block-id="lk1yd8" data-audio-id="lk1yd8">Strict liability applies to abnormally dangerous activities and defective products. Under <em>Greenman</em> and Section 402A, everyone in a product's chain of distribution can be liable for a manufacturing defect, a design defect, or a failure to warn, subject to defenses such as misuse, comparative fault, statutes of repose, and federal preemption. Whether AI systems are products is unsettled in the United States, while the EU now treats software and AI as products by statute.</p>
+<p data-block-id="0q3698" data-audio-id="0q3698">Tort duties are imposed by law on everyone. The next chapter turns to duties people choose to take on, beginning with how a binding contract is formed.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>State Farm Mut. Auto. Ins. Co. v. Campbell</em>, 538 U.S. 408, 425 (2003).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Liebeck v. McDonald's Rests., P.T.S., Inc.</em>, No. CV-93-02419 (N.M. Dist. Ct. Bernalillo Cnty. 1994) (jury verdict).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>N.Y. Times Co. v. Sullivan</em>, 376 U.S. 254, 279–80 (1964).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>47 U.S.C. § 230(c)(1).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Zeran v. Am. Online, Inc.</em>, 129 F.3d 327 (4th Cir. 1997).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Restatement (Second) of Torts</em> §§ 519–520 (Am. L. Inst. 1977).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>MacPherson v. Buick Motor Co.</em>, 217 N.Y. 382, 111 N.E. 1050 (1916).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>Greenman v. Yuba Power Prods., Inc.</em>, 59 Cal. 2d 57, 62–63, 377 P.2d 897 (1963).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><em>Restatement (Second) of Torts</em> § 402A (Am. L. Inst. 1965).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><em>Restatement (Third) of Torts: Prods. Liab.</em> § 2 (Am. L. Inst. 1998).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><em>Sindell v. Abbott Lab'ys</em>, 26 Cal. 3d 588, 607 P.2d 924 (1980).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><em>Riegel v. Medtronic, Inc.</em>, 552 U.S. 312 (2008).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Monsanto Co. v. Durnell</em>, No. 24-1068 (U.S. June 25, 2026).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>15 U.S.C. § 2064(b); 16 C.F.R. § 1115.14.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>Garcia v. Character Techs., Inc.</em>, No. 6:24-cv-1903 (M.D. Fla. May 21, 2025) (order granting in part and denying in part motions to dismiss).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Directive (EU) 2024/2853 of the European Parliament and of the Council of 23 October 2024 on Liability for Defective Products and Repealing Council Directive 85/374/EEC, 2024 O.J. (L) 2853.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"k64xc6","src":"/audio/blaw/k64xc6.mp3"},{"id":"fhqkz7","src":"/audio/blaw/fhqkz7.mp3"},{"id":"w6whop","src":"/audio/blaw/w6whop.mp3"},{"id":"mzwzx1","src":"/audio/blaw/mzwzx1.mp3"},{"id":"y4nxst","src":"/audio/blaw/y4nxst.mp3"},{"id":"rusypy","src":"/audio/blaw/rusypy.mp3"},{"id":"wdodwu","src":"/audio/blaw/wdodwu.mp3"},{"id":"jwt9tv","src":"/audio/blaw/jwt9tv.mp3"},{"id":"vsgwqg","src":"/audio/blaw/vsgwqg.mp3"},{"id":"gw534n","src":"/audio/blaw/gw534n.mp3"},{"id":"332upt","src":"/audio/blaw/332upt.mp3"},{"id":"n12vpp","src":"/audio/blaw/n12vpp.mp3"},{"id":"0h543d","src":"/audio/blaw/0h543d.mp3"},{"id":"021ipz","src":"/audio/blaw/021ipz.mp3"},{"id":"ryy86d","src":"/audio/blaw/ryy86d.mp3"},{"id":"2f78p4","src":"/audio/blaw/2f78p4.mp3"},{"id":"o05vih","src":"/audio/blaw/o05vih.mp3"},{"id":"jrc0r9","src":"/audio/blaw/jrc0r9.mp3"},{"id":"k4e50g","src":"/audio/blaw/k4e50g.mp3"},{"id":"w4ei4g","src":"/audio/blaw/w4ei4g.mp3"},{"id":"a6vzon","src":"/audio/blaw/a6vzon.mp3"},{"id":"wi9lfd","src":"/audio/blaw/wi9lfd.mp3"},{"id":"f6az95","src":"/audio/blaw/f6az95.mp3"},{"id":"0r6end","src":"/audio/blaw/0r6end.mp3"},{"id":"vb05ox","src":"/audio/blaw/vb05ox.mp3"},{"id":"s73n6d","src":"/audio/blaw/s73n6d.mp3"},{"id":"shpakg","src":"/audio/blaw/shpakg.mp3"},{"id":"u83twz","src":"/audio/blaw/u83twz.mp3"},{"id":"d1sa9v","src":"/audio/blaw/d1sa9v.mp3"},{"id":"9wneee","src":"/audio/blaw/9wneee.mp3"},{"id":"t7noyq","src":"/audio/blaw/t7noyq.mp3"},{"id":"u976lm","src":"/audio/blaw/u976lm.mp3"},{"id":"zic63y","src":"/audio/blaw/zic63y.mp3"},{"id":"fn607o","src":"/audio/blaw/fn607o.mp3"},{"id":"lj69ip","src":"/audio/blaw/lj69ip.mp3"},{"id":"rae9gw","src":"/audio/blaw/rae9gw.mp3"},{"id":"spv8mo","src":"/audio/blaw/spv8mo.mp3"},{"id":"ct1aff","src":"/audio/blaw/ct1aff.mp3"},{"id":"v3701t","src":"/audio/blaw/v3701t.mp3"},{"id":"wugmal","src":"/audio/blaw/wugmal.mp3"},{"id":"4u7644","src":"/audio/blaw/4u7644.mp3"},{"id":"quijd7","src":"/audio/blaw/quijd7.mp3"},{"id":"mpc0ic","src":"/audio/blaw/mpc0ic.mp3"},{"id":"04y2rb","src":"/audio/blaw/04y2rb.mp3"},{"id":"gqq9vn","src":"/audio/blaw/gqq9vn.mp3"},{"id":"jvrfts","src":"/audio/blaw/jvrfts.mp3"},{"id":"94lzda","src":"/audio/blaw/94lzda.mp3"},{"id":"0mprut","src":"/audio/blaw/0mprut.mp3"},{"id":"8was93","src":"/audio/blaw/8was93.mp3"},{"id":"zfd90r","src":"/audio/blaw/zfd90r.mp3"},{"id":"pst3e5","src":"/audio/blaw/pst3e5.mp3"},{"id":"qfvota","src":"/audio/blaw/qfvota.mp3"},{"id":"oiydq6","src":"/audio/blaw/oiydq6.mp3"},{"id":"5nh2v4","src":"/audio/blaw/5nh2v4.mp3"},{"id":"gdp23j","src":"/audio/blaw/gdp23j.mp3"},{"id":"ixioqb","src":"/audio/blaw/ixioqb.mp3"},{"id":"anybmk","src":"/audio/blaw/anybmk.mp3"},{"id":"9vug9i","src":"/audio/blaw/9vug9i.mp3"},{"id":"kjcz7d","src":"/audio/blaw/kjcz7d.mp3"},{"id":"kbvfqa","src":"/audio/blaw/kbvfqa.mp3"},{"id":"enaqx4","src":"/audio/blaw/enaqx4.mp3"},{"id":"73wv64","src":"/audio/blaw/73wv64.mp3"},{"id":"2vtnif","src":"/audio/blaw/2vtnif.mp3"},{"id":"t43bmm","src":"/audio/blaw/t43bmm.mp3"},{"id":"bo3fei","src":"/audio/blaw/bo3fei.mp3"},{"id":"1c3ftv","src":"/audio/blaw/1c3ftv.mp3"},{"id":"w89ncm","src":"/audio/blaw/w89ncm.mp3"},{"id":"8b8i2u","src":"/audio/blaw/8b8i2u.mp3"},{"id":"c30shd","src":"/audio/blaw/c30shd.mp3"},{"id":"0l0haa","src":"/audio/blaw/0l0haa.mp3"},{"id":"0wdnmq","src":"/audio/blaw/0wdnmq.mp3"},{"id":"b85zf0","src":"/audio/blaw/b85zf0.mp3"},{"id":"1290ok","src":"/audio/blaw/1290ok.mp3"},{"id":"o8o4cn","src":"/audio/blaw/o8o4cn.mp3"},{"id":"p9rch1","src":"/audio/blaw/p9rch1.mp3"},{"id":"p18bqw","src":"/audio/blaw/p18bqw.mp3"},{"id":"lx4y1i","src":"/audio/blaw/lx4y1i.mp3"},{"id":"lqcxrt","src":"/audio/blaw/lqcxrt.mp3"},{"id":"vpjdqz","src":"/audio/blaw/vpjdqz.mp3"},{"id":"mgpxr3","src":"/audio/blaw/mgpxr3.mp3"},{"id":"w9c5pn","src":"/audio/blaw/w9c5pn.mp3"},{"id":"kqwcz7","src":"/audio/blaw/kqwcz7.mp3"},{"id":"pxkeyv","src":"/audio/blaw/pxkeyv.mp3"},{"id":"39qujv","src":"/audio/blaw/39qujv.mp3"},{"id":"yglcrm","src":"/audio/blaw/yglcrm.mp3"},{"id":"ajvz0k","src":"/audio/blaw/ajvz0k.mp3"},{"id":"kejjve","src":"/audio/blaw/kejjve.mp3"},{"id":"epkcbj","src":"/audio/blaw/epkcbj.mp3"},{"id":"zfnsyd","src":"/audio/blaw/zfnsyd.mp3"},{"id":"tgp3jx","src":"/audio/blaw/tgp3jx.mp3"},{"id":"ka4nls","src":"/audio/blaw/ka4nls.mp3"},{"id":"ezx752","src":"/audio/blaw/ezx752.mp3"},{"id":"rnktun","src":"/audio/blaw/rnktun.mp3"},{"id":"o1qx1i","src":"/audio/blaw/o1qx1i.mp3"},{"id":"3z9yk0","src":"/audio/blaw/3z9yk0.mp3"},{"id":"yn97w5","src":"/audio/blaw/yn97w5.mp3"},{"id":"y8k4fo","src":"/audio/blaw/y8k4fo.mp3"},{"id":"p7yy9z","src":"/audio/blaw/p7yy9z.mp3"},{"id":"vjsmbl","src":"/audio/blaw/vjsmbl.mp3"},{"id":"kgadlb","src":"/audio/blaw/kgadlb.mp3"},{"id":"x1350d","src":"/audio/blaw/x1350d.mp3"},{"id":"rvecnu","src":"/audio/blaw/rvecnu.mp3"},{"id":"co86cw","src":"/audio/blaw/co86cw.mp3"},{"id":"jn4hsq","src":"/audio/blaw/jn4hsq.mp3"},{"id":"k8q81d","src":"/audio/blaw/k8q81d.mp3"},{"id":"rykx1b","src":"/audio/blaw/rykx1b.mp3"},{"id":"9ncng4","src":"/audio/blaw/9ncng4.mp3"},{"id":"y1a9gr","src":"/audio/blaw/y1a9gr.mp3"},{"id":"kcy3z9","src":"/audio/blaw/kcy3z9.mp3"},{"id":"lehdmr","src":"/audio/blaw/lehdmr.mp3"},{"id":"cnhcap","src":"/audio/blaw/cnhcap.mp3"},{"id":"lvrzkw","src":"/audio/blaw/lvrzkw.mp3"},{"id":"snp8y0","src":"/audio/blaw/snp8y0.mp3"},{"id":"8iy8s9","src":"/audio/blaw/8iy8s9.mp3"},{"id":"8rb1b7","src":"/audio/blaw/8rb1b7.mp3"},{"id":"zxsbw1","src":"/audio/blaw/zxsbw1.mp3"},{"id":"3ennid","src":"/audio/blaw/3ennid.mp3"},{"id":"hr5m4f","src":"/audio/blaw/hr5m4f.mp3"},{"id":"9cax4f","src":"/audio/blaw/9cax4f.mp3"},{"id":"v9l24b","src":"/audio/blaw/v9l24b.mp3"},{"id":"o1dzpz","src":"/audio/blaw/o1dzpz.mp3"},{"id":"9jf594","src":"/audio/blaw/9jf594.mp3"},{"id":"qrdvj6","src":"/audio/blaw/qrdvj6.mp3"},{"id":"c2yevd","src":"/audio/blaw/c2yevd.mp3"},{"id":"4qqdsq","src":"/audio/blaw/4qqdsq.mp3"},{"id":"bas4sm","src":"/audio/blaw/bas4sm.mp3"},{"id":"rdn4bf","src":"/audio/blaw/rdn4bf.mp3"},{"id":"1mdws8","src":"/audio/blaw/1mdws8.mp3"},{"id":"hfy5me","src":"/audio/blaw/hfy5me.mp3"},{"id":"74nust","src":"/audio/blaw/74nust.mp3"},{"id":"dzp4hq","src":"/audio/blaw/dzp4hq.mp3"},{"id":"e2iunp","src":"/audio/blaw/e2iunp.mp3"},{"id":"dpu7lv","src":"/audio/blaw/dpu7lv.mp3"},{"id":"w8n15u","src":"/audio/blaw/w8n15u.mp3"},{"id":"dpl2td","src":"/audio/blaw/dpl2td.mp3"},{"id":"izu8wd","src":"/audio/blaw/izu8wd.mp3"},{"id":"y1b9q7","src":"/audio/blaw/y1b9q7.mp3"},{"id":"sctsm0","src":"/audio/blaw/sctsm0.mp3"},{"id":"8ity4s","src":"/audio/blaw/8ity4s.mp3"},{"id":"qgkiga","src":"/audio/blaw/qgkiga.mp3"},{"id":"o7vgl4","src":"/audio/blaw/o7vgl4.mp3"},{"id":"56n3be","src":"/audio/blaw/56n3be.mp3"},{"id":"9ch0bz","src":"/audio/blaw/9ch0bz.mp3"},{"id":"56voat","src":"/audio/blaw/56voat.mp3"},{"id":"w7amo1","src":"/audio/blaw/w7amo1.mp3"},{"id":"fvmpih","src":"/audio/blaw/fvmpih.mp3"},{"id":"otrqsa","src":"/audio/blaw/otrqsa.mp3"},{"id":"nbe00a","src":"/audio/blaw/nbe00a.mp3"},{"id":"62yha4","src":"/audio/blaw/62yha4.mp3"},{"id":"6m2l6e","src":"/audio/blaw/6m2l6e.mp3"},{"id":"21mx2d","src":"/audio/blaw/21mx2d.mp3"},{"id":"njbwom","src":"/audio/blaw/njbwom.mp3"},{"id":"onf9d1","src":"/audio/blaw/onf9d1.mp3"},{"id":"cb2hlv","src":"/audio/blaw/cb2hlv.mp3"},{"id":"jk46nx","src":"/audio/blaw/jk46nx.mp3"},{"id":"d88xjb","src":"/audio/blaw/d88xjb.mp3"},{"id":"q0cd9f","src":"/audio/blaw/q0cd9f.mp3"},{"id":"4aa7th","src":"/audio/blaw/4aa7th.mp3"},{"id":"h82mii","src":"/audio/blaw/h82mii.mp3"},{"id":"hh8llu","src":"/audio/blaw/hh8llu.mp3"},{"id":"l4528r","src":"/audio/blaw/l4528r.mp3"},{"id":"jw8p7l","src":"/audio/blaw/jw8p7l.mp3"},{"id":"63dj8a","src":"/audio/blaw/63dj8a.mp3"},{"id":"7k8eqx","src":"/audio/blaw/7k8eqx.mp3"},{"id":"8eay6p","src":"/audio/blaw/8eay6p.mp3"},{"id":"ugoyfi","src":"/audio/blaw/ugoyfi.mp3"},{"id":"6jcf7b","src":"/audio/blaw/6jcf7b.mp3"},{"id":"kigx7j","src":"/audio/blaw/kigx7j.mp3"},{"id":"rs3wyr","src":"/audio/blaw/rs3wyr.mp3"},{"id":"3zrvf8","src":"/audio/blaw/3zrvf8.mp3"},{"id":"y7rmiy","src":"/audio/blaw/y7rmiy.mp3"},{"id":"s8gcmp","src":"/audio/blaw/s8gcmp.mp3"},{"id":"5w8lhr","src":"/audio/blaw/5w8lhr.mp3"},{"id":"fuoygy","src":"/audio/blaw/fuoygy.mp3"},{"id":"1712dh","src":"/audio/blaw/1712dh.mp3"},{"id":"vgca89","src":"/audio/blaw/vgca89.mp3"},{"id":"ik1fqf","src":"/audio/blaw/ik1fqf.mp3"},{"id":"gj7264","src":"/audio/blaw/gj7264.mp3"},{"id":"77qahb","src":"/audio/blaw/77qahb.mp3"},{"id":"05ojxu","src":"/audio/blaw/05ojxu.mp3"},{"id":"lk1yd8","src":"/audio/blaw/lk1yd8.mp3"},{"id":"0q3698","src":"/audio/blaw/0q3698.mp3"}]</script></div>
+</div>
+</body>
+</html>

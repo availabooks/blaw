@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Property and Intellectual Property</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="n9r115" data-audio-id="n9r115">Chapter 13: Property and Intellectual Property</h1><div class="learning" data-block-id="qeweaj" data-audio-id="qeweaj">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Distinguish real property from personal property, and describe the ways each kind of property can be owned and transferred.</li>
+<li>Explain landlord–tenant relationships and the rights and duties of each party.</li>
+<li>Identify the four main forms of intellectual property (trademarks, patents, copyrights, and trade secrets) and what each one protects.</li>
+<li>Analyze infringement and the main defenses, including fair use.</li>
+<li>Explain the legal issues raised by digital content and AI-generated works, including who owns AI output, whether training AI models on copyrighted works is fair use, and whether an AI can be an inventor, and describe the basics of protecting IP internationally.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="3fs705" data-audio-id="3fs705">A business's most valuable assets are often its property. For a restaurant, that may be the building and the kitchen equipment. For a software company, it is code, a brand, and what its engineers know. More and more of what businesses own is intangible: a brand name, a patented process, a song, a customer list. You can't lock any of it in a warehouse, so the law has to decide who owns it and what happens when someone else takes it.</p>
+<p data-block-id="hh11ku" data-audio-id="hh11ku">This chapter starts with the older law of land and physical things, then turns to <strong>intellectual property (IP)</strong>, the laws that protect brands, inventions, creative works, and business secrets. Licenses, leases, and terms of service are contracts, so the rules in <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> apply to them. Who owns an employee's invention or a contractor's design often turns on <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a>. Taking someone's property can also be a tort (<a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>).</p>
+<p data-block-id="mt3hh8" data-audio-id="mt3hh8">IP is also where generative AI meets the law most directly. Courts are deciding whether training an AI model on copyrighted books is lawful, whether anyone owns what an AI produces, and whether an AI can be an inventor. Some of those questions have early answers. Many don't yet. This chapter tells you which is which, as of fall 2026.</p>
+<h2 data-number="13.1" id="personal-property" data-block-id="p6coes" data-audio-id="p6coes"><span class="header-section-number">13.1</span> Personal Property</h2>
+<p data-block-id="u4n11p" data-audio-id="u4n11p"><strong>Property</strong> is not a thing. It is a set of legal rights in a thing: the right to possess it, use it, exclude others from it, and transfer it. Lawyers sometimes call this a "bundle of rights," because an owner can hand out some of the rights and keep others. A landlord who leases a building has given the tenant the right to possess it but still owns it.</p>
+<p data-block-id="6iro1v" data-audio-id="6iro1v"><strong>Real property</strong> is land and things permanently attached to it, such as buildings and trees. Everything else is <strong>personal property</strong>. Personal property can be <strong>tangible</strong> (a delivery van, inventory, a laptop) or <strong>intangible</strong> (a bank account, shares of stock, a patent). Most IP is intangible personal property.</p>
+<div class="term" data-block-id="ad542b" data-audio-id="ad542b">
+<blockquote>
+<p><strong>Real property</strong> — Land and anything permanently attached to it, such as buildings, fences, and growing trees.</p>
+<p><strong>Personal property</strong> — Any property that is not real property, whether tangible (movable physical things) or intangible (rights such as stock, accounts, and IP).</p>
+</blockquote>
+</div>
+<p data-block-id="0my4go" data-audio-id="0my4go">A <strong>fixture</strong> is personal property so attached to real property that it is treated as part of it, such as a built-in oven. A tenant leaving leased space may generally remove <strong>trade fixtures</strong> it installed for its business (shelving, display cases) if it repairs any damage.</p>
+<h3 data-number="13.1.1" id="acquiring-ownership" data-block-id="7di4fl" data-audio-id="7di4fl"><span class="header-section-number">13.1.1</span> Acquiring Ownership</h3>
+<p data-block-id="m5s3q4" data-audio-id="m5s3q4">A business usually gets personal property by <strong>purchase</strong>, which is a contract governed by the UCC for goods (<a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a>). Property law recognizes several other ways:</p>
+<ul>
+<li data-block-id="c0xi1s" data-audio-id="c0xi1s"><strong>Possession.</strong> Unowned property, such as wild animals, belongs to the first person to capture it. In <a href="https://www.courtlistener.com/opinion/5618666/pierson-v-post/"><em>Pierson v. Post</em></a> (1805), Post was chasing a fox with his hounds on open land when Pierson, knowing the fox was being chased, killed it and carried it off. The New York court held that the fox belonged to Pierson. Chasing a wild animal, even with a good chance of catching it, does not give the hunter ownership. Actual capture, or at least mortally wounding the animal while keeping up the chase, does.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The rule's value is that it is clear. Today the same "first to grab it" idea shows up in disputes over abandoned shipwrecks, domain names, and oil and gas.</li>
+<li data-block-id="x3snj9" data-audio-id="x3snj9"><strong>Gift.</strong> A gift requires three things: the giver's <strong>intent</strong> to make a present transfer, <strong>delivery</strong> of the item (or of something that controls it, such as car keys), and the recipient's <strong>acceptance</strong>. A promise to give something in the future is not a gift and, without consideration, is usually not enforceable.</li>
+<li data-block-id="2qbxr6" data-audio-id="2qbxr6"><strong>Accession.</strong> When someone adds value to property, such as by repainting a car or turning lumber into furniture, ownership of the improved item generally stays with the original owner. A person who improves another's property in good faith may be able to recover the value they added.</li>
+<li data-block-id="t5a5tq" data-audio-id="t5a5tq"><strong>Confusion.</strong> When identical goods belonging to different owners are mixed so they can't be told apart, such as grain stored in the same silo, the owners share the mass in proportion to what each contributed.</li>
+</ul>
+<h3 data-number="13.1.2" id="lost-mislaid-and-abandoned-property" data-block-id="af4vve" data-audio-id="af4vve"><span class="header-section-number">13.1.2</span> Lost, Mislaid, and Abandoned Property</h3>
+<p data-block-id="ar3kkw" data-audio-id="ar3kkw">Businesses find property all the time: a ring in a hotel room, a wallet on a counter. The law sorts found property into three types.</p>
+<table data-block-id="j86ly3" data-audio-id="j86ly3">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Type</th>
+<th>What happened</th>
+<th>Who gets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lost</strong></td>
+<td>The owner parted with it accidentally and doesn't know where it is</td>
+<td>The finder, against everyone except the true owner</td>
+</tr>
+<tr>
+<td><strong>Mislaid</strong></td>
+<td>The owner intentionally set it down and then forgot it</td>
+<td>The owner of the place where it was found holds it for the true owner</td>
+</tr>
+<tr>
+<td><strong>Abandoned</strong></td>
+<td>The owner intentionally gave up all rights to it</td>
+<td>The first person to take possession</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="ovhh15" data-audio-id="ovhh15">The mislaid rule is why a store keeps the wallet left on its counter: the owner will likely come back for it. Many states have <strong>estray statutes</strong> that let a finder who reports and advertises the item gain title after a set period.</p>
+<h3 data-number="13.1.3" id="bailments" data-block-id="32gexp" data-audio-id="32gexp"><span class="header-section-number">13.1.3</span> Bailments</h3>
+<p data-block-id="fbicay" data-audio-id="fbicay">A <strong>bailment</strong> arises when one person (the <strong>bailor</strong>) hands personal property to another (the <strong>bailee</strong>) for a limited purpose, and the bailee agrees to return it or deliver it to someone else. Bailments are everywhere in business: a valet parking a car, a dry cleaner holding a suit, a warehouse storing inventory, a carrier shipping goods, a repair shop fixing a laptop.</p>
+<p data-block-id="myzffi" data-audio-id="myzffi">A bailment has three elements: personal property, delivery of <strong>possession</strong> (not just access), and an agreement, express or implied, that the property will be returned. Possession is the key. If you park in a lot, keep your keys, and lock your car, most courts treat the arrangement as a lease of a parking space, not a bailment, because the lot never had control of the car. If you hand your keys to a valet, it is a bailment.</p>
+<div class="term" data-block-id="i6n7hd" data-audio-id="i6n7hd">
+<blockquote>
+<p><strong>Bailment</strong> — A temporary transfer of possession (but not ownership) of personal property from a bailor to a bailee, for a particular purpose, with an agreement that the property will be returned or delivered as directed.</p>
+</blockquote>
+</div>
+<p data-block-id="9lwhmx" data-audio-id="9lwhmx"><strong>The bailee's duty of care.</strong> Courts traditionally set the duty by who benefits: great care when only the bailee benefits (a friend borrowing your truck), slight care when only the bailor does, and <strong>reasonable care</strong> in a <strong>mutual-benefit bailment</strong>, which covers nearly every business bailment. If the property is lost or damaged in the bailee's hands, the law presumes the bailee was negligent, and the bailee must show it took reasonable care.</p>
+<p data-block-id="9qk4sl" data-audio-id="9qk4sl"><strong>Limiting liability.</strong> Courts enforce limits printed on a parking ticket, claim check, or posted sign only if the customer had reasonable notice of them, the same notice question raised by online terms in <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>. A disclaimer of all liability for the bailee's own negligence is often unenforceable. A cap on the dollar amount is more often enforced.</p>
+<p data-block-id="lxk4d7" data-audio-id="lxk4d7"><strong>Special bailees.</strong> <strong>Common carriers</strong>, such as trucking companies, are liable for goods lost in transit unless the loss was caused by an act of God, a public enemy, a public authority, the shipper, or the nature of the goods. Carriers and <strong>warehouses</strong> commonly limit liability to a declared value, and state statutes often cap a hotel's liability for guests' valuables if it offers a safe and posts notice.</p>
+<div class="tip" data-block-id="1h889z" data-audio-id="1h889z">
+<blockquote>
+<p>If your business holds customers' property, write the terms down, put them where customers see them <em>before</em> they hand anything over, and tell customers how to declare high-value items. If your business ships or stores valuable goods, check what the carrier's or warehouse's limit is and buy insurance for the difference.</p>
+</blockquote>
+</div>
+<h2 data-number="13.2" id="real-property" data-block-id="ss5gnj" data-audio-id="ss5gnj"><span class="header-section-number">13.2</span> Real Property</h2>
+<p data-block-id="fs37to" data-audio-id="fs37to">Real property is land, the airspace above it (to a reasonable height), the subsurface below it, and anything permanently attached to it.</p>
+<h3 data-number="13.2.1" id="ownership-interests" data-block-id="92scje" data-audio-id="92scje"><span class="header-section-number">13.2.1</span> Ownership Interests</h3>
+<p data-block-id="kpgucf" data-audio-id="kpgucf">The most complete form of ownership is the <strong>fee simple absolute</strong>. Its owner can use the land, sell it, lease it, give it away, or leave it to heirs, subject only to laws such as zoning. When people say they "own" a house or a building, they usually mean a fee simple.</p>
+<p data-block-id="het5ja" data-audio-id="het5ja">Lesser interests include the <strong>life estate</strong>, which lasts only for a person's lifetime ("to my sister for life, then to my children"), and the <strong>leasehold estate</strong>, which is a tenant's right to possess property for a time under a lease.</p>
+<div class="term" data-block-id="63xcks" data-audio-id="63xcks">
+<blockquote>
+<p><strong>Fee simple</strong> — The most complete ownership interest in land, which can be sold, given away, or inherited without limit of time.</p>
+<p><strong>Leasehold</strong> — A tenant's right to possess and use real property for a period under a lease, while the landlord keeps ownership.</p>
+</blockquote>
+</div>
+<h3 data-number="13.2.2" id="concurrent-ownership" data-block-id="ftxz80" data-audio-id="ftxz80"><span class="header-section-number">13.2.2</span> Concurrent Ownership</h3>
+<p data-block-id="lbmak8" data-audio-id="lbmak8">Two or more people often own property together. The form of ownership decides what happens when one of them dies or wants out.</p>
+<table data-block-id="3g7ppw" data-audio-id="3g7ppw">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Form</th>
+<th>Key feature</th>
+<th>When one owner dies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tenancy in common</strong></td>
+<td>Each owns an undivided share, which can be unequal and can be sold separately</td>
+<td>Their share passes to their heirs</td>
+</tr>
+<tr>
+<td><strong>Joint tenancy</strong></td>
+<td>Equal shares, with a <strong>right of survivorship</strong></td>
+<td>Their share passes automatically to the surviving owners</td>
+</tr>
+<tr>
+<td><strong>Tenancy by the entirety</strong></td>
+<td>A form of joint tenancy for married couples, recognized in about half the states</td>
+<td>Passes to the surviving spouse; one spouse's creditors often can't reach it</td>
+</tr>
+<tr>
+<td><strong>Community property</strong></td>
+<td>In nine states, most property acquired during a marriage belongs equally to both spouses</td>
+<td>Depends on state law and the will</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="0qh2cj" data-audio-id="0qh2cj">Business partners who buy a building together as joint tenants may be surprised to learn that when one dies, the other owns the building outright and the deceased partner's family gets nothing. Most business co-owners hold property through an LLC or as tenants in common instead (<a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a>).</p>
+<h3 data-number="13.2.3" id="easements-and-licenses" data-block-id="r655wu" data-audio-id="r655wu"><span class="header-section-number">13.2.3</span> Easements and Licenses</h3>
+<p data-block-id="atszrg" data-audio-id="atszrg">An <strong>easement</strong> is a right to use someone else's land for a limited purpose, such as a utility company's right to run power lines across a lot, or a neighbor's right to use a driveway to reach a landlocked parcel. An easement can be created by an express agreement (usually in a deed), implied from the way the land was used before it was divided, or acquired by <strong>prescription</strong> (open, continuous use for a statutory period, similar to adverse possession). An easement usually <strong>runs with the land</strong>, meaning it binds future owners.</p>
+<p data-block-id="jmx0m6" data-audio-id="jmx0m6">A <strong>license</strong> is a revocable permission to enter land, such as a ticket to a concert or a contractor's permission to work on a site. A license is not an interest in the land, and the owner can usually revoke it.</p>
+<div class="term" data-block-id="994ee0" data-audio-id="994ee0">
+<blockquote>
+<p><strong>Easement</strong> — A right to use another person's land for a specific, limited purpose, such as access or utility lines.</p>
+</blockquote>
+</div>
+<h3 data-number="13.2.4" id="buying-and-selling-real-estate" data-block-id="390385" data-audio-id="390385"><span class="header-section-number">13.2.4</span> Buying and Selling Real Estate</h3>
+<p data-block-id="yu0iei" data-audio-id="yu0iei">A real estate sale usually runs in this order:</p>
+<ol type="1">
+<li data-block-id="axf3a1" data-audio-id="axf3a1"><strong>The purchase agreement.</strong> It must be in writing under the statute of frauds (<a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a>) and usually has contingencies for financing, inspection, and clear title.</li>
+<li data-block-id="u1nbux" data-audio-id="u1nbux"><strong>The title search.</strong> A lawyer or title company checks public records for the seller's ownership and for mortgages, liens, and easements.</li>
+<li data-block-id="2v6v3f" data-audio-id="2v6v3f"><strong>The closing.</strong> The buyer pays, and the seller delivers a <strong>deed</strong>. A <strong>general warranty deed</strong> promises the title is good against everyone. A <strong>special warranty deed</strong> promises only that the seller created no title problems. A <strong>quitclaim deed</strong> promises nothing; it transfers whatever interest the seller has, if any.</li>
+<li data-block-id="svavgk" data-audio-id="svavgk"><strong>Recording.</strong> <strong>Recording statutes</strong> decide who wins when a seller sells the same property twice. In a <strong>race</strong> state, whoever records first wins. In a <strong>notice</strong> state, a later buyer who paid value without knowing of the earlier sale wins. Most states use a <strong>race-notice</strong> rule: the later buyer must have had no notice <em>and</em> recorded first.</li>
+<li data-block-id="flrrl1" data-audio-id="flrrl1"><strong>Title insurance</strong> pays if a covered title defect, such as a forgery in the records, later appears.</li>
+</ol>
+<h3 data-number="13.2.5" id="adverse-possession" data-block-id="7t6v1o" data-audio-id="7t6v1o"><span class="header-section-number">13.2.5</span> Adverse Possession</h3>
+<p data-block-id="dsb3fx" data-audio-id="dsb3fx">A person who occupies someone else's land long enough, in the right way, can become its owner. This is <strong>adverse possession</strong>. The possession must be:</p>
+<ul>
+<li data-block-id="b5gpqu" data-audio-id="b5gpqu"><strong>Actual</strong>: they physically use the land as an owner would.</li>
+<li data-block-id="ddto11" data-audio-id="ddto11"><strong>Open and notorious</strong>: the use is visible enough that a reasonably attentive owner would notice.</li>
+<li data-block-id="vr7pp4" data-audio-id="vr7pp4"><strong>Exclusive</strong>: they don't share possession with the owner or the public.</li>
+<li data-block-id="yxxu93" data-audio-id="yxxu93"><strong>Hostile</strong>: without the owner's permission.</li>
+<li data-block-id="v8p68n" data-audio-id="v8p68n"><strong>Continuous</strong>: without significant breaks, for the period set by state statute, which ranges from five to more than twenty years.</li>
+</ul>
+<p data-block-id="35eact" data-audio-id="35eact">In business, adverse possession usually arises from boundary errors, such as a parking lot that has extended three feet onto the neighbor's land for twenty years. Giving a neighbor written permission to use part of your land defeats the hostility element.</p>
+<div class="term" data-block-id="076zpx" data-audio-id="076zpx">
+<blockquote>
+<p><strong>Adverse possession</strong> — Acquiring title to another's land by possessing it actually, openly, exclusively, hostilely, and continuously for the period set by state law.</p>
+</blockquote>
+</div>
+<h3 data-number="13.2.6" id="limits-on-ownership-zoning-and-eminent-domain" data-block-id="npebqu" data-audio-id="npebqu"><span class="header-section-number">13.2.6</span> Limits on Ownership: Zoning and Eminent Domain</h3>
+<p data-block-id="qtamuy" data-audio-id="qtamuy"><strong>Zoning</strong> laws divide a city into districts and limit what can be built and done in each: residential, commercial, industrial, or mixed use, plus rules on height, parking, and signs. A business that wants to use property in a way the zoning doesn't allow can ask for a <strong>variance</strong> (an exception because of a hardship unique to the property) or a rezoning. A use that existed before a zoning law was adopted can usually continue as a <strong>nonconforming use</strong>.</p>
+<p data-block-id="8bb5kz" data-audio-id="8bb5kz"><strong>Eminent domain</strong> is the government's power to take private property for public use. The Fifth Amendment requires the government to pay <strong>just compensation</strong>, usually the property's fair market value. The hard question is what counts as "public use." In <a href="https://www.courtlistener.com/opinion/799984/kelo-v-city-of-new-london/"><em>Kelo v. City of New London</em></a> (2005), the city took homes as part of an economic development plan that would transfer the land to private developers. The Supreme Court held, 5–4, that promoting economic development is a public use. The Court added that states remain free to restrict the power further.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Many did: after <em>Kelo</em>, most states passed laws limiting takings for private economic development.</p>
+<div class="term" data-block-id="nwuhz6" data-audio-id="nwuhz6">
+<blockquote>
+<p><strong>Eminent domain</strong> — The government's power to take private property for public use, on payment of just compensation.</p>
+</blockquote>
+</div>
+<h2 data-number="13.3" id="landlord-and-tenant" data-block-id="7im6dm" data-audio-id="7im6dm"><span class="header-section-number">13.3</span> Landlord and Tenant</h2>
+<p data-block-id="9bo1jg" data-audio-id="9bo1jg">A lease is both a contract and a transfer of a property interest. The landlord (<strong>lessor</strong>) gives the tenant (<strong>lessee</strong>) the right to possess the property for a time, and the tenant pays rent.</p>
+<h3 data-number="13.3.1" id="types-of-tenancies" data-block-id="inskvx" data-audio-id="inskvx"><span class="header-section-number">13.3.1</span> Types of Tenancies</h3>
+<ul>
+<li data-block-id="eutzfj" data-audio-id="eutzfj"><strong>Tenancy for years</strong>: a lease for a fixed period, such as one year or five. It ends automatically at the end of the term.</li>
+<li data-block-id="i7nnzy" data-audio-id="i7nnzy"><strong>Periodic tenancy</strong>: a lease that renews automatically from period to period, often month to month, until one side gives proper notice.</li>
+<li data-block-id="fbgy53" data-audio-id="fbgy53"><strong>Tenancy at will</strong>: either side can end it at any time, usually with notice required by state law.</li>
+<li data-block-id="4bswxo" data-audio-id="4bswxo"><strong>Tenancy at sufferance</strong>: a tenant stays after the lease has ended, without the landlord's consent. The landlord can evict or choose to accept rent and create a new tenancy.</li>
+</ul>
+<h3 data-number="13.3.2" id="the-parties-rights-and-duties" data-block-id="toyc2w" data-audio-id="toyc2w"><span class="header-section-number">13.3.2</span> The Parties' Rights and Duties</h3>
+<p data-block-id="19u0x2" data-audio-id="19u0x2"><strong>The landlord</strong> must deliver possession and not interfere with the tenant's <strong>quiet enjoyment</strong>. A landlord who makes the premises unusable, such as by cutting off heat or access, may have <strong>constructively evicted</strong> the tenant, who can then leave and stop paying rent. For residential leases, nearly every state recognizes an <strong>implied warranty of habitability</strong>: the home must be fit to live in, with working plumbing, heat, and basic safety. If it isn't, the tenant may be able to withhold or reduce rent, repair and deduct, or end the lease, following the state's procedures.</p>
+<p data-block-id="cy18am" data-audio-id="cy18am"><strong>The tenant</strong> must pay rent, use the property lawfully, and avoid damage beyond ordinary wear and tear.</p>
+<p data-block-id="wp5seh" data-audio-id="wp5seh"><strong>Transfers.</strong> Transferring the whole remaining term is an <strong>assignment</strong>; transferring part of the term or space is a <strong>sublease</strong>. Either way, the original tenant usually stays liable unless the landlord releases them. Most leases require the landlord's consent.</p>
+<p data-block-id="70hq6b" data-audio-id="70hq6b"><strong>Eviction.</strong> A landlord must use the court process to remove a tenant. Changing the locks or removing the tenant's belongings without a court order (<strong>self-help eviction</strong>) is prohibited for residential tenants in most states and risky even for commercial ones.</p>
+<h3 data-number="13.3.3" id="commercial-leases" data-block-id="5t6ha6" data-audio-id="5t6ha6"><span class="header-section-number">13.3.3</span> Commercial Leases</h3>
+<p data-block-id="9t6b4o" data-audio-id="9t6b4o">Commercial tenants get much less statutory protection than residential ones, because courts assume businesses can negotiate. For a small business, the lease is often its biggest commitment after payroll. Key terms:</p>
+<ul>
+<li data-block-id="ovx9y5" data-audio-id="ovx9y5"><strong>Rent structure.</strong> A <strong>gross lease</strong> has one rent that covers the landlord's taxes, insurance, and maintenance. A <strong>net lease</strong> passes some of those costs to the tenant, and a <strong>triple net (NNN) lease</strong> passes all three. Retail leases may add <strong>percentage rent</strong>, a share of the tenant's sales above a set amount.</li>
+<li data-block-id="dl756t" data-audio-id="dl756t"><strong>Common area maintenance (CAM) charges</strong>: the tenant's share of the costs of shared spaces such as parking lots and lobbies. Ask for a cap.</li>
+<li data-block-id="xqt2jt" data-audio-id="xqt2jt"><strong>Use and exclusivity clauses.</strong> A use clause limits what the tenant can do in the space. An exclusivity clause bars the landlord from leasing to a competitor in the same center.</li>
+<li data-block-id="7c2fa3" data-audio-id="7c2fa3"><strong>Personal guarantee.</strong> Landlords often require the owner of a small business to personally guarantee the rent, which undoes the limited liability the business entity would otherwise provide.</li>
+<li data-block-id="8xghbl" data-audio-id="8xghbl"><strong>Assignment.</strong> A business that may be sold should make sure the lease can be assigned to a buyer.</li>
+</ul>
+<div class="caution" data-block-id="gewghg" data-audio-id="gewghg">
+<blockquote>
+<p>There is generally no implied warranty of habitability in a commercial lease. If the HVAC fails or the roof leaks, the lease decides who pays. A tenant who signs a lease making the tenant responsible for "all repairs" may be paying for a new roof.</p>
+</blockquote>
+</div>
+<h2 data-number="13.4" id="intellectual-property-at-a-glance" data-block-id="lejgak" data-audio-id="lejgak"><span class="header-section-number">13.4</span> Intellectual Property at a Glance</h2>
+<p data-block-id="n4wrbm" data-audio-id="n4wrbm">Four main forms of IP protect different things, last different lengths of time, and are obtained in different ways. Most businesses use all four. A beverage company may hold a trademark in its name, a patent on its bottle cap, a copyright in its ads, and a trade secret in its recipe.</p>
+<table data-block-id="5p9d1q" data-audio-id="5p9d1q">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><strong>Trademark</strong></th>
+<th><strong>Patent</strong></th>
+<th><strong>Copyright</strong></th>
+<th><strong>Trade secret</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What it protects</strong></td>
+<td>Words, logos, and other signs that identify the source of goods or services</td>
+<td>New, useful, non-obvious inventions and designs</td>
+<td>Original creative works fixed in a tangible form</td>
+<td>Valuable business information kept secret</td>
+</tr>
+<tr>
+<td><strong>What it does not protect</strong></td>
+<td>Generic terms; anything functional</td>
+<td>Abstract ideas, laws of nature, natural phenomena</td>
+<td>Ideas, facts, methods, systems</td>
+<td>Anything that is public or easily discovered</td>
+</tr>
+<tr>
+<td><strong>How you get it</strong></td>
+<td>Use in commerce; federal registration adds major benefits</td>
+<td>Application examined and granted by the USPTO</td>
+<td>Automatic on creation; registration needed before suing on a U.S. work</td>
+<td>Automatic, if the information is secret and reasonably protected</td>
+</tr>
+<tr>
+<td><strong>How long it lasts</strong></td>
+<td>As long as the mark is used and stays distinctive (registration renewed every 10 years)</td>
+<td>Generally 20 years from filing (utility); 15 years from grant (design)</td>
+<td>Generally the author's life plus 70 years; 95 years from publication for many works made for hire</td>
+<td>As long as it stays secret</td>
+</tr>
+<tr>
+<td><strong>Federal law</strong></td>
+<td>Lanham Act</td>
+<td>Patent Act</td>
+<td>Copyright Act</td>
+<td>Defend Trade Secrets Act (plus state law)</td>
+</tr>
+</tbody>
+</table>
+<div class="term" data-block-id="w21rpt" data-audio-id="w21rpt">
+<blockquote>
+<p><strong>Intellectual property</strong> — Legal rights in creations of the mind, such as brands, inventions, creative works, and confidential business information.</p>
+</blockquote>
+</div>
+<h2 data-number="13.5" id="trademarks-and-related-property" data-block-id="wrpe8j" data-audio-id="wrpe8j"><span class="header-section-number">13.5</span> Trademarks and Related Property</h2>
+<p data-block-id="f4t4wa" data-audio-id="f4t4wa">A <strong>trademark</strong> identifies the source of goods and distinguishes them from others'. A <strong>service mark</strong> does the same for services. Trademark law protects consumers from confusion about who made what they buy, and protects the goodwill a business builds in its brand. The federal statute is the <strong>Lanham Act</strong>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div class="term" data-block-id="graay9" data-audio-id="graay9">
+<blockquote>
+<p><strong>Trademark</strong> — A word, symbol, design, or other device that identifies the source of goods and distinguishes them from the goods of others.</p>
+</blockquote>
+</div>
+<h3 data-number="13.5.1" id="distinctiveness" data-block-id="v3xhes" data-audio-id="v3xhes"><span class="header-section-number">13.5.1</span> Distinctiveness</h3>
+<p data-block-id="bx0etv" data-audio-id="bx0etv">Not every word can be a trademark. Courts place marks on a spectrum of distinctiveness:</p>
+<table data-block-id="0kap7s" data-audio-id="0kap7s">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Category</th>
+<th>Example</th>
+<th>Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fanciful</strong> (invented words)</td>
+<td>Kodak, Xerox</td>
+<td>Strongest; protected immediately</td>
+</tr>
+<tr>
+<td><strong>Arbitrary</strong> (real words unrelated to the product)</td>
+<td>Apple for computers</td>
+<td>Strong; protected immediately</td>
+</tr>
+<tr>
+<td><strong>Suggestive</strong> (hint at a quality, requiring imagination)</td>
+<td>Coppertone for sunscreen</td>
+<td>Protected immediately</td>
+</tr>
+<tr>
+<td><strong>Descriptive</strong> (describe the product)</td>
+<td>Quick Print, Best Pizza</td>
+<td>Protected only with <strong>secondary meaning</strong>, meaning consumers have come to associate the term with one source</td>
+</tr>
+<tr>
+<td><strong>Generic</strong> (the common name for the product)</td>
+<td>"Bicycle" for bicycles</td>
+<td>Never protected</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="dy63zw" data-audio-id="dy63zw">Strong brands can slide into the generic category through overuse. Aspirin, escalator, and thermos were once trademarks. This is why companies insist on "Band-Aid brand adhesive bandages."</p>
+<div class="tip" data-block-id="e5vhxt" data-audio-id="e5vhxt">
+<blockquote>
+<p>Founders often want a name that describes the product, because customers will "get it" immediately. Descriptive names are the hardest to protect and the easiest for competitors to imitate. A suggestive, arbitrary, or invented name is a stronger asset.</p>
+</blockquote>
+</div>
+<h3 data-number="13.5.2" id="registration" data-block-id="ayodzh" data-audio-id="ayodzh"><span class="header-section-number">13.5.2</span> Registration</h3>
+<p data-block-id="728951" data-audio-id="728951">In the United States, trademark rights come from <strong>using</strong> the mark in commerce, which gives common-law rights where it is used. Federal registration with the U.S. Patent and Trademark Office (USPTO) adds nationwide priority from the filing date, a presumption of ownership and validity, the ® symbol, the ability to have Customs block counterfeit imports, and, after five years, "incontestable" status. A business can file based on actual use or a good-faith <strong>intent to use</strong>. Registration lasts as long as the mark is used and renewed every ten years. The ™ symbol can be used for any claimed mark, registered or not.</p>
+<h3 data-number="13.5.3" id="infringement-and-likelihood-of-confusion" data-block-id="ke6owk" data-audio-id="ke6owk"><span class="header-section-number">13.5.3</span> Infringement and Likelihood of Confusion</h3>
+<p data-block-id="wm1ffl" data-audio-id="wm1ffl">A trademark is infringed when another business uses a similar mark in a way that is <strong>likely to cause confusion</strong> about the source, sponsorship, or approval of goods or services. Courts weigh factors such as the strength of the mark, the similarity of the marks, how close the products are, evidence of actual confusion, the defendant's intent, how careful buyers are likely to be, and whether the products are sold through the same channels. No single factor decides the case.</p>
+<p data-block-id="dktjek"><span class="audio-chunk" data-audio-id="hizvfc">Parody gets no automatic pass in trademark law. In <a href="https://www.law.cornell.edu/supremecourt/text/22-148"><em>Jack Daniel's Properties, Inc. v. VIP Products LLC</em></a> (2023), a company sold a squeaky dog toy shaped like a Jack Daniel's bottle, labeled "Bad Spaniels" with jokes about dog waste. VIP argued that its parody deserved special First Amendment protection. A unanimous Supreme Court disagreed. When someone uses another's mark as a mark for its own products, the ordinary likelihood-of-confusion test applies. The parody still matters, because a clear joke may make confusion less likely, but it is not a shield. </span><span class="audio-chunk" data-audio-id="nkgr9a">The Court also held that the Lanham Act's exclusion for "noncommercial use" doesn't cover a parody used to brand the defendant's own goods.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> For a business that sells parody merchandise, the lesson is direct: a joke that borrows someone else's brand as your product's brand is judged like any other mark.</span></p>
+<h3 data-number="13.5.4" id="dilution" data-block-id="w62su8" data-audio-id="w62su8"><span class="header-section-number">13.5.4</span> Dilution</h3>
+<p data-block-id="sxbkoo" data-audio-id="sxbkoo"><strong>Dilution</strong> protects only <strong>famous</strong> marks, those widely recognized by the general public, such as Nike or Coca-Cola. A famous mark's owner can stop uses that weaken its distinctiveness (<strong>blurring</strong>, such as "Nike" pianos) or harm its reputation (<strong>tarnishment</strong>, such as linking the mark with drugs or pornography), even when no one is confused and the products don't compete.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<div class="term" data-block-id="wizham" data-audio-id="wizham">
+<blockquote>
+<p><strong>Dilution</strong> — The weakening of a famous mark's distinctiveness by blurring, or harm to its reputation by tarnishment, actionable even without likelihood of confusion.</p>
+</blockquote>
+</div>
+<h3 data-number="13.5.5" id="trade-dress-and-other-marks" data-block-id="ira6x4" data-audio-id="ira6x4"><span class="header-section-number">13.5.5</span> Trade Dress and Other Marks</h3>
+<p data-block-id="f7mxzf" data-audio-id="f7mxzf"><strong>Trade dress</strong> is the overall look of a product or its packaging, or the design of a business's space: the shape of a Coca-Cola bottle, the look of a restaurant chain. Trade dress is protected like a trademark if it is distinctive and <strong>not functional</strong>. A feature that makes the product work better or cost less can't be trade dress, because that would give a permanent monopoly over something only patent law should protect, and only for a limited time.</p>
+<p data-block-id="h3cjpc" data-audio-id="h3cjpc">Two other kinds of marks are worth knowing. A <strong>certification mark</strong> shows that goods meet a standard set by someone other than the maker, such as UL safety certification or "Certified Organic." A <strong>collective mark</strong> shows membership in a group, such as a trade association.</p>
+<div class="term" data-block-id="nzpydz" data-audio-id="nzpydz">
+<blockquote>
+<p><strong>Trade dress</strong> — The distinctive, nonfunctional overall appearance of a product, its packaging, or a business's premises, protected like a trademark.</p>
+</blockquote>
+</div>
+<h3 data-number="13.5.6" id="domain-names-and-cybersquatting" data-block-id="b1accw" data-audio-id="b1accw"><span class="header-section-number">13.5.6</span> Domain Names and Cybersquatting</h3>
+<p data-block-id="m8q0le" data-audio-id="m8q0le"><strong>Cybersquatting</strong> is registering a domain name that is identical or confusingly similar to someone else's trademark, with a bad-faith intent to profit from it, typically by selling it back to the mark's owner. The <strong>Anticybersquatting Consumer Protection Act</strong> lets the mark's owner sue for transfer of the domain and damages of up to $100,000 per domain.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> A faster, cheaper route is the international <strong>Uniform Domain-Name Dispute-Resolution Policy (UDRP)</strong>, an arbitration process that every registrar of common domains requires its customers to accept.</p>
+<div class="term" data-block-id="2n0v73" data-audio-id="2n0v73">
+<blockquote>
+<p><strong>Cybersquatting</strong> — Registering, trafficking in, or using a domain name confusingly similar to another's trademark with a bad-faith intent to profit from the mark.</p>
+</blockquote>
+</div>
+<h2 data-number="13.6" id="patents" data-block-id="whmf5h" data-audio-id="whmf5h"><span class="header-section-number">13.6</span> Patents</h2>
+<p data-block-id="7k4rv1" data-audio-id="7k4rv1">A <strong>patent</strong> is a federal grant giving an inventor the right to exclude others from making, using, selling, or importing the invention for a limited time. In exchange, the inventor publicly discloses how it works, so others can learn from it and use it freely once the patent expires.</p>
+<div class="term" data-block-id="vx7rwn" data-audio-id="vx7rwn">
+<blockquote>
+<p><strong>Patent</strong> — A government grant giving an inventor the exclusive right to make, use, sell, and import an invention for a limited term, in exchange for public disclosure of the invention.</p>
+</blockquote>
+</div>
+<h3 data-number="13.6.1" id="what-can-be-patented" data-block-id="416474" data-audio-id="416474"><span class="header-section-number">13.6.1</span> What Can Be Patented</h3>
+<p data-block-id="srnf9v" data-audio-id="srnf9v">There are three kinds of patents:</p>
+<ul>
+<li data-block-id="9ptk3i" data-audio-id="9ptk3i"><strong>Utility patents</strong>, the most common, protect processes, machines, manufactured articles, and compositions of matter, and improvements to them. They last 20 years from the filing date.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></li>
+<li data-block-id="kpxea9" data-audio-id="kpxea9"><strong>Design patents</strong> protect the new, original, ornamental design of a manufactured article, such as the shape of a phone or a sneaker. They last 15 years from grant.</li>
+<li data-block-id="gslk5b" data-audio-id="gslk5b"><strong>Plant patents</strong> protect new varieties of plants reproduced asexually.</li>
+</ul>
+<p data-block-id="n03ekm" data-audio-id="n03ekm">To get a utility patent, an invention must be:</p>
+<ol type="1">
+<li data-block-id="6ohy7i" data-audio-id="6ohy7i"><strong>Patentable subject matter.</strong> Laws of nature, natural phenomena, and abstract ideas can't be patented.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></li>
+<li data-block-id="xf0pob" data-audio-id="xf0pob"><strong>Novel.</strong> It must not have been publicly known, used, sold, or described in a publication before the inventor's effective filing date. U.S. law gives inventors a one-year grace period after their own public disclosure.</li>
+<li data-block-id="vgh65i" data-audio-id="vgh65i"><strong>Non-obvious.</strong> It must not have been obvious to a person having ordinary skill in the field, given what was already known. Combining two known parts in a predictable way usually fails.</li>
+<li data-block-id="velee3" data-audio-id="velee3"><strong>Useful.</strong> It must have a real, specific use. Few inventions fail this test.</li>
+</ol>
+<h3 data-number="13.6.2" id="software-and-business-methods-after-alice" data-block-id="ef9zy1" data-audio-id="ef9zy1"><span class="header-section-number">13.6.2</span> Software and Business Methods after <em>Alice</em></h3>
+<p data-block-id="2ia5jc" data-audio-id="2ia5jc">Can you patent software, or a new way of doing business? The answer depends on the Supreme Court's decision in <a href="https://www.courtlistener.com/opinion/2679558/alice-corp-v-cls-bank-intl/"><em>Alice Corp. v. CLS Bank International</em></a> (2014). Alice held patents on a computerized system for reducing settlement risk in financial trades, using a third party to make sure both sides could pay before a trade went through. The Court held the claims invalid. Intermediated settlement is an abstract idea, a "fundamental economic practice," and telling a generic computer to carry it out adds nothing inventive.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p data-block-id="s5sqhx" data-audio-id="s5sqhx"><em>Alice</em> set a two-step test. First, is the claim directed to an abstract idea (or law of nature or natural phenomenon)? If so, does it add an "inventive concept" that transforms the idea into something more than the idea itself? Since <em>Alice</em>, courts have struck down many software and business-method patents. Software that improves how a computer itself works, rather than just using a computer to do a familiar task faster, has the best chance of surviving.</p>
+<h3 data-number="13.6.3" id="getting-and-enforcing-a-patent" data-block-id="dp55yk" data-audio-id="dp55yk"><span class="header-section-number">13.6.3</span> Getting and Enforcing a Patent</h3>
+<p data-block-id="j9vwab" data-audio-id="j9vwab">An application describes the invention and sets out <strong>claims</strong> that define exactly what the patent covers. A USPTO examiner compares it with earlier patents and publications ("prior art"), usually over two to three years. Many inventors first file a cheaper <strong>provisional application</strong>, which holds a filing date for 12 months. The United States is a <strong>first-inventor-to-file</strong> country, and an inventor who shows, sells, or posts the invention starts a one-year clock to file here and, in many other countries, loses the right to a patent immediately.</p>
+<p data-block-id="b02g9y" data-audio-id="b02g9y"><strong>Infringement</strong> is making, using, selling, offering to sell, or importing something within a patent's claims without permission. Unlike in copyright, independent creation is no defense. Remedies include at least a reasonable royalty, up to triple damages for willful infringement, and sometimes an <strong>injunction</strong>. Defendants often argue the patent is invalid, in court or through the USPTO's <strong>inter partes review</strong> process.</p>
+<h2 data-number="13.7" id="copyrights" data-block-id="v24q8s" data-audio-id="v24q8s"><span class="header-section-number">13.7</span> Copyrights</h2>
+<p data-block-id="ebs2r6" data-audio-id="ebs2r6">A <strong>copyright</strong> protects original works of authorship fixed in a tangible medium of expression: books, articles, software code, music, sound recordings, photographs, films, artwork, architecture, and choreography.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<div class="term" data-block-id="izbgiw" data-audio-id="izbgiw">
+<blockquote>
+<p><strong>Copyright</strong> — The exclusive legal right of the author of an original creative work, fixed in a tangible form, to reproduce, adapt, distribute, perform, and display it.</p>
+</blockquote>
+</div>
+<h3 data-number="13.7.1" id="what-copyright-protects" data-block-id="p16f9b" data-audio-id="p16f9b"><span class="header-section-number">13.7.1</span> What Copyright Protects</h3>
+<p data-block-id="9lq327" data-audio-id="9lq327">Two requirements matter most:</p>
+<ul>
+<li data-block-id="b3qbyv" data-audio-id="b3qbyv"><strong>Originality.</strong> The work must be independently created and show at least a "modicum of creativity." The bar is low, but it exists. In <a href="https://www.courtlistener.com/opinion/112568/feist-publications-inc-v-rural-telephone-service-co/"><em>Feist Publications, Inc. v. Rural Telephone Service Co.</em></a> (1991), the Supreme Court held that the white pages of a phone book, an alphabetical list of names and numbers, were not copyrightable. Facts are not created by anyone, and arranging them alphabetically takes no creativity. Hard work alone ("sweat of the brow") does not earn copyright.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></li>
+<li data-block-id="oaiy38" data-audio-id="oaiy38"><strong>Fixation.</strong> The work must be recorded in some lasting form: written down, saved to a file, recorded. An improvised speech that no one records is not protected.</li>
+</ul>
+<p data-block-id="mafjlx" data-audio-id="mafjlx">Copyright protects <strong>expression</strong>, not <strong>ideas</strong> (the <strong>idea–expression distinction</strong>). A novel about a boy wizard at a boarding school is protected against copying of its text and characters, but anyone may write a different boy-wizard story. Facts, methods, and systems are unprotected; a recipe's ingredient list isn't protected, though the cookbook's descriptive text is. A <strong>style</strong> isn't protected either. Painting in an artist's manner is not infringement unless the new work copies protected expression from particular works.</p>
+<h3 data-number="13.7.2" id="ownership-and-duration" data-block-id="6it3ir" data-audio-id="6it3ir"><span class="header-section-number">13.7.2</span> Ownership and Duration</h3>
+<p data-block-id="u91ena" data-audio-id="u91ena">Copyright arises <strong>automatically</strong> when an original work is fixed, with no notice or registration. Registration is still valuable: a U.S. owner must register before suing, and registering before the infringement began (or within three months of publication) makes <strong>statutory damages</strong> and attorney's fees available.</p>
+<p data-block-id="86xjp7" data-audio-id="86xjp7">The author is usually the first owner. The big exception is a <strong>work made for hire</strong>: an employee's work within the scope of employment belongs to the employer. A contractor's work belongs to the contractor unless it falls into certain categories <em>and</em> a signed agreement calls it a work made for hire. A business that pays a freelancer to design its logo needs a written assignment to own it (<a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a>).</p>
+<p data-block-id="704mjr" data-audio-id="704mjr">For works created since 1978, copyright generally lasts for the author's life plus 70 years. For works made for hire and anonymous works, it lasts 95 years from publication or 120 years from creation, whichever ends first.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> After that, the work enters the <strong>public domain</strong> and anyone may use it.</p>
+<h3 data-number="13.7.3" id="the-owners-rights-and-infringement" data-block-id="6hy02p" data-audio-id="6hy02p"><span class="header-section-number">13.7.3</span> The Owner's Rights and Infringement</h3>
+<p data-block-id="njov48" data-audio-id="njov48">The copyright owner has the exclusive right to <strong>reproduce</strong> the work, prepare <strong>derivative works</strong> (adaptations, translations, sequels, remixes), <strong>distribute</strong> copies, and <strong>perform</strong> and <strong>display</strong> the work publicly. For sound recordings, there is also a limited right to perform the work by digital audio transmission.</p>
+<p data-block-id="iww071" data-audio-id="iww071">A song usually involves <strong>two separate copyrights</strong>: one in the <strong>musical composition</strong> (the melody and lyrics), usually owned by a songwriter or music publisher, and one in the <strong>sound recording</strong> (the particular recorded performance), usually owned by a record label. The sound recording copyright covers only the actual recorded sounds. A new recording that imitates the original, even very closely, does not infringe the <em>recording</em> copyright.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> It may still infringe the <em>composition</em> if it copies the melody or lyrics.</p>
+<p data-block-id="f7wg63" data-audio-id="f7wg63">To prove infringement, the owner must show it owns a valid copyright and that the defendant copied protected expression. Because direct evidence of copying is rare, courts accept proof that the defendant had <strong>access</strong> to the work and that the two works are <strong>substantially similar</strong>. Independent creation is a complete defense. Remedies include injunctions, actual damages and the infringer's profits, or statutory damages of $750 to $30,000 per work infringed, up to $150,000 per work for willful infringement.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> That per-work multiplier is why cases involving millions of works carry enormous potential exposure.</p>
+<div class="caution" data-block-id="gol0ol" data-audio-id="gol0ol">
+<blockquote>
+<p>There is no "safe" amount of copying. The common beliefs that you can use 30 percent of a work, or seven notes of a song, or any clip under 30 seconds, are myths. Courts look at the importance of what was taken, not just the quantity. Copying a song's most recognizable four bars can infringe.</p>
+</blockquote>
+</div>
+<h3 data-number="13.7.4" id="fair-use" data-block-id="8ume15" data-audio-id="8ume15"><span class="header-section-number">13.7.4</span> Fair Use</h3>
+<p data-block-id="7sb40d" data-audio-id="7sb40d">The <strong>fair use</strong> doctrine allows some uses of copyrighted works without permission, for purposes such as criticism, comment, news reporting, teaching, scholarship, and research. Fair use is not a list of safe categories. It is a case-by-case judgment guided by four factors in the Copyright Act:<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></p>
+<ol type="1">
+<li data-block-id="gb6fzm" data-audio-id="gb6fzm"><strong>The purpose and character of the use</strong>, including whether it is commercial or nonprofit educational. The central question is whether the use is <strong>transformative</strong>: does it add something new, with a further purpose or different character, or does it merely substitute for the original?</li>
+<li data-block-id="ejxzoh" data-audio-id="ejxzoh"><strong>The nature of the copyrighted work.</strong> Using factual works is more likely to be fair than using highly creative ones, and using published works more than unpublished ones.</li>
+<li data-block-id="dz3and" data-audio-id="dz3and"><strong>The amount and substantiality of the portion used</strong>, in relation to the whole. This looks at both quantity and quality: taking the "heart" of the work weighs against fair use, though some purposes, such as parody, may justify it.</li>
+<li data-block-id="st571g" data-audio-id="st571g"><strong>The effect of the use on the potential market for or value of the work.</strong> Does the new use serve as a market substitute for the original or for licensed derivatives of it? Courts often treat this factor as very important.</li>
+</ol>
+<p data-block-id="8e63jf" data-audio-id="8e63jf">The factors are weighed together in light of copyright's purpose, which is to encourage creative work. The featured case below shows how the Supreme Court applies them, and the AI cases later in the chapter show the same factors under heavy strain.</p>
+<div class="term" data-block-id="d339jc" data-audio-id="d339jc">
+<blockquote>
+<p><strong>Fair use</strong> — A defense to copyright infringement that allows limited use of a copyrighted work without permission, judged by the purpose and character of the use, the nature of the work, the amount used, and the effect on the market for the work.</p>
+</blockquote>
+</div>
+<h3 data-number="13.7.5" id="the-digital-millennium-copyright-act" data-block-id="5chcnz" data-audio-id="5chcnz"><span class="header-section-number">13.7.5</span> The Digital Millennium Copyright Act</h3>
+<p data-block-id="p3w312" data-audio-id="p3w312">The <strong>Digital Millennium Copyright Act (DMCA)</strong> of 1998 did two things that shape the internet businesses use every day.</p>
+<p data-block-id="3cg6in" data-audio-id="3cg6in"><strong>Safe harbors and notice and takedown.</strong> A platform that hosts users' content, such as a video site or marketplace, is not liable for its users' infringement if it registers an agent with the Copyright Office, terminates <strong>repeat infringers</strong>, and promptly removes material when it receives a proper <strong>takedown notice</strong>.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> The user can send a <strong>counter-notice</strong> stating, under penalty of perjury, a good-faith belief that the removal was a mistake. The platform then restores the material in 10 to 14 business days unless the owner sues. Knowingly misrepresenting facts in a notice or counter-notice creates liability for damages.</p>
+<p data-block-id="srwica" data-audio-id="srwica"><strong>Anti-circumvention.</strong> The DMCA also makes it unlawful to break technological protections on copyrighted works, such as encryption on streaming video or access controls on software, and to sell tools designed to do so, subject to limited exceptions.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<div class="tip" data-block-id="ih38sc" data-audio-id="ih38sc">
+<blockquote>
+<p>If your business's video or listing is taken down after a DMCA notice, don't simply re-upload it, and don't file a counter-notice by reflex. A platform must terminate repeat infringers, so re-uploading can cost you the account. A counter-notice is a sworn statement that invites a lawsuit. Talk to a lawyer first.</p>
+</blockquote>
+</div>
+<h2 data-number="13.8" id="featured-case-campbell-v.-acuff-rose-music-inc." data-block-id="ilryu4" data-audio-id="ilryu4"><span class="header-section-number">13.8</span> Featured Case: <em>Campbell v. Acuff-Rose Music, Inc.</em></h2>
+<p data-block-id="6z0rdz" data-audio-id="6z0rdz"><strong><a href="https://www.courtlistener.com/opinion/112936/campbell-v-acuff-rose-music-inc/"><em>Campbell v. Acuff-Rose Music, Inc.</em></a>, 510 U.S. 569 (1994).</strong> In 1964 Roy Orbison and William Dees wrote the rock ballad "Oh, Pretty Woman" and assigned their rights to Acuff-Rose Music. In 1989 Luther Campbell of the rap group 2 Live Crew wrote a song called "Pretty Woman," meant, he said, to satirize the original through comic lyrics. The group's manager wrote to Acuff-Rose, said the group would credit Orbison and Dees as authors and Acuff-Rose as owner, and offered to pay a fee. Acuff-Rose refused. 2 Live Crew released the song anyway, crediting the original writers and publisher, and the album sold nearly 250,000 copies. Almost a year later, Acuff-Rose sued for copyright infringement.</p>
+<p data-block-id="bmo8jc" data-audio-id="bmo8jc">The 2 Live Crew version opened with the original's distinctive bass riff and first line, then veered into lyrics about a "big hairy woman" and a "two timin' woman." The district court held the song was a fair use. The Sixth Circuit reversed, reasoning that its commercial purpose made it presumptively unfair, that it took the heart of the original, and that market harm could be presumed.</p>
+<p data-block-id="3sbu7v" data-audio-id="3sbu7v">A unanimous Supreme Court reversed and sent the case back. Justice Souter's opinion made five key points:</p>
+<ul>
+<li data-block-id="qocuuq" data-audio-id="qocuuq"><strong>Parody can be fair use.</strong> Parody, like other comment and criticism, can claim fair use, but each case must be judged on its facts under all four factors. There is no presumption either way.</li>
+<li data-block-id="k9eicg" data-audio-id="k9eicg"><strong>Transformative use is the heart of factor one.</strong> The question is whether the new work merely "supersede[s] the objects" of the original or "adds something new, with a further purpose or different character, altering the first with new expression, meaning, or message." The Court said: "the more transformative the new work, the less will be the significance of other factors, like commercialism, that may weigh against a finding of fair use."</li>
+<li data-block-id="jhpbuy" data-audio-id="jhpbuy"><strong>Commerciality is not dispositive.</strong> The Sixth Circuit was wrong to treat commercial use as presumptively unfair. Most of the uses listed in the fair use statute, such as news reporting and criticism, "are generally conducted for profit in this country."</li>
+<li data-block-id="xk7gzm" data-audio-id="xk7gzm"><strong>Parody must target the original.</strong> A parody comments, at least in part, on the work it copies, so it needs to borrow. In the Court's words, parody "needs to mimic an original to make its point, and so has some claim to use the creation of its victim's . . . imagination, whereas satire can stand on its own two feet and so requires justification for the very act of borrowing." 2 Live Crew's song could reasonably be seen as commenting on the original's naïveté.</li>
+<li data-block-id="y6mxd4" data-audio-id="y6mxd4"><strong>Market harm is not presumed.</strong> A parody that ridicules the original rarely replaces it in the market, and harm from criticism ("killing demand" by making the original look silly) is not the kind of harm copyright protects. But the Court sent the case back for evidence on whether the song hurt the market for licensed <strong>rap versions</strong> of "Oh, Pretty Woman," a derivative market the owner was entitled to.</li>
+</ul>
+<p data-block-id="t3cz9t" data-audio-id="t3cz9t">On the amount taken, the Court said a parody may take the original's most recognizable feature, its "heart," because that is what lets the audience recognize what is being mocked. Whether 2 Live Crew took more of the music than it needed was left for the lower court. The Court also said that asking for permission and being refused does not count against a fair use claim.</p>
+<p data-block-id="rc2og9" data-audio-id="rc2og9"><strong>Why this case:</strong> It is the leading Supreme Court decision on fair use and transformative use. Its framework now drives disputes about remixes, memes, merchandise, and the training of generative AI models.</p>
+<p data-block-id="n6y2jq" data-audio-id="n6y2jq"><strong>Discussion question:</strong> Apply the four fair-use factors to an AI model trained on millions of copyrighted books. Which factors favor the AI company, and which favor the authors? Does it matter whether the books were bought or downloaded from a pirate site? The AI section below describes how the first courts have answered.</p>
+<div class="caution" data-block-id="le7mqg" data-audio-id="le7mqg">
+<blockquote>
+<p><em>Campbell</em> is often misread as "parody is always fair use" or "commercial use doesn't matter." It says neither. Parody gets a strong argument under factor one only if it comments on the original, not if it borrows a famous work just to get attention for something else. Commerciality still counts, especially when the new use isn't very transformative.</p>
+<p>Nearly thirty years later, the Court showed how much the second point matters. In <a href="https://www.courtlistener.com/opinion/9400076/andy-warhol-foundation-for-visual-arts-inc-v-goldsmith/"><em>Andy Warhol Foundation for the Visual Arts, Inc. v. Goldsmith</em></a> (2023), photographer Lynn Goldsmith had taken a 1981 portrait of the musician Prince. In 1984, <em>Vanity Fair</em> licensed it as an "artist reference" for a single illustration, and Andy Warhol used it to create that illustration and fifteen other works. After Prince died in 2016, the Andy Warhol Foundation licensed one of the works, "Orange Prince," to Condé Nast for a magazine cover, for $10,000. Goldsmith got nothing. The Supreme Court held, 7–2, that the first factor did not favor the Foundation's licensing of the image. Goldsmith's photo and the Foundation's use shared "substantially the same purpose," illustrating magazine stories about Prince, and the use was commercial. A new meaning or message, the Court said, is not enough by itself; the question is whether the <em>use</em> has a different purpose, and that is a matter of degree weighed against commerciality.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> After <em>Warhol</em>, a business that sells something serving the same market as the original, such as a magazine image, an ad soundtrack, or a T-shirt graphic, should expect "but we added our own spin" to carry much less weight.</p>
+</blockquote>
+</div>
+<h3 data-number="13.8.1" id="practice-apply-campbell-to-an-ai-parody-campaign" data-block-id="wjw1vv" data-audio-id="wjw1vv"><span class="header-section-number">13.8.1</span> Practice: Apply <em>Campbell</em> to an AI Parody Campaign</h3>
+<p data-block-id="1h1811" data-audio-id="1h1811">Reading <em>Campbell</em> and <em>Warhol</em> is one skill. Sitting across from a founder who is sure "it's parody, so it's legal," and finding out what was actually copied, is another. In this exercise your AI assistant plays the founder of a small apparel brand whose AI-made parody video has drawn a cease-and-desist letter. You interview him as a volunteer in a university clinic's IP-intake program, then get a debrief on how well you drew out the facts and explained the law.</p>
+<div id="parody-fair-use" class="interview">
+</div>
+<h2 data-number="13.9" id="intellectual-property-and-artificial-intelligence" data-block-id="klr041" data-audio-id="klr041"><span class="header-section-number">13.9</span> Intellectual Property and Artificial Intelligence</h2>
+<p data-block-id="p4bytt" data-audio-id="p4bytt">Generative AI raises IP questions at both ends. At the input end: is it lawful to train a model on copyrighted works without permission? At the output end: does anyone own what the model produces, and can it infringe? Patent law asks whether an AI can be an inventor.</p>
+<div class="note" data-block-id="au583a" data-audio-id="au583a">
+<blockquote>
+<p><strong>Tech Focus: Who Owns AI Output, and Who Pays for Training Data?</strong></p>
+<p>This is the most active area of AI litigation. Some questions now have clear early answers. Others are still being fought. Here is where things stand as of October 2026.</p>
+<p><strong>1. Purely AI-generated works can't be copyrighted.</strong> Copyright requires a human author. In <a href="https://www.courtlistener.com/opinion/10357586/stephen-thaler-v-shira-perlmutter/"><em>Thaler v. Perlmutter</em></a> (2025), computer scientist Stephen Thaler tried to register an image, "A Recent Entrance to Paradise," listing his AI system, the "Creativity Machine," as its sole author. The Copyright Office refused. The U.S. Court of Appeals for the D.C. Circuit affirmed in March 2025, holding that the Copyright Act requires all eligible work to be authored in the first instance by a human being. The court noted that the rule does not bar copyright in works made <em>with</em> the help of AI; it requires that a human be the author. The Supreme Court declined to hear the case in March 2026, so the D.C. Circuit's ruling stands.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<p><strong>2. The Copyright Office draws the line at human creative control.</strong> The Office's 2023 registration guidance requires applicants to disclose AI-generated material that is more than trivial and to exclude it from their claim.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> Its January 2025 report, <em>Copyright and Artificial Intelligence, Part 2: Copyrightability</em>, concluded that existing law can handle these questions without new legislation, and that:<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a></p>
+<ul>
+<li><strong>Prompts alone generally aren't enough.</strong> Typing instructions, even detailed and repeated ones, doesn't give the user enough control over the expressive elements of the output to be its author.</li>
+<li><strong>Human contributions are protected.</strong> A person's own text, music, or artwork that appears in the final work remains protected, as does a human's creative selection, arrangement, or modification of AI material.</li>
+<li><strong>It is case by case.</strong> What counts as enough human control is decided work by work. Whether, for example, many rounds of prompting and editing an image are enough is being tested in court; an artist's challenge to the Office's refusal to register an image he made with Midjourney was pending in federal court in Colorado as of this writing.</li>
+</ul>
+<p>For a business, this means a logo, product photo, or jingle generated entirely by AI may have <strong>no copyright owner</strong>, so competitors may be free to copy it. A brand built on AI art should put real human authorship into the elements it most needs to own, and should keep records of what humans contributed. A trademark, by contrast, doesn't require human authorship: an AI-made logo can still function as a trademark once it is used to identify the business.</p>
+<p><strong>3. Training on copyrighted works: the first rulings split.</strong> Dozens of lawsuits claim that copying works to train AI models is infringement. Three decisions in 2025 gave the first answers, and they did not line up neatly.</p>
+<ul>
+<li><strong><a href="https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_24-cv-05417/pdf/USCOURTS-cand-3_24-cv-05417-0.pdf"><em>Bartz v. Anthropic PBC</em></a> (N.D. Cal. June 2025).</strong> Authors sued Anthropic, the maker of the Claude AI models. Judge William Alsup held that training the models on books was fair use, calling the use transformative, "spectacularly so," because the models learned from the works to create something different rather than to reproduce them. Scanning print books Anthropic had <em>bought</em> into digital form was also fair use. But downloading millions of books from pirate websites to build a permanent central library was not excused by the later training use, and the judge ordered a trial on those copies.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> The court then certified a class of rights holders. Facing potential statutory damages on hundreds of thousands of works, Anthropic agreed to a <strong>$1.5 billion settlement</strong>, about $3,000 per book for roughly 500,000 works, the largest copyright recovery on record. The court granted final approval in July 2026; appeals of the attorneys' fee award were pending as of this writing. Because the case settled, no appeals court has reviewed the fair use ruling.</li>
+<li><strong><a href="https://law.justia.com/cases/federal/district-courts/california/candce/3:2023cv03417/415175/598/"><em>Kadrey v. Meta Platforms, Inc.</em></a> (N.D. Cal. June 2025).</strong> Two days later, Judge Vince Chhabria ruled for Meta against thirteen authors, but on narrow grounds. He agreed that training was highly transformative. He disagreed sharply with <em>Bartz</em> about market harm, though, writing that AI training could "dramatically undermine the market" for many works by flooding it with competing AI-written books, a theory sometimes called <strong>market dilution</strong>. Meta won only because these authors had offered no meaningful evidence of such harm. The judge stressed that the ruling "does not stand for the proposition that Meta's use of copyrighted materials to train its language models is lawful."<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></li>
+<li><strong><a href="https://www.ded.uscourts.gov/sites/ded/files/opinions/20-613_5.pdf"><em>Thomson Reuters Enterprise Centre GmbH v. Ross Intelligence Inc.</em></a> (D. Del. February 2025).</strong> Ross built an AI legal research tool after Thomson Reuters refused to license Westlaw's content to it, using legal memos based on Westlaw's copyrighted headnotes. Judge Stephanos Bibas, a federal appeals judge hearing the trial-level case by designation, held that the use was <strong>not</strong> fair use: it was commercial, not transformative, and aimed at a competing product, harming both Westlaw's market and a potential market for AI training data.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> The judge stressed that Ross's tool was not <em>generative</em> AI. He allowed an immediate appeal, and in late September 2026 the Third Circuit affirmed, according to published reports, the first appellate ruling on AI training and fair use. The court's full opinion had not been released publicly as of this writing, and reports say it, too, set aside the question of generative AI.</li>
+</ul>
+<p>Meanwhile, <em>The New York Times Co. v. Microsoft Corp.</em> and related suits against OpenAI, consolidated in federal court in New York, are <strong>pending</strong>.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> The <em>Times</em> claims that the companies copied millions of its articles for training and that their chatbots can reproduce articles nearly word for word, which raises output and market-substitution questions the book cases did not. As of this writing, the court has not ruled on fair use, and no trial date has been set. Music publishers, record labels, visual artists, and news organizations have filed similar suits against other AI companies. The Copyright Office's own report on training, released in pre-publication form in May 2025, concluded that some training uses are likely fair and others are not, depending especially on whether the model's outputs compete with the works it was trained on.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a></p>
+<p><strong>What we can say so far:</strong> courts tend to see training as a transformative purpose, but <em>how the data was acquired</em> matters (pirated copies are a serious liability), and the fourth factor, market harm, is where the cases are being won and lost. <em>Campbell</em> and <em>Warhol</em> are the tools every one of these courts is using.</p>
+<p><strong>4. AI can't be an inventor, but AI-assisted inventions can be patented.</strong> In <a href="https://www.courtlistener.com/opinion/7854294/thaler-v-vidal/"><em>Thaler v. Vidal</em></a> (2022), the same Stephen Thaler filed patent applications naming his AI system, DABUS, as the sole inventor of a food container and a flashing light. The Federal Circuit held that the Patent Act defines an inventor as an "individual," which means a natural person, so an AI can't be named.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> The Supreme Court declined to review the case. The USPTO's guidance on AI-assisted inventions, first issued in February 2024, was <strong>rescinded and replaced in late November 2025</strong>. The revised guidance treats AI as a tool, like lab equipment or software, and applies the ordinary test for inventorship: a natural person must have <strong>conceived</strong> the invention. Only humans can be named, and an invention made with AI help is patentable if a person meets that test.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a></p>
+<p><strong>5. Your AI vendor's terms of service are part of your IP strategy.</strong> Most AI tools' terms say who owns the output, whether commercial use is allowed (sometimes only on paid plans), and who pays if an output infringes. Some vendors promise to defend paying business customers against copyright claims over outputs. Others make the <em>user</em> promise not to infringe and agree to cover the vendor's costs if they do. These are clickwrap contracts, and courts enforce them (<a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>).</p>
+</blockquote>
+</div>
+<div class="caution" data-block-id="v1ahbv" data-audio-id="v1ahbv">
+<blockquote>
+<p>"The AI made it, so I didn't copy anything" is not a defense. If you prompt a tool to reproduce a specific song, character, or image, or the output is substantially similar to a protected work, you may be liable for the copy just as if you had made it by hand. The tool's maker may be liable too, but that doesn't help you.</p>
+</blockquote>
+</div>
+<h2 data-number="13.10" id="trade-secrets" data-block-id="3peuae" data-audio-id="3peuae"><span class="header-section-number">13.10</span> Trade Secrets</h2>
+<p data-block-id="j0vi4l" data-audio-id="j0vi4l">A <strong>trade secret</strong> is business information that gets its value from not being generally known and that its owner takes <strong>reasonable measures</strong> to keep secret: formulas, recipes, source code, processes, customer lists, pricing. Unlike patents, trade secrets need no application and can last forever, as the Coca-Cola formula has for more than a century. But they give no protection against someone who discovers the information honestly, by independent invention or by <strong>reverse engineering</strong> a product bought on the open market.</p>
+<div class="term" data-block-id="33t9t4" data-audio-id="33t9t4">
+<blockquote>
+<p><strong>Trade secret</strong> — Information that has economic value because it is not generally known, and that its owner takes reasonable measures to keep secret.</p>
+</blockquote>
+</div>
+<p data-block-id="dtwv3w" data-audio-id="dtwv3w">Most states have adopted the <strong>Uniform Trade Secrets Act</strong>, and the federal <strong>Defend Trade Secrets Act (DTSA)</strong> of 2016 lets owners sue in federal court.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a></p>
+<h3 data-number="13.10.1" id="misappropriation" data-block-id="bgk0xk" data-audio-id="bgk0xk"><span class="header-section-number">13.10.1</span> Misappropriation</h3>
+<p data-block-id="6f634u" data-audio-id="6f634u"><strong>Misappropriation</strong> is acquiring a trade secret by improper means (theft, bribery, hacking, inducing a breach of confidence) or using or disclosing it in breach of a duty of confidentiality. The typical case is a departing employee who takes a customer list or source code to a competitor. Remedies include injunctions, damages, and, for willful and malicious misappropriation, double damages and attorney's fees.</p>
+<div class="term" data-block-id="cpya81" data-audio-id="cpya81">
+<blockquote>
+<p><strong>Misappropriation</strong> — Acquiring a trade secret by improper means, or using or disclosing it without consent in breach of a duty of confidentiality.</p>
+</blockquote>
+</div>
+<h3 data-number="13.10.2" id="reasonable-measures-and-ndas" data-block-id="1lghh1" data-audio-id="1lghh1"><span class="header-section-number">13.10.2</span> Reasonable Measures and NDAs</h3>
+<p data-block-id="73wuqg" data-audio-id="73wuqg">A business that doesn't protect its secrets may find in court that it had none. Reasonable measures usually include:</p>
+<ul>
+<li data-block-id="gzukgn" data-audio-id="gzukgn"><strong>Nondisclosure agreements (NDAs)</strong> with employees, contractors, investors, and potential partners.</li>
+<li data-block-id="seroiw" data-audio-id="seroiw"><strong>Access controls</strong>: limiting who can see sensitive information, using passwords, and logging access.</li>
+<li data-block-id="edmd8k" data-audio-id="edmd8k"><strong>Labeling</strong> documents as confidential.</li>
+<li data-block-id="przxfh" data-audio-id="przxfh"><strong>Exit procedures</strong>: reminding departing employees of their obligations and recovering devices and files.</li>
+<li data-block-id="nljnhc" data-audio-id="nljnhc"><strong>Policies on AI tools</strong>: pasting confidential source code, customer data, or strategy documents into a public AI tool may disclose them to the vendor and, depending on the terms, allow them to be used for training. A business that lets employees do this freely may struggle to show it took reasonable measures. Many companies now limit employees to approved enterprise AI tools whose terms keep inputs confidential.</li>
+</ul>
+<p data-block-id="3yhhxi" data-audio-id="3yhhxi">Employee confidentiality agreements should include the DTSA's whistleblower-immunity notice; without it, an employer can't recover double damages or attorney's fees from that employee. Noncompete agreements are covered in <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a>.</p>
+<div class="tip" data-block-id="0kpkah" data-audio-id="0kpkah">
+<blockquote>
+<p>Patent or trade secret? Patent an invention that competitors could reverse engineer once it's on the market, such as a new tool design. Keep as a trade secret something that can't be discovered from the product, such as a manufacturing process or a recipe, especially if its value will last longer than 20 years.</p>
+</blockquote>
+</div>
+<h2 data-number="13.11" id="international-protection" data-block-id="o4u8wt" data-audio-id="o4u8wt"><span class="header-section-number">13.11</span> International Protection</h2>
+<p data-block-id="ohzm1j" data-audio-id="ohzm1j">IP rights are <strong>territorial</strong>: a U.S. patent or trademark protects only in the United States. A business that sells or manufactures abroad needs protection in each country where it operates. Several treaties make that easier:</p>
+<ul>
+<li data-block-id="0gupdj" data-audio-id="0gupdj"><strong>The Paris Convention (1883)</strong> requires member countries to give foreign applicants the same treatment as their own citizens (<strong>national treatment</strong>) and gives a <strong>right of priority</strong>: an applicant who files in one member country has 12 months (for patents) or 6 months (for trademarks) to file in other member countries and keep the original filing date.</li>
+<li data-block-id="x8y5jc" data-audio-id="x8y5jc"><strong>The Berne Convention (1886)</strong> covers copyright. Members must protect works from other member countries without requiring registration or other formalities. The United States joined in 1989, which is one reason U.S. copyright no longer requires a © notice.</li>
+<li data-block-id="zxargv" data-audio-id="zxargv"><strong>The TRIPS Agreement (1995)</strong>, part of the World Trade Organization system, sets minimum standards for every major form of IP and requires effective enforcement, backed by WTO dispute settlement.</li>
+<li data-block-id="osmu93" data-audio-id="osmu93"><strong>The Madrid Protocol</strong> lets a trademark owner file one international application, through its home office and the World Intellectual Property Organization (WIPO), covering many member countries. The United States joined in 2003. The <strong>Patent Cooperation Treaty</strong> does something similar for patent applications.</li>
+</ul>
+<p data-block-id="lucfvu" data-audio-id="lucfvu">International protection and trade law more generally are covered in <a href="14.html#government-regulation-and-international-business" class="book-link">Chapter 14. Government Regulation and International Business</a>.</p>
+<div class="caution" data-block-id="0ryzhh" data-audio-id="0ryzhh">
+<blockquote>
+<p>Many countries, including China, award trademark rights to the <strong>first to file</strong>, not the first to use. Bad actors watch for successful foreign brands and register them first. A business planning to manufacture or sell abroad should register its marks there before it starts, not after.</p>
+</blockquote>
+</div>
+<h2 data-number="13.12" id="an-ip-protection-checklist" data-block-id="m5jzif" data-audio-id="m5jzif"><span class="header-section-number">13.12</span> An IP Protection Checklist</h2>
+<p data-block-id="yvkdu7" data-audio-id="yvkdu7">Use this checklist to audit a business's IP, or to plan protection for a new product. Work through each question and note the facts that answer it.</p>
+<ol type="1">
+<li data-block-id="ixmjic" data-audio-id="ixmjic"><strong>What are the assets?</strong> List the brand names and logos, inventions and designs, creative content (code, photos, videos, copy, music), and confidential information (recipes, processes, customer lists, pricing).</li>
+<li data-block-id="on387g" data-audio-id="on387g"><strong>Who owns them?</strong> For each asset, who created it: a founder, an employee, a contractor, or an AI tool? Are there signed IP assignment agreements with founders and contractors? For AI-assisted content, what did a human contribute, and what do the tool's terms say about ownership?</li>
+<li data-block-id="8xgdv2" data-audio-id="8xgdv2"><strong>Brand.</strong> Is the name distinctive (fanciful, arbitrary, or suggestive) rather than descriptive? Has a clearance search been done? Is a federal application filed, and in every country where the business will sell or manufacture? Are the domain names registered?</li>
+<li data-block-id="ddnl5x" data-audio-id="ddnl5x"><strong>Inventions.</strong> Is anything new, useful, and non-obvious? Has it been disclosed publicly, starting the one-year clock? Is it better patented or kept secret?</li>
+<li data-block-id="bp77m6" data-audio-id="bp77m6"><strong>Creative content.</strong> Is the key content original to the business? Is it registered (cheaply) before anyone infringes? Does the business use anyone else's content, such as music, fonts, photos, or AI training data, and does it have licenses?</li>
+<li data-block-id="3vj4v5" data-audio-id="3vj4v5"><strong>Secrets.</strong> What are the secrets, and what are the reasonable measures: NDAs, access limits, exit procedures, and a written policy on what may be entered into AI tools?</li>
+<li data-block-id="858q7u" data-audio-id="858q7u"><strong>Fair use review.</strong> Before using someone else's work without a license, run the four factors: Is the use transformative, and does it comment on the original? How creative is the original? How much is taken, and is it the heart? Will the use substitute for the original or for a licensed version of it, including in ads and merchandise?</li>
+<li data-block-id="13wv14" data-audio-id="13wv14"><strong>Monitoring and enforcement.</strong> Who watches for infringers and counterfeits? Is there a process for sending and answering DMCA notices and cease-and-desist letters?</li>
+</ol>
+<h2 data-number="13.13" id="exercises" data-block-id="2fwt9r" data-audio-id="2fwt9r"><span class="header-section-number">13.13</span> Exercises</h2>
+<p data-block-id="m4x0nk" data-audio-id="m4x0nk"><strong>1. Whose is it?</strong> Decide who has the better claim in each situation and explain why:</p>
+<ol type="a">
+<li data-block-id="lvk9vh" data-audio-id="lvk9vh">A hotel housekeeper finds a diamond bracelet on a nightstand in a guest room after checkout.</li>
+<li data-block-id="n7tywh" data-audio-id="n7tywh">A customer hands her car keys to a restaurant valet. The car is stolen from the restaurant's lot, and the valet ticket says "Not responsible for theft or damage."</li>
+<li data-block-id="zrxiqe" data-audio-id="zrxiqe">A customer parks in a self-service garage, locks her car, and keeps her keys. The car is broken into.</li>
+<li data-block-id="2yhzej" data-audio-id="2yhzej">A coffee shop has used a strip of the neighboring property as an outdoor patio, openly and without permission, for 18 years. The state's adverse possession period is 15 years.</li>
+</ol>
+<p data-block-id="dguia4" data-audio-id="dguia4"><strong>2. Lease review.</strong> A bakery owner is about to sign a five-year lease for space in a strip mall. Read these clauses and identify, for each one, the risk to the bakery and one change the owner should ask for:</p>
+<blockquote data-block-id="ynsoam" data-audio-id="ynsoam">
+<p><strong>§4. Rent.</strong> Tenant shall pay base rent of $3,200 per month plus Tenant's pro rata share of all real estate taxes, insurance, and common area maintenance costs incurred by Landlord.</p>
+<p><strong>§9. Repairs.</strong> Tenant shall, at Tenant's sole expense, keep the Premises and all systems serving the Premises, including the roof, HVAC, and plumbing, in good repair.</p>
+<p><strong>§12. Assignment.</strong> Tenant shall not assign this Lease or sublet any part of the Premises without Landlord's prior written consent, which Landlord may withhold in its sole discretion.</p>
+<p><strong>§15. Guaranty.</strong> This Lease is personally guaranteed by Tenant's principal, Maria Lopez.</p>
+</blockquote>
+<p data-block-id="j87uam" data-audio-id="j87uam"><strong>3. Mark the spectrum.</strong> Rank each proposed name for a new brand of bottled iced tea on the distinctiveness spectrum, and explain which you would recommend: <em>Iced Tea Co.</em>, <em>Brewski Tea</em>, <em>Glacier</em>, <em>Zorvant</em>, <em>Sweet &amp; Cold</em>.</p>
+<p data-block-id="1khg7y"><span class="audio-chunk" data-audio-id="pncndy"><strong>4. Design an IP protection plan.</strong> Kindle &amp; Ember is a fictional startup that has developed a smokeless indoor fire pit for apartment balconies. It has a distinctive hexagonal shape, a patent-pending airflow design, a secret blend of ceramic materials, a brand name and flame logo, and a set of product videos with music made by a freelance composer. The founders plan to manufacture in Vietnam and sell in the United States and Canada. </span><span class="audio-chunk" data-audio-id="1wazqe">Using the comparison table and the checklist in this chapter, write a one-page IP protection plan that identifies each asset, the best form of protection for it, how to get it, how long it will last, and the three most urgent steps the founders should take in the next 30 days.</span></p>
+<p data-block-id="19ixtb" data-audio-id="19ixtb"><strong>5. Parody or not?</strong> Apply the four fair-use factors and <em>Campbell</em> to each of the following, and decide whether the use is more likely or less likely to be fair:</p>
+<ol type="a">
+<li data-block-id="86zz2t" data-audio-id="86zz2t">A comedy channel posts a video that rewrites a pop star's breakup ballad as a song mocking the singer's habit of writing breakup ballads.</li>
+<li data-block-id="zhk01l" data-audio-id="zhk01l">A pizza chain uses the same famous ballad's melody, with new lyrics about pepperoni, in a TV ad.</li>
+<li data-block-id="f8l02h" data-audio-id="f8l02h">A clothing company sells a T-shirt with a famous painting altered so the subject is holding a smartphone, with no other commentary.</li>
+</ol>
+<p data-block-id="2pwn34" data-audio-id="2pwn34">How does <em>Warhol</em> affect your answers to b and c?</p>
+<p data-block-id="9t84f9" data-audio-id="9t84f9"><strong>6. The AI logo and the AI startup.</strong> A coffee roaster uses an AI image generator to create its new logo and packaging art, typing a single prompt and choosing one of four results. Six months later, a competitor sells coffee in bags with nearly identical art.</p>
+<ol type="a">
+<li data-block-id="vef7ek" data-audio-id="vef7ek">Can the roaster stop the competitor under copyright law? Use <em>Thaler v. Perlmutter</em> and the Copyright Office's guidance. What would the roaster have needed to do differently?</li>
+<li data-block-id="lqjx3f" data-audio-id="lqjx3f">Could trademark law help instead? What would the roaster have to show?</li>
+<li data-block-id="7wzq7o" data-audio-id="7wzq7o">The roaster's owner wants to ask a public AI chatbot for an initial overview before calling a lawyer. List what the owner should and shouldn't type in, and what the owner should do with the answer.</li>
+<li data-block-id="dxaf59" data-audio-id="dxaf59">A startup plans to train an AI tool that writes product descriptions for online stores on 200,000 descriptions copied from competitors' websites. Using <em>Bartz</em>, <em>Kadrey</em>, and <em>Thomson Reuters v. Ross</em>, which fair-use factor poses the biggest risk, and why?</li>
+</ol>
+<h2 data-number="13.14" id="short-case-summaries" data-block-id="l3pmt3" data-audio-id="l3pmt3"><span class="header-section-number">13.14</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="f0lsa5" data-audio-id="f0lsa5"><strong><em>Pierson v. Post</em>, 3 Cai. R. 175 (N.Y. Sup. Ct. 1805).</strong> A hunter chasing a fox did not own it; the man who killed and took it did, because ownership of wild animals comes from actual capture, not pursuit. <em>(Personal property: acquiring ownership)</em></li>
+<li data-block-id="x0noeh" data-audio-id="x0noeh"><strong><em>Kelo v. City of New London</em>, 545 U.S. 469 (2005).</strong> A city's taking of homes as part of an economic development plan satisfied the Fifth Amendment's public use requirement; states may restrict the power further. <em>(Real property: eminent domain)</em></li>
+<li data-block-id="lnxiqd" data-audio-id="lnxiqd"><strong><em>Jack Daniel's Properties, Inc. v. VIP Products LLC</em>, 599 U.S. 140 (2023).</strong> A parody dog toy that used Jack Daniel's marks as its own branding got no special First Amendment screen; the ordinary likelihood-of-confusion test applies, and the dilution exclusion for noncommercial use doesn't cover it. <em>(Trademarks)</em></li>
+<li data-block-id="zq12c1" data-audio-id="zq12c1"><strong><em>Alice Corp. v. CLS Bank International</em>, 573 U.S. 208 (2014).</strong> Carrying out an abstract idea (here, intermediated settlement) on a generic computer is not patentable. <em>(Patents)</em></li>
+<li data-block-id="ed0a7y" data-audio-id="ed0a7y"><strong><em>Feist Publications, Inc. v. Rural Telephone Service Co.</em>, 499 U.S. 340 (1991).</strong> An alphabetical white-pages directory lacked the minimal creativity needed for copyright; effort alone does not create copyright. <em>(Copyrights: originality)</em></li>
+<li data-block-id="ikic04" data-audio-id="ikic04"><strong><em>Campbell v. Acuff-Rose Music, Inc.</em>, 510 U.S. 569 (1994).</strong> A commercial parody is not presumptively unfair; the central question is whether the use is transformative, weighed with all four fair-use factors. <em>(Copyrights: fair use)</em></li>
+<li data-block-id="srn2f9" data-audio-id="srn2f9"><strong><em>Andy Warhol Foundation for the Visual Arts, Inc. v. Goldsmith</em>, 598 U.S. 508 (2023).</strong> Licensing a Warhol image based on a photographer's portrait of Prince for a magazine cover shared the photo's purpose and was commercial, so the first fair-use factor favored the photographer. <em>(Copyrights: fair use)</em></li>
+<li data-block-id="favhpk" data-audio-id="favhpk"><strong><em>Thaler v. Perlmutter</em>, 130 F.4th 1039 (D.C. Cir. 2025).</strong> A work generated by an AI system without a human author can't be registered, because the Copyright Act requires human authorship; the Supreme Court denied review in 2026. <em>(Tech Focus: AI authorship)</em></li>
+<li data-block-id="37u7mo" data-audio-id="37u7mo"><strong><em>Bartz v. Anthropic PBC</em> (N.D. Cal. 2025).</strong> Training AI models on lawfully acquired books was fair use, but building a library from pirated copies was not excused; the case settled for $1.5 billion. <em>(Tech Focus: training data)</em></li>
+<li data-block-id="vydzm1" data-audio-id="vydzm1"><strong><em>Kadrey v. Meta Platforms, Inc.</em> (N.D. Cal. 2025).</strong> Meta won summary judgment on fair use against thirteen authors who failed to show market harm, but the court warned that AI training will often harm the market for the works used. <em>(Tech Focus: training data)</em></li>
+<li data-block-id="u5q2vt" data-audio-id="u5q2vt"><strong><em>Thomson Reuters Enterprise Centre GmbH v. Ross Intelligence Inc.</em> (D. Del. 2025), <em>aff'd</em> (3d Cir. 2026).</strong> Copying Westlaw headnotes to train a competing, non-generative AI legal research tool was not fair use. <em>(Tech Focus: training data)</em></li>
+<li data-block-id="2jopjp" data-audio-id="2jopjp"><strong><em>The New York Times Co. v. Microsoft Corp.</em> (S.D.N.Y., pending).</strong> A newspaper's claims that AI companies copied its articles for training and that chatbots reproduce them; undecided as of this writing. <em>(Tech Focus: training data)</em></li>
+<li data-block-id="5lg3t9" data-audio-id="5lg3t9"><strong><em>Thaler v. Vidal</em>, 43 F.4th 1207 (Fed. Cir. 2022).</strong> An AI system can't be named as an inventor, because the Patent Act requires inventors to be natural persons. <em>(Tech Focus: AI inventorship)</em></li>
+</ul>
+<h2 data-number="13.15" id="summary" data-block-id="ykm9dc" data-audio-id="ykm9dc"><span class="header-section-number">13.15</span> Summary</h2>
+<p data-block-id="twaebn" data-audio-id="twaebn">Property is a bundle of legal rights in a thing. Real property is land and what is attached to it; everything else is personal property. Personal property can be acquired by purchase, possession, gift, accession, or confusion, and found property is treated according to whether it was lost, mislaid, or abandoned. Business bailees owe reasonable care and can limit their liability only with clear notice.</p>
+<p data-block-id="3dv9t9" data-audio-id="3dv9t9">Real property is usually owned in fee simple, alone or concurrently, transferred by deed, recorded, and insured. Ownership is limited by easements, adverse possession, zoning, and eminent domain. Residential tenants get protections such as the implied warranty of habitability, but commercial tenants mostly get what they negotiate.</p>
+<p data-block-id="47yn57" data-audio-id="47yn57">Trademarks protect source identifiers and are strongest when distinctive; infringement turns on likelihood of confusion, and famous marks are also protected against dilution. Patents protect new, useful, and non-obvious inventions for 20 years, though abstract ideas carried out on a computer are not patentable after <em>Alice</em>. Copyrights protect original expression, not ideas. Fair use permits some unlicensed uses; <em>Campbell</em> made transformative use the central question, and <em>Warhol</em> showed that a commercial use serving the same purpose as the original gets little help from adding a new message. Trade secrets last as long as the owner keeps them secret through reasonable measures. Treaties make protection abroad easier, but rights remain country by country.</p>
+<p data-block-id="k3k3jq" data-audio-id="k3k3jq">Generative AI is testing every part of this system. Works generated by AI without human authorship can't be copyrighted, and AI can't be an inventor, though human work made with AI help can be protected. Whether training AI on copyrighted works is fair use is still being decided: early rulings treat training as transformative but punish pirated data, and the decisive fight is over market harm. A business should know what it feeds its AI tools, read their terms, and put human authorship into what it needs to own.</p>
+<p data-block-id="brq8uq" data-audio-id="brq8uq">The next chapter turns from the rights a business owns to the rules government imposes on it: regulation of competition, consumers, the environment, and international trade, including the new rules aimed at AI itself.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Pierson v. Post</em>, 3 Cai. R. 175 (N.Y. Sup. Ct. 1805).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>U.S. Const. amend. V; <em>Kelo v. City of New London</em>, 545 U.S. 469 (2005).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Lanham Act, 15 U.S.C. §§ 1051–1141n.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>Jack Daniel's Props., Inc. v. VIP Prods. LLC</em>, 599 U.S. 140 (2023).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>15 U.S.C. § 1125(c).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>15 U.S.C. §§ 1117(d), 1125(d).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>35 U.S.C. §§ 154(a)(2), 173.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>35 U.S.C. §§ 101–103.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><em>Alice Corp. v. CLS Bank Int'l</em>, 573 U.S. 208 (2014).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>17 U.S.C. § 102.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><em>Feist Publ'ns, Inc. v. Rural Tel. Serv. Co.</em>, 499 U.S. 340 (1991).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>17 U.S.C. §§ 201(b), 302.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>17 U.S.C. § 114(b).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>17 U.S.C. §§ 411(a), 412, 504(c).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>17 U.S.C. § 107.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>17 U.S.C. § 512.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>17 U.S.C. § 1201.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><em>Andy Warhol Found. for the Visual Arts, Inc. v. Goldsmith</em>, 598 U.S. 508 (2023).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Thaler v. Perlmutter</em>, 130 F.4th 1039 (D.C. Cir. 2025), <em>cert. denied</em>, No. 25-449 (U.S. Mar. 2, 2026).<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>Copyright Registration Guidance: Works Containing Material Generated by Artificial Intelligence, 88 Fed. Reg. 16,190 (Mar. 16, 2023).<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>U.S. Copyright Office, <em>Copyright and Artificial Intelligence, Part 2: Copyrightability</em> (Jan. 29, 2025).<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p><em>Bartz v. Anthropic PBC</em>, No. C 24-05417 WHA (N.D. Cal. June 23, 2025) (order on fair use), ECF No. 231.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><em>Kadrey v. Meta Platforms, Inc.</em>, No. 23-cv-03417-VC (N.D. Cal. June 25, 2025) (order on cross-motions for partial summary judgment), ECF No. 598.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p><em>Thomson Reuters Enter. Ctr. GmbH v. Ross Intel. Inc.</em>, No. 1:20-cv-613-SB (D. Del. Feb. 11, 2025) (mem. op.), <em>aff'd</em>, No. 25-2153 (3d Cir. 2026).<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p><em>N.Y. Times Co. v. Microsoft Corp.</em>, No. 1:23-cv-11195 (S.D.N.Y. filed Dec. 27, 2023), consolidated in <em>In re OpenAI, Inc. Copyright Infringement Litig.</em>, No. 1:25-md-03143 (S.D.N.Y.).<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>U.S. Copyright Office, <em>Copyright and Artificial Intelligence, Part 3: Generative AI Training</em> (pre-publication version May 9, 2025).<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p><em>Thaler v. Vidal</em>, 43 F.4th 1207 (Fed. Cir. 2022).<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>U.S. Patent &amp; Trademark Office, Revised Inventorship Guidance for AI-Assisted Inventions (Nov. 2025) (rescinding guidance issued Feb. 13, 2024).<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>Defend Trade Secrets Act of 2016, 18 U.S.C. §§ 1836, 1839.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"n9r115","src":"/audio/blaw/n9r115.mp3"},{"id":"qeweaj","src":"/audio/blaw/qeweaj.mp3"},{"id":"3fs705","src":"/audio/blaw/3fs705.mp3"},{"id":"hh11ku","src":"/audio/blaw/hh11ku.mp3"},{"id":"mt3hh8","src":"/audio/blaw/mt3hh8.mp3"},{"id":"p6coes","src":"/audio/blaw/p6coes.mp3"},{"id":"u4n11p","src":"/audio/blaw/u4n11p.mp3"},{"id":"6iro1v","src":"/audio/blaw/6iro1v.mp3"},{"id":"ad542b","src":"/audio/blaw/ad542b.mp3"},{"id":"0my4go","src":"/audio/blaw/0my4go.mp3"},{"id":"7di4fl","src":"/audio/blaw/7di4fl.mp3"},{"id":"m5s3q4","src":"/audio/blaw/m5s3q4.mp3"},{"id":"c0xi1s","src":"/audio/blaw/c0xi1s.mp3"},{"id":"x3snj9","src":"/audio/blaw/x3snj9.mp3"},{"id":"2qbxr6","src":"/audio/blaw/2qbxr6.mp3"},{"id":"t5a5tq","src":"/audio/blaw/t5a5tq.mp3"},{"id":"af4vve","src":"/audio/blaw/af4vve.mp3"},{"id":"ar3kkw","src":"/audio/blaw/ar3kkw.mp3"},{"id":"j86ly3","src":"/audio/blaw/j86ly3.mp3"},{"id":"ovhh15","src":"/audio/blaw/ovhh15.mp3"},{"id":"32gexp","src":"/audio/blaw/32gexp.mp3"},{"id":"fbicay","src":"/audio/blaw/fbicay.mp3"},{"id":"myzffi","src":"/audio/blaw/myzffi.mp3"},{"id":"i6n7hd","src":"/audio/blaw/i6n7hd.mp3"},{"id":"9lwhmx","src":"/audio/blaw/9lwhmx.mp3"},{"id":"9qk4sl","src":"/audio/blaw/9qk4sl.mp3"},{"id":"lxk4d7","src":"/audio/blaw/lxk4d7.mp3"},{"id":"1h889z","src":"/audio/blaw/1h889z.mp3"},{"id":"ss5gnj","src":"/audio/blaw/ss5gnj.mp3"},{"id":"fs37to","src":"/audio/blaw/fs37to.mp3"},{"id":"92scje","src":"/audio/blaw/92scje.mp3"},{"id":"kpgucf","src":"/audio/blaw/kpgucf.mp3"},{"id":"het5ja","src":"/audio/blaw/het5ja.mp3"},{"id":"63xcks","src":"/audio/blaw/63xcks.mp3"},{"id":"ftxz80","src":"/audio/blaw/ftxz80.mp3"},{"id":"lbmak8","src":"/audio/blaw/lbmak8.mp3"},{"id":"3g7ppw","src":"/audio/blaw/3g7ppw.mp3"},{"id":"0qh2cj","src":"/audio/blaw/0qh2cj.mp3"},{"id":"r655wu","src":"/audio/blaw/r655wu.mp3"},{"id":"atszrg","src":"/audio/blaw/atszrg.mp3"},{"id":"jmx0m6","src":"/audio/blaw/jmx0m6.mp3"},{"id":"994ee0","src":"/audio/blaw/994ee0.mp3"},{"id":"390385","src":"/audio/blaw/390385.mp3"},{"id":"yu0iei","src":"/audio/blaw/yu0iei.mp3"},{"id":"axf3a1","src":"/audio/blaw/axf3a1.mp3"},{"id":"u1nbux","src":"/audio/blaw/u1nbux.mp3"},{"id":"2v6v3f","src":"/audio/blaw/2v6v3f.mp3"},{"id":"svavgk","src":"/audio/blaw/svavgk.mp3"},{"id":"flrrl1","src":"/audio/blaw/flrrl1.mp3"},{"id":"7t6v1o","src":"/audio/blaw/7t6v1o.mp3"},{"id":"dsb3fx","src":"/audio/blaw/dsb3fx.mp3"},{"id":"b5gpqu","src":"/audio/blaw/b5gpqu.mp3"},{"id":"ddto11","src":"/audio/blaw/ddto11.mp3"},{"id":"vr7pp4","src":"/audio/blaw/vr7pp4.mp3"},{"id":"yxxu93","src":"/audio/blaw/yxxu93.mp3"},{"id":"v8p68n","src":"/audio/blaw/v8p68n.mp3"},{"id":"35eact","src":"/audio/blaw/35eact.mp3"},{"id":"076zpx","src":"/audio/blaw/076zpx.mp3"},{"id":"npebqu","src":"/audio/blaw/npebqu.mp3"},{"id":"qtamuy","src":"/audio/blaw/qtamuy.mp3"},{"id":"8bb5kz","src":"/audio/blaw/8bb5kz.mp3"},{"id":"nwuhz6","src":"/audio/blaw/nwuhz6.mp3"},{"id":"7im6dm","src":"/audio/blaw/7im6dm.mp3"},{"id":"9bo1jg","src":"/audio/blaw/9bo1jg.mp3"},{"id":"inskvx","src":"/audio/blaw/inskvx.mp3"},{"id":"eutzfj","src":"/audio/blaw/eutzfj.mp3"},{"id":"i7nnzy","src":"/audio/blaw/i7nnzy.mp3"},{"id":"fbgy53","src":"/audio/blaw/fbgy53.mp3"},{"id":"4bswxo","src":"/audio/blaw/4bswxo.mp3"},{"id":"toyc2w","src":"/audio/blaw/toyc2w.mp3"},{"id":"19u0x2","src":"/audio/blaw/19u0x2.mp3"},{"id":"cy18am","src":"/audio/blaw/cy18am.mp3"},{"id":"wp5seh","src":"/audio/blaw/wp5seh.mp3"},{"id":"70hq6b","src":"/audio/blaw/70hq6b.mp3"},{"id":"5t6ha6","src":"/audio/blaw/5t6ha6.mp3"},{"id":"9t6b4o","src":"/audio/blaw/9t6b4o.mp3"},{"id":"ovx9y5","src":"/audio/blaw/ovx9y5.mp3"},{"id":"dl756t","src":"/audio/blaw/dl756t.mp3"},{"id":"xqt2jt","src":"/audio/blaw/xqt2jt.mp3"},{"id":"7c2fa3","src":"/audio/blaw/7c2fa3.mp3"},{"id":"8xghbl","src":"/audio/blaw/8xghbl.mp3"},{"id":"gewghg","src":"/audio/blaw/gewghg.mp3"},{"id":"lejgak","src":"/audio/blaw/lejgak.mp3"},{"id":"n4wrbm","src":"/audio/blaw/n4wrbm.mp3"},{"id":"5p9d1q","src":"/audio/blaw/5p9d1q.mp3"},{"id":"w21rpt","src":"/audio/blaw/w21rpt.mp3"},{"id":"wrpe8j","src":"/audio/blaw/wrpe8j.mp3"},{"id":"f4t4wa","src":"/audio/blaw/f4t4wa.mp3"},{"id":"graay9","src":"/audio/blaw/graay9.mp3"},{"id":"v3xhes","src":"/audio/blaw/v3xhes.mp3"},{"id":"bx0etv","src":"/audio/blaw/bx0etv.mp3"},{"id":"0kap7s","src":"/audio/blaw/0kap7s.mp3"},{"id":"dy63zw","src":"/audio/blaw/dy63zw.mp3"},{"id":"e5vhxt","src":"/audio/blaw/e5vhxt.mp3"},{"id":"ayodzh","src":"/audio/blaw/ayodzh.mp3"},{"id":"728951","src":"/audio/blaw/728951.mp3"},{"id":"ke6owk","src":"/audio/blaw/ke6owk.mp3"},{"id":"wm1ffl","src":"/audio/blaw/wm1ffl.mp3"},{"id":"hizvfc","src":"/audio/blaw/hizvfc.mp3"},{"id":"nkgr9a","src":"/audio/blaw/nkgr9a.mp3"},{"id":"w62su8","src":"/audio/blaw/w62su8.mp3"},{"id":"sxbkoo","src":"/audio/blaw/sxbkoo.mp3"},{"id":"wizham","src":"/audio/blaw/wizham.mp3"},{"id":"ira6x4","src":"/audio/blaw/ira6x4.mp3"},{"id":"f7mxzf","src":"/audio/blaw/f7mxzf.mp3"},{"id":"h3cjpc","src":"/audio/blaw/h3cjpc.mp3"},{"id":"nzpydz","src":"/audio/blaw/nzpydz.mp3"},{"id":"b1accw","src":"/audio/blaw/b1accw.mp3"},{"id":"m8q0le","src":"/audio/blaw/m8q0le.mp3"},{"id":"2n0v73","src":"/audio/blaw/2n0v73.mp3"},{"id":"whmf5h","src":"/audio/blaw/whmf5h.mp3"},{"id":"7k4rv1","src":"/audio/blaw/7k4rv1.mp3"},{"id":"vx7rwn","src":"/audio/blaw/vx7rwn.mp3"},{"id":"416474","src":"/audio/blaw/416474.mp3"},{"id":"srnf9v","src":"/audio/blaw/srnf9v.mp3"},{"id":"9ptk3i","src":"/audio/blaw/9ptk3i.mp3"},{"id":"kpxea9","src":"/audio/blaw/kpxea9.mp3"},{"id":"gslk5b","src":"/audio/blaw/gslk5b.mp3"},{"id":"n03ekm","src":"/audio/blaw/n03ekm.mp3"},{"id":"6ohy7i","src":"/audio/blaw/6ohy7i.mp3"},{"id":"xf0pob","src":"/audio/blaw/xf0pob.mp3"},{"id":"vgh65i","src":"/audio/blaw/vgh65i.mp3"},{"id":"velee3","src":"/audio/blaw/velee3.mp3"},{"id":"ef9zy1","src":"/audio/blaw/ef9zy1.mp3"},{"id":"2ia5jc","src":"/audio/blaw/2ia5jc.mp3"},{"id":"s5sqhx","src":"/audio/blaw/s5sqhx.mp3"},{"id":"dp55yk","src":"/audio/blaw/dp55yk.mp3"},{"id":"j9vwab","src":"/audio/blaw/j9vwab.mp3"},{"id":"b02g9y","src":"/audio/blaw/b02g9y.mp3"},{"id":"v24q8s","src":"/audio/blaw/v24q8s.mp3"},{"id":"ebs2r6","src":"/audio/blaw/ebs2r6.mp3"},{"id":"izbgiw","src":"/audio/blaw/izbgiw.mp3"},{"id":"p16f9b","src":"/audio/blaw/p16f9b.mp3"},{"id":"9lq327","src":"/audio/blaw/9lq327.mp3"},{"id":"b3qbyv","src":"/audio/blaw/b3qbyv.mp3"},{"id":"oaiy38","src":"/audio/blaw/oaiy38.mp3"},{"id":"mafjlx","src":"/audio/blaw/mafjlx.mp3"},{"id":"6it3ir","src":"/audio/blaw/6it3ir.mp3"},{"id":"u91ena","src":"/audio/blaw/u91ena.mp3"},{"id":"86xjp7","src":"/audio/blaw/86xjp7.mp3"},{"id":"704mjr","src":"/audio/blaw/704mjr.mp3"},{"id":"6hy02p","src":"/audio/blaw/6hy02p.mp3"},{"id":"njov48","src":"/audio/blaw/njov48.mp3"},{"id":"iww071","src":"/audio/blaw/iww071.mp3"},{"id":"f7wg63","src":"/audio/blaw/f7wg63.mp3"},{"id":"gol0ol","src":"/audio/blaw/gol0ol.mp3"},{"id":"8ume15","src":"/audio/blaw/8ume15.mp3"},{"id":"7sb40d","src":"/audio/blaw/7sb40d.mp3"},{"id":"gb6fzm","src":"/audio/blaw/gb6fzm.mp3"},{"id":"ejxzoh","src":"/audio/blaw/ejxzoh.mp3"},{"id":"dz3and","src":"/audio/blaw/dz3and.mp3"},{"id":"st571g","src":"/audio/blaw/st571g.mp3"},{"id":"8e63jf","src":"/audio/blaw/8e63jf.mp3"},{"id":"d339jc","src":"/audio/blaw/d339jc.mp3"},{"id":"5chcnz","src":"/audio/blaw/5chcnz.mp3"},{"id":"p3w312","src":"/audio/blaw/p3w312.mp3"},{"id":"3cg6in","src":"/audio/blaw/3cg6in.mp3"},{"id":"srwica","src":"/audio/blaw/srwica.mp3"},{"id":"ih38sc","src":"/audio/blaw/ih38sc.mp3"},{"id":"ilryu4","src":"/audio/blaw/ilryu4.mp3"},{"id":"6z0rdz","src":"/audio/blaw/6z0rdz.mp3"},{"id":"bmo8jc","src":"/audio/blaw/bmo8jc.mp3"},{"id":"3sbu7v","src":"/audio/blaw/3sbu7v.mp3"},{"id":"qocuuq","src":"/audio/blaw/qocuuq.mp3"},{"id":"k9eicg","src":"/audio/blaw/k9eicg.mp3"},{"id":"jhpbuy","src":"/audio/blaw/jhpbuy.mp3"},{"id":"xk7gzm","src":"/audio/blaw/xk7gzm.mp3"},{"id":"y6mxd4","src":"/audio/blaw/y6mxd4.mp3"},{"id":"t3cz9t","src":"/audio/blaw/t3cz9t.mp3"},{"id":"rc2og9","src":"/audio/blaw/rc2og9.mp3"},{"id":"n6y2jq","src":"/audio/blaw/n6y2jq.mp3"},{"id":"le7mqg","src":"/audio/blaw/le7mqg.mp3"},{"id":"wjw1vv","src":"/audio/blaw/wjw1vv.mp3"},{"id":"1h1811","src":"/audio/blaw/1h1811.mp3"},{"id":"klr041","src":"/audio/blaw/klr041.mp3"},{"id":"p4bytt","src":"/audio/blaw/p4bytt.mp3"},{"id":"au583a","src":"/audio/blaw/au583a.mp3"},{"id":"v1ahbv","src":"/audio/blaw/v1ahbv.mp3"},{"id":"3peuae","src":"/audio/blaw/3peuae.mp3"},{"id":"j0vi4l","src":"/audio/blaw/j0vi4l.mp3"},{"id":"33t9t4","src":"/audio/blaw/33t9t4.mp3"},{"id":"dtwv3w","src":"/audio/blaw/dtwv3w.mp3"},{"id":"bgk0xk","src":"/audio/blaw/bgk0xk.mp3"},{"id":"6f634u","src":"/audio/blaw/6f634u.mp3"},{"id":"cpya81","src":"/audio/blaw/cpya81.mp3"},{"id":"1lghh1","src":"/audio/blaw/1lghh1.mp3"},{"id":"73wuqg","src":"/audio/blaw/73wuqg.mp3"},{"id":"gzukgn","src":"/audio/blaw/gzukgn.mp3"},{"id":"seroiw","src":"/audio/blaw/seroiw.mp3"},{"id":"edmd8k","src":"/audio/blaw/edmd8k.mp3"},{"id":"przxfh","src":"/audio/blaw/przxfh.mp3"},{"id":"nljnhc","src":"/audio/blaw/nljnhc.mp3"},{"id":"3yhhxi","src":"/audio/blaw/3yhhxi.mp3"},{"id":"0kpkah","src":"/audio/blaw/0kpkah.mp3"},{"id":"o4u8wt","src":"/audio/blaw/o4u8wt.mp3"},{"id":"ohzm1j","src":"/audio/blaw/ohzm1j.mp3"},{"id":"0gupdj","src":"/audio/blaw/0gupdj.mp3"},{"id":"x8y5jc","src":"/audio/blaw/x8y5jc.mp3"},{"id":"zxargv","src":"/audio/blaw/zxargv.mp3"},{"id":"osmu93","src":"/audio/blaw/osmu93.mp3"},{"id":"lucfvu","src":"/audio/blaw/lucfvu.mp3"},{"id":"0ryzhh","src":"/audio/blaw/0ryzhh.mp3"},{"id":"m5jzif","src":"/audio/blaw/m5jzif.mp3"},{"id":"yvkdu7","src":"/audio/blaw/yvkdu7.mp3"},{"id":"ixmjic","src":"/audio/blaw/ixmjic.mp3"},{"id":"on387g","src":"/audio/blaw/on387g.mp3"},{"id":"8xgdv2","src":"/audio/blaw/8xgdv2.mp3"},{"id":"ddnl5x","src":"/audio/blaw/ddnl5x.mp3"},{"id":"bp77m6","src":"/audio/blaw/bp77m6.mp3"},{"id":"3vj4v5","src":"/audio/blaw/3vj4v5.mp3"},{"id":"858q7u","src":"/audio/blaw/858q7u.mp3"},{"id":"13wv14","src":"/audio/blaw/13wv14.mp3"},{"id":"2fwt9r","src":"/audio/blaw/2fwt9r.mp3"},{"id":"m4x0nk","src":"/audio/blaw/m4x0nk.mp3"},{"id":"lvk9vh","src":"/audio/blaw/lvk9vh.mp3"},{"id":"n7tywh","src":"/audio/blaw/n7tywh.mp3"},{"id":"zrxiqe","src":"/audio/blaw/zrxiqe.mp3"},{"id":"2yhzej","src":"/audio/blaw/2yhzej.mp3"},{"id":"dguia4","src":"/audio/blaw/dguia4.mp3"},{"id":"ynsoam","src":"/audio/blaw/ynsoam.mp3"},{"id":"j87uam","src":"/audio/blaw/j87uam.mp3"},{"id":"pncndy","src":"/audio/blaw/pncndy.mp3"},{"id":"1wazqe","src":"/audio/blaw/1wazqe.mp3"},{"id":"19ixtb","src":"/audio/blaw/19ixtb.mp3"},{"id":"86zz2t","src":"/audio/blaw/86zz2t.mp3"},{"id":"zhk01l","src":"/audio/blaw/zhk01l.mp3"},{"id":"f8l02h","src":"/audio/blaw/f8l02h.mp3"},{"id":"2pwn34","src":"/audio/blaw/2pwn34.mp3"},{"id":"9t84f9","src":"/audio/blaw/9t84f9.mp3"},{"id":"vef7ek","src":"/audio/blaw/vef7ek.mp3"},{"id":"lqjx3f","src":"/audio/blaw/lqjx3f.mp3"},{"id":"7wzq7o","src":"/audio/blaw/7wzq7o.mp3"},{"id":"dxaf59","src":"/audio/blaw/dxaf59.mp3"},{"id":"l3pmt3","src":"/audio/blaw/l3pmt3.mp3"},{"id":"f0lsa5","src":"/audio/blaw/f0lsa5.mp3"},{"id":"x0noeh","src":"/audio/blaw/x0noeh.mp3"},{"id":"lnxiqd","src":"/audio/blaw/lnxiqd.mp3"},{"id":"zq12c1","src":"/audio/blaw/zq12c1.mp3"},{"id":"ed0a7y","src":"/audio/blaw/ed0a7y.mp3"},{"id":"ikic04","src":"/audio/blaw/ikic04.mp3"},{"id":"srn2f9","src":"/audio/blaw/srn2f9.mp3"},{"id":"favhpk","src":"/audio/blaw/favhpk.mp3"},{"id":"37u7mo","src":"/audio/blaw/37u7mo.mp3"},{"id":"vydzm1","src":"/audio/blaw/vydzm1.mp3"},{"id":"u5q2vt","src":"/audio/blaw/u5q2vt.mp3"},{"id":"2jopjp","src":"/audio/blaw/2jopjp.mp3"},{"id":"5lg3t9","src":"/audio/blaw/5lg3t9.mp3"},{"id":"ykm9dc","src":"/audio/blaw/ykm9dc.mp3"},{"id":"twaebn","src":"/audio/blaw/twaebn.mp3"},{"id":"3dv9t9","src":"/audio/blaw/3dv9t9.mp3"},{"id":"47yn57","src":"/audio/blaw/47yn57.mp3"},{"id":"k3k3jq","src":"/audio/blaw/k3k3jq.mp3"},{"id":"brq8uq","src":"/audio/blaw/brq8uq.mp3"}]</script></div>
+</div>
+</body>
+</html>

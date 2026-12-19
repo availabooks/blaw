@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Government Regulation and International Business</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="2zl6rm" data-audio-id="2zl6rm">Chapter 14: Government Regulation and International Business</h1><div class="learning" data-block-id="i4xuoy" data-audio-id="i4xuoy">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain the main consumer protection laws governing advertising, sales practices, labeling, credit, and data privacy.</li>
+<li>Describe the purpose of antitrust law and apply the Sherman Act and Clayton Act to common business practices such as price fixing, monopolization, and mergers.</li>
+<li>Identify the major federal environmental statutes and the obligations they place on businesses.</li>
+<li>Outline the basics of international business law, including trade regulation, sovereign immunity, and choosing the law and forum for cross-border contracts.</li>
+<li>Combine the course's topics to evaluate the overall legal risk of a business decision.</li>
+<li>Describe the main compliance obligations for businesses that build, sell, or advertise AI tools, including the EU AI Act and FTC enforcement against deceptive AI claims, and identify what is still unsettled.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="4diz9w" data-audio-id="4diz9w">Most of this book has been about the law between private parties: a buyer and a seller, an employer and an employee, a company and the person its product injured. This last chapter looks at the government as a regulator of the whole marketplace. Some harms are too widespread or too technical for any one person to fight, so Congress and the states have given agencies the job. When a business crosses these lines, the consequences are not just a lawsuit from one customer. They can be fines, injunctions, forced divestitures, and, for the worst conduct, prison.</p>
+<p data-block-id="3jd2dg" data-audio-id="3jd2dg">Regulation also shapes strategy. A company deciding whether to buy a competitor, what to claim in an ad, where to build a plant, or whether to sell an AI product in Europe is making a regulatory decision as much as a business one. <a href="3.html#constitutional-and-administrative-law" class="book-link">Chapter 3. Constitutional and Administrative Law</a> introduced the agencies and their procedures, and <a href="4.html#criminal-law-and-business" class="book-link">Chapter 4. Criminal Law and Business</a> covered the criminal side of regulation. This chapter fills in the substance: consumer protection, data privacy, antitrust, environmental law, and doing business across borders.</p>
+<p data-block-id="1y9rzp" data-audio-id="1y9rzp">The book ends with a capstone case in which a growing company faces a product recall, an employee dispute, a supplier's breach, and a regulatory investigation all at once. Working through it draws on every chapter, because real legal problems rarely arrive one subject at a time.</p>
+<h2 data-number="14.1" id="a-map-of-the-regulators" data-block-id="w12i6d" data-audio-id="w12i6d"><span class="header-section-number">14.1</span> A Map of the Regulators</h2>
+<p data-block-id="x6edcz" data-audio-id="x6edcz">Many activities are regulated by more than one agency, and state attorneys general often enforce parallel state laws. This table is a starting map, not a complete list.</p>
+<table data-block-id="jddhxj" data-audio-id="jddhxj">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Business activity</th>
+<th>Main federal regulator</th>
+<th>Key laws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Advertising and marketing claims</td>
+<td>Federal Trade Commission (FTC)</td>
+<td>FTC Act § 5</td>
+</tr>
+<tr>
+<td>Food, drugs, medical devices</td>
+<td>Food and Drug Administration (FDA)</td>
+<td>Food, Drug, and Cosmetic Act</td>
+</tr>
+<tr>
+<td>Consumer product safety</td>
+<td>Consumer Product Safety Commission (CPSC)</td>
+<td>Consumer Product Safety Act</td>
+</tr>
+<tr>
+<td>Consumer credit and debt collection</td>
+<td>Consumer Financial Protection Bureau (CFPB); FTC</td>
+<td>TILA, FCRA, FDCPA</td>
+</tr>
+<tr>
+<td>Telemarketing, robocalls, texts</td>
+<td>Federal Communications Commission (FCC); FTC</td>
+<td>TCPA</td>
+</tr>
+<tr>
+<td>Personal data and security</td>
+<td>FTC; sector regulators</td>
+<td>FTC Act § 5, HIPAA, COPPA, GLBA</td>
+</tr>
+<tr>
+<td>Competition and mergers</td>
+<td>Justice Department (DOJ) Antitrust Division; FTC</td>
+<td>Sherman Act, Clayton Act</td>
+</tr>
+<tr>
+<td>Air, water, waste, chemicals</td>
+<td>Environmental Protection Agency (EPA)</td>
+<td>CAA, CWA, RCRA, CERCLA, TSCA, FIFRA</td>
+</tr>
+<tr>
+<td>Exports and sanctions</td>
+<td>Commerce Department; Treasury (OFAC)</td>
+<td>Export Administration Regulations; sanctions programs</td>
+</tr>
+<tr>
+<td>Imports and tariffs</td>
+<td>Customs and Border Protection; U.S. Trade Representative</td>
+<td>Tariff and trade statutes</td>
+</tr>
+<tr>
+<td>Foreign bribery</td>
+<td>DOJ; SEC</td>
+<td>Foreign Corrupt Practices Act</td>
+</tr>
+</tbody>
+</table>
+<div class="tip" data-block-id="0ew6l6" data-audio-id="0ew6l6">
+<blockquote>
+<p>When a regulatory question comes up, ask: <em>What activity is this? Which agency owns it? Is there a state version of the same rule?</em> Skipping the last question misses state attorneys general, who are often the most active enforcers of consumer protection and, increasingly, antitrust law.</p>
+</blockquote>
+</div>
+<h2 data-number="14.2" id="consumer-protection" data-block-id="pgmfju" data-audio-id="pgmfju"><span class="header-section-number">14.2</span> Consumer Protection</h2>
+<h3 data-number="14.2.1" id="the-ftc-and-deceptive-advertising" data-block-id="hyy6ov" data-audio-id="hyy6ov"><span class="header-section-number">14.2.1</span> The FTC and Deceptive Advertising</h3>
+<p data-block-id="1z7l62" data-audio-id="1z7l62">Section 5 of the Federal Trade Commission Act prohibits "unfair or deceptive acts or practices in or affecting commerce."<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> An ad is <strong>deceptive</strong> if it contains a representation or omission likely to mislead a consumer acting reasonably, and the point is material, meaning likely to affect the decision to buy. The FTC doesn't have to prove that anyone was actually fooled or that the advertiser meant to deceive. Three principles do most of the work:</p>
+<ul>
+<li data-block-id="hc49fn" data-audio-id="hc49fn"><strong>Claims need support before they are made.</strong> An advertiser that says "clinically proven" must have a reasonable basis <em>when it makes the claim</em>, not after the FTC calls.</li>
+<li data-block-id="2dve0f" data-audio-id="2dve0f"><strong>The net impression counts.</strong> An ad can deceive even if every sentence is literally true. Fine print can't cure a headline that says the opposite.</li>
+<li data-block-id="96rseg" data-audio-id="96rseg"><strong>Puffery is not deception.</strong> Vague boasts ("the world's best coffee") can't be proved or disproved, so they aren't actionable. Specific, measurable claims are.</li>
+</ul>
+<p data-block-id="7swnqi" data-audio-id="7swnqi">FTC remedies include cease-and-desist orders, consent orders that typically bind a company for 20 years, consumer refunds, and sometimes <strong>corrective advertising</strong>.</p>
+<div class="term" data-block-id="bhlq6f" data-audio-id="bhlq6f">
+<blockquote>
+<p><strong>Deceptive advertising</strong> — A representation, omission, or practice that is likely to mislead a reasonable consumer about a material fact, such as a product's performance, price, or safety.</p>
+</blockquote>
+</div>
+<p data-block-id="xsnwmb" data-audio-id="xsnwmb"><strong>Bait-and-switch.</strong> A seller that advertises a product at an attractive price with no real intention of selling it, then steers customers to a pricier item, engages in deception. Signs include refusing to show the advertised item, disparaging it, or not stocking a reasonable supply.</p>
+<h3 data-number="14.2.2" id="online-and-social-media-advertising" data-block-id="d78394" data-audio-id="d78394"><span class="header-section-number">14.2.2</span> Online and Social Media Advertising</h3>
+<ul>
+<li data-block-id="1e4nlu" data-audio-id="1e4nlu"><strong>Endorsements and influencers.</strong> The FTC's Endorsement Guides require a <strong>clear and conspicuous</strong> disclosure of any "material connection" between an endorser and the brand, such as payment or free products.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> "#ad" at the start of a caption is clear. A hashtag buried among twenty others is not.</li>
+<li data-block-id="sjf8pu" data-audio-id="sjf8pu"><strong>Fake reviews.</strong> The FTC's rule on consumer reviews, effective October 2024, prohibits writing, buying, or selling fake reviews, including reviews by people who don't exist or never used the product and reviews generated by AI. It also bars suppressing negative reviews through threats.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Violations can bring civil penalties.</li>
+<li data-block-id="eqy6sa" data-audio-id="eqy6sa"><strong>Subscriptions.</strong> Free trials that convert to paid plans require clear disclosure, express consent, and a simple way to cancel.</li>
+</ul>
+<h3 data-number="14.2.3" id="telemarketing-and-the-tcpa" data-block-id="uc9iee" data-audio-id="uc9iee"><span class="header-section-number">14.2.3</span> Telemarketing and the TCPA</h3>
+<p data-block-id="qiaf6u" data-audio-id="qiaf6u">The <strong>Telephone Consumer Protection Act (TCPA)</strong> restricts calls and texts made with automated dialers or prerecorded or artificial voices, and it created the National Do-Not-Call Registry.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Marketing robocalls and texts to cell phones generally need prior express written consent. Because consumers can sue for $500 per violation, or up to $1,500 if willful, one careless text campaign can become a multimillion-dollar class action. The FCC has ruled that AI-generated voices count as "artificial" voices under the statute.</p>
+<h3 data-number="14.2.4" id="labeling-food-and-drugs-and-product-safety" data-block-id="wqt0q5" data-audio-id="wqt0q5"><span class="header-section-number">14.2.4</span> Labeling, Food and Drugs, and Product Safety</h3>
+<p data-block-id="2odylw" data-audio-id="2odylw">The <strong>Fair Packaging and Labeling Act</strong> requires consumer goods to state what the product is, who made or distributed it, and the net quantity.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> The <strong>FDA</strong> regulates food safety and labeling, requires approval before most new drugs and many medical devices are sold, and prohibits <strong>adulterated</strong> and <strong>misbranded</strong> products.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> FDA violations can be crimes, and as <a href="4.html#criminal-law-and-business" class="book-link">Chapter 4. Criminal Law and Business</a> explained, corporate officers can be liable for violations they were in a position to prevent.</p>
+<p data-block-id="483g18" data-audio-id="483g18">The <strong>CPSC</strong> sets safety standards for consumer products, can ban hazardous products, and can order recalls.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> A company that obtains information reasonably supporting the conclusion that a product has a defect that could create a substantial hazard must report it to the CPSC, generally within 24 hours. Late reporting is a common source of large civil penalties. A recall doesn't end tort liability for injuries already caused (<a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>).</p>
+<h3 data-number="14.2.5" id="consumer-credit-protection" data-block-id="94foti" data-audio-id="94foti"><span class="header-section-number">14.2.5</span> Consumer Credit Protection</h3>
+<ul>
+<li data-block-id="3ahez5" data-audio-id="3ahez5">The <strong>Truth in Lending Act (TILA)</strong> requires creditors to disclose the cost of consumer credit, including the <strong>finance charge</strong> and <strong>annual percentage rate (APR)</strong>, in a standard form before the consumer is bound.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> It also caps a cardholder's liability for unauthorized credit card charges at $50.</li>
+<li data-block-id="ynlvi7" data-audio-id="ynlvi7">The <strong>Fair Credit Reporting Act (FCRA)</strong> regulates consumer reporting agencies and users of their reports.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> A business that denies credit, insurance, or employment based on a report must tell the consumer, who can dispute errors.</li>
+<li data-block-id="kiunxg" data-audio-id="kiunxg">The <strong>Fair Debt Collection Practices Act (FDCPA)</strong> bars third-party debt collectors from harassing, threatening, or lying to consumers.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></li>
+<li data-block-id="gqnzgh" data-audio-id="gqnzgh">The <strong>Consumer Financial Protection Bureau (CFPB)</strong>, created in 2010, writes rules under these laws and supervises large banks and many nonbank lenders.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> Its budget, staffing, and priorities have been in sharp political and legal dispute since 2025, so check its current status before relying on any CFPB rule or guidance.</li>
+</ul>
+<div class="term" data-block-id="8vxr2k" data-audio-id="8vxr2k">
+<blockquote>
+<p><strong>Truth in Lending Act (TILA)</strong> — A federal law requiring creditors to disclose the cost of consumer credit, including the finance charge and annual percentage rate, in a standard form before the consumer is committed.</p>
+</blockquote>
+</div>
+<h2 data-number="14.3" id="data-privacy-and-security" data-block-id="em78ya" data-audio-id="em78ya"><span class="header-section-number">14.3</span> Data Privacy and Security</h2>
+<p data-block-id="ko0g43" data-audio-id="ko0g43">The United States has no single comprehensive federal privacy law. It has a patchwork of FTC enforcement, laws for particular sectors, and fast-growing state law. Businesses with European customers also face the EU's broader regime.</p>
+<p data-block-id="n0h3vi" data-audio-id="n0h3vi"><strong>The FTC.</strong> A company that breaks its own privacy promises ("we never share your data") commits a deceptive practice, and one that fails to protect consumer data reasonably can commit an <em>unfair</em> practice even if it promised nothing.</p>
+<p data-block-id="tjns8w" data-audio-id="tjns8w"><strong>Sector laws.</strong> Several federal laws cover particular kinds of data:<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<table data-block-id="34yuyw" data-audio-id="34yuyw">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Law</th>
+<th>What it covers</th>
+<th>Main obligations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HIPAA</td>
+<td>Health information held by providers, health plans, and their business associates</td>
+<td>Limits on use and disclosure; safeguards; breach notice</td>
+</tr>
+<tr>
+<td>COPPA</td>
+<td>Online collection of data from children under 13</td>
+<td>Verifiable parental consent; parental access and deletion</td>
+</tr>
+<tr>
+<td>GLBA</td>
+<td>Customer data held by financial institutions</td>
+<td>Privacy notices; some opt-outs; security program</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="vustb9" data-audio-id="vustb9">Much data falls outside all of them. A fitness app's heart-rate data usually isn't covered by HIPAA, because the app maker isn't a health care provider or health plan.</p>
+<p data-block-id="9v7q3d" data-audio-id="9v7q3d"><strong>State laws.</strong> The <strong>California Consumer Privacy Act (CCPA)</strong>, expanded by the California Privacy Rights Act, gives residents rights to know what personal information a business collects, to delete and correct it, to opt out of its sale or sharing, and to limit the use of sensitive information.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> About twenty states now have comprehensive privacy laws. A national business usually builds one program to the strictest standard.</p>
+<p data-block-id="m843g6" data-audio-id="m843g6"><strong>The GDPR.</strong> The EU's <strong>General Data Protection Regulation</strong> is broader than any U.S. law.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> It covers any information about an identifiable person in every industry, requires a <strong>lawful basis</strong> (such as consent or performance of a contract) for each use of personal data, and reaches businesses outside the EU that offer goods or services to people in the EU or monitor their behavior. Fines can reach €20 million or 4 percent of worldwide annual turnover, whichever is higher.</p>
+<div class="term" data-block-id="4q4syz" data-audio-id="4q4syz">
+<blockquote>
+<p><strong>GDPR</strong> — The European Union's General Data Protection Regulation, which governs the processing of personal data about people in the EU, including by businesses located outside it.</p>
+</blockquote>
+</div>
+<p data-block-id="twudng" data-audio-id="twudng"><strong>Breach notification.</strong> Every state requires businesses to notify affected residents, and often the attorney general, when certain unencrypted personal information, such as Social Security or account numbers, is acquired without authorization. The GDPR generally requires notice to the regulator within 72 hours. Notice is only the start: a breach can also bring FTC or state enforcement, consumer class actions, and claims against directors who ignored warnings (<a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a>).</p>
+<div class="term" data-block-id="himaiv" data-audio-id="himaiv">
+<blockquote>
+<p><strong>Data breach</strong> — Unauthorized acquisition of or access to personal information that compromises its security or confidentiality, typically triggering legal duties to notify affected individuals and regulators.</p>
+</blockquote>
+</div>
+<h2 data-number="14.4" id="antitrust-law" data-block-id="sywu1v" data-audio-id="sywu1v"><span class="header-section-number">14.4</span> Antitrust Law</h2>
+<p data-block-id="ojt1mj" data-audio-id="ojt1mj"><strong>Antitrust law</strong> protects competition, which produces lower prices, better products, and more innovation. Firms sometimes find it more profitable to stop competing, by agreeing with rivals or by using market power to keep rivals out. The main statutes are the Sherman Act of 1890 and the Clayton Act of 1914, and the FTC Act adds a ban on "unfair methods of competition."</p>
+<p data-block-id="kohcyw" data-audio-id="kohcyw">The law protects <em>competition</em>, not <em>competitors</em>. A firm that drives rivals out of business with a better or cheaper product has done exactly what the law wants. That distinction is the heart of this chapter's interview.</p>
+<h3 data-number="14.4.1" id="the-sherman-act" data-block-id="dubikk" data-audio-id="dubikk"><span class="header-section-number">14.4.1</span> The Sherman Act</h3>
+<ul>
+<li data-block-id="tdktae" data-audio-id="tdktae"><strong>Section 1</strong> prohibits every "contract, combination . . . or conspiracy, in restraint of trade." It requires an agreement between two or more separate parties.</li>
+<li data-block-id="wy6g7f" data-audio-id="wy6g7f"><strong>Section 2</strong> prohibits monopolizing, attempting to monopolize, or conspiring to monopolize any part of trade or commerce. A single firm can violate it.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></li>
+</ul>
+<p data-block-id="ieqojg" data-audio-id="ieqojg">Violations are felonies, punishable by fines of up to $100 million for corporations and up to ten years in prison for individuals, although the DOJ prosecutes criminally only "hard-core" cartels such as price fixing, bid rigging, and market allocation. Private parties injured by a violation can recover <strong>treble damages</strong>, three times their losses, plus attorney's fees.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<div class="term" data-block-id="hbbw9o" data-audio-id="hbbw9o">
+<blockquote>
+<p><strong>Sherman Act</strong> — The 1890 federal antitrust statute that prohibits agreements in unreasonable restraint of trade (Section 1) and monopolization and attempted monopolization (Section 2).</p>
+</blockquote>
+</div>
+<h3 data-number="14.4.2" id="per-se-rules-and-the-rule-of-reason" data-block-id="mgyed8" data-audio-id="mgyed8"><span class="header-section-number">14.4.2</span> Per Se Rules and the Rule of Reason</h3>
+<p data-block-id="3zqh46" data-audio-id="3zqh46">Read literally, Section 1 would outlaw every contract. In <a href="https://www.courtlistener.com/opinion/97416/standard-oil-company-of-new-jersey-appts-v-united-states/"><em>Standard Oil Co. of New Jersey v. United States</em></a> (1911), the Supreme Court upheld the breakup of Standard Oil and held that the Act forbids only <em>unreasonable</em> restraints of trade.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> Under this <strong>rule of reason</strong>, a court weighs a restraint's harm to competition against its benefits, looking at the market, the firms' power, and the restraint's purpose and effect.</p>
+<p data-block-id="ixacb6" data-audio-id="ixacb6">For a few kinds of conduct that are almost always harmful, courts skip that analysis and apply a <strong>per se rule</strong>. In <a href="https://www.courtlistener.com/opinion/103352/united-states-v-socony-vacuum-oil-co/"><em>United States v. Socony-Vacuum Oil Co.</em></a> (1940), oil companies argued that their program of buying up surplus gasoline to stabilize prices was a reasonable response to ruinous competition. The Court held that price-fixing agreements are illegal per se, whatever the justification and whether or not the prices were reasonable.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></p>
+<div class="term" data-block-id="bzlb9k" data-audio-id="bzlb9k">
+<blockquote>
+<p><strong>Per se violation</strong> — Conduct, such as horizontal price fixing, that courts treat as illegal without examining its actual effects or justifications.</p>
+<p><strong>Rule of reason</strong> — The general antitrust standard, under which a court weighs a restraint's anticompetitive harms against its procompetitive benefits in the relevant market.</p>
+</blockquote>
+</div>
+<h3 data-number="14.4.3" id="horizontal-and-vertical-restraints" data-block-id="wjnkeo" data-audio-id="wjnkeo"><span class="header-section-number">14.4.3</span> Horizontal and Vertical Restraints</h3>
+<p data-block-id="sufodn" data-audio-id="sufodn">A <strong>horizontal restraint</strong> is an agreement among competitors at the same level of the market.</p>
+<ul>
+<li data-block-id="5yqubk" data-audio-id="5yqubk"><strong>Price fixing</strong>, including fixing discounts, credit terms, or employee wages, is per se illegal.</li>
+<li data-block-id="cu9u9z" data-audio-id="cu9u9z"><strong>Market division</strong> ("you take the East, we take the West") is per se illegal.</li>
+<li data-block-id="46408n" data-audio-id="46408n"><strong>Group boycotts</strong>, agreements among competitors to refuse to deal with someone, can be per se illegal.</li>
+<li data-block-id="brmrt7" data-audio-id="brmrt7"><strong>Information exchanges</strong> about current or future prices are judged under the rule of reason but can also be evidence of a conspiracy.</li>
+</ul>
+<p data-block-id="uo8bh0" data-audio-id="uo8bh0">No written contract is needed; a conspiracy can be proved from conduct and emails. Merely following a competitor's price increase, without agreement, is lawful <strong>conscious parallelism</strong>.</p>
+<div class="term" data-block-id="fna144" data-audio-id="fna144">
+<blockquote>
+<p><strong>Price fixing</strong> — An agreement among competitors to raise, lower, or stabilize prices or price terms. It is a per se violation of Section 1 of the Sherman Act.</p>
+</blockquote>
+</div>
+<div class="caution" data-block-id="sj3ccr" data-audio-id="sj3ccr">
+<blockquote>
+<p>Antitrust trouble often starts at trade shows and in group chats. A salesperson who says to a competitor, "Nobody's going below $40 this quarter, right?" may have started a criminal conspiracy. Train employees to walk away from any conversation with a competitor about prices, customers, bids, or wages, and to report it.</p>
+</blockquote>
+</div>
+<p data-block-id="hfi38h" data-audio-id="hfi38h">A <strong>vertical restraint</strong> is an agreement between firms at different levels of the distribution chain, such as a manufacturer and its dealers. Most are judged under the rule of reason, because they often help a brand compete against other brands. For almost a century, a manufacturer's agreement with retailers setting a <em>minimum</em> resale price was illegal per se. In <a href="https://www.courtlistener.com/opinion/145701/leegin-creative-leather-products-inc-v-psks-inc/"><em>Leegin Creative Leather Products, Inc. v. PSKS, Inc.</em></a> (2007), a leather-goods maker cut off a store that discounted its products. The Supreme Court overruled the old rule and held that minimum resale price agreements are judged under the rule of reason.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> Some states still treat them as illegal under state law.</p>
+<h3 data-number="14.4.4" id="monopolization" data-block-id="au3myc" data-audio-id="au3myc"><span class="header-section-number">14.4.4</span> Monopolization</h3>
+<p data-block-id="szd2im" data-audio-id="szd2im">Being a monopolist is not illegal. In <a href="https://www.courtlistener.com/opinion/107254/united-states-v-grinnell-corp/"><em>United States v. Grinnell Corp.</em></a> (1966), the Supreme Court said monopolization has two elements: "(1) the possession of monopoly power in the relevant market and (2) the willful acquisition or maintenance of that power as distinguished from growth or development as a consequence of a superior product, business acumen, or historic accident."<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
+<p data-block-id="rzg6ih" data-audio-id="rzg6ih"><strong>Monopoly power</strong> is the power to control prices or exclude competition. Courts usually infer it from a large market share (generally above about two-thirds) protected by <strong>barriers to entry</strong> such as high start-up costs or network effects. Everything depends on the <strong>relevant market</strong>: which products buyers treat as substitutes, and where they can turn for supply. <strong>Exclusionary conduct</strong> harms competition rather than winning it, for example exclusive contracts that lock up distribution or <strong>predatory pricing</strong> below cost with a realistic prospect of recouping the losses. <strong>Attempted monopolization</strong> requires exclusionary conduct, a specific intent to monopolize, and a dangerous probability of success.</p>
+<div class="term" data-block-id="ipjelj" data-audio-id="ipjelj">
+<blockquote>
+<p><strong>Monopolization</strong> — The possession of monopoly power in a relevant market together with its willful acquisition or maintenance through exclusionary conduct, rather than through a superior product, business skill, or historical accident.</p>
+</blockquote>
+</div>
+<h3 data-number="14.4.5" id="the-clayton-act" data-block-id="e7p26h" data-audio-id="e7p26h"><span class="header-section-number">14.4.5</span> The Clayton Act</h3>
+<p data-block-id="3xtegh" data-audio-id="3xtegh">The Clayton Act reaches practices whose effect "may be substantially to lessen competition or tend to create a monopoly," catching problems before a monopoly forms.</p>
+<ul>
+<li data-block-id="5dm251" data-audio-id="5dm251"><strong>Price discrimination.</strong> Section 2, as amended by the Robinson-Patman Act, bars charging different buyers different prices for goods of like grade and quality where competition may be harmed.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> Cost differences and good-faith meeting of a competitor's price are defenses.</li>
+<li data-block-id="cl7975" data-audio-id="cl7975"><strong>Exclusive dealing and tying.</strong> Section 3 bars selling goods on condition that the buyer not deal in a competitor's goods (<strong>exclusive dealing</strong>) or that it also buy a different product (<strong>tying</strong>), where competition may be substantially lessened.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> Courts have applied a form of per se rule to tying when the seller has market power in the tying product, although the featured case shows why that rule fits software poorly.</li>
+<li data-block-id="ekm19g" data-audio-id="ekm19g"><strong>Mergers.</strong> Section 7 bars acquisitions that may substantially lessen competition.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> <strong>Horizontal mergers</strong> between competitors get the closest look. <strong>Vertical mergers</strong> raise concerns if the merged firm could cut rivals off from inputs or customers. Under the <strong>Hart-Scott-Rodino Act</strong>, parties to deals above an annually adjusted threshold must notify the FTC and DOJ and wait, usually 30 days, before closing.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> The agencies can demand more information, negotiate divestitures, or sue to block the deal.</li>
+</ul>
+<div class="term" data-block-id="drblle" data-audio-id="drblle">
+<blockquote>
+<p><strong>Tying arrangement</strong> — A seller's refusal to sell one product (the tying product) unless the buyer also buys a second, separate product (the tied product).</p>
+<p><strong>Merger</strong> — The combination of two companies into one, typically by one acquiring the stock or assets of the other. Mergers that may substantially lessen competition are prohibited by Section 7 of the Clayton Act.</p>
+</blockquote>
+</div>
+<p data-block-id="09nook" data-audio-id="09nook"><strong>Enforcement.</strong> The DOJ and FTC share civil enforcement; only the DOJ brings criminal cases. State attorneys general enforce federal law on behalf of their residents and their own antitrust laws, which are often broader.</p>
+<h3 data-number="14.4.6" id="antitrust-and-technology-platforms" data-block-id="6v6eo1" data-audio-id="6v6eo1"><span class="header-section-number">14.4.6</span> Antitrust and Technology Platforms</h3>
+<p data-block-id="ydz1nv"><span class="audio-chunk" data-audio-id="3w1nl9">Digital platforms are often free to users, grow more valuable as more people use them (<strong>network effects</strong>), and often host rivals' products while selling their own. In <em>United States v. Google LLC</em>, the federal district court in Washington, D.C., held in August 2024 that Google had unlawfully maintained monopolies in general search services and search text advertising, largely through exclusive contracts paying Apple, Samsung, wireless carriers, and browser makers to make Google the default search engine.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> In a September 2025 remedies decision, the court declined to order a sale of the Chrome browser but barred exclusive default contracts and required Google to share certain search data with qualified competitors. </span><span class="audio-chunk" data-audio-id="zio43a">As of this writing, Google's appeal and a cross-appeal by the DOJ and states are pending in the D.C. Circuit. The <em>Google</em> court relied heavily on this chapter's featured case.</span></p>
+<h2 data-number="14.5" id="featured-case-united-states-v.-microsoft-corp." data-block-id="husb3m" data-audio-id="husb3m"><span class="header-section-number">14.5</span> Featured Case: <em>United States v. Microsoft Corp.</em></h2>
+<p data-block-id="plb56x" data-audio-id="plb56x"><strong><a href="https://www.courtlistener.com/opinion/185418/united-states-v-microsoft-corp/"><em>United States v. Microsoft Corp.</em></a>, 253 F.3d 34 (D.C. Cir. 2001) (en banc).</strong> In the 1990s, Microsoft's Windows ran on more than 90 percent of Intel-compatible personal computers. Its position was protected by an <strong>applications barrier to entry</strong>: consumers wanted the operating system that ran the most applications, and developers wrote for the operating system most consumers had. Netscape's Navigator browser and Sun's Java technology threatened that barrier. They were <strong>middleware</strong> that could let programs run on any operating system, so users would no longer need Windows in particular.</p>
+<p data-block-id="nqwmez" data-audio-id="nqwmez">Microsoft fought back. It licensed Windows to computer makers only if they kept Internet Explorer and didn't feature rival browsers, built Internet Explorer into Windows in ways that made it hard to remove, signed exclusive promotion deals with internet access providers, and worked to undermine Java. The Justice Department and a group of states sued, and the district court found monopoly maintenance, attempted monopolization of the browser market, and unlawful tying, and ordered Microsoft split in two.</p>
+<p data-block-id="6oz534" data-audio-id="6oz534">The D.C. Circuit, sitting en banc, unanimously affirmed in part and reversed in part:</p>
+<ul>
+<li data-block-id="i9s1rf" data-audio-id="i9s1rf"><strong>Monopoly maintenance: affirmed.</strong> Microsoft had monopoly power, and many of its practices were exclusionary. The court set out a framework still used today. The plaintiff must show that the conduct harms competition; the monopolist may offer a procompetitive justification; the plaintiff may then rebut it or show that the harm outweighs the benefit. To be exclusionary, the court said, a monopolist's act "must harm the competitive process and thereby harm consumers. In contrast, harm to one or more competitors will not suffice."</li>
+<li data-block-id="zvjlya" data-audio-id="zvjlya"><strong>Attempted monopolization of browsers: reversed,</strong> because no browser market had been properly defined.</li>
+<li data-block-id="vro4xu" data-audio-id="vro4xu"><strong>Tying: vacated and remanded.</strong> Tying involving a software <em>platform</em> must be judged under the rule of reason, because integrating new features can benefit consumers in ways courts have little experience assessing.</li>
+<li data-block-id="6tz58e" data-audio-id="6tz58e"><strong>The breakup order: vacated.</strong> The trial judge had given secret interviews to reporters during the case, which created an appearance of bias. The case went to a new judge.</li>
+</ul>
+<p data-block-id="8d3ajh" data-audio-id="8d3ajh">The government then dropped the tying claim and settled. The 2002 consent decree imposed conduct rules instead of a breakup: Microsoft had to let computer makers feature rival software, could not retaliate against companies that supported rivals, and had to share technical interfaces with other developers.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a></p>
+<p data-block-id="cpasp0" data-audio-id="cpasp0"><strong>Why this case:</strong> It shows monopolization, tying, and the difference between per se rules and the rule of reason in a technology market students understand, and it is the starting point for today's cases against large technology platforms.</p>
+<p data-block-id="vx3uj8" data-audio-id="vx3uj8"><strong>Discussion question:</strong> Compare Microsoft's bundling of a browser with Windows to a current platform practice, such as a default search engine or an app store's payment rules. Is it the same kind of conduct? What facts would you need to decide?</p>
+<div class="caution" data-block-id="qiu5ru" data-audio-id="qiu5ru">
+<blockquote>
+<p><em>Microsoft</em> is often summarized as "Microsoft lost because it was too big" or "because it bundled a free browser." Neither is right. Its monopoly was not the violation, and the court said that adding features to a product often helps consumers. Microsoft lost because specific practices kept rivals from reaching customers and served no legitimate purpose other than protecting the monopoly.</p>
+</blockquote>
+</div>
+<h3 data-number="14.5.1" id="practice-take-a-platform-complaint-at-the-attorney-generals-office" data-block-id="cygs99" data-audio-id="cygs99"><span class="header-section-number">14.5.1</span> Practice: Take a Platform Complaint at the Attorney General's Office</h3>
+<p data-block-id="vo6vri" data-audio-id="vo6vri">The people who call an antitrust enforcer are almost always competitors, and antitrust law protects competition, not competitors. In this exercise your AI assistant plays the founder of a small software company whose app was pushed aside by a dominant platform. You are an intern in a state attorney general's antitrust unit taking the first interview. Your job is to draw out the market facts, separate harm to one company from harm to competition, and explain the law without promising anything.</p>
+<div id="platform-lockout" class="interview">
+</div>
+<h2 data-number="14.6" id="environmental-law" data-block-id="sy0e02" data-audio-id="sy0e02"><span class="header-section-number">14.6</span> Environmental Law</h2>
+<p data-block-id="c9nxms" data-audio-id="c9nxms">Environmental law regulates what businesses release into the air, water, and land. The EPA enforces the federal statutes, but states run most permit programs and often add stricter rules, and several statutes allow citizen suits.</p>
+<p data-block-id="np4n0d" data-audio-id="np4n0d"><strong>NEPA.</strong> The <strong>National Environmental Policy Act</strong> requires federal agencies to consider the environmental effects of their major actions.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> It matters to any business whose project, such as a pipeline or mine, needs a federal permit, land, or money. For actions that may significantly affect the environment, the agency must prepare an <strong>environmental impact statement (EIS)</strong>. NEPA requires the agency to look before it leaps, not to choose the greenest option, and its procedures have been revised repeatedly in recent years.</p>
+<div class="term" data-block-id="ybheak" data-audio-id="ybheak">
+<blockquote>
+<p><strong>Environmental impact statement (EIS)</strong> — A detailed analysis, required by NEPA for major federal actions significantly affecting the environment, of a project's environmental effects and its reasonable alternatives.</p>
+</blockquote>
+</div>
+<p data-block-id="ble8un" data-audio-id="ble8un"><strong>Air and water.</strong> The <strong>Clean Air Act</strong> sets national air quality standards, requires states to plan to meet them, and requires new and modified major sources, such as power plants and factories, to obtain permits and use EPA-set pollution controls.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> The <strong>Clean Water Act</strong> prohibits discharging pollutants from a point source, such as a pipe or ditch, into the "waters of the United States" without a permit, and requires a separate permit to fill covered wetlands.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> Which wetlands are covered has been fought over for decades.</p>
+<p data-block-id="25y5bd" data-audio-id="25y5bd"><strong>Toxic substances and pesticides.</strong> The <strong>Toxic Substances Control Act</strong> requires notice to the EPA before a new chemical is made or imported and lets the EPA restrict chemicals that present unreasonable risks.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a> The <strong>Federal Insecticide, Fungicide, and Rodenticide Act</strong> requires pesticides to be registered before sale and used according to their labels.<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a></p>
+<p data-block-id="nd5bc3" data-audio-id="nd5bc3"><strong>Hazardous waste.</strong> The <strong>Resource Conservation and Recovery Act (RCRA)</strong> regulates hazardous waste "from cradle to grave": generators must identify, store, and ship it with a manifest to a permitted facility.<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> The <strong>Comprehensive Environmental Response, Compensation, and Liability Act (CERCLA)</strong>, or <strong>Superfund</strong>, governs cleanup of contaminated sites, and its liability rules are among the harshest in American law.<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> Liable parties include current owners and operators, owners and operators at the time of disposal, those who arranged for disposal, and transporters. Liability is <strong>strict</strong> (lawful, permitted disposal is no defense), <strong>joint and several</strong> (one party can be made to pay the whole cost and then seek contribution), and <strong>retroactive</strong> to disposal before 1980. A buyer's main protection is the bona fide prospective purchaser defense, which requires "all appropriate inquiries," usually a Phase I environmental site assessment, before purchase.</p>
+<div class="term" data-block-id="omlj5m" data-audio-id="omlj5m">
+<blockquote>
+<p><strong>Superfund</strong> — The common name for CERCLA, the federal law that makes current and past owners and operators of contaminated sites, and those who arranged for or transported waste there, strictly, jointly, and severally liable for cleanup costs.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="u9nlbj" data-audio-id="u9nlbj">
+<blockquote>
+<p>Never buy industrial real estate, or a company that owns it, without an environmental site assessment. Cleanup costs can exceed the property's value many times over and can follow the new owner. Knowing environmental violations can also be crimes, so well-run businesses track every permit condition, assign someone to each, and audit themselves; the EPA's audit policy can reduce penalties for violations a company finds, discloses, and fixes.</p>
+</blockquote>
+</div>
+<h2 data-number="14.7" id="international-business-law" data-block-id="aau9ve" data-audio-id="aau9ve"><span class="header-section-number">14.7</span> International Business Law</h2>
+<p data-block-id="7mg3cf" data-audio-id="7mg3cf">There is no world court with general power to enforce a cross-border contract. International business law draws on <strong>treaties</strong> (a ratified treaty has the force of a federal statute in the United States), <strong>customary international law</strong>, <strong>international organizations</strong> such as the World Trade Organization, and, most often, the <strong>national law</strong> of one country, chosen by the contract or by a court. The parties' own contract choices matter more than they do at home.</p>
+<h3 data-number="14.7.1" id="act-of-state-and-sovereign-immunity" data-block-id="vc7jlb" data-audio-id="vc7jlb"><span class="header-section-number">14.7.1</span> Act of State and Sovereign Immunity</h3>
+<p data-block-id="iu457p" data-audio-id="iu457p">The <strong>act of state doctrine</strong> says U.S. courts will not judge the validity of a foreign government's official acts within its own territory. In <a href="https://www.law.cornell.edu/supremecourt/text/376/398"><em>Banco Nacional de Cuba v. Sabbatino</em></a> (1964), the Supreme Court refused to examine Cuba's expropriation of sugar owned by a largely American-owned company, even though it was alleged to violate international law.<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> Congress later limited the doctrine for some expropriation claims, but a business whose assets are seized abroad usually relies on political risk insurance and investment treaties, not U.S. courts.</p>
+<p data-block-id="cla3kl" data-audio-id="cla3kl"><strong>Sovereign immunity</strong> protects foreign nations from suit. Under the <strong>Foreign Sovereign Immunities Act (FSIA)</strong>, foreign states are immune unless an exception applies, such as a waiver or <strong>commercial activity</strong> carried on in the United States or abroad with a direct effect here.<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> In <a href="https://www.courtlistener.com/opinion/112748/republic-of-argentina-v-weltover-inc/"><em>Republic of Argentina v. Weltover, Inc.</em></a> (1992), Argentina issued bonds and then unilaterally extended the payment dates. The Supreme Court held that issuing bonds was commercial activity, because Argentina acted like a private market participant rather than a regulator, and that its failure to pay in New York had a direct effect in the United States. Argentina could be sued.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a></p>
+<div class="term" data-block-id="ytixj9" data-audio-id="ytixj9">
+<blockquote>
+<p><strong>Sovereign immunity</strong> — The doctrine that a foreign nation cannot be sued in another nation's courts. In the United States, the Foreign Sovereign Immunities Act grants immunity subject to exceptions, including for commercial activity.</p>
+</blockquote>
+</div>
+<h3 data-number="14.7.2" id="the-cisg-and-the-ucc" data-block-id="z5qoif" data-audio-id="z5qoif"><span class="header-section-number">14.7.2</span> The CISG and the UCC</h3>
+<p data-block-id="damh90" data-audio-id="damh90">The <strong>United Nations Convention on Contracts for the International Sale of Goods (CISG)</strong> applies automatically to sales of goods between businesses in different countries that have ratified it, including the United States and most major trading nations, unless the contract opts out. Several of its rules differ from UCC Article 2, which <a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a> covered:</p>
+<table data-block-id="u3yw23" data-audio-id="u3yw23">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Issue</th>
+<th>UCC Article 2</th>
+<th>CISG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing requirement</td>
+<td>Sales of $500 or more generally need a signed writing</td>
+<td>No writing required</td>
+</tr>
+<tr>
+<td>Acceptance with different terms</td>
+<td>Can form a contract (§2-207)</td>
+<td>Material changes make it a counteroffer</td>
+</tr>
+<tr>
+<td>When acceptance is effective</td>
+<td>Generally when sent (mailbox rule)</td>
+<td>When it reaches the offeror</td>
+</tr>
+<tr>
+<td>Buyer's right to reject</td>
+<td>Perfect tender rule, with exceptions</td>
+<td>Buyer may avoid the contract only for a "fundamental breach"</td>
+</tr>
+<tr>
+<td>Consumer sales</td>
+<td>Covered</td>
+<td>Excluded</td>
+</tr>
+</tbody>
+</table>
+<div class="term" data-block-id="i0evw9" data-audio-id="i0evw9">
+<blockquote>
+<p><strong>CISG</strong> — The United Nations Convention on Contracts for the International Sale of Goods, a treaty that governs sales of goods between businesses in different ratifying countries unless the parties opt out.</p>
+</blockquote>
+</div>
+<h3 data-number="14.7.3" id="choice-of-law-forum-and-arbitration" data-block-id="73f8oq" data-audio-id="73f8oq"><span class="header-section-number">14.7.3</span> Choice of Law, Forum, and Arbitration</h3>
+<p data-block-id="3eduu0" data-audio-id="3eduu0">A <strong>choice-of-law clause</strong> picks the governing law, and a <strong>forum-selection clause</strong> picks the court. In <a href="https://www.courtlistener.com/opinion/108566/the-bremen-v-zapata-off-shore-co/"><em>The Bremen v. Zapata Off-Shore Co.</em></a> (1972), a Texas company hired a German company to tow an oil rig to Italy under a contract sending disputes to London, then sued in Florida after the rig was damaged. The Supreme Court held that forum-selection clauses in international commercial contracts are presumptively valid and enforceable unless the resisting party clearly shows enforcement would be unreasonable and unjust, or the clause resulted from fraud or overreaching.<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a></p>
+<p data-block-id="7nfhya" data-audio-id="7nfhya">Many businesses choose <strong>international arbitration</strong> instead. Under the New York Convention, which more than 170 countries have joined, courts must enforce written arbitration agreements and recognize foreign arbitral awards, with narrow exceptions.<a href="#fn38" class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a> A court judgment can be much harder to enforce abroad. <a href="2.html#courts-and-dispute-resolution" class="book-link">Chapter 2. Courts and Dispute Resolution</a> covered arbitration at home.</p>
+<div class="term" data-block-id="repa9l" data-audio-id="repa9l">
+<blockquote>
+<p><strong>Choice-of-law clause</strong> — A contract term that specifies which jurisdiction's law will govern the contract and disputes arising from it.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="4n8c7r" data-audio-id="4n8c7r">
+<blockquote>
+<p>A cross-border sales contract should state the governing law and whether the CISG applies, the forum or arbitral institution, the language of proceedings, the currency, and a delivery term (such as an Incoterms rule) that says when risk passes.</p>
+</blockquote>
+</div>
+<h3 data-number="14.7.4" id="export-controls-sanctions-and-tariffs" data-block-id="ascnb3" data-audio-id="ascnb3"><span class="header-section-number">14.7.4</span> Export Controls, Sanctions, and Tariffs</h3>
+<p data-block-id="q0pr8x" data-audio-id="q0pr8x">The <strong>Export Administration Regulations</strong> control "dual-use" items with civilian and military uses, including many semiconductors and advanced AI chips; whether a license is needed depends on the item, destination, end user, and end use.<a href="#fn39" class="footnote-ref" id="fnref39" role="doc-noteref"><sup>39</sup></a> Treasury's Office of Foreign Assets Control enforces <strong>sanctions</strong> that bar dealings with listed countries, companies, and people, and civil penalties can apply even when a company didn't know its customer was listed. Screening customers is a basic step.</p>
+<p data-block-id="idj6ot" data-audio-id="idj6ot">A <strong>tariff</strong> is a tax on imports. Members of the <strong>World Trade Organization (WTO)</strong> commit to limit tariffs, to give every member's goods the treatment they give any nation's (<strong>most-favored-nation</strong> treatment), and to treat imports like domestic goods once inside the market (<strong>national treatment</strong>). U.S. law lets the President impose tariffs for national security (Section 232) and against unfair foreign practices (Section 301), and tariffs imposed in 2025 under emergency economic powers were challenged in court. Because rates have changed often since 2025, importers should check current rates before pricing a contract, and the contract should say who bears tariff changes.</p>
+<h3 data-number="14.7.5" id="the-fcpa" data-block-id="ihy2wm" data-audio-id="ihy2wm"><span class="header-section-number">14.7.5</span> The FCPA</h3>
+<p data-block-id="zam3bt" data-audio-id="zam3bt">The <strong>Foreign Corrupt Practices Act (FCPA)</strong> makes it a crime for U.S. companies, companies listed on U.S. exchanges, and their employees and agents to offer or pay anything of value to a foreign official to obtain or keep business, and requires listed companies to keep accurate books and internal controls.<a href="#fn40" class="footnote-ref" id="fnref40" role="doc-noteref"><sup>40</sup></a> Payments through local agents are covered if the company knew, or deliberately avoided knowing, they would be passed on. A narrow exception allows small "facilitating payments" for routine actions, but other countries' laws, such as the U.K. Bribery Act, have no such exception. The Justice Department narrowed its FCPA enforcement priorities in 2025, but the statute is unchanged and future administrations may enforce it differently.</p>
+<div class="note" data-block-id="xefy4a" data-audio-id="xefy4a">
+<blockquote>
+<p><strong>Tech Focus: Compliance for Businesses That Build, Sell, or Advertise AI</strong></p>
+<p>No single U.S. statute regulates AI. A business that builds or markets AI is governed by this chapter's consumer protection, privacy, and antitrust laws, plus AI-specific rules abroad and in the states. Here is where things stand as of October 2026.</p>
+<p><strong>The EU AI Act.</strong> The EU's Artificial Intelligence Act, the first comprehensive AI law, entered into force on August 1, 2024, and sorts AI systems by risk.<a href="#fn41" class="footnote-ref" id="fnref41" role="doc-noteref"><sup>41</sup></a> <strong>Prohibited practices</strong>, such as social scoring, harmful manipulation, untargeted scraping of facial images, and emotion recognition in workplaces and schools, have been banned since February 2, 2025. Duties for providers of <strong>general-purpose AI models</strong>, including technical documentation, a copyright policy, and a summary of training content, have applied since August 2, 2025. <strong>High-risk</strong> systems, such as AI used in hiring, credit, and education, face the heaviest duties: risk management, data governance, human oversight, and registration. Like the GDPR, the Act reaches non-EU businesses whose systems are sold or used in the EU. Fines for prohibited practices can reach €35 million or 7 percent of worldwide turnover.</p>
+<p>The high-risk rules were due to apply on August 2, 2026. In November 2025 the European Commission proposed a "Digital Omnibus on AI" to delay them, partly because the technical standards weren't ready. Parliament and the Council agreed in May 2026, and the amending regulation took effect July 27, 2026.<a href="#fn42" class="footnote-ref" id="fnref42" role="doc-noteref"><sup>42</sup></a> High-risk duties now apply from <strong>December 2, 2027</strong> for systems listed in Annex III (such as hiring and credit tools) and from <strong>August 2, 2028</strong> for AI built into products covered by EU product-safety law. The amendments also ban AI systems that generate non-consensual intimate imagery or child sexual abuse material, from December 2, 2026. The delay postpones the rules; it doesn't repeal them, and guidance and standards are still being written.</p>
+<p><strong>The FTC and AI claims.</strong> In September 2024 the FTC announced "Operation AI Comply," five cases against companies that used AI claims to deceive. DoNotPay, which called itself "the world's first robot lawyer," agreed to pay $193,000; Rytr was accused of offering a tool that generated fake reviews; and three schemes promised AI-powered income. Then-Chair Lina Khan said the cases showed "there is no AI exemption from the laws on the books."<a href="#fn43" class="footnote-ref" id="fnref43" role="doc-noteref"><sup>43</sup></a> Under new leadership, the FTC set aside the Rytr order in December 2025, concluding that the complaint hadn't alleged a violation and that the order burdened AI innovation. It has continued to pursue false claims about what AI products can do or what buyers will earn. Saying a product is "AI-powered" or performs like a human professional is still an advertising claim that must be true and supported; exaggerating AI capabilities, or <strong>"AI washing,"</strong> is deceptive.</p>
+<p><strong>Federal policy.</strong> In January 2025 the new administration revoked the 2023 executive order on AI safety and told agencies to remove barriers to AI development, followed by an AI Action Plan in July 2025. A December 2025 executive order targeted state AI laws the administration considers burdensome and directed the Justice Department to create an AI Litigation Task Force to challenge them, which it did in January 2026.<a href="#fn44" class="footnote-ref" id="fnref44" role="doc-noteref"><sup>44</sup></a> An executive order can't by itself override a state statute; that takes Congress or a court. How far states can regulate AI, and whether Congress will adopt a preemptive federal standard, remain open questions as of this writing.</p>
+<p><strong>What to do now.</strong> Match every AI marketing claim to evidence, plan EU compliance around the new dates, and watch state AI laws. An AI tool can help frame questions about these rules, but they change monthly, and only a current, verified source or a lawyer can say what applies to you.</p>
+</blockquote>
+</div>
+<h2 data-number="14.8" id="bringing-it-together-a-capstone-case" data-block-id="socqkt" data-audio-id="socqkt"><span class="header-section-number">14.8</span> Bringing It Together: A Capstone Case</h2>
+<p data-block-id="vt2tio" data-audio-id="vt2tio">This case can serve as the course's final project. Every issue in it draws on a chapter of this book.</p>
+<p data-block-id="k8xlkr" data-audio-id="k8xlkr"><strong>Harbor &amp; Hearth, Inc.</strong>, a Delaware corporation based in Ohio, makes smart space heaters. It has 180 employees and is about to raise money from outside investors. Its CEO, Lena Brandt, is its largest shareholder. In a single month:</p>
+<ol type="1">
+<li data-block-id="k2h98b" data-audio-id="k2h98b"><strong>A product problem.</strong> Customers report that the HH-200 heater's control board can overheat. Two small fires caused property damage, and a child suffered a minor burn. Six months ago an engineer flagged overheating in testing, and a product manager replied by email, "Let's watch the field data before we spend on a fix." Nothing has been reported to the CPSC.</li>
+<li data-block-id="643dxf" data-audio-id="643dxf"><strong>A supplier breach.</strong> The boards come from a Malaysian supplier under a contract that says nothing about governing law or disputes. Harbor &amp; Hearth's lab believes the supplier substituted a cheaper capacitor that didn't meet specifications. The supplier blames the design and has stopped shipping until an overdue invoice is paid.</li>
+<li data-block-id="ychzhh" data-audio-id="ychzhh"><strong>Employee disputes.</strong> The engineer who flagged the overheating, Sam Ortiz, raised it again at a staff meeting and was fired two days later for "attitude problems." Separately, a rejected applicant over 50 has filed an EEOC charge alleging that the company's new AI screening tool discriminates by age.</li>
+<li data-block-id="70dzn5" data-audio-id="70dzn5"><strong>A regulatory investigation.</strong> The website calls the HH-200 "the safest heater on the market, with AI-powered fire prevention." The "AI" is a simple temperature cutoff. The state attorney general has demanded the company's support for these claims. The heater's app collects home-occupancy data that the privacy policy says is "never shared," but the company sells aggregated data to an energy-analytics firm.</li>
+<li data-block-id="9ue7gk" data-audio-id="9ue7gk"><strong>A governance problem.</strong> Brandt wants the board to approve a $4 million "brand recovery" contract with a marketing agency owned by her brother. Two of the five directors work for her.</li>
+<li data-block-id="s6qgv9" data-audio-id="s6qgv9"><strong>A competitor's suggestion.</strong> At a trade show, a competitor's sales director said that "neither of us should go below $129 on our flagship heaters this winter."</li>
+</ol>
+<h3 data-number="14.8.1" id="guided-analysis" data-block-id="gzpt2y" data-audio-id="gzpt2y"><span class="header-section-number">14.8.1</span> Guided Analysis</h3>
+<p data-block-id="9xql1l" data-audio-id="9xql1l">For each question, identify the legal issue, the governing chapter, the likely risk, and what the company should do now.</p>
+<ol type="1">
+<li data-block-id="5os2fq" data-audio-id="5os2fq"><strong>Product safety and torts.</strong> Must the company report to the CPSC, and how soon? What claims do the victims have, and how will the product manager's email affect them? Could anyone face criminal liability? <em>(<a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>; <a href="4.html#criminal-law-and-business" class="book-link">Chapter 4. Criminal Law and Business</a>.)</em></li>
+<li data-block-id="tbn2vq" data-audio-id="tbn2vq"><strong>The supplier contract.</strong> Does the CISG govern? (Check whether Malaysia has ratified it, and if not, what law applies.) Was the substitution a breach, and a fundamental one? Can the supplier withhold shipments? Where can either side sue, and how would you draft the next contract? <em>(<a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a>; <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a>.)</em></li>
+<li data-block-id="mz1q2m" data-audio-id="mz1q2m"><strong>The employees.</strong> Does Ortiz's firing fall within a public-policy or whistleblower exception to at-will employment, including the Consumer Product Safety Act's protection for employees who report safety problems? Is the company responsible under the Age Discrimination in Employment Act for its vendor's AI tool? <em>(<a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a>; <a href="10.html#agency" class="book-link">Chapter 10. Agency</a>.)</em></li>
+<li data-block-id="e81zij" data-audio-id="e81zij"><strong>Advertising and privacy.</strong> Is "the safest heater on the market" puffery or a measurable claim? Is "AI-powered fire prevention" deceptive? Is selling aggregated occupancy data consistent with "never shared"? How should the company respond to the attorney general? <em>(This chapter; <a href="3.html#constitutional-and-administrative-law" class="book-link">Chapter 3. Constitutional and Administrative Law</a>.)</em></li>
+<li data-block-id="o15ffl" data-audio-id="o15ffl"><strong>The board.</strong> Is the brother's contract a conflicting-interest transaction, and are the employee-directors independent? What does the board's duty of oversight require given the recall emails? <em>(<a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a>.)</em></li>
+<li data-block-id="momndb" data-audio-id="momndb"><strong>The competitor.</strong> What should the sales representative have done, and what should the company do now? <em>(This chapter.)</em></li>
+<li data-block-id="hbn3xh" data-audio-id="hbn3xh"><strong>The investors.</strong> Who owns the heater's firmware if contractors wrote part of it? What must the company disclose to investors about everything above? <em>(<a href="13.html#property-and-intellectual-property" class="book-link">Chapter 13. Property and Intellectual Property</a>.)</em></li>
+<li data-block-id="3t7z2k" data-audio-id="3t7z2k"><strong>Priorities.</strong> Rank the issues by urgency and severity. What must happen in the next 24 hours, week, and quarter? Which decisions need a lawyer?</li>
+</ol>
+<div class="tip" data-block-id="28oq0n" data-audio-id="28oq0n">
+<blockquote>
+<p>In a crisis, the first legal moves are usually the same: preserve documents, stop any ongoing violation, meet reporting deadlines, and route communications through counsel.</p>
+</blockquote>
+</div>
+<h2 data-number="14.9" id="a-regulatory-risk-checklist" data-block-id="5ofbfb" data-audio-id="5ofbfb"><span class="header-section-number">14.9</span> A Regulatory Risk Checklist</h2>
+<p data-block-id="xz4mg9" data-audio-id="xz4mg9">Use this checklist for any significant decision, such as a new product, market, acquisition, or campaign.</p>
+<ol type="1">
+<li data-block-id="ydx2k4" data-audio-id="ydx2k4"><strong>What are we promising?</strong> Are ads, labels, reviews, and AI claims true, supported, and clear in overall impression?</li>
+<li data-block-id="qubxaw" data-audio-id="qubxaw"><strong>What data are we collecting?</strong> Which privacy laws apply, and do our practices match our privacy notice?</li>
+<li data-block-id="ya8627" data-audio-id="ya8627"><strong>Could it be unsafe?</strong> Who acts on field reports, and what are our reporting deadlines?</li>
+<li data-block-id="n0ab6c" data-audio-id="n0ab6c"><strong>What are we agreeing with competitors?</strong> If we're dominant, could the conduct exclude rivals without a legitimate reason? Does a deal need a premerger filing?</li>
+<li data-block-id="oxyvv0" data-audio-id="oxyvv0"><strong>What will we release or dispose of?</strong> Do we need permits or an environmental assessment?</li>
+<li data-block-id="0s5vpz" data-audio-id="0s5vpz"><strong>Does it cross a border?</strong> Which law governs, does the CISG apply, and do export controls, sanctions, tariffs, or the FCPA apply?</li>
+<li data-block-id="fn11pm" data-audio-id="fn11pm"><strong>Who regulates it, and who owns compliance?</strong> List every regulator from the map, assign each obligation, and make sure serious risks reach the board.</li>
+<li data-block-id="gt1mpl" data-audio-id="gt1mpl"><strong>How will our documents read?</strong> Write every email as if it will be read aloud in court.</li>
+</ol>
+<h2 data-number="14.10" id="exercises" data-block-id="5dxkfm" data-audio-id="5dxkfm"><span class="header-section-number">14.10</span> Exercises</h2>
+<p data-block-id="l9errd" data-audio-id="l9errd"><strong>1. Puffery or deception?</strong> Decide whether each claim is puffery or a factual claim that needs support, and say what support would be needed:</p>
+<ol type="a">
+<li data-block-id="2sxki9" data-audio-id="2sxki9">"The most comfortable running shoe ever made."</li>
+<li data-block-id="v4b8bf" data-audio-id="v4b8bf">"Reduces joint impact by 30 percent compared with our previous model."</li>
+<li data-block-id="zkqmrv" data-audio-id="zkqmrv">"Recommended by doctors."</li>
+<li data-block-id="kzcumk" data-audio-id="kzcumk">"Our AI financial coach outperforms human advisers."</li>
+</ol>
+<p data-block-id="1kyl0h" data-audio-id="1kyl0h"><strong>2. Per se or rule of reason?</strong> Identify the antitrust issue and the likely standard:</p>
+<ol type="a">
+<li data-block-id="fzg270" data-audio-id="fzg270">Three concrete suppliers agree that each will bid only on public projects in its own county.</li>
+<li data-block-id="b77wev" data-audio-id="b77wev">A kayak maker stops supplying stores that advertise below its suggested retail price.</li>
+<li data-block-id="gzah26" data-audio-id="gzah26">Four hospitals agree on the maximum hourly wage they will pay traveling nurses.</li>
+<li data-block-id="i8qffc" data-audio-id="i8qffc">A copier maker with a 15 percent market share requires its copier buyers to buy its toner.</li>
+</ol>
+<p data-block-id="onzvlx" data-audio-id="onzvlx"><strong>3. The intake memo.</strong> Using your notes from the interview practice (or the situation description if you didn't run it), write a one-page memo to the staff attorney: the key market facts, the facts that help and hurt the complaint, how <em>Microsoft</em> applies, and the documents and witnesses the office should request. Don't recommend whether to sue; say what further facts would matter.</p>
+<p data-block-id="i96mm5" data-audio-id="i96mm5"><strong>4. The cross-border contract.</strong> A Utah outdoor-gear company will buy 40,000 tents a year from a German manufacturer. Draft a short dispute-resolution clause covering governing law (including whether to exclude the CISG), forum or arbitration, and language. Explain each choice, and name one CISG rule that differs from the UCC.</p>
+<p data-block-id="z0sjcf" data-audio-id="z0sjcf"><strong>5. The AI product launch.</strong> A U.S. start-up sells an AI tool that ranks job applicants and plans to market it in the United States and the EU as "bias-free hiring, guaranteed by AI."</p>
+<ol type="a">
+<li data-block-id="c4nqjb" data-audio-id="c4nqjb">What problems does the slogan raise under the FTC Act, and what support would the company need?</li>
+<li data-block-id="p7akeq" data-audio-id="p7akeq">How would the EU AI Act classify the tool, and when do the relevant obligations now apply? What changed in 2026?</li>
+<li data-block-id="674z1b" data-audio-id="674z1b">Which other chapters bear on the risks for employers who buy it?</li>
+<li data-block-id="4wnknq" data-audio-id="4wnknq">The founder asks a public chatbot, "Is my product legal in the EU?" Why might the answer be wrong or out of date, and what should the founder do with it?</li>
+</ol>
+<p data-block-id="eaimgh" data-audio-id="eaimgh"><strong>6. Discussion.</strong> <em>Microsoft</em> held that platform tying claims are judged under the rule of reason because integration can benefit consumers. Platforms now often build in features that compete with apps made by others. Argue both sides: should a dominant platform be free to add any feature it wants, or should special rules apply to platforms that compete with the businesses that depend on them?</p>
+<h2 data-number="14.11" id="short-case-summaries" data-block-id="vy01ct" data-audio-id="vy01ct"><span class="header-section-number">14.11</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="1aibym" data-audio-id="1aibym"><strong><em>Standard Oil Co. of New Jersey v. United States</em>, 221 U.S. 1 (1911).</strong> The Supreme Court upheld the breakup of the Standard Oil trust and adopted the "rule of reason," under which only unreasonable restraints of trade violate the Sherman Act. <em>(Antitrust law)</em></li>
+<li data-block-id="a6d9lm" data-audio-id="a6d9lm"><strong><em>United States v. Socony-Vacuum Oil Co.</em>, 310 U.S. 150 (1940).</strong> An agreement among oil companies to raise and stabilize gasoline prices was illegal per se, whatever its claimed justification. <em>(Price fixing)</em></li>
+<li data-block-id="q4g2yg" data-audio-id="q4g2yg"><strong><em>Leegin Creative Leather Products, Inc. v. PSKS, Inc.</em>, 551 U.S. 877 (2007).</strong> Minimum resale price agreements are judged under the rule of reason, overruling a century-old per se rule. <em>(Vertical restraints)</em></li>
+<li data-block-id="p2koej" data-audio-id="p2koej"><strong><em>United States v. Grinnell Corp.</em>, 384 U.S. 563 (1966).</strong> Monopolization requires monopoly power in a relevant market plus its willful acquisition or maintenance, as distinguished from growth through a superior product, business acumen, or historic accident. <em>(Monopolization)</em></li>
+<li data-block-id="wurint" data-audio-id="wurint"><strong><em>United States v. Microsoft Corp.</em>, 253 F.3d 34 (D.C. Cir. 2001) (en banc).</strong> Microsoft unlawfully maintained its PC operating system monopoly through exclusionary practices that harmed competition, not just competitors; platform tying is judged under the rule of reason; the breakup order was vacated. <em>(Featured case: monopolization and tying)</em></li>
+<li data-block-id="1mv5lz" data-audio-id="1mv5lz"><strong><em>United States v. Google LLC</em>, 747 F. Supp. 3d 1 (D.D.C. 2024).</strong> Google unlawfully maintained monopolies in general search and search text advertising through exclusive default contracts; a 2025 remedies decision barred exclusive contracts and required some data sharing but rejected a sale of Chrome. Appeals were pending as of this writing. <em>(Technology platforms)</em></li>
+<li data-block-id="fgqpo3" data-audio-id="fgqpo3"><strong><em>Banco Nacional de Cuba v. Sabbatino</em>, 376 U.S. 398 (1964).</strong> Under the act of state doctrine, U.S. courts would not examine the validity of Cuba's expropriation of property within its territory. <em>(Act of state doctrine)</em></li>
+<li data-block-id="wjyxa3" data-audio-id="wjyxa3"><strong><em>Republic of Argentina v. Weltover, Inc.</em>, 504 U.S. 607 (1992).</strong> Issuing bonds was commercial activity, and nonpayment in New York had a direct effect in the United States, so Argentina was not immune under the FSIA. <em>(Sovereign immunity)</em></li>
+<li data-block-id="yppxmo" data-audio-id="yppxmo"><strong><em>The Bremen v. Zapata Off-Shore Co.</em>, 407 U.S. 1 (1972).</strong> A forum-selection clause in an international commercial contract is presumptively valid unless shown to be unreasonable, unjust, or the product of fraud or overreaching. <em>(Choice of forum)</em></li>
+</ul>
+<h2 data-number="14.12" id="summary" data-block-id="v1chwq" data-audio-id="v1chwq"><span class="header-section-number">14.12</span> Summary</h2>
+<p data-block-id="jp7nl5" data-audio-id="jp7nl5">Government regulation protects the marketplace as a whole. The FTC prohibits deceptive advertising, judged by its net impression on a reasonable consumer, and requires support for factual claims, including claims about AI. Other laws govern reviews, telemarketing, labeling, food and drugs, product safety, and consumer credit. U.S. privacy law is a patchwork of FTC enforcement, sector laws, and state laws, while the EU's GDPR sets a broader standard that reaches American businesses.</p>
+<p data-block-id="39zbvp" data-audio-id="39zbvp">Antitrust law protects competition, not competitors. Price fixing, market division, and some boycotts are illegal per se; most other restraints, including vertical ones, are judged under the rule of reason. Monopolization requires both monopoly power and exclusionary conduct, and <em>United States v. Microsoft</em> remains the framework for separating hard competition from conduct that protects a monopoly, including in today's platform cases. The Clayton Act adds rules on price discrimination, exclusive dealing, tying, and mergers.</p>
+<p data-block-id="ii2yz9" data-audio-id="ii2yz9">Environmental law requires agencies to study major projects and requires businesses to get permits for discharges, manage hazardous waste from cradle to grave, and, under Superfund, pay for cleanups whether or not they were at fault. International business adds the CISG, limits on suing foreign governments, choice-of-law and forum clauses, arbitration, export controls, sanctions, tariffs, and the FCPA. AI regulation is arriving through all of these channels at once, on timelines that are still moving.</p>
+<p data-block-id="pa3bs3" data-audio-id="pa3bs3">This chapter closes the book, and the capstone case shows why its subjects can't be kept apart: one defective heater raised questions of tort, contract, employment, governance, criminal law, advertising, privacy, and international law in the same month. The goal of this course was never to make you a lawyer. It was to help you spot legal issues early, ask good questions, use AI tools and other sources with care, and know when to call a professional. A manager who sees the problem before it becomes a crisis, documents decisions honestly, and treats compliance as part of running the business will avoid most of the trouble this book has described.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>15 U.S.C. § 45(a).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Guides Concerning the Use of Endorsements and Testimonials in Advertising, 16 C.F.R. pt. 255.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Trade Regulation Rule on the Use of Consumer Reviews and Testimonials, 16 C.F.R. pt. 465.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Telephone Consumer Protection Act, 47 U.S.C. § 227.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Fair Packaging and Labeling Act, 15 U.S.C. §§ 1451–1461.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Federal Food, Drug, and Cosmetic Act, 21 U.S.C. §§ 301–399i.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Consumer Product Safety Act, 15 U.S.C. §§ 2051–2089; reporting obligations at 15 U.S.C. § 2064(b).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Truth in Lending Act, 15 U.S.C. §§ 1601–1667f.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Fair Credit Reporting Act, 15 U.S.C. §§ 1681–1681x.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Fair Debt Collection Practices Act, 15 U.S.C. §§ 1692–1692p.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Consumer Financial Protection Act of 2010, 12 U.S.C. §§ 5481–5603.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Health Insurance Portability and Accountability Act of 1996, Pub. L. No. 104-191, 110 Stat. 1936; Children's Online Privacy Protection Act, 15 U.S.C. §§ 6501–6506; Gramm-Leach-Bliley Act, 15 U.S.C. §§ 6801–6809.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>California Consumer Privacy Act of 2018, Cal. Civ. Code §§ 1798.100–1798.199.100, as amended by the California Privacy Rights Act of 2020.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Regulation (EU) 2016/679, General Data Protection Regulation, 2016 O.J. (L 119) 1.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>15 U.S.C. §§ 1–2.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>15 U.S.C. § 15.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><em>Standard Oil Co. of New Jersey v. United States</em>, 221 U.S. 1 (1911).<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><em>United States v. Socony-Vacuum Oil Co.</em>, 310 U.S. 150 (1940).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Leegin Creative Leather Prods., Inc. v. PSKS, Inc.</em>, 551 U.S. 877 (2007).<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>United States v. Grinnell Corp.</em>, 384 U.S. 563, 570–71 (1966).<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>15 U.S.C. § 13.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>15 U.S.C. § 14.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>15 U.S.C. § 18.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>Hart-Scott-Rodino Antitrust Improvements Act of 1976, 15 U.S.C. § 18a.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p><em>United States v. Google LLC</em>, 747 F. Supp. 3d 1 (D.D.C. 2024), <em>remedies ordered</em> (D.D.C. Sept. 2, 2025), <em>appeals docketed</em>, Nos. 26-5023, 26-5047, 26-5049 (D.C. Cir. 2026).<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p><em>United States v. Microsoft Corp.</em>, 253 F.3d 34 (D.C. Cir. 2001) (en banc) (per curiam).<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>National Environmental Policy Act of 1969, 42 U.S.C. §§ 4321–4347.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>Clean Air Act, 42 U.S.C. §§ 7401–7671q.<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>Federal Water Pollution Control Act (Clean Water Act), 33 U.S.C. §§ 1251–1388.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>Toxic Substances Control Act, 15 U.S.C. §§ 2601–2697.<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>Federal Insecticide, Fungicide, and Rodenticide Act, 7 U.S.C. §§ 136–136y.<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>Resource Conservation and Recovery Act, 42 U.S.C. §§ 6901–6992k.<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>Comprehensive Environmental Response, Compensation, and Liability Act, 42 U.S.C. §§ 9601–9675.<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p><em>Banco Nacional de Cuba v. Sabbatino</em>, 376 U.S. 398 (1964).<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>Foreign Sovereign Immunities Act, 28 U.S.C. §§ 1330, 1602–1611; commercial activity exception at § 1605(a)(2).<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p><em>Republic of Argentina v. Weltover, Inc.</em>, 504 U.S. 607 (1992).<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn37"><p><em>The Bremen v. Zapata Off-Shore Co.</em>, 407 U.S. 1 (1972).<a href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn38"><p>Convention on the Recognition and Enforcement of Foreign Arbitral Awards, June 10, 1958, 21 U.S.T. 2517, 330 U.N.T.S. 3; 9 U.S.C. §§ 201–208.<a href="#fnref38" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn39"><p>Export Control Reform Act of 2018, 50 U.S.C. §§ 4801–4852; Export Administration Regulations, 15 C.F.R. pts. 730–774.<a href="#fnref39" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn40"><p>Foreign Corrupt Practices Act of 1977, 15 U.S.C. §§ 78dd-1 to 78dd-3, 78m(b).<a href="#fnref40" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn41"><p>Regulation (EU) 2024/1689 (Artificial Intelligence Act), OJ L, 2024/1689, 12.7.2024.<a href="#fnref41" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn42"><p>Regulation (EU) 2026/1744 (Digital Omnibus on AI), OJ L, 2026/1744, 24.7.2026 (in force July 27, 2026).<a href="#fnref42" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn43"><p>Press Release, Fed. Trade Comm'n, FTC Announces Crackdown on Deceptive AI Claims and Schemes (Sept. 25, 2024).<a href="#fnref43" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn44"><p>Exec. Order No. 14,365, Ensuring a National Policy Framework for Artificial Intelligence (Dec. 11, 2025).<a href="#fnref44" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"2zl6rm","src":"/audio/blaw/2zl6rm.mp3"},{"id":"i4xuoy","src":"/audio/blaw/i4xuoy.mp3"},{"id":"4diz9w","src":"/audio/blaw/4diz9w.mp3"},{"id":"3jd2dg","src":"/audio/blaw/3jd2dg.mp3"},{"id":"1y9rzp","src":"/audio/blaw/1y9rzp.mp3"},{"id":"w12i6d","src":"/audio/blaw/w12i6d.mp3"},{"id":"x6edcz","src":"/audio/blaw/x6edcz.mp3"},{"id":"jddhxj","src":"/audio/blaw/jddhxj.mp3"},{"id":"0ew6l6","src":"/audio/blaw/0ew6l6.mp3"},{"id":"pgmfju","src":"/audio/blaw/pgmfju.mp3"},{"id":"hyy6ov","src":"/audio/blaw/hyy6ov.mp3"},{"id":"1z7l62","src":"/audio/blaw/1z7l62.mp3"},{"id":"hc49fn","src":"/audio/blaw/hc49fn.mp3"},{"id":"2dve0f","src":"/audio/blaw/2dve0f.mp3"},{"id":"96rseg","src":"/audio/blaw/96rseg.mp3"},{"id":"7swnqi","src":"/audio/blaw/7swnqi.mp3"},{"id":"bhlq6f","src":"/audio/blaw/bhlq6f.mp3"},{"id":"xsnwmb","src":"/audio/blaw/xsnwmb.mp3"},{"id":"d78394","src":"/audio/blaw/d78394.mp3"},{"id":"1e4nlu","src":"/audio/blaw/1e4nlu.mp3"},{"id":"sjf8pu","src":"/audio/blaw/sjf8pu.mp3"},{"id":"eqy6sa","src":"/audio/blaw/eqy6sa.mp3"},{"id":"uc9iee","src":"/audio/blaw/uc9iee.mp3"},{"id":"qiaf6u","src":"/audio/blaw/qiaf6u.mp3"},{"id":"wqt0q5","src":"/audio/blaw/wqt0q5.mp3"},{"id":"2odylw","src":"/audio/blaw/2odylw.mp3"},{"id":"483g18","src":"/audio/blaw/483g18.mp3"},{"id":"94foti","src":"/audio/blaw/94foti.mp3"},{"id":"3ahez5","src":"/audio/blaw/3ahez5.mp3"},{"id":"ynlvi7","src":"/audio/blaw/ynlvi7.mp3"},{"id":"kiunxg","src":"/audio/blaw/kiunxg.mp3"},{"id":"gqnzgh","src":"/audio/blaw/gqnzgh.mp3"},{"id":"8vxr2k","src":"/audio/blaw/8vxr2k.mp3"},{"id":"em78ya","src":"/audio/blaw/em78ya.mp3"},{"id":"ko0g43","src":"/audio/blaw/ko0g43.mp3"},{"id":"n0h3vi","src":"/audio/blaw/n0h3vi.mp3"},{"id":"tjns8w","src":"/audio/blaw/tjns8w.mp3"},{"id":"34yuyw","src":"/audio/blaw/34yuyw.mp3"},{"id":"vustb9","src":"/audio/blaw/vustb9.mp3"},{"id":"9v7q3d","src":"/audio/blaw/9v7q3d.mp3"},{"id":"m843g6","src":"/audio/blaw/m843g6.mp3"},{"id":"4q4syz","src":"/audio/blaw/4q4syz.mp3"},{"id":"twudng","src":"/audio/blaw/twudng.mp3"},{"id":"himaiv","src":"/audio/blaw/himaiv.mp3"},{"id":"sywu1v","src":"/audio/blaw/sywu1v.mp3"},{"id":"ojt1mj","src":"/audio/blaw/ojt1mj.mp3"},{"id":"kohcyw","src":"/audio/blaw/kohcyw.mp3"},{"id":"dubikk","src":"/audio/blaw/dubikk.mp3"},{"id":"tdktae","src":"/audio/blaw/tdktae.mp3"},{"id":"wy6g7f","src":"/audio/blaw/wy6g7f.mp3"},{"id":"ieqojg","src":"/audio/blaw/ieqojg.mp3"},{"id":"hbbw9o","src":"/audio/blaw/hbbw9o.mp3"},{"id":"mgyed8","src":"/audio/blaw/mgyed8.mp3"},{"id":"3zqh46","src":"/audio/blaw/3zqh46.mp3"},{"id":"ixacb6","src":"/audio/blaw/ixacb6.mp3"},{"id":"bzlb9k","src":"/audio/blaw/bzlb9k.mp3"},{"id":"wjnkeo","src":"/audio/blaw/wjnkeo.mp3"},{"id":"sufodn","src":"/audio/blaw/sufodn.mp3"},{"id":"5yqubk","src":"/audio/blaw/5yqubk.mp3"},{"id":"cu9u9z","src":"/audio/blaw/cu9u9z.mp3"},{"id":"46408n","src":"/audio/blaw/46408n.mp3"},{"id":"brmrt7","src":"/audio/blaw/brmrt7.mp3"},{"id":"uo8bh0","src":"/audio/blaw/uo8bh0.mp3"},{"id":"fna144","src":"/audio/blaw/fna144.mp3"},{"id":"sj3ccr","src":"/audio/blaw/sj3ccr.mp3"},{"id":"hfi38h","src":"/audio/blaw/hfi38h.mp3"},{"id":"au3myc","src":"/audio/blaw/au3myc.mp3"},{"id":"szd2im","src":"/audio/blaw/szd2im.mp3"},{"id":"rzg6ih","src":"/audio/blaw/rzg6ih.mp3"},{"id":"ipjelj","src":"/audio/blaw/ipjelj.mp3"},{"id":"e7p26h","src":"/audio/blaw/e7p26h.mp3"},{"id":"3xtegh","src":"/audio/blaw/3xtegh.mp3"},{"id":"5dm251","src":"/audio/blaw/5dm251.mp3"},{"id":"cl7975","src":"/audio/blaw/cl7975.mp3"},{"id":"ekm19g","src":"/audio/blaw/ekm19g.mp3"},{"id":"drblle","src":"/audio/blaw/drblle.mp3"},{"id":"09nook","src":"/audio/blaw/09nook.mp3"},{"id":"6v6eo1","src":"/audio/blaw/6v6eo1.mp3"},{"id":"3w1nl9","src":"/audio/blaw/3w1nl9.mp3"},{"id":"zio43a","src":"/audio/blaw/zio43a.mp3"},{"id":"husb3m","src":"/audio/blaw/husb3m.mp3"},{"id":"plb56x","src":"/audio/blaw/plb56x.mp3"},{"id":"nqwmez","src":"/audio/blaw/nqwmez.mp3"},{"id":"6oz534","src":"/audio/blaw/6oz534.mp3"},{"id":"i9s1rf","src":"/audio/blaw/i9s1rf.mp3"},{"id":"zvjlya","src":"/audio/blaw/zvjlya.mp3"},{"id":"vro4xu","src":"/audio/blaw/vro4xu.mp3"},{"id":"6tz58e","src":"/audio/blaw/6tz58e.mp3"},{"id":"8d3ajh","src":"/audio/blaw/8d3ajh.mp3"},{"id":"cpasp0","src":"/audio/blaw/cpasp0.mp3"},{"id":"vx3uj8","src":"/audio/blaw/vx3uj8.mp3"},{"id":"qiu5ru","src":"/audio/blaw/qiu5ru.mp3"},{"id":"cygs99","src":"/audio/blaw/cygs99.mp3"},{"id":"vo6vri","src":"/audio/blaw/vo6vri.mp3"},{"id":"sy0e02","src":"/audio/blaw/sy0e02.mp3"},{"id":"c9nxms","src":"/audio/blaw/c9nxms.mp3"},{"id":"np4n0d","src":"/audio/blaw/np4n0d.mp3"},{"id":"ybheak","src":"/audio/blaw/ybheak.mp3"},{"id":"ble8un","src":"/audio/blaw/ble8un.mp3"},{"id":"25y5bd","src":"/audio/blaw/25y5bd.mp3"},{"id":"nd5bc3","src":"/audio/blaw/nd5bc3.mp3"},{"id":"omlj5m","src":"/audio/blaw/omlj5m.mp3"},{"id":"u9nlbj","src":"/audio/blaw/u9nlbj.mp3"},{"id":"aau9ve","src":"/audio/blaw/aau9ve.mp3"},{"id":"7mg3cf","src":"/audio/blaw/7mg3cf.mp3"},{"id":"vc7jlb","src":"/audio/blaw/vc7jlb.mp3"},{"id":"iu457p","src":"/audio/blaw/iu457p.mp3"},{"id":"cla3kl","src":"/audio/blaw/cla3kl.mp3"},{"id":"ytixj9","src":"/audio/blaw/ytixj9.mp3"},{"id":"z5qoif","src":"/audio/blaw/z5qoif.mp3"},{"id":"damh90","src":"/audio/blaw/damh90.mp3"},{"id":"u3yw23","src":"/audio/blaw/u3yw23.mp3"},{"id":"i0evw9","src":"/audio/blaw/i0evw9.mp3"},{"id":"73f8oq","src":"/audio/blaw/73f8oq.mp3"},{"id":"3eduu0","src":"/audio/blaw/3eduu0.mp3"},{"id":"7nfhya","src":"/audio/blaw/7nfhya.mp3"},{"id":"repa9l","src":"/audio/blaw/repa9l.mp3"},{"id":"4n8c7r","src":"/audio/blaw/4n8c7r.mp3"},{"id":"ascnb3","src":"/audio/blaw/ascnb3.mp3"},{"id":"q0pr8x","src":"/audio/blaw/q0pr8x.mp3"},{"id":"idj6ot","src":"/audio/blaw/idj6ot.mp3"},{"id":"ihy2wm","src":"/audio/blaw/ihy2wm.mp3"},{"id":"zam3bt","src":"/audio/blaw/zam3bt.mp3"},{"id":"xefy4a","src":"/audio/blaw/xefy4a.mp3"},{"id":"socqkt","src":"/audio/blaw/socqkt.mp3"},{"id":"vt2tio","src":"/audio/blaw/vt2tio.mp3"},{"id":"k8xlkr","src":"/audio/blaw/k8xlkr.mp3"},{"id":"k2h98b","src":"/audio/blaw/k2h98b.mp3"},{"id":"643dxf","src":"/audio/blaw/643dxf.mp3"},{"id":"ychzhh","src":"/audio/blaw/ychzhh.mp3"},{"id":"70dzn5","src":"/audio/blaw/70dzn5.mp3"},{"id":"9ue7gk","src":"/audio/blaw/9ue7gk.mp3"},{"id":"s6qgv9","src":"/audio/blaw/s6qgv9.mp3"},{"id":"gzpt2y","src":"/audio/blaw/gzpt2y.mp3"},{"id":"9xql1l","src":"/audio/blaw/9xql1l.mp3"},{"id":"5os2fq","src":"/audio/blaw/5os2fq.mp3"},{"id":"tbn2vq","src":"/audio/blaw/tbn2vq.mp3"},{"id":"mz1q2m","src":"/audio/blaw/mz1q2m.mp3"},{"id":"e81zij","src":"/audio/blaw/e81zij.mp3"},{"id":"o15ffl","src":"/audio/blaw/o15ffl.mp3"},{"id":"momndb","src":"/audio/blaw/momndb.mp3"},{"id":"hbn3xh","src":"/audio/blaw/hbn3xh.mp3"},{"id":"3t7z2k","src":"/audio/blaw/3t7z2k.mp3"},{"id":"28oq0n","src":"/audio/blaw/28oq0n.mp3"},{"id":"5ofbfb","src":"/audio/blaw/5ofbfb.mp3"},{"id":"xz4mg9","src":"/audio/blaw/xz4mg9.mp3"},{"id":"ydx2k4","src":"/audio/blaw/ydx2k4.mp3"},{"id":"qubxaw","src":"/audio/blaw/qubxaw.mp3"},{"id":"ya8627","src":"/audio/blaw/ya8627.mp3"},{"id":"n0ab6c","src":"/audio/blaw/n0ab6c.mp3"},{"id":"oxyvv0","src":"/audio/blaw/oxyvv0.mp3"},{"id":"0s5vpz","src":"/audio/blaw/0s5vpz.mp3"},{"id":"fn11pm","src":"/audio/blaw/fn11pm.mp3"},{"id":"gt1mpl","src":"/audio/blaw/gt1mpl.mp3"},{"id":"5dxkfm","src":"/audio/blaw/5dxkfm.mp3"},{"id":"l9errd","src":"/audio/blaw/l9errd.mp3"},{"id":"2sxki9","src":"/audio/blaw/2sxki9.mp3"},{"id":"v4b8bf","src":"/audio/blaw/v4b8bf.mp3"},{"id":"zkqmrv","src":"/audio/blaw/zkqmrv.mp3"},{"id":"kzcumk","src":"/audio/blaw/kzcumk.mp3"},{"id":"1kyl0h","src":"/audio/blaw/1kyl0h.mp3"},{"id":"fzg270","src":"/audio/blaw/fzg270.mp3"},{"id":"b77wev","src":"/audio/blaw/b77wev.mp3"},{"id":"gzah26","src":"/audio/blaw/gzah26.mp3"},{"id":"i8qffc","src":"/audio/blaw/i8qffc.mp3"},{"id":"onzvlx","src":"/audio/blaw/onzvlx.mp3"},{"id":"i96mm5","src":"/audio/blaw/i96mm5.mp3"},{"id":"z0sjcf","src":"/audio/blaw/z0sjcf.mp3"},{"id":"c4nqjb","src":"/audio/blaw/c4nqjb.mp3"},{"id":"p7akeq","src":"/audio/blaw/p7akeq.mp3"},{"id":"674z1b","src":"/audio/blaw/674z1b.mp3"},{"id":"4wnknq","src":"/audio/blaw/4wnknq.mp3"},{"id":"eaimgh","src":"/audio/blaw/eaimgh.mp3"},{"id":"vy01ct","src":"/audio/blaw/vy01ct.mp3"},{"id":"1aibym","src":"/audio/blaw/1aibym.mp3"},{"id":"a6d9lm","src":"/audio/blaw/a6d9lm.mp3"},{"id":"q4g2yg","src":"/audio/blaw/q4g2yg.mp3"},{"id":"p2koej","src":"/audio/blaw/p2koej.mp3"},{"id":"wurint","src":"/audio/blaw/wurint.mp3"},{"id":"1mv5lz","src":"/audio/blaw/1mv5lz.mp3"},{"id":"fgqpo3","src":"/audio/blaw/fgqpo3.mp3"},{"id":"wjyxa3","src":"/audio/blaw/wjyxa3.mp3"},{"id":"yppxmo","src":"/audio/blaw/yppxmo.mp3"},{"id":"v1chwq","src":"/audio/blaw/v1chwq.mp3"},{"id":"jp7nl5","src":"/audio/blaw/jp7nl5.mp3"},{"id":"39zbvp","src":"/audio/blaw/39zbvp.mp3"},{"id":"ii2yz9","src":"/audio/blaw/ii2yz9.mp3"},{"id":"pa3bs3","src":"/audio/blaw/pa3bs3.mp3"}]</script></div>
+</div>
+</body>
+</html>

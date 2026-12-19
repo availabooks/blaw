@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Contracts: Third Parties, Performance, and Remedies</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="qbhkec" data-audio-id="qbhkec">Chapter 8: Contracts: Third Parties, Performance, and Remedies</h1><div class="learning" data-block-id="7ig5r0" data-audio-id="7ig5r0">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain how contract rights are assigned and duties delegated, and identify which third-party beneficiaries can enforce a contract.</li>
+<li>Distinguish complete performance, substantial performance, and material breach, and explain anticipatory repudiation.</li>
+<li>Identify the ways a contract can be discharged, including conditions, agreement of the parties, impossibility, impracticability, and frustration of purpose.</li>
+<li>Calculate compensatory, consequential, and liquidated damages, and apply the duty to mitigate.</li>
+<li>Explain the equitable remedies of rescission, restitution, specific performance, and reformation, and when each is available.</li>
+<li>Evaluate clauses that limit remedies, including exclusions of consequential damages, liability caps, and the service credits and indemnities in contracts for AI and other software tools.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="l2e055" data-audio-id="l2e055">A contract is a set of promises about the future. <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> covered whether those promises are binding. This chapter covers what happens afterward: who else can claim the benefit of the deal, what counts as keeping the promise, what lets a party off the hook, and what a court will do when one side doesn't perform.</p>
+<p data-block-id="5ni4rk" data-audio-id="5ni4rk">For a business, this is where contract law turns into money. A delayed shipment, a half-finished remodel, or a software outage raises the same questions. Did the other side breach? Was it serious enough to let us walk away? What can we recover, and what does the contract itself say about that? The last question matters more than most managers expect, because many business contracts cap recovery or rule out whole categories of loss, and courts usually enforce those clauses.</p>
+<p data-block-id="h757j2" data-audio-id="h757j2">This is the last of three chapters on contract law. <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a> covered reasons a contract might not be enforced at all; here we assume a valid contract. The next chapter, <a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a>, applies many of these ideas to sales of goods under the Uniform Commercial Code (UCC).</p>
+<h2 data-number="8.1" id="third-party-rights" data-block-id="3otb7n" data-audio-id="3otb7n"><span class="header-section-number">8.1</span> Third-Party Rights</h2>
+<p data-block-id="5xpgod" data-audio-id="5xpgod">The basic rule is that only the parties to a contract can enforce it. This is called <strong>privity of contract</strong>. But contracts don't always stay between the two people who signed them. A party may transfer its rights or hand off its work to someone else, and some contracts are made specifically to benefit an outsider.</p>
+<h3 data-number="8.1.1" id="assignment-of-rights" data-block-id="ve53fn" data-audio-id="ve53fn"><span class="header-section-number">8.1.1</span> Assignment of Rights</h3>
+<p data-block-id="04q4bj" data-audio-id="04q4bj">An <strong>assignment</strong> is a transfer of a contract right to someone else. The party who transfers the right is the <strong>assignor</strong>. The party who receives it is the <strong>assignee</strong>. The other original party, who still owes the performance, is the <strong>obligor</strong>.</p>
+<p data-block-id="uai43n" data-audio-id="uai43n">A furniture maker that sells on 90-day credit may assign its right to collect those accounts to a bank for cash today. The assignee steps into the assignor's shoes: it gets exactly the rights the assignor had, subject to any defense the obligor could have raised. If the furniture was defective, the buyer can raise that defect against the bank. Until the obligor gets notice of the assignment, it can pay the original party in good faith and be done.</p>
+<p data-block-id="7unuza" data-audio-id="7unuza">Most rights can be assigned without the obligor's consent, except when assignment would materially change the obligor's duty or risk (an insurer can't be made to cover a different house), when the contract is for personal services, or when a statute forbids it. Courts enforce <strong>anti-assignment clauses</strong> but read them narrowly, and under the UCC a right to be paid money can generally be assigned despite such a clause, because businesses need to be able to sell their receivables.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="term" data-block-id="i31ok2" data-audio-id="i31ok2">
+<blockquote>
+<p><strong>Assignment</strong> — The transfer of a contract right to a third party (the assignee), who can then enforce it against the obligor.</p>
+</blockquote>
+</div>
+<h3 data-number="8.1.2" id="delegation-of-duties" data-block-id="3d76hq" data-audio-id="3d76hq"><span class="header-section-number">8.1.2</span> Delegation of Duties</h3>
+<p data-block-id="bywmcr" data-audio-id="bywmcr">A <strong>delegation</strong> is the transfer of a contract duty, meaning the work, from the <strong>delegator</strong> to a <strong>delegatee</strong>. A general contractor that hires a plumbing subcontractor has delegated part of its duty to the owner. Most duties can be delegated unless the performance depends on the original party's personal skill or judgment (a portrait painter, a surgeon), the other party has a substantial interest in who performs, or the contract forbids it.</p>
+<p data-block-id="spr0g1" data-audio-id="spr0g1">The key point for business is that <strong>delegation does not release the delegator.</strong> If the subcontractor does a bad job, the owner can still hold the general contractor responsible, unless the owner agreed to a <strong>novation</strong>, discussed later in this chapter.</p>
+<div class="term" data-block-id="c78i1j" data-audio-id="c78i1j">
+<blockquote>
+<p><strong>Delegation</strong> — The transfer of a contract duty to a third party (the delegatee). The original party remains liable if the delegatee fails to perform.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="78tpik" data-audio-id="78tpik">
+<blockquote>
+<p>When you hire a contractor, consultant, or software vendor, look for whether it can hand your work to someone else. A clause requiring your written consent before any subcontracting, plus a promise that the vendor stays responsible for its subcontractors, keeps you in control of who touches your project and your data.</p>
+</blockquote>
+</div>
+<h3 data-number="8.1.3" id="third-party-beneficiaries" data-block-id="3t1jn2" data-audio-id="3t1jn2"><span class="header-section-number">8.1.3</span> Third-Party Beneficiaries</h3>
+<p data-block-id="zdee6l" data-audio-id="zdee6l">Sometimes a contract is made to benefit an outsider. The leading American case is <a href="https://www.courtlistener.com/opinion/3636031/lawrence-v-fox/"><em>Lawrence v. Fox</em></a> (1859). Holly owed Lawrence $300. Holly lent $300 to Fox, who in exchange promised Holly to pay Holly's debt to Lawrence. Fox never paid, and Lawrence sued Fox, though Lawrence had made no contract with him. The New York Court of Appeals allowed Lawrence to recover: Fox's promise was made for Lawrence's benefit, and Fox had received consideration for it.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p data-block-id="w9bma8" data-audio-id="w9bma8">Today courts sort third parties into two groups:</p>
+<ul>
+<li data-block-id="3kkfob" data-audio-id="3kkfob">An <strong>intended beneficiary</strong> is someone the contracting parties meant to benefit, either by paying a debt owed to them (as in <em>Lawrence v. Fox</em>) or by giving them the benefit of the performance, and can enforce the contract.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The named beneficiary of a life insurance policy is the standard example.</li>
+<li data-block-id="89iu9n" data-audio-id="89iu9n">An <strong>incidental beneficiary</strong> benefits only by accident and cannot enforce the contract. The restaurant across the street from a new stadium will profit from the crowds, but it can't sue if the builder walks off the job.</li>
+</ul>
+<p data-block-id="tc5pqa" data-audio-id="tc5pqa">Many business contracts settle the question with a clause stating that there are no third-party beneficiaries.</p>
+<p data-block-id="5mjr4s" data-audio-id="5mjr4s"><strong>When rights vest.</strong> Until an intended beneficiary's rights <strong>vest</strong>, the parties can change or cancel the contract without the beneficiary's consent. Rights vest when the beneficiary agrees to the contract at the parties' request, sues to enforce it, or materially relies on it.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> After that, the parties can't take the benefit away unless the contract reserved the power to do so, as life insurance policies typically do.</p>
+<div class="term" data-block-id="oedxbc" data-audio-id="oedxbc">
+<blockquote>
+<p><strong>Intended beneficiary</strong> — A third party whom the contracting parties meant to benefit, and who can sue to enforce the contract.</p>
+<p><strong>Incidental beneficiary</strong> — A third party who benefits from a contract only indirectly and has no right to enforce it.</p>
+</blockquote>
+</div>
+<h2 data-number="8.2" id="performance-and-breach" data-block-id="t6ijwy" data-audio-id="t6ijwy"><span class="header-section-number">8.2</span> Performance and Breach</h2>
+<p data-block-id="2w4pbt" data-audio-id="2w4pbt">Most contracts end the way the parties hoped: both sides do what they promised. When there is a dispute, it usually turns on what exactly a party had to do, whether something else had to happen first, and how far short a party fell.</p>
+<h3 data-number="8.2.1" id="conditions" data-block-id="bs3eql" data-audio-id="bs3eql"><span class="header-section-number">8.2.1</span> Conditions</h3>
+<p data-block-id="cp1b34" data-audio-id="cp1b34">A <strong>condition</strong> is an event that must occur, or must not occur, before a party's duty to perform arises or continues. Conditions are about <em>timing and triggers</em>. A promise is a commitment; a condition is a switch that turns a commitment on or off.</p>
+<ul>
+<li data-block-id="q7iqoe" data-audio-id="q7iqoe">A <strong>condition precedent</strong> must happen <em>before</em> a duty to perform arises. A home purchase contract "subject to the buyer obtaining financing" is a typical example. If the buyer can't get a loan despite good-faith effort, the buyer's duty to buy never arises, and the buyer has not breached.</li>
+<li data-block-id="hjikr5" data-audio-id="hjikr5">A <strong>condition subsequent</strong> ends an existing duty if it happens, such as a sponsorship that ends "if the team is relegated."</li>
+<li data-block-id="6dzidg" data-audio-id="6dzidg"><strong>Concurrent conditions</strong> are duties performed at the same time, such as delivering a deed and paying the price at a real estate closing.</li>
+</ul>
+<p data-block-id="1a39c4" data-audio-id="1a39c4">When the wording is unclear, courts prefer to read language as a promise rather than a condition. If you want a condition, say so: "only if," "provided that," "on condition that."</p>
+<div class="term" data-block-id="p178kn" data-audio-id="p178kn">
+<blockquote>
+<p><strong>Condition precedent</strong> — An event that must occur before a party has a duty to perform.</p>
+</blockquote>
+</div>
+<h3 data-number="8.2.2" id="complete-and-substantial-performance" data-block-id="790n8m" data-audio-id="790n8m"><span class="header-section-number">8.2.2</span> Complete and Substantial Performance</h3>
+<p data-block-id="1286s9" data-audio-id="1286s9"><strong>Complete performance</strong> means doing exactly what the contract required, which earns the full contract price. Perfect performance is rare, especially in construction and services, so the doctrine of <strong>substantial performance</strong> lets a party who has done almost everything, in good faith, recover the contract price minus damages for the defects.</p>
+<p data-block-id="ykm8sh" data-audio-id="ykm8sh">The classic case is <a href="https://www.courtlistener.com/opinion/3632643/jacob-youngs-v-kent/"><em>Jacob &amp; Youngs, Inc. v. Kent</em></a> (1921). A builder put up a country home for Kent. The specifications required "Reading" brand pipe, but the builder's subcontractor installed some pipe from another manufacturer by mistake. The substitute was of the same quality. Kent refused to make the final payment of about $3,500 and demanded that the pipe be replaced, which would have meant tearing open finished walls. Judge Benjamin Cardozo, writing for the New York Court of Appeals, held that the builder had substantially performed. The omission was neither fraudulent nor willful, and Kent's damages were the difference in value, nominal or nothing, not the much larger cost of replacement.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p data-block-id="7nf1vs" data-audio-id="7nf1vs">Cardozo added a warning: "The willful transgressor must accept the penalty of his transgression." Substantial performance protects honest mistakes, not deliberate corner-cutting.</p>
+<div class="term" data-block-id="poz3wx" data-audio-id="poz3wx">
+<blockquote>
+<p><strong>Substantial performance</strong> — Performance that falls short of complete performance in minor ways, made in good faith, which entitles the performing party to the contract price less damages for the defects.</p>
+</blockquote>
+</div>
+<h3 data-number="8.2.3" id="performance-to-satisfaction" data-block-id="lzq3s2" data-audio-id="lzq3s2"><span class="header-section-number">8.2.3</span> Performance to Satisfaction</h3>
+<p data-block-id="3npbcj" data-audio-id="3npbcj">Some contracts promise performance "to the satisfaction" of the buyer or of a third party. When the contract involves <strong>personal taste</strong> (a portrait, a custom logo), the buyer's honest, good-faith dissatisfaction is enough. When it involves <strong>mechanical fitness or utility</strong> (a furnace installation), courts ask whether a reasonable person would be satisfied. When a third party such as an architect must approve, that person's decision usually controls unless made in bad faith.</p>
+<h3 data-number="8.2.4" id="material-and-minor-breach" data-block-id="kh8qut" data-audio-id="kh8qut"><span class="header-section-number">8.2.4</span> Material and Minor Breach</h3>
+<p data-block-id="gl3w07" data-audio-id="gl3w07">A <strong>breach</strong> is a failure to perform a contract duty when it is due. After a <strong>minor breach</strong>, the other party recovers damages but must still perform its own side. A caterer who arrives one server short has breached, but the client must still pay, minus the value of the missing server. A <strong>material breach</strong> substantially deprives the other party of what it bargained for. The injured party can recover damages and is also <strong>excused from its own performance</strong>. A caterer who doesn't show up at all has materially breached, and the client owes nothing.</p>
+<p data-block-id="novyk7" data-audio-id="novyk7">Courts decide materiality by asking how much of the expected benefit the injured party lost, whether damages can make up for it, how much the breaching party would forfeit, whether it is likely to cure, and whether it acted in good faith.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> A party who substantially performed has, at worst, committed a minor breach.</p>
+<div class="term" data-block-id="2lfxjo" data-audio-id="2lfxjo">
+<blockquote>
+<p><strong>Material breach</strong> — A breach serious enough to substantially defeat the purpose of the contract. It excuses the injured party's own performance and allows it to sue for damages.</p>
+</blockquote>
+</div>
+<div class="caution" data-block-id="zn69ec" data-audio-id="zn69ec">
+<blockquote>
+<p>Treating a minor breach as material is one of the most expensive mistakes a business can make. If you stop paying or walk away over a breach a court later decides was minor, <em>you</em> become the party in material breach. When in doubt, keep performing, document the problem in writing, and get legal advice before you terminate.</p>
+</blockquote>
+</div>
+<table data-block-id="n2xgrj" data-audio-id="n2xgrj">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Effect on the injured party's duty</th>
+<th>What the injured party can recover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete performance</td>
+<td>Must perform fully</td>
+<td>Nothing (no breach)</td>
+</tr>
+<tr>
+<td>Substantial performance (minor breach)</td>
+<td>Must perform, less an offset</td>
+<td>Damages for the defects</td>
+</tr>
+<tr>
+<td>Material breach</td>
+<td>Excused from performing</td>
+<td>Damages for the whole loss; may also cancel</td>
+</tr>
+<tr>
+<td>Anticipatory repudiation</td>
+<td>May treat as an immediate breach</td>
+<td>Damages, without waiting for the performance date</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="8.2.5" id="anticipatory-repudiation" data-block-id="ogj4pu" data-audio-id="ogj4pu"><span class="header-section-number">8.2.5</span> Anticipatory Repudiation</h3>
+<p data-block-id="wvebek" data-audio-id="wvebek">When a supplier writes in March that it will not deliver the components due in June, it has made an <strong>anticipatory repudiation</strong>. The statement must be clear: "we may have trouble meeting the June date" is not a repudiation, but "we will not ship" is. The injured party can treat it as a breach right away, sue, and make other arrangements, or wait a commercially reasonable time. Until the injured party relies on the repudiation or says it considers the contract over, the repudiating party can <strong>retract</strong> it.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p data-block-id="2ptzzw" data-audio-id="2ptzzw">If the signals are worrying but not clear, the UCC lets a party with reasonable grounds for insecurity demand <strong>adequate assurance</strong> of performance in writing. Failing to provide it within a reasonable time, at most 30 days, counts as a repudiation.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<div class="term" data-block-id="9d4yor" data-audio-id="9d4yor">
+<blockquote>
+<p><strong>Anticipatory repudiation</strong> — A clear statement or act, before performance is due, showing that a party will not perform. The other party may treat it as an immediate breach.</p>
+</blockquote>
+</div>
+<h2 data-number="8.3" id="discharge" data-block-id="xjd6i7" data-audio-id="xjd6i7"><span class="header-section-number">8.3</span> Discharge</h2>
+<p data-block-id="ynazh6" data-audio-id="ynazh6"><strong>Discharge</strong> means a party's contract duties have ended. Performance is the usual way. There are several others.</p>
+<h3 data-number="8.3.1" id="discharge-by-agreement" data-block-id="nihm94" data-audio-id="nihm94"><span class="header-section-number">8.3.1</span> Discharge by Agreement</h3>
+<p data-block-id="mhsh40" data-audio-id="mhsh40">The parties made the contract, and they can agree to end or replace it:</p>
+<ul>
+<li data-block-id="qlss9a" data-audio-id="qlss9a"><strong>Mutual rescission.</strong> Both parties agree to cancel the contract.</li>
+<li data-block-id="s4tg3b" data-audio-id="s4tg3b"><strong>Novation.</strong> A new party takes the place of an original party, and everyone agrees to release the one who leaves. If a restaurant owner sells the business and the buyer takes over the lease, the old owner is still liable on the lease unless the landlord agrees to a novation.</li>
+<li data-block-id="5c3vce" data-audio-id="5c3vce"><strong>Substituted agreement.</strong> The parties replace the old contract with a new one on the same subject.</li>
+<li data-block-id="a8x4rv" data-audio-id="a8x4rv"><strong>Accord and satisfaction.</strong> As <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> explains, the parties agree on a different performance (the <em>accord</em>), and giving it (the <em>satisfaction</em>) discharges the original duty.</li>
+</ul>
+<div class="term" data-block-id="ijix8g" data-audio-id="ijix8g">
+<blockquote>
+<p><strong>Novation</strong> — An agreement among all parties that substitutes a new party for an original party and releases the original party from liability.</p>
+</blockquote>
+</div>
+<h3 data-number="8.3.2" id="discharge-by-operation-of-law" data-block-id="2g2dkr" data-audio-id="2g2dkr"><span class="header-section-number">8.3.2</span> Discharge by Operation of Law</h3>
+<p data-block-id="y3o5ea" data-audio-id="y3o5ea">Some duties end without anyone's agreement. A party who fraudulently alters a written contract generally discharges the other party. A claim that isn't brought within the <strong>statute of limitations</strong> (four years for sales of goods under the UCC, and commonly three to six years for other contracts) can no longer be enforced in court.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> A bankruptcy discharge ends most of a debtor's contract debts. The three doctrines below also operate by law, when unexpected events intervene.</p>
+<h3 data-number="8.3.3" id="impossibility" data-block-id="o9wppe" data-audio-id="o9wppe"><span class="header-section-number">8.3.3</span> Impossibility</h3>
+<p data-block-id="wntdmg" data-audio-id="wntdmg">Sometimes an unexpected event makes performance impossible. The early common law was harsh: a promise was a promise, and a party who hadn't protected itself in the contract had to perform or pay damages. That changed with <em>Taylor v. Caldwell</em> (1863), a case from England that American courts adopted.</p>
+<p data-block-id="ukn3dh" data-audio-id="ukn3dh">Caldwell agreed to let Taylor use the Surrey Gardens and Music Hall in London on four days for a series of concerts and day and night entertainments. Before the first concert, the hall burned down, through no fault of either party. Taylor sued for the money he had spent preparing for the concerts. The court held that both parties were excused. Because the contract depended on the continued existence of the hall, the court read into it an implied condition that the hall would still exist when performance was due.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<p data-block-id="qx9i54" data-audio-id="qx9i54">Today a party is excused for <strong>objective impossibility</strong>, meaning <em>no one</em> could perform: the destruction of a specific thing essential to the contract, the death or incapacity of a person whose personal performance was required, or a change in law that makes performance illegal. Subjective impossibility ("I can't afford it" or "my supplier let me down") is not an excuse.</p>
+<h3 data-number="8.3.4" id="commercial-impracticability" data-block-id="7xzzt4" data-audio-id="7xzzt4"><span class="header-section-number">8.3.4</span> Commercial Impracticability</h3>
+<p data-block-id="qdvmfu" data-audio-id="qdvmfu">Courts have expanded impossibility to cover performance that is technically possible but would be <strong>commercially impracticable</strong>: so much more difficult or expensive, because of an unforeseen event, that the parties couldn't have intended the risk to fall on the performing party. Under the UCC, a seller is excused when performance has been made impracticable "by the occurrence of a contingency the non-occurrence of which was a basic assumption on which the contract was made."<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p data-block-id="2za966" data-audio-id="2za966">The bar is high. Increased cost alone is almost never enough, because protecting against price changes is a main reason businesses sign fixed-price contracts. A government embargo or a war that closes the only shipping route might qualify. A 30 percent rise in the price of steel probably doesn't.</p>
+<div class="term" data-block-id="om3rv5" data-audio-id="om3rv5">
+<blockquote>
+<p><strong>Commercial impracticability</strong> — An excuse for nonperformance when an unforeseen event, whose non-occurrence was a basic assumption of the contract, makes performance extremely and unreasonably difficult or expensive.</p>
+</blockquote>
+</div>
+<h3 data-number="8.3.5" id="frustration-of-purpose" data-block-id="28pkp5" data-audio-id="28pkp5"><span class="header-section-number">8.3.5</span> Frustration of Purpose</h3>
+<p data-block-id="3zn9tw" data-audio-id="3zn9tw"><strong>Frustration of purpose</strong> applies when performance is still possible, but an unforeseen event has destroyed the reason one party made the contract, a reason both parties understood. The classic examples come from 1902, when Londoners rented rooms along King Edward VII's coronation route and the coronation was then postponed. The rooms were still available, but renting them no longer made sense, and English courts excused the renters.</p>
+<p data-block-id="folyzg" data-audio-id="folyzg">Frustration is hard to prove. The purpose must have been the shared basis of the deal, the frustration nearly total, and the event not reasonably foreseeable. A restaurant that leased space expecting foot traffic from a nearby office complex usually can't escape the lease when the offices empty out.</p>
+<div class="term" data-block-id="smjntv" data-audio-id="smjntv">
+<blockquote>
+<p><strong>Frustration of purpose</strong> — An excuse for nonperformance when an unforeseen event destroys the principal purpose of the contract, a purpose both parties understood when they made it.</p>
+</blockquote>
+</div>
+<h3 data-number="8.3.6" id="force-majeure-clauses-and-the-pandemic" data-block-id="bhmokb" data-audio-id="bhmokb"><span class="header-section-number">8.3.6</span> Force Majeure Clauses and the Pandemic</h3>
+<p data-block-id="97oq6r" data-audio-id="97oq6r">Because these doctrines are narrow and unpredictable, careful businesses write a <strong>force majeure clause</strong> (French for "superior force") listing the events that will excuse or suspend performance. The COVID-19 pandemic tested these clauses on a large scale, and results often turned on a few words.</p>
+<p data-block-id="yi9chh" data-audio-id="yi9chh">In <a href="https://www.courtlistener.com/opinion/6453848/jn-contemporary-art-llc-v-phillips-auctioneers-llc/"><em>JN Contemporary Art LLC v. Phillips Auctioneers LLC</em></a> (2022), an auction house had agreed to sell a Rudolf Stingel painting at its May 2020 New York auction. The pandemic and the governor's shutdown orders forced the auction to be postponed, and Phillips terminated the agreement under a clause covering "natural disaster" and "any circumstances beyond our or your reasonable control." The Second Circuit held that the pandemic and the orders fell within the clause, so Phillips could terminate without liability, while noting that New York reads such clauses narrowly.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<p data-block-id="sh3du5" data-audio-id="sh3du5">The lesson for drafting is that a force majeure clause should answer specific questions:</p>
+<ol type="1">
+<li data-block-id="1lhp7t" data-audio-id="1lhp7t"><strong>Which events count?</strong> List them (fire, flood, epidemic, pandemic, government order, war, terrorism, labor strike, utility or internet outage), and decide whether to add a catch-all for "other events beyond the party's reasonable control."</li>
+<li data-block-id="5envp4" data-audio-id="5envp4"><strong>What must the event do?</strong> Must it make performance impossible, or is "hinder" or "delay" enough?</li>
+<li data-block-id="24pdou" data-audio-id="24pdou"><strong>What happens?</strong> Is performance suspended, extended, or terminated? After how long can either party walk away?</li>
+<li data-block-id="yu52cm" data-audio-id="yu52cm"><strong>What must the affected party do?</strong> Give prompt notice, try to mitigate, and resume as soon as possible.</li>
+<li data-block-id="ht6g0p" data-audio-id="ht6g0p"><strong>What's excluded?</strong> Most clauses say that a party's inability to pay money is never excused.</li>
+</ol>
+<div class="term" data-block-id="1yxvmo" data-audio-id="1yxvmo">
+<blockquote>
+<p><strong>Force majeure clause</strong> — A contract clause that excuses or suspends a party's performance when specified events beyond its control occur.</p>
+</blockquote>
+</div>
+<h2 data-number="8.4" id="damages" data-block-id="lqoe6d" data-audio-id="lqoe6d"><span class="header-section-number">8.4</span> Damages</h2>
+<p data-block-id="cq1nnj" data-audio-id="cq1nnj">The usual remedy for breach is <strong>damages</strong>. Their goal is not to punish but to put the injured party where it would have been if the contract had been performed, protecting its <strong>expectation interest</strong>.</p>
+<h3 data-number="8.4.1" id="compensatory-damages-and-the-expectation-interest" data-block-id="2yck71" data-audio-id="2yck71"><span class="header-section-number">8.4.1</span> Compensatory Damages and the Expectation Interest</h3>
+<p data-block-id="ak4qrz" data-audio-id="ak4qrz"><strong>Compensatory damages</strong> cover the loss that flows directly from the breach, comparing what the injured party was promised with what it got.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> In <a href="https://www.courtlistener.com/opinion/3574015/hawkins-v-mcgee/"><em>Hawkins v. McGee</em></a> (1929), the "hairy hand" case, a doctor promised a young man a "hundred per cent perfect hand." He grafted skin from the patient's chest onto a scarred hand, and hair grew on it. The New Hampshire Supreme Court held that damages were not the patient's pain and suffering but the difference between the value of the promised hand and the hand he got, plus incidental consequences the parties would have contemplated.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p data-block-id="tjyz3q" data-audio-id="tjyz3q">Business cases usually involve simpler arithmetic. A buyer whose seller fails to deliver goods recovers the difference between the contract price and the market price, or the price it actually paid for substitute goods (called <strong>cover</strong>). An owner whose contractor walks off the job recovers the extra cost of having someone else finish it, unless, as in <em>Jacob &amp; Youngs</em>, that cost is wildly out of proportion to the difference in value.</p>
+<h3 data-number="8.4.2" id="incidental-damages" data-block-id="m2ikya" data-audio-id="m2ikya"><span class="header-section-number">8.4.2</span> Incidental Damages</h3>
+<p data-block-id="3txuel" data-audio-id="3txuel"><strong>Incidental damages</strong> are the reasonable costs the injured party incurs because of the breach, such as the cost of inspecting, storing, or returning rejected goods, or of finding a replacement supplier.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> They are added to compensatory damages.</p>
+<h3 data-number="8.4.3" id="consequential-damages-and-the-foreseeability-rule" data-block-id="8mz8dy" data-audio-id="8mz8dy"><span class="header-section-number">8.4.3</span> Consequential Damages and the Foreseeability Rule</h3>
+<p data-block-id="bc5sro" data-audio-id="bc5sro"><strong>Consequential damages</strong> (also called <em>special damages</em>) result from the injured party's particular circumstances rather than directly from the breach: lost profits from a business that can't operate, penalties owed to its own customers, lost resale contracts. They can dwarf the contract. A $500 repair done late can idle a factory that earns $50,000 a day. Should the repair shop pay $50,000 a day? The featured case, <em>Hadley v. Baxendale</em>, answers: only if those losses were <strong>foreseeable</strong> when the contract was made.</p>
+<p data-block-id="2b9iv1" data-audio-id="2b9iv1">Under the <em>Restatement</em>, a loss is foreseeable if it follows from the breach in the ordinary course of events, or if it results from special circumstances the breaching party had reason to know of.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> The UCC limits a buyer's consequential damages to needs "of which the seller at the time of contracting had reason to know."<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p data-block-id="ey2epc" data-audio-id="ey2epc">Two features of the rule matter in practice. <strong>Timing:</strong> what counts is what the breaching party knew <em>when the contract was made</em>; telling the repair shop about your deadline after it is already late doesn't help. <strong>Certainty:</strong> lost profits must be proved with reasonable certainty, which is easier for an established business with a track record than for a brand-new venture.</p>
+<div class="term" data-block-id="py3jtb" data-audio-id="py3jtb">
+<blockquote>
+<p><strong>Consequential damages</strong> — Losses that result from the injured party's special circumstances rather than directly from the breach. They are recoverable only if they were reasonably foreseeable to the breaching party when the contract was made, and only if they are proved with reasonable certainty.</p>
+</blockquote>
+</div>
+<h3 data-number="8.4.4" id="punitive-and-nominal-damages" data-block-id="iyi5hw" data-audio-id="iyi5hw"><span class="header-section-number">8.4.4</span> Punitive and Nominal Damages</h3>
+<p data-block-id="zpg74w" data-audio-id="zpg74w"><strong>Punitive damages</strong>, meant to punish rather than compensate, are generally <strong>not available</strong> for breach of contract, even a deliberate one.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> They may be available when the breach is also an independent tort, such as fraud, covered in <a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>. <strong>Nominal damages</strong> are a token amount, often $1, awarded when a breach is proved but caused no measurable loss.</p>
+<h3 data-number="8.4.5" id="the-duty-to-mitigate" data-block-id="vdgj6u" data-audio-id="vdgj6u"><span class="header-section-number">8.4.5</span> The Duty to Mitigate</h3>
+<p data-block-id="6m5d4b" data-audio-id="6m5d4b">An injured party can't sit back and let its losses pile up. Under the <strong>duty to mitigate</strong>, it cannot recover for losses it could have avoided through reasonable effort, without undue risk or burden.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> In most states a landlord whose tenant abandons a lease must try to re-rent the space. A fired employee must look for comparable work. A buyer whose supplier fails to deliver should buy elsewhere if it can.</p>
+<p data-block-id="kk9gni" data-audio-id="kk9gni"><a href="https://www.courtlistener.com/opinion/1488369/rockingham-county-v-luten-bridge-co/"><em>Rockingham County v. Luten Bridge Co.</em></a> (1929) is the classic case. A North Carolina county contracted for a bridge, then voted to cancel and notified the builder before much work had been done. The company kept building anyway and sued for the full price. The Fourth Circuit held that it could not recover for work done after it was told to stop. Its damages were its costs up to the cancellation plus the profit it would have made on the whole job.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
+<p data-block-id="ug8dly" data-audio-id="ug8dly">Mitigation is about reasonableness, not perfection. The injured party needn't take a worse job or serious risks, and the reasonable costs of trying to mitigate, even if the attempt fails, are recoverable.</p>
+<div class="term" data-block-id="igasr1" data-audio-id="igasr1">
+<blockquote>
+<p><strong>Mitigation of damages</strong> — The injured party's duty to take reasonable steps to limit its losses after a breach. Losses that reasonable steps would have avoided can't be recovered.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="1pt6zw" data-audio-id="1pt6zw">
+<blockquote>
+<p>Keep a record of everything you do to limit the damage after a breach: calls to other suppliers, quotes you got, reasons you turned an option down. In a later dispute, the breaching party will argue that you could have avoided your losses. Notes made at the time are your best answer.</p>
+</blockquote>
+</div>
+<h3 data-number="8.4.6" id="liquidated-damages-and-penalties" data-block-id="fo5od2" data-audio-id="fo5od2"><span class="header-section-number">8.4.6</span> Liquidated Damages and Penalties</h3>
+<p data-block-id="d2ylko" data-audio-id="d2ylko">Parties sometimes agree in advance what will be paid for a breach, such as $1,000 for each day a building project is late. A <strong>liquidated damages</strong> clause saves both sides the cost and uncertainty of proving actual losses. Under the <em>Restatement</em> and the UCC, the amount must be reasonable in light of the anticipated or actual loss and the difficulty of proving it.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> Courts typically ask two questions:</p>
+<ol type="1">
+<li data-block-id="fjn4zt" data-audio-id="fjn4zt">When the contract was made, were the damages from a breach <strong>difficult to estimate</strong>?</li>
+<li data-block-id="uzuvpr" data-audio-id="uzuvpr">Was the amount a <strong>reasonable forecast</strong> of the likely loss?</li>
+</ol>
+<p data-block-id="6bony8" data-audio-id="6bony8">If the answer to either is no, the clause is a <strong>penalty</strong>, and courts won't enforce it. The injured party is left to prove its actual damages. A clause requiring a caterer to pay $50,000 for arriving 15 minutes late to a $5,000 event is a penalty. Labels don't matter: calling a penalty "liquidated damages" doesn't save it.</p>
+<div class="term" data-block-id="h9czxl" data-audio-id="h9czxl">
+<blockquote>
+<p><strong>Liquidated damages</strong> — An amount the parties agree in the contract will be paid if a particular breach occurs. Enforceable if it is a reasonable estimate of losses that were hard to predict; otherwise it is an unenforceable penalty.</p>
+</blockquote>
+</div>
+<table data-block-id="rcw36c" data-audio-id="rcw36c">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Type of damages</th>
+<th>What it covers</th>
+<th>Key limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compensatory</td>
+<td>Loss of the promised performance (the benefit of the bargain)</td>
+<td>Must be proved with reasonable certainty</td>
+</tr>
+<tr>
+<td>Incidental</td>
+<td>Reasonable costs caused by the breach (inspection, storage, finding a substitute)</td>
+<td>Must be reasonable</td>
+</tr>
+<tr>
+<td>Consequential</td>
+<td>Losses from the injured party's special circumstances, such as lost profits</td>
+<td>Must be foreseeable at contracting; often excluded by contract</td>
+</tr>
+<tr>
+<td>Punitive</td>
+<td>Punishment for egregious conduct</td>
+<td>Generally unavailable for breach of contract alone</td>
+</tr>
+<tr>
+<td>Nominal</td>
+<td>Token amount when there's a breach but no real loss</td>
+<td>Symbolic only</td>
+</tr>
+<tr>
+<td>Liquidated</td>
+<td>Amount set in the contract in advance</td>
+<td>Must be a reasonable estimate, not a penalty</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="8.5" id="featured-case-hadley-v.-baxendale" data-block-id="8on6oo" data-audio-id="8on6oo"><span class="header-section-number">8.5</span> Featured Case: <em>Hadley v. Baxendale</em></h2>
+<p data-block-id="yfwmvr" data-audio-id="yfwmvr"><strong><em>Hadley v. Baxendale</em>, (1854) 9 Ex. 341, 156 Eng. Rep. 145.</strong> The Hadleys owned and operated a steam-powered flour mill in Gloucester, England. The crankshaft of the mill's engine broke, and the mill stopped. To get a new shaft made, the Hadleys needed to send the broken one to the engineers who had built the engine, in Greenwich, to use as a pattern. They hired Pickford &amp; Co., a well-known carrier in which Baxendale was a partner, to deliver it, and paid about £2. Through the carrier's neglect, delivery was delayed by several days. The mill stayed shut down longer than it should have, and the Hadleys sued for the profits they lost during the extra days.</p>
+<p data-block-id="w1w7ac" data-audio-id="w1w7ac">At trial, the jury awarded the Hadleys £50. The Court of Exchequer set the verdict aside and ordered a new trial, holding that the jury should not have been allowed to consider the lost profits. Baron Alderson's opinion set out the rule that is still taught today. A party injured by a breach of contract can recover damages that either:</p>
+<ul>
+<li data-block-id="nyv2sz" data-audio-id="nyv2sz"><strong>arise naturally</strong>, "according to the usual course of things," from the breach itself, or</li>
+<li data-block-id="tl21n3" data-audio-id="tl21n3"><strong>were reasonably in the contemplation of both parties</strong> when they made the contract, as the probable result of a breach.</li>
+</ul>
+<p data-block-id="z1cke1" data-audio-id="z1cke1">A carrier that knew only that it was carrying a broken mill shaft for millers would not ordinarily expect a delay to keep the mill closed; the millers might have had a spare shaft. Losses from special circumstances are recoverable only if those circumstances were communicated when the contract was made. Since the court found the carrier hadn't been told the mill couldn't run without this shaft, the lost profits weren't recoverable.</p>
+<p data-block-id="00889m" data-audio-id="00889m"><strong>Why this case:</strong> The foreseeability rule for consequential damages comes from this case and still applies in every U.S. jurisdiction. It also shows why a business should tell the other side about its special circumstances, in writing, when the contract is made.</p>
+<p data-block-id="ctlna1" data-audio-id="ctlna1"><strong>Discussion question:</strong> If you were the mill owners, what could you have said or written at the time of contracting to recover your lost profits? If the carrier, once told, had refused to accept that risk without a higher price, would that have been a better outcome for both sides?</p>
+<div class="caution" data-block-id="aepkqh" data-audio-id="aepkqh">
+<blockquote>
+<p>Two common misreadings. First, <em>Hadley</em> doesn't say lost profits are never recoverable. They are recoverable when foreseeable, and telling the other party about your situation at the time of contracting can make them so. Second, the case isn't as clean as the rule. The reporter's summary of the evidence says the Hadleys' employee told the carrier's clerk that the mill was stopped and the shaft had to be sent immediately, yet the court treated the carrier as knowing only that it carried a broken mill shaft. Scholars have argued about that gap for well over a century. What was said at the counter is often disputed, which is exactly why it belongs in writing.</p>
+</blockquote>
+</div>
+<h3 data-number="8.5.1" id="practice-apply-hadley-v.-baxendale-to-a-late-oven-repair" data-block-id="qznox2" data-audio-id="qznox2"><span class="header-section-number">8.5.1</span> Practice: Apply <em>Hadley v. Baxendale</em> to a Late Oven Repair</h3>
+<p data-block-id="iclxev" data-audio-id="iclxev">A rule like <em>Hadley</em>'s turns on facts a client may not think to mention: what was said on a phone call weeks ago, what the client did after things went wrong, and what records exist. In this exercise your own AI assistant plays a bakery owner whose wedding business collapsed when an oven repair came days late. You interview her as an intern at a small law firm, then get a debrief on how well you drew out the facts and explained where she stands.</p>
+<div id="late-oven-repair" class="interview">
+</div>
+<h2 data-number="8.6" id="equitable-remedies-and-limits-on-remedies" data-block-id="j513eq" data-audio-id="j513eq"><span class="header-section-number">8.6</span> Equitable Remedies and Limits on Remedies</h2>
+<p data-block-id="nj7lpa" data-audio-id="nj7lpa">When money damages would not be adequate, a court may grant an <strong>equitable remedy</strong>. Equitable remedies come from the old English courts of equity, which could order people to do or stop doing things. They are discretionary, and a court can refuse a party who has acted unfairly itself.</p>
+<h3 data-number="8.6.1" id="rescission-and-restitution" data-block-id="2tw0ae" data-audio-id="2tw0ae"><span class="header-section-number">8.6.1</span> Rescission and Restitution</h3>
+<p data-block-id="pqh789" data-audio-id="pqh789"><strong>Rescission</strong> undoes the contract and returns the parties to where they were before it was made. It is available for a material breach and for defenses such as fraud, mistake, and duress, covered in <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a>. It comes with <strong>restitution</strong>: each party gives back what it received, or pays its reasonable value if it can't be returned. A party seeking rescission must act promptly.</p>
+<h3 data-number="8.6.2" id="specific-performance" data-block-id="pr286a" data-audio-id="pr286a"><span class="header-section-number">8.6.2</span> Specific Performance</h3>
+<p data-block-id="bkl7nn" data-audio-id="bkl7nn"><strong>Specific performance</strong> is a court order requiring the breaching party to do what it promised. It is available only when money damages would be inadequate, which usually means the subject is <strong>unique</strong>. Every parcel of land is considered unique, so a buyer can usually get specific performance of a land sale, as in <em>Lucy v. Zehmer</em> in <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>. So are unique goods, such as a painting or a family heirloom, and the UCC also allows it "in other proper circumstances," such as when substitute goods can't be found.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+<p data-block-id="ifbo3d" data-audio-id="ifbo3d">Courts will <strong>not</strong> order specific performance of <strong>personal services</strong>, which would resemble involuntary servitude and would be impossible to supervise. A court may instead issue an <strong>injunction</strong> barring the breaching party from working for a competitor during the contract's term.</p>
+<div class="term" data-block-id="sgz1uj" data-audio-id="sgz1uj">
+<blockquote>
+<p><strong>Specific performance</strong> — An equitable remedy in which a court orders a party to perform the contract as promised. Usually limited to contracts for land and unique goods, and never ordered for personal services.</p>
+</blockquote>
+</div>
+<h3 data-number="8.6.3" id="reformation" data-block-id="px0v50" data-audio-id="px0v50"><span class="header-section-number">8.6.3</span> Reformation</h3>
+<p data-block-id="t1lrb7" data-audio-id="t1lrb7"><strong>Reformation</strong> lets a court rewrite a written contract to reflect what the parties actually agreed, when both made a mistake in writing it down (a typo in a price) or one party's fraud caused the writing to differ from the deal.</p>
+<h3 data-number="8.6.4" id="recovery-based-on-quasi-contract" data-block-id="981j77" data-audio-id="981j77"><span class="header-section-number">8.6.4</span> Recovery Based on Quasi Contract</h3>
+<p data-block-id="knbao9" data-audio-id="knbao9">When there is no enforceable contract, a court can still prevent <strong>unjust enrichment</strong> through <strong>quasi contract</strong>, as <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> explains. A party who performed under a contract that turned out to be unenforceable, for example because it had to be in writing and wasn't, can recover the reasonable value of what it provided, though not its expected profit.</p>
+<h3 data-number="8.6.5" id="election-of-remedies" data-block-id="hu26zz" data-audio-id="hu26zz"><span class="header-section-number">8.6.5</span> Election of Remedies</h3>
+<p data-block-id="kdns36" data-audio-id="kdns36">An injured party can't recover twice for the same loss. Under the doctrine of <strong>election of remedies</strong>, a buyer defrauded into buying a building can rescind and get the price back, or keep the building and recover the difference in value, but not both. The UCC relaxes this rule for sales of goods, as long as the injured party isn't paid twice.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></p>
+<h3 data-number="8.6.6" id="clauses-that-limit-remedies" data-block-id="0xi9ob" data-audio-id="0xi9ob"><span class="header-section-number">8.6.6</span> Clauses That Limit Remedies</h3>
+<p data-block-id="xddlhs" data-audio-id="xddlhs">The rules in this chapter are <strong>default rules</strong>, and businesses are generally free to change them by contract. <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> pointed out that the terms of service for AI tools commonly disclaim warranties, cap liability, and require arbitration. This section explains how courts treat limits on remedies. Warranty disclaimers for goods are covered in <a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a>, and arbitration in <a href="2.html#courts-and-dispute-resolution" class="book-link">Chapter 2. Courts and Dispute Resolution</a>.</p>
+<p data-block-id="j4uo37" data-audio-id="j4uo37">The most common remedy limits are:</p>
+<ul>
+<li data-block-id="8nls92" data-audio-id="8nls92"><strong>Exclusion of consequential damages.</strong> "In no event shall either party be liable for any indirect, incidental, special, or consequential damages, including lost profits, even if advised of the possibility." This clause turns <em>Hadley</em> off: even if the vendor knew exactly what you stood to lose, you can't recover it.</li>
+<li data-block-id="kkuoca" data-audio-id="kkuoca"><strong>Limitation of liability (a cap).</strong> "Each party's total liability shall not exceed the fees paid by Customer in the twelve months before the claim." A cap limits even direct damages, and caps tied to fees are standard in software and service contracts.</li>
+<li data-block-id="lt2bbs" data-audio-id="lt2bbs"><strong>Exclusive or limited remedy.</strong> "Customer's exclusive remedy is repair or replacement of the defective part, or at Vendor's option a refund." The customer gives up damages in exchange for a fix.</li>
+<li data-block-id="qgg6xh" data-audio-id="qgg6xh"><strong>Exculpatory clause.</strong> A clause that tries to release a party from all liability, even for its own negligence. Courts treat these with the most skepticism.</li>
+</ul>
+<p data-block-id="fk6yrq" data-audio-id="fk6yrq"><strong>When courts enforce them.</strong> Between businesses, courts generally enforce limitation clauses as written. The clause is part of the price: a repair company that charges $275 for a rush call can't insure every customer's lost profits, and a customer who wants that coverage can buy insurance or pay more. The UCC allows parties to limit or exclude consequential damages "unless the limitation or exclusion is unconscionable"; limiting personal-injury damages for consumer goods is presumed unconscionable, but limiting damages "where the loss is commercial is not."<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> Courts reason similarly about service contracts.</p>
+<p data-block-id="073tm9" data-audio-id="073tm9"><strong>When they fail.</strong> A limitation clause can fail for several reasons:</p>
+<ol type="1">
+<li data-block-id="btiasc" data-audio-id="btiasc"><strong>It was never part of the contract.</strong> A clause the customer had no reasonable notice of, or that appeared only after the deal was made (on an invoice, or a work order signed after the work), may not be part of the contract. This is the notice question from <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>.</li>
+<li data-block-id="meanps" data-audio-id="meanps"><strong>It is unconscionable.</strong> Courts look for both an unfair bargaining process and grossly one-sided terms. Consumer contracts are more vulnerable than business deals.</li>
+<li data-block-id="63tq5q" data-audio-id="63tq5q"><strong>Public policy won't allow it.</strong> Many states refuse to enforce clauses that would excuse intentional wrongdoing, fraud, or gross negligence. The rules vary by state.</li>
+<li data-block-id="gqecwp" data-audio-id="gqecwp"><strong>The exclusive remedy fails of its essential purpose.</strong> Under the UCC, if a "repair or replace" remedy doesn't work, the buyer may pursue the ordinary remedies.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> Courts are split on whether a separate consequential damages exclusion survives.</li>
+<li data-block-id="r8rp1h" data-audio-id="r8rp1h"><strong>It is ambiguous.</strong> Courts read limitation clauses narrowly and against the drafter.</li>
+</ol>
+<p data-block-id="rt79bo" data-audio-id="rt79bo"><strong>How these fit with liquidated damages.</strong> A liquidated damages clause sets what the breaching party <em>must</em> pay; a cap sets the <em>most</em> it will pay. Courts strike down liquidated damages that are too high, but seldom strike down a cap for being too low unless it makes the promise meaningless.</p>
+<div class="caution" data-block-id="ac9agb" data-audio-id="ac9agb">
+<blockquote>
+<p>A clause that excludes "consequential damages" doesn't always exclude what you think. Courts disagree about whether lost profits are always consequential. When a contract's whole purpose is to generate revenue, some courts treat the lost profits as direct damages that survive the exclusion. Careful drafters list exactly what is excluded ("lost profits, lost revenue, loss of data, business interruption") rather than relying on the label.</p>
+</blockquote>
+</div>
+<div class="note" data-block-id="a1q7b1" data-audio-id="a1q7b1">
+<blockquote>
+<p><strong>Tech Focus: When the AI Tool Fails</strong></p>
+<p>Businesses now depend on AI tools for customer service, coding, document review, and more, usually under the vendor's standard terms. When a tool goes down, produces harmful output, or drags the business into an intellectual property dispute, the vendor contract largely decides who bears the loss.</p>
+<p><strong>Service level agreements and service credits.</strong> An enterprise AI subscription often comes with a <strong>service level agreement (SLA)</strong> promising, say, 99.9 percent monthly uptime. When the vendor misses it, the customer gets a <strong>service credit</strong>, a discount on a future bill, and many SLAs make that credit the "sole and exclusive remedy." If the wording is enforced, a business whose AI customer-service agent was down on its busiest day gets a few percent off next month's invoice, not its lost sales. Service credits work like a one-way liquidated damages clause, and between businesses courts are likely to enforce them.</p>
+<p><strong>Liability caps and their carve-outs.</strong> Most AI vendor agreements cap the vendor's total liability, commonly at the fees paid over the previous 12 months. The negotiation in larger deals is over <strong>carve-outs</strong>, claims the cap doesn't apply to, such as breaches of confidentiality or data security, the vendor's indemnity obligations, and gross negligence or willful misconduct. For a business feeding customer data into an AI tool, whether a data breach falls inside the cap is often the most valuable term in the contract.</p>
+<p><strong>IP indemnities.</strong> An <strong>indemnity</strong> is a promise to cover another party's losses from specified claims, usually including defending the lawsuit. Because the copyright lawsuits over how AI models were trained are still being fought as of this writing, business customers worried they might be sued for using AI output, and major vendors announced indemnities. Microsoft announced its Copilot Copyright Commitment on September 7, 2023, later expanded and renamed the Customer Copyright Commitment.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> Google Cloud announced an indemnity covering its training data and the output of certain generative AI services in October 2023.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> OpenAI announced "Copyright Shield" for ChatGPT Enterprise and its developer platform in November 2023.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> Anthropic's commercial terms, effective at the start of 2024, promised to defend paying customers against copyright claims based on their authorized use of its services or outputs.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> Read the conditions. These indemnities generally cover paid business tiers, not free versions; they typically exclude claims arising from the customer's own inputs, from modified or combined output, or from deliberate infringement; and some require the customer to keep the vendor's content filters on. The terms change, so check the version in force when you sign.</p>
+<p><strong>Who bears the loss.</strong> Under a typical standard agreement, most of the risk of an AI tool failing stays with the customer: direct losses are capped, lost profits are excluded, and an outage earns a service credit. The vendor's main exposures are the specific promises it chose to make, such as the IP indemnity. A large customer can negotiate higher caps, more carve-outs, and a right to terminate for chronic SLA failures. A small business usually can't, so it manages the risk with backup processes, insurance, and by keeping the tool away from tasks where a failure would be catastrophic.</p>
+<p><strong>The caps are being tested in court.</strong> We are not aware of a major ruling on how a liability cap applies when an AI tool fails. The closest high-profile test involves security software. After a faulty CrowdStrike update crashed Windows computers worldwide in July 2024, Delta Air Lines sued CrowdStrike in Georgia state court. CrowdStrike has argued that its agreement caps its liability at an amount tied to the fees Delta paid. In May 2025 the trial court allowed some of Delta's claims, including gross negligence, to go forward, a theory that may get around a contractual cap if proved. As of this writing the case has not been resolved, and no court has decided whether Delta can recover beyond the cap.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a></p>
+</blockquote>
+</div>
+<h2 data-number="8.7" id="a-breach-and-remedies-checklist" data-block-id="f85nti" data-audio-id="f85nti"><span class="header-section-number">8.7</span> A Breach and Remedies Checklist</h2>
+<p data-block-id="c1zmpk" data-audio-id="c1zmpk">Use this after the <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> checklist and the defenses in <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a>. Once you know there is an enforceable contract, work through these questions in order.</p>
+<ol type="1">
+<li data-block-id="inbmt4" data-audio-id="inbmt4"><strong>Who can sue, and who is liable?</strong> A party, an assignee, or an intended beneficiary whose rights have vested? After a delegation, the original party is still liable unless there was a novation.</li>
+<li data-block-id="x75njo" data-audio-id="x75njo"><strong>Was the duty triggered?</strong> Did a condition precedent occur, or a condition subsequent end the duty?</li>
+<li data-block-id="kcb8ly" data-audio-id="kcb8ly"><strong>Was there a breach, and how serious?</strong> Complete, substantial, or materially deficient performance? An anticipatory repudiation?</li>
+<li data-block-id="bit2mv" data-audio-id="bit2mv"><strong>Is nonperformance excused?</strong> Check the force majeure clause first, then impossibility, impracticability, and frustration, then discharge by agreement or by operation of law.</li>
+<li data-block-id="4jes9l" data-audio-id="4jes9l"><strong>What are the damages?</strong> Compensatory and incidental damages, plus consequential damages if the breaching party had reason to know of them <em>at the time of contracting</em> and they can be proved with reasonable certainty.</li>
+<li data-block-id="9cu9z9" data-audio-id="9cu9z9"><strong>Did the injured party mitigate?</strong> Subtract losses it could reasonably have avoided.</li>
+<li data-block-id="9xqr7b" data-audio-id="9xqr7b"><strong>What does the contract say about remedies?</strong> Is a liquidated damages clause a reasonable estimate or a penalty? Is there an exclusion, a cap, an exclusive remedy, or a service credit, and was it actually part of the contract and enforceable?</li>
+<li data-block-id="mqkxau" data-audio-id="mqkxau"><strong>Are damages inadequate?</strong> Consider specific performance, rescission and restitution, reformation, or quasi contract, without letting the injured party recover twice.</li>
+</ol>
+<h2 data-number="8.8" id="exercises" data-block-id="y8rn44" data-audio-id="y8rn44"><span class="header-section-number">8.8</span> Exercises</h2>
+<p data-block-id="c9op51" data-audio-id="c9op51"><strong>1. Who can enforce it?</strong> Coastal Builders contracts with Pine Ridge Homeowners Association to repave the community's roads and subcontracts the work to Ace Asphalt, which does poor work. Can the association sue Coastal? A homeowner whose car is damaged by an unfilled pothole wants to sue Coastal for breach of contract: is the homeowner an intended or an incidental beneficiary? If Coastal later sells its business to a company that agrees to finish its contracts, is Coastal off the hook?</p>
+<p data-block-id="i98ws7" data-audio-id="i98ws7"><strong>2. Material or minor?</strong> Decide whether each breach is likely material or minor, and what the injured party can do: (a) a web designer delivers on time but with the client's logo in the wrong shade of blue; (b) a wedding photographer misses the ceremony and arrives for the reception; (c) a developer delivers an app that crashes when more than 20 users log in, for a client expecting 5,000.</p>
+<p data-block-id="l0cmka" data-audio-id="l0cmka"><strong>3. Damages calculation: the broken supply contract.</strong> Harbor Coffee Roasters contracts on March 1 to buy 4,000 pounds of green coffee from Altamira Imports at $4.50 a pound, for delivery June 1. The contract states that the beans are for a private-label blend Harbor will supply to a grocery chain starting July 1. On May 15 Altamira emails, "We will not be able to deliver your order. Our supplier has sold the lot elsewhere."</p>
+<ol type="a">
+<li data-block-id="podli6" data-audio-id="podli6">Is the email an anticipatory repudiation? What could Harbor do on May 15?</li>
+<li data-block-id="micje9" data-audio-id="micje9">On May 20 Harbor buys comparable beans elsewhere at $5.10 a pound and pays $350 for rush freight. Calculate Harbor's compensatory and incidental damages.</li>
+<li data-block-id="e8bcqb" data-audio-id="e8bcqb">Harbor's first shipment to the grocery chain is still a week late, and the chain imposes a $2,000 late charge. Can Harbor recover it from Altamira? Which fact helps Harbor most?</li>
+<li data-block-id="arwl97" data-audio-id="arwl97">Suppose instead Harbor never looked for substitute beans and lost the grocery account, $40,000 in profit. How does the duty to mitigate affect its claim?</li>
+<li data-block-id="cqotsw" data-audio-id="cqotsw">How would your answers change if the contract excluded "incidental or consequential damages of any kind"? Could Altamira claim commercial impracticability?</li>
+</ol>
+<p data-block-id="9bzegn" data-audio-id="9bzegn"><strong>4. Drafting: force majeure and liquidated damages.</strong> Lakeside Events, a small company that runs outdoor concerts, rents a city park amphitheater each summer. Its current contract contains these two clauses:</p>
+<blockquote data-block-id="9h5qtc" data-audio-id="9h5qtc">
+<p><em>Force majeure.</em> Neither party shall be liable for any failure to perform caused by acts of God.</p>
+<p><em>Late cancellation.</em> If Lakeside cancels any event fewer than 30 days before the event date, Lakeside shall pay the City $100,000 as liquidated damages.</p>
+</blockquote>
+<p data-block-id="6ymgyt" data-audio-id="6ymgyt">The rental fee for each event is $8,000, and the city rarely rebooks the amphitheater on short notice.</p>
+<ol type="a">
+<li data-block-id="507nwu" data-audio-id="507nwu">List three events that could stop a concert but that the force majeure clause may not cover. Using the questions in the force majeure section, redraft the clause, and name one change the city would likely ask for.</li>
+<li data-block-id="mdt0c5" data-audio-id="mdt0c5">Is the $100,000 clause likely to be enforced? Redraft it to survive the two-question test for liquidated damages.</li>
+</ol>
+<p data-block-id="t1tuhz" data-audio-id="t1tuhz"><strong>5. Remedies.</strong> Choose the most appropriate remedy and explain why: (a) a seller backs out of a contract to sell a lakefront cabin; (b) a famous chef breaks a two-year contract to run a restaurant's kitchen and goes to work for a competitor across the street; (c) a written contract for a delivery van lists the price as $3,800 instead of the $38,000 both parties agreed on.</p>
+<p data-block-id="x0p8u7" data-audio-id="x0p8u7"><strong>6. The AI vendor contract.</strong> A 40-person accounting firm subscribes to an AI tool that drafts client emails and summarizes tax documents. The vendor's terms include: (1) a 99.5 percent monthly uptime SLA, with a 10 percent service credit as "Customer's sole and exclusive remedy" for any miss; (2) an exclusion of all consequential damages, including lost profits and loss of data; (3) a cap on total liability equal to the fees paid in the prior 12 months, with no carve-outs; and (4) an indemnity against third-party copyright claims based on outputs, which applies only if the customer "has not disabled any content filters."</p>
+<ol type="a">
+<li data-block-id="1xl2l2" data-audio-id="1xl2l2">During tax season the tool is down for three days, and the firm misses two client deadlines. Walk through what the firm can recover, clause by clause. How does <em>Hadley v. Baxendale</em> fit in, and why might it not matter?</li>
+<li data-block-id="wy414q" data-audio-id="wy414q">A breach at the vendor exposes clients' tax documents. What can the firm recover, and which carve-out would you most want to negotiate?</li>
+<li data-block-id="m13rni" data-audio-id="m13rni">The managing partner wants to paste the vendor's terms into a public AI chatbot and ask whether they are "fair." Using this book's rules for using AI on legal questions, explain what the partner can and can't rely on the answer for, and what to ask a lawyer.</li>
+</ol>
+<h2 data-number="8.9" id="short-case-summaries" data-block-id="0tng73" data-audio-id="0tng73"><span class="header-section-number">8.9</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="8zubv6" data-audio-id="8zubv6"><strong><em>Lawrence v. Fox</em>, 20 N.Y. 268 (1859).</strong> A creditor could enforce the defendant's promise to the debtor to pay the debtor's debt, though the creditor was not a party to the contract. <em>(Third-party beneficiaries)</em></li>
+<li data-block-id="28hd01" data-audio-id="28hd01"><strong><em>Jacob &amp; Youngs, Inc. v. Kent</em>, 230 N.Y. 239, 129 N.E. 889 (1921).</strong> A builder who by innocent oversight installed equal-quality pipe from a different manufacturer had substantially performed; the owner's damages were the difference in value, not the cost of replacement. <em>(Performance and breach)</em></li>
+<li data-block-id="c1z1r7" data-audio-id="c1z1r7"><strong><em>Taylor v. Caldwell</em>, (1863) 3 B. &amp; S. 826, 122 Eng. Rep. 309.</strong> A music hall rented for concerts burned down before the performances; both parties were excused because performance had become impossible. <em>(Discharge: impossibility)</em></li>
+<li data-block-id="g1babr" data-audio-id="g1babr"><strong><em>JN Contemporary Art LLC v. Phillips Auctioneers LLC</em>, 29 F.4th 118 (2d Cir. 2022).</strong> An auction house could terminate a consignment agreement under a force majeure clause covering circumstances beyond the parties' reasonable control when the COVID-19 pandemic and New York's shutdown orders forced it to postpone its auction. <em>(Discharge: force majeure)</em></li>
+<li data-block-id="oww4jm" data-audio-id="oww4jm"><strong><em>Hawkins v. McGee</em>, 84 N.H. 114, 146 A. 641 (1929).</strong> A patient promised a "perfect hand" was entitled to the difference between the value of the promised hand and the hand he got, not damages for pain and suffering. <em>(Compensatory damages)</em></li>
+<li data-block-id="1zcfdl" data-audio-id="1zcfdl"><strong><em>Hadley v. Baxendale</em>, (1854) 9 Ex. 341, 156 Eng. Rep. 145.</strong> A carrier that delivered a broken mill shaft late was not liable for the mill's lost profits, because it had not been told the mill could not run without the shaft; consequential damages are limited to losses within the parties' reasonable contemplation when they contracted. <em>(Consequential damages)</em></li>
+<li data-block-id="sfe3z3" data-audio-id="sfe3z3"><strong><em>Rockingham County v. Luten Bridge Co.</em>, 35 F.2d 301 (4th Cir. 1929).</strong> A contractor that kept building a bridge after the county canceled could not recover for work done after notice of the cancellation. <em>(Mitigation of damages)</em></li>
+</ul>
+<h2 data-number="8.10" id="summary" data-block-id="q6ncpg" data-audio-id="q6ncpg"><span class="header-section-number">8.10</span> Summary</h2>
+<p data-block-id="f9v1kx" data-audio-id="f9v1kx">Contracts can reach beyond the two parties who sign them. Most rights can be assigned and most duties delegated, but a delegating party stays liable unless there is a novation. Intended beneficiaries can enforce a contract made for their benefit; incidental beneficiaries can't.</p>
+<p data-block-id="vlknrg" data-audio-id="vlknrg">A party's duty may depend on conditions. Substantial performance in good faith earns the contract price less damages for defects. A material breach excuses the other party's performance, while a minor breach allows only damages, and a clear advance refusal to perform is an anticipatory repudiation. Duties also end by agreement and by operation of law. Impossibility, impracticability, and frustration of purpose excuse performance only in narrow cases, which is why businesses rely on force majeure clauses.</p>
+<p data-block-id="pgu5ro" data-audio-id="pgu5ro">Contract damages aim to put the injured party where performance would have put it. Consequential damages, such as lost profits, are recoverable only if they were foreseeable when the contract was made, the rule of <em>Hadley v. Baxendale</em>, and proved with reasonable certainty. Punitive damages are generally unavailable, the injured party must mitigate, and liquidated damages are enforced only if they are a reasonable estimate rather than a penalty.</p>
+<p data-block-id="342x06" data-audio-id="342x06">When money isn't enough, courts can order rescission and restitution, specific performance for land and unique goods, or reformation, and quasi contract can prevent unjust enrichment. Contracts often limit these remedies with exclusions, caps, and exclusive remedies, which courts usually enforce between businesses unless the clause was never part of the deal, is unconscionable, or excuses misconduct the law won't excuse. For AI tools, service credits, caps, and indemnities decide in advance who bears the loss, and how far those limits reach is still being tested.</p>
+<p data-block-id="6sr9fb" data-audio-id="6sr9fb">The next chapter, <a href="9.html#sales,-leases,-and-warranties-under-the-ucc" class="book-link">Chapter 9. Sales, Leases, and Warranties under the UCC</a>, applies these ideas to sales of goods, where Article 2 supplies its own rules for performance, warranties, and the buyer's and seller's remedies.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>U.C.C. §§ 2-210, 9-406(d) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Lawrence v. Fox</em>, 20 N.Y. 268 (1859).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>Restatement (Second) of Contracts</em> § 302 (Am. L. Inst. 1981).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>Restatement (Second) of Contracts</em> § 311 (Am. L. Inst. 1981).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Jacob &amp; Youngs, Inc. v. Kent</em>, 230 N.Y. 239, 129 N.E. 889 (1921).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Restatement (Second) of Contracts</em> § 241 (Am. L. Inst. 1981).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Restatement (Second) of Contracts</em> §§ 250, 253, 256 (Am. L. Inst. 1981); U.C.C. §§ 2-610, 2-611 (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>U.C.C. § 2-609 (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>U.C.C. § 2-725 (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><em>Taylor v. Caldwell</em>, (1863) 3 B. &amp; S. 826, 122 Eng. Rep. 309 (Q.B.).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>U.C.C. § 2-615(a) (Am. L. Inst. &amp; Unif. L. Comm'n); <em>see also</em> <em>Restatement (Second) of Contracts</em> § 261 (Am. L. Inst. 1981).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><em>JN Contemporary Art LLC v. Phillips Auctioneers LLC</em>, 29 F.4th 118 (2d Cir. 2022).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Restatement (Second) of Contracts</em> § 347 (Am. L. Inst. 1981).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Hawkins v. McGee</em>, 84 N.H. 114, 146 A. 641 (1929).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>U.C.C. §§ 2-710, 2-715(1) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><em>Restatement (Second) of Contracts</em> § 351 (Am. L. Inst. 1981); <em>see also id.</em> § 352 (certainty).<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>U.C.C. § 2-715(2)(a) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><em>Restatement (Second) of Contracts</em> § 355 (Am. L. Inst. 1981).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Restatement (Second) of Contracts</em> § 350 (Am. L. Inst. 1981).<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>Rockingham County v. Luten Bridge Co.</em>, 35 F.2d 301 (4th Cir. 1929).<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p><em>Restatement (Second) of Contracts</em> § 356 (Am. L. Inst. 1981); U.C.C. § 2-718(1) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>U.C.C. § 2-716(1) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>U.C.C. § 2-721 &amp; cmt. 1 (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>U.C.C. § 2-719(3) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>U.C.C. § 2-719(2) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p><em>Microsoft Announces New Copilot Copyright Commitment for Customers</em>, Microsoft On the Issues (Sept. 7, 2023), <a href="https://blogs.microsoft.com/on-the-issues/2023/09/07/copilot-copyright-commitment-ai-legal-concerns/">https://blogs.microsoft.com/on-the-issues/2023/09/07/copilot-copyright-commitment-ai-legal-concerns/</a>.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p><em>Protecting Customers with Generative AI Indemnification</em>, Google Cloud Blog (Oct. 12, 2023), <a href="https://cloud.google.com/blog/products/ai-machine-learning/protecting-customers-with-generative-ai-indemnification">https://cloud.google.com/blog/products/ai-machine-learning/protecting-customers-with-generative-ai-indemnification</a>.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>OpenAI announced Copyright Shield at its DevDay developer conference on November 6, 2023. <em>See</em> <em>OpenAI's Copyright Shield Broadens User IP Indemnities for AI-Created Content</em>, Proskauer New Media &amp; Tech. L. Blog (Nov. 2023), <a href="https://www.proskauer.com/blog/openais-copyright-shield-broadens-user-ip-indemnities-for-ai-created-content">https://www.proskauer.com/blog/openais-copyright-shield-broadens-user-ip-indemnities-for-ai-created-content</a>.<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p><em>Anthropic Joins the Party, Offers Copyright Shield to Enterprise AI Customers</em>, Proskauer New Media &amp; Tech. L. Blog (Jan. 2024), <a href="https://proskauer.com/blog/anthropic-joins-the-party-offers-copyright-shield-to-enterprise-ai-customers">https://proskauer.com/blog/anthropic-joins-the-party-offers-copyright-shield-to-enterprise-ai-customers</a>.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>Complaint, <em>Delta Air Lines, Inc. v. CrowdStrike, Inc.</em>, No. 24CV013621 (Ga. Super. Ct. Fulton Cnty. filed Oct. 25, 2024).<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"qbhkec","src":"/audio/blaw/qbhkec.mp3"},{"id":"7ig5r0","src":"/audio/blaw/7ig5r0.mp3"},{"id":"l2e055","src":"/audio/blaw/l2e055.mp3"},{"id":"5ni4rk","src":"/audio/blaw/5ni4rk.mp3"},{"id":"h757j2","src":"/audio/blaw/h757j2.mp3"},{"id":"3otb7n","src":"/audio/blaw/3otb7n.mp3"},{"id":"5xpgod","src":"/audio/blaw/5xpgod.mp3"},{"id":"ve53fn","src":"/audio/blaw/ve53fn.mp3"},{"id":"04q4bj","src":"/audio/blaw/04q4bj.mp3"},{"id":"uai43n","src":"/audio/blaw/uai43n.mp3"},{"id":"7unuza","src":"/audio/blaw/7unuza.mp3"},{"id":"i31ok2","src":"/audio/blaw/i31ok2.mp3"},{"id":"3d76hq","src":"/audio/blaw/3d76hq.mp3"},{"id":"bywmcr","src":"/audio/blaw/bywmcr.mp3"},{"id":"spr0g1","src":"/audio/blaw/spr0g1.mp3"},{"id":"c78i1j","src":"/audio/blaw/c78i1j.mp3"},{"id":"78tpik","src":"/audio/blaw/78tpik.mp3"},{"id":"3t1jn2","src":"/audio/blaw/3t1jn2.mp3"},{"id":"zdee6l","src":"/audio/blaw/zdee6l.mp3"},{"id":"w9bma8","src":"/audio/blaw/w9bma8.mp3"},{"id":"3kkfob","src":"/audio/blaw/3kkfob.mp3"},{"id":"89iu9n","src":"/audio/blaw/89iu9n.mp3"},{"id":"tc5pqa","src":"/audio/blaw/tc5pqa.mp3"},{"id":"5mjr4s","src":"/audio/blaw/5mjr4s.mp3"},{"id":"oedxbc","src":"/audio/blaw/oedxbc.mp3"},{"id":"t6ijwy","src":"/audio/blaw/t6ijwy.mp3"},{"id":"2w4pbt","src":"/audio/blaw/2w4pbt.mp3"},{"id":"bs3eql","src":"/audio/blaw/bs3eql.mp3"},{"id":"cp1b34","src":"/audio/blaw/cp1b34.mp3"},{"id":"q7iqoe","src":"/audio/blaw/q7iqoe.mp3"},{"id":"hjikr5","src":"/audio/blaw/hjikr5.mp3"},{"id":"6dzidg","src":"/audio/blaw/6dzidg.mp3"},{"id":"1a39c4","src":"/audio/blaw/1a39c4.mp3"},{"id":"p178kn","src":"/audio/blaw/p178kn.mp3"},{"id":"790n8m","src":"/audio/blaw/790n8m.mp3"},{"id":"1286s9","src":"/audio/blaw/1286s9.mp3"},{"id":"ykm8sh","src":"/audio/blaw/ykm8sh.mp3"},{"id":"7nf1vs","src":"/audio/blaw/7nf1vs.mp3"},{"id":"poz3wx","src":"/audio/blaw/poz3wx.mp3"},{"id":"lzq3s2","src":"/audio/blaw/lzq3s2.mp3"},{"id":"3npbcj","src":"/audio/blaw/3npbcj.mp3"},{"id":"kh8qut","src":"/audio/blaw/kh8qut.mp3"},{"id":"gl3w07","src":"/audio/blaw/gl3w07.mp3"},{"id":"novyk7","src":"/audio/blaw/novyk7.mp3"},{"id":"2lfxjo","src":"/audio/blaw/2lfxjo.mp3"},{"id":"zn69ec","src":"/audio/blaw/zn69ec.mp3"},{"id":"n2xgrj","src":"/audio/blaw/n2xgrj.mp3"},{"id":"ogj4pu","src":"/audio/blaw/ogj4pu.mp3"},{"id":"wvebek","src":"/audio/blaw/wvebek.mp3"},{"id":"2ptzzw","src":"/audio/blaw/2ptzzw.mp3"},{"id":"9d4yor","src":"/audio/blaw/9d4yor.mp3"},{"id":"xjd6i7","src":"/audio/blaw/xjd6i7.mp3"},{"id":"ynazh6","src":"/audio/blaw/ynazh6.mp3"},{"id":"nihm94","src":"/audio/blaw/nihm94.mp3"},{"id":"mhsh40","src":"/audio/blaw/mhsh40.mp3"},{"id":"qlss9a","src":"/audio/blaw/qlss9a.mp3"},{"id":"s4tg3b","src":"/audio/blaw/s4tg3b.mp3"},{"id":"5c3vce","src":"/audio/blaw/5c3vce.mp3"},{"id":"a8x4rv","src":"/audio/blaw/a8x4rv.mp3"},{"id":"ijix8g","src":"/audio/blaw/ijix8g.mp3"},{"id":"2g2dkr","src":"/audio/blaw/2g2dkr.mp3"},{"id":"y3o5ea","src":"/audio/blaw/y3o5ea.mp3"},{"id":"o9wppe","src":"/audio/blaw/o9wppe.mp3"},{"id":"wntdmg","src":"/audio/blaw/wntdmg.mp3"},{"id":"ukn3dh","src":"/audio/blaw/ukn3dh.mp3"},{"id":"qx9i54","src":"/audio/blaw/qx9i54.mp3"},{"id":"7xzzt4","src":"/audio/blaw/7xzzt4.mp3"},{"id":"qdvmfu","src":"/audio/blaw/qdvmfu.mp3"},{"id":"2za966","src":"/audio/blaw/2za966.mp3"},{"id":"om3rv5","src":"/audio/blaw/om3rv5.mp3"},{"id":"28pkp5","src":"/audio/blaw/28pkp5.mp3"},{"id":"3zn9tw","src":"/audio/blaw/3zn9tw.mp3"},{"id":"folyzg","src":"/audio/blaw/folyzg.mp3"},{"id":"smjntv","src":"/audio/blaw/smjntv.mp3"},{"id":"bhmokb","src":"/audio/blaw/bhmokb.mp3"},{"id":"97oq6r","src":"/audio/blaw/97oq6r.mp3"},{"id":"yi9chh","src":"/audio/blaw/yi9chh.mp3"},{"id":"sh3du5","src":"/audio/blaw/sh3du5.mp3"},{"id":"1lhp7t","src":"/audio/blaw/1lhp7t.mp3"},{"id":"5envp4","src":"/audio/blaw/5envp4.mp3"},{"id":"24pdou","src":"/audio/blaw/24pdou.mp3"},{"id":"yu52cm","src":"/audio/blaw/yu52cm.mp3"},{"id":"ht6g0p","src":"/audio/blaw/ht6g0p.mp3"},{"id":"1yxvmo","src":"/audio/blaw/1yxvmo.mp3"},{"id":"lqoe6d","src":"/audio/blaw/lqoe6d.mp3"},{"id":"cq1nnj","src":"/audio/blaw/cq1nnj.mp3"},{"id":"2yck71","src":"/audio/blaw/2yck71.mp3"},{"id":"ak4qrz","src":"/audio/blaw/ak4qrz.mp3"},{"id":"tjyz3q","src":"/audio/blaw/tjyz3q.mp3"},{"id":"m2ikya","src":"/audio/blaw/m2ikya.mp3"},{"id":"3txuel","src":"/audio/blaw/3txuel.mp3"},{"id":"8mz8dy","src":"/audio/blaw/8mz8dy.mp3"},{"id":"bc5sro","src":"/audio/blaw/bc5sro.mp3"},{"id":"2b9iv1","src":"/audio/blaw/2b9iv1.mp3"},{"id":"ey2epc","src":"/audio/blaw/ey2epc.mp3"},{"id":"py3jtb","src":"/audio/blaw/py3jtb.mp3"},{"id":"iyi5hw","src":"/audio/blaw/iyi5hw.mp3"},{"id":"zpg74w","src":"/audio/blaw/zpg74w.mp3"},{"id":"vdgj6u","src":"/audio/blaw/vdgj6u.mp3"},{"id":"6m5d4b","src":"/audio/blaw/6m5d4b.mp3"},{"id":"kk9gni","src":"/audio/blaw/kk9gni.mp3"},{"id":"ug8dly","src":"/audio/blaw/ug8dly.mp3"},{"id":"igasr1","src":"/audio/blaw/igasr1.mp3"},{"id":"1pt6zw","src":"/audio/blaw/1pt6zw.mp3"},{"id":"fo5od2","src":"/audio/blaw/fo5od2.mp3"},{"id":"d2ylko","src":"/audio/blaw/d2ylko.mp3"},{"id":"fjn4zt","src":"/audio/blaw/fjn4zt.mp3"},{"id":"uzuvpr","src":"/audio/blaw/uzuvpr.mp3"},{"id":"6bony8","src":"/audio/blaw/6bony8.mp3"},{"id":"h9czxl","src":"/audio/blaw/h9czxl.mp3"},{"id":"rcw36c","src":"/audio/blaw/rcw36c.mp3"},{"id":"8on6oo","src":"/audio/blaw/8on6oo.mp3"},{"id":"yfwmvr","src":"/audio/blaw/yfwmvr.mp3"},{"id":"w1w7ac","src":"/audio/blaw/w1w7ac.mp3"},{"id":"nyv2sz","src":"/audio/blaw/nyv2sz.mp3"},{"id":"tl21n3","src":"/audio/blaw/tl21n3.mp3"},{"id":"z1cke1","src":"/audio/blaw/z1cke1.mp3"},{"id":"00889m","src":"/audio/blaw/00889m.mp3"},{"id":"ctlna1","src":"/audio/blaw/ctlna1.mp3"},{"id":"aepkqh","src":"/audio/blaw/aepkqh.mp3"},{"id":"qznox2","src":"/audio/blaw/qznox2.mp3"},{"id":"iclxev","src":"/audio/blaw/iclxev.mp3"},{"id":"j513eq","src":"/audio/blaw/j513eq.mp3"},{"id":"nj7lpa","src":"/audio/blaw/nj7lpa.mp3"},{"id":"2tw0ae","src":"/audio/blaw/2tw0ae.mp3"},{"id":"pqh789","src":"/audio/blaw/pqh789.mp3"},{"id":"pr286a","src":"/audio/blaw/pr286a.mp3"},{"id":"bkl7nn","src":"/audio/blaw/bkl7nn.mp3"},{"id":"ifbo3d","src":"/audio/blaw/ifbo3d.mp3"},{"id":"sgz1uj","src":"/audio/blaw/sgz1uj.mp3"},{"id":"px0v50","src":"/audio/blaw/px0v50.mp3"},{"id":"t1lrb7","src":"/audio/blaw/t1lrb7.mp3"},{"id":"981j77","src":"/audio/blaw/981j77.mp3"},{"id":"knbao9","src":"/audio/blaw/knbao9.mp3"},{"id":"hu26zz","src":"/audio/blaw/hu26zz.mp3"},{"id":"kdns36","src":"/audio/blaw/kdns36.mp3"},{"id":"0xi9ob","src":"/audio/blaw/0xi9ob.mp3"},{"id":"xddlhs","src":"/audio/blaw/xddlhs.mp3"},{"id":"j4uo37","src":"/audio/blaw/j4uo37.mp3"},{"id":"8nls92","src":"/audio/blaw/8nls92.mp3"},{"id":"kkuoca","src":"/audio/blaw/kkuoca.mp3"},{"id":"lt2bbs","src":"/audio/blaw/lt2bbs.mp3"},{"id":"qgg6xh","src":"/audio/blaw/qgg6xh.mp3"},{"id":"fk6yrq","src":"/audio/blaw/fk6yrq.mp3"},{"id":"073tm9","src":"/audio/blaw/073tm9.mp3"},{"id":"btiasc","src":"/audio/blaw/btiasc.mp3"},{"id":"meanps","src":"/audio/blaw/meanps.mp3"},{"id":"63tq5q","src":"/audio/blaw/63tq5q.mp3"},{"id":"gqecwp","src":"/audio/blaw/gqecwp.mp3"},{"id":"r8rp1h","src":"/audio/blaw/r8rp1h.mp3"},{"id":"rt79bo","src":"/audio/blaw/rt79bo.mp3"},{"id":"ac9agb","src":"/audio/blaw/ac9agb.mp3"},{"id":"a1q7b1","src":"/audio/blaw/a1q7b1.mp3"},{"id":"f85nti","src":"/audio/blaw/f85nti.mp3"},{"id":"c1zmpk","src":"/audio/blaw/c1zmpk.mp3"},{"id":"inbmt4","src":"/audio/blaw/inbmt4.mp3"},{"id":"x75njo","src":"/audio/blaw/x75njo.mp3"},{"id":"kcb8ly","src":"/audio/blaw/kcb8ly.mp3"},{"id":"bit2mv","src":"/audio/blaw/bit2mv.mp3"},{"id":"4jes9l","src":"/audio/blaw/4jes9l.mp3"},{"id":"9cu9z9","src":"/audio/blaw/9cu9z9.mp3"},{"id":"9xqr7b","src":"/audio/blaw/9xqr7b.mp3"},{"id":"mqkxau","src":"/audio/blaw/mqkxau.mp3"},{"id":"y8rn44","src":"/audio/blaw/y8rn44.mp3"},{"id":"c9op51","src":"/audio/blaw/c9op51.mp3"},{"id":"i98ws7","src":"/audio/blaw/i98ws7.mp3"},{"id":"l0cmka","src":"/audio/blaw/l0cmka.mp3"},{"id":"podli6","src":"/audio/blaw/podli6.mp3"},{"id":"micje9","src":"/audio/blaw/micje9.mp3"},{"id":"e8bcqb","src":"/audio/blaw/e8bcqb.mp3"},{"id":"arwl97","src":"/audio/blaw/arwl97.mp3"},{"id":"cqotsw","src":"/audio/blaw/cqotsw.mp3"},{"id":"9bzegn","src":"/audio/blaw/9bzegn.mp3"},{"id":"9h5qtc","src":"/audio/blaw/9h5qtc.mp3"},{"id":"6ymgyt","src":"/audio/blaw/6ymgyt.mp3"},{"id":"507nwu","src":"/audio/blaw/507nwu.mp3"},{"id":"mdt0c5","src":"/audio/blaw/mdt0c5.mp3"},{"id":"t1tuhz","src":"/audio/blaw/t1tuhz.mp3"},{"id":"x0p8u7","src":"/audio/blaw/x0p8u7.mp3"},{"id":"1xl2l2","src":"/audio/blaw/1xl2l2.mp3"},{"id":"wy414q","src":"/audio/blaw/wy414q.mp3"},{"id":"m13rni","src":"/audio/blaw/m13rni.mp3"},{"id":"0tng73","src":"/audio/blaw/0tng73.mp3"},{"id":"8zubv6","src":"/audio/blaw/8zubv6.mp3"},{"id":"28hd01","src":"/audio/blaw/28hd01.mp3"},{"id":"c1z1r7","src":"/audio/blaw/c1z1r7.mp3"},{"id":"g1babr","src":"/audio/blaw/g1babr.mp3"},{"id":"oww4jm","src":"/audio/blaw/oww4jm.mp3"},{"id":"1zcfdl","src":"/audio/blaw/1zcfdl.mp3"},{"id":"sfe3z3","src":"/audio/blaw/sfe3z3.mp3"},{"id":"q6ncpg","src":"/audio/blaw/q6ncpg.mp3"},{"id":"f9v1kx","src":"/audio/blaw/f9v1kx.mp3"},{"id":"vlknrg","src":"/audio/blaw/vlknrg.mp3"},{"id":"pgu5ro","src":"/audio/blaw/pgu5ro.mp3"},{"id":"342x06","src":"/audio/blaw/342x06.mp3"},{"id":"6sr9fb","src":"/audio/blaw/6sr9fb.mp3"}]</script></div>
+</div>
+</body>
+</html>

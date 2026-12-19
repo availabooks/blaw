@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Law, the Legal System, and Business Ethics</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="m8nj65" data-audio-id="m8nj65">Chapter 1: Law, the Legal System, and Business Ethics</h1><div class="learning" data-block-id="8vrnar" data-audio-id="8vrnar">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain what law is and why it matters to people who run, manage, or work in a business.</li>
+<li>Identify the main sources of American law: constitutions, statutes, administrative regulations, and case law.</li>
+<li>Distinguish between criminal and civil law, substantive and procedural law, and public and private law.</li>
+<li>Describe how common law and <em>stare decisis</em> work, and read and brief a court opinion.</li>
+<li>Compare the major approaches to business ethics and explain how ethics and law relate in business decisions.</li>
+<li>Decide when an AI tool can help with a business law question and when it can't, and identify the ethical and governance questions a business faces when it uses AI.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="wd368y" data-audio-id="wd368y">Why would a marketing major, an accountant, or a startup founder need to know anything about law? Consider three ordinary days at three ordinary businesses. A bakery owner shakes hands with a wedding planner on a standing order of 40 cakes a month, and three months later the planner stops ordering and says there was never a deal. A warehouse worker slips on a wet loading dock and breaks a wrist. A new coffee shop opens with a logo that looks a lot like the one a regional chain has used for 20 years. None of these owners set out to have a legal problem. Each one now has one, and how it turns out depends on rules they may never have thought about.</p>
+<p data-block-id="mhjmrq" data-audio-id="mhjmrq">Legal risk comes up in hiring, selling, borrowing, advertising, and almost every other business decision. A manager who spots the issue early can often prevent it, or at least know when to call a lawyer. A manager who can't usually finds out from a demand letter.</p>
+<p data-block-id="b2f9h3" data-audio-id="b2f9h3">This chapter explains what law is, where it comes from, how American courts use past decisions, and how to read a court opinion. It also takes up a question that runs through every later chapter: what a business <em>should</em> do, which is not always what the law requires. The next two chapters build directly on this one. <a href="2.html#courts-and-dispute-resolution" class="book-link">Chapter 2. Courts and Dispute Resolution</a> explains how the court system is organized and how disputes are settled, and <a href="3.html#constitutional-and-administrative-law" class="book-link">Chapter 3. Constitutional and Administrative Law</a> looks more closely at the Constitution and at the agencies that write most of the rules businesses deal with day to day.</p>
+<h2 data-number="1.1" id="what-law-is-and-what-it-does" data-block-id="jyfxda" data-audio-id="jyfxda"><span class="header-section-number">1.1</span> What Law Is and What It Does</h2>
+<p data-block-id="un9oex" data-audio-id="un9oex">There is no single accepted definition of <strong>law</strong>. A practical one is a body of enforceable rules governing relationships among people, and between people and their government. The key word is <em>enforceable</em>. A dress code and the rules of etiquette are rules, but only law is backed by the power of the state: a court can order damages for a broken contract, an agency can fine a safety violation, and a prosecutor can charge managers who commit fraud.</p>
+<div class="term" data-block-id="xnggjn" data-audio-id="xnggjn">
+<blockquote>
+<p><strong>Law</strong> — A body of enforceable rules governing relationships among individuals and between individuals and their society, backed by the power of the government.</p>
+</blockquote>
+</div>
+<h3 data-number="1.1.1" id="what-law-does" data-block-id="liz5a4" data-audio-id="liz5a4"><span class="header-section-number">1.1.1</span> What Law Does</h3>
+<p data-block-id="mz7uhn" data-audio-id="mz7uhn">In a business setting, four functions of law matter most:</p>
+<ul>
+<li data-block-id="rcz0bk" data-audio-id="rcz0bk"><strong>Keeping order.</strong> Criminal, traffic, and zoning law set boundaries that let people live and work near each other.</li>
+<li data-block-id="ie6jo3" data-audio-id="ie6jo3"><strong>Settling disputes.</strong> Law offers a peaceful way to decide who is right: a court, an arbitrator, or a settlement shaped by what a court would likely do.</li>
+<li data-block-id="qc25es" data-audio-id="qc25es"><strong>Protecting rights and property.</strong> Law protects freedom of speech, ownership, and freedom from discrimination, and a business's assets, from its buildings to its brand name.</li>
+<li data-block-id="imb85v" data-audio-id="imb85v"><strong>Making commerce predictable.</strong> This is the function business depends on most. A supplier ships on credit because a court will enforce the promise to pay. An investor buys shares because corporate law limits their losses to what they put in.</li>
+</ul>
+<h3 data-number="1.1.2" id="schools-of-legal-thought" data-block-id="oons8t" data-audio-id="oons8t"><span class="header-section-number">1.1.2</span> Schools of Legal Thought</h3>
+<p data-block-id="0f15d3" data-audio-id="0f15d3">The study of legal philosophy is called <strong>jurisprudence</strong>. Four schools of thought come up often:</p>
+<ul>
+<li data-block-id="4k03om" data-audio-id="4k03om"><strong>Natural law</strong> holds that there is a higher, universal moral law that human-made law should follow. The Declaration of Independence draws on it when it speaks of "unalienable Rights."</li>
+<li data-block-id="qeiqve" data-audio-id="qeiqve"><strong>Legal positivism</strong> holds that law is whatever the legitimate lawmaker has enacted, moral or not. On this view, "Is it legal?" and "Is it right?" are separate questions.</li>
+<li data-block-id="kmf1c7" data-audio-id="kmf1c7"><strong>Legal realism</strong> argues that judges' decisions are shaped by the facts, by social and economic conditions, and by their own experience, so lawyers should predict what courts will actually do.</li>
+<li data-block-id="iiytwc" data-audio-id="iiytwc"><strong>The historical school</strong> emphasizes that law grows out of a society's customs and favors rules that have stood the test of time.</li>
+</ul>
+<p data-block-id="hk83ir" data-audio-id="hk83ir">Most judges draw on all four. A judge who applies a statute exactly as written is acting as a positivist. When the same judge asks what result makes sense in today's economy, that is realism.</p>
+<div class="term" data-block-id="txcoyu" data-audio-id="txcoyu">
+<blockquote>
+<p><strong>Jurisprudence</strong> — The study of the philosophy of law: what law is, where it gets its authority, and how it should be applied.</p>
+</blockquote>
+</div>
+<h2 data-number="1.2" id="sources-of-american-law" data-block-id="0flzqg" data-audio-id="0flzqg"><span class="header-section-number">1.2</span> Sources of American Law</h2>
+<p data-block-id="05km4k" data-audio-id="05km4k">American law comes from four main sources: constitutions, statutes, administrative regulations, and case law. Each exists at both the federal and the state level, which is why a business can face several sets of rules about the same activity.</p>
+<h3 data-number="1.2.1" id="constitutions" data-block-id="7vekir" data-audio-id="7vekir"><span class="header-section-number">1.2.1</span> Constitutions</h3>
+<p data-block-id="ubbwbs" data-audio-id="ubbwbs">The <strong>U.S. Constitution</strong> is the supreme law of the land. It sets up the three branches of the federal government, divides power between the federal government and the states, and protects individual rights. The Supremacy Clause provides that the Constitution, and federal laws made under it, override conflicting state laws.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Any law, federal or state, that conflicts with the Constitution is invalid. Since <a href="https://www.courtlistener.com/opinion/84759/marbury-v-madison/"><em>Marbury v. Madison</em></a> (1803), the courts have had the power to decide when that has happened. As Chief Justice John Marshall wrote, "It is emphatically the province and duty of the judicial department to say what the law is."<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> This power is called <strong>judicial review</strong>.</p>
+<p data-block-id="gkymz9" data-audio-id="gkymz9">Each state also has its own constitution, the highest law of that state. It can give people more protection than the U.S. Constitution, but not less.</p>
+<h3 data-number="1.2.2" id="statutes-and-ordinances" data-block-id="0bjifl" data-audio-id="0bjifl"><span class="header-section-number">1.2.2</span> Statutes and Ordinances</h3>
+<p data-block-id="wbnznq" data-audio-id="wbnznq">A <strong>statute</strong> is a law passed by a legislature: Congress or a state legislature. Federal statutes are collected by subject in the <em>United States Code</em> (U.S.C.). Title VII of the Civil Rights Act of 1964, which bars employment discrimination based on race, color, religion, sex, or national origin, is a federal statute.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Each state collects its own statutes in a state code.</p>
+<p data-block-id="g3tejw" data-audio-id="g3tejw">Cities and counties pass laws called <strong>ordinances</strong>, such as zoning rules, building codes, and business licensing requirements. A food truck needs a permit before it needs a lawyer.</p>
+<div class="term" data-block-id="d572ox" data-audio-id="d572ox">
+<blockquote>
+<p><strong>Statute</strong> — A law enacted by a legislature, such as Congress or a state legislature.</p>
+<p><strong>Ordinance</strong> — A law enacted by a local government, such as a city or county.</p>
+</blockquote>
+</div>
+<h3 data-number="1.2.3" id="uniform-laws" data-block-id="x77rss" data-audio-id="x77rss"><span class="header-section-number">1.2.3</span> Uniform Laws</h3>
+<p data-block-id="t0wczd" data-audio-id="t0wczd">Because each state writes its own statutes, business law could differ in 50 ways, which is a real problem for a company that sells across state lines. To reduce it, the Uniform Law Commission drafts <strong>uniform laws</strong> that states can adopt. A uniform law has no force until a state legislature enacts it, sometimes with changes.</p>
+<p data-block-id="0bhab4" data-audio-id="0bhab4">The most important uniform law for business is the <strong>Uniform Commercial Code (UCC)</strong>, drafted with the American Law Institute. It covers sales of goods, leases, checks and other negotiable instruments, bank deposits, and secured transactions. Every state has adopted it, except that Louisiana has not adopted Article 2 on sales or Article 2A on leases. The UCC appears throughout this course, starting with <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>.</p>
+<h3 data-number="1.2.4" id="administrative-regulations" data-block-id="zcr1tn" data-audio-id="zcr1tn"><span class="header-section-number">1.2.4</span> Administrative Regulations</h3>
+<p data-block-id="3opfku" data-audio-id="3opfku">Legislatures often pass broad statutes and leave the details to <strong>administrative agencies</strong>, such as the Occupational Safety and Health Administration (OSHA), the Federal Trade Commission (FTC), and state agencies that license contractors or inspect restaurants. Agencies issue <strong>regulations</strong>, also called rules, that carry the force of law. Federal regulations are collected in the <em>Code of Federal Regulations</em> (C.F.R.); OSHA's general industry safety standards fill an entire part of it.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> A restaurant may never be sued, but it will be inspected. <a href="3.html#constitutional-and-administrative-law" class="book-link">Chapter 3. Constitutional and Administrative Law</a> explains how agencies make rules and what limits courts place on them.</p>
+<div class="term" data-block-id="k1kq23" data-audio-id="k1kq23">
+<blockquote>
+<p><strong>Regulation</strong> — A rule issued by an administrative agency under authority granted by a statute. A valid regulation has the force of law.</p>
+</blockquote>
+</div>
+<h3 data-number="1.2.5" id="case-law" data-block-id="5l0zxr" data-audio-id="5l0zxr"><span class="header-section-number">1.2.5</span> Case Law</h3>
+<p data-block-id="3pl8kv" data-audio-id="3pl8kv">The fourth source is <strong>case law</strong>, the rules that come from court decisions. Courts interpret constitutions, statutes, and regulations, and those interpretations bind later courts. In areas such as contracts, torts, and property, courts also created much of the law themselves. This judge-made law is the <strong>common law</strong>.</p>
+<h3 data-number="1.2.6" id="how-the-sources-fit-together" data-block-id="yhc13k" data-audio-id="yhc13k"><span class="header-section-number">1.2.6</span> How the Sources Fit Together</h3>
+<p data-block-id="k0iayq" data-audio-id="k0iayq">When sources conflict, a hierarchy decides which one wins.</p>
+<table data-block-id="z327rw" data-audio-id="z327rw">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Source</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>U.S. Constitution</td>
+<td>First Amendment protection of commercial speech</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Federal statutes and treaties</td>
+<td>Title VII of the Civil Rights Act of 1964</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Federal regulations</td>
+<td>OSHA safety standards</td>
+</tr>
+<tr>
+<td>4</td>
+<td>State constitutions</td>
+<td>A state's guarantee of a right to privacy</td>
+</tr>
+<tr>
+<td>5</td>
+<td>State statutes</td>
+<td>A state's version of UCC Article 2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>State regulations</td>
+<td>A state health department's food-handling rules</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Local ordinances</td>
+<td>A city's zoning code</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="yfi5vg" data-audio-id="yfi5vg">Three rules of thumb explain the table. <strong>Federal law beats conflicting state law</strong> when the federal government acts within its constitutional powers, which is called <strong>preemption</strong>. <strong>A higher source beats a lower one at the same level</strong>, so a state regulation that conflicts with a state statute is invalid. And <strong>statutes beat common law</strong>, though courts then interpret the statute, so case law comes back in through that door.</p>
+<div class="tip" data-block-id="q40p4g" data-audio-id="q40p4g">
+<blockquote>
+<p>Check every level. A business that complies with the federal minimum wage may still be breaking a higher state or city minimum wage, because a stricter state or local rule that doesn't conflict with federal law also applies.</p>
+</blockquote>
+</div>
+<h2 data-number="1.3" id="the-common-law-tradition" data-block-id="16sqli" data-audio-id="16sqli"><span class="header-section-number">1.3</span> The Common Law Tradition</h2>
+<p data-block-id="pqsg7i" data-audio-id="pqsg7i">American law grew out of English law. After the Norman Conquest of 1066, royal judges began following earlier judges' decisions so that the same kind of case got the same result anywhere in the realm. That law was "common" to the whole country. The American colonies brought it with them, and every state except Louisiana, whose law comes from the French and Spanish civil-law tradition, kept it.</p>
+<h3 data-number="1.3.1" id="precedent-and-stare-decisis" data-block-id="cjyuvb" data-audio-id="cjyuvb"><span class="header-section-number">1.3.1</span> Precedent and <em>Stare Decisis</em></h3>
+<p data-block-id="jsi6ug" data-audio-id="jsi6ug">A court decision that serves as an example or authority for deciding later cases is a <strong>precedent</strong>. The doctrine that courts should follow precedent is called <strong><em>stare decisis</em></strong> (pronounced STAR-ay de-SY-sis), Latin for "to stand on decided cases."</p>
+<p data-block-id="elkciw" data-audio-id="elkciw"><em>Stare decisis</em> works in two directions. <strong>Vertically</strong>, a lower court must follow the decisions of higher courts in its own system: a state trial court follows its state supreme court, and a federal district court follows its circuit court of appeals and the U.S. Supreme Court. Such decisions are <strong>binding authority</strong>. <strong>Horizontally</strong>, a court usually follows its own earlier decisions, though it isn't strictly required to.</p>
+<p data-block-id="1hrspz" data-audio-id="1hrspz">Decisions from other jurisdictions are only <strong>persuasive authority</strong>. A Michigan court is not bound by an Ohio decision, but it may find the reasoning convincing. <em>Stare decisis</em> is what makes the common law predictable: a business planning a transaction can look at how courts treated similar ones and expect the same treatment.</p>
+<div class="term" data-block-id="ak5r5f" data-audio-id="ak5r5f">
+<blockquote>
+<p><strong>Precedent</strong> — A court decision that provides an example or authority for deciding later cases with similar facts or issues.</p>
+<p><strong><em>Stare decisis</em></strong> — The doctrine that courts should follow precedent. Lower courts are bound by the decisions of higher courts in the same system.</p>
+</blockquote>
+</div>
+<h3 data-number="1.3.2" id="when-courts-depart-from-precedent" data-block-id="gljv7i" data-audio-id="gljv7i"><span class="header-section-number">1.3.2</span> When Courts Depart from Precedent</h3>
+<p data-block-id="o67u0h" data-audio-id="o67u0h">A court may depart from precedent when the earlier decision was badly reasoned, has proved unworkable, or no longer fits changed social or economic conditions. Courts do this rarely, because reliance on settled law has real value.</p>
+<p data-block-id="t0p13b" data-audio-id="t0p13b">The best-known example is <a href="https://www.courtlistener.com/opinion/105221/brown-v-board-of-education/"><em>Brown v. Board of Education</em></a> (1954). In <a href="https://www.law.cornell.edu/supremecourt/text/163/537"><em>Plessy v. Ferguson</em></a> (1896), the Supreme Court had upheld a Louisiana law requiring separate railway cars for Black and white passengers, approving the doctrine of "separate but equal."<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Fifty-eight years later, in <em>Brown</em>, the Court unanimously rejected that doctrine for public schools, holding that "[s]eparate educational facilities are inherently unequal."<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p data-block-id="dmm5vf" data-audio-id="dmm5vf">More often, courts <strong>distinguish</strong> a precedent, pointing to a difference in the facts that makes the earlier rule a poor fit. <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> shows a federal court doing this in the Pepsi fighter jet case.</p>
+<h3 data-number="1.3.3" id="when-there-is-no-precedent" data-block-id="tdvchx" data-audio-id="tdvchx"><span class="header-section-number">1.3.3</span> When There Is No Precedent</h3>
+<p data-block-id="3qf06h" data-audio-id="3qf06h">A question no court has answered is a <strong>case of first impression</strong>. The court looks at analogous cases, statutes, policy, decisions from other jurisdictions, and what result would be fair and workable. Many of the AI questions in this book's Tech Focus sidebars are cases of first impression right now.</p>
+<h3 data-number="1.3.4" id="law-and-equity" data-block-id="7a92t4" data-audio-id="7a92t4"><span class="header-section-number">1.3.4</span> Law and Equity</h3>
+<p data-block-id="wux4la" data-audio-id="wux4la">The English common-law courts could usually award only money. When money wasn't enough, as when a seller refused to hand over a unique piece of land, people petitioned the king, who referred them to his chancellor. The chancellor's office grew into a separate <strong>court of equity</strong> (or <em>chancery</em>) that decided cases on principles of fairness and could order people to do or stop doing things. Most states have since merged law and equity into one court system; Delaware is one of the few with a separate chancery court, which is one reason so much corporate law comes from Delaware. The distinction survives in the <strong>remedies</strong> a court can give.</p>
+<table data-block-id="g4r7hw" data-audio-id="g4r7hw">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Remedies at law</th>
+<th>Remedies in equity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the court awards</td>
+<td>Money damages, or sometimes land or items of value</td>
+<td>Court orders: specific performance, injunction, rescission</td>
+</tr>
+<tr>
+<td>When available</td>
+<td>As a matter of right, once the plaintiff proves the claim</td>
+<td>Only when money damages would be inadequate, at the court's discretion</td>
+</tr>
+<tr>
+<td>Who decides the facts</td>
+<td>A jury may be available</td>
+<td>A judge decides, without a jury</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Damages for lost profits after a breach of contract</td>
+<td>An order to complete the sale of land; an order to stop using a confusingly similar logo</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="fttcd2" data-audio-id="fttcd2">The common equitable remedies are <strong>specific performance</strong> (an order to do what a contract requires), an <strong>injunction</strong> (an order to do or stop doing something), and <strong>rescission</strong> (undoing a contract). Because equity is about fairness, a court can deny it to a party who acted unfairly or waited too long.</p>
+<div class="term" data-block-id="w1cucu" data-audio-id="w1cucu">
+<blockquote>
+<p><strong>Remedy at law</strong> — A remedy available in the historical courts of law, usually money damages.</p>
+<p><strong>Remedy in equity</strong> — A remedy based on fairness, such as specific performance, an injunction, or rescission, available when money damages would not be adequate.</p>
+</blockquote>
+</div>
+<h3 data-number="1.3.5" id="plaintiffs-and-defendants" data-block-id="nc6227" data-audio-id="nc6227"><span class="header-section-number">1.3.5</span> Plaintiffs and Defendants</h3>
+<p data-block-id="3i5whe" data-audio-id="3i5whe">The party who brings a lawsuit is the <strong>plaintiff</strong>. The party being sued is the <strong>defendant</strong>. On appeal, the party who appeals is the <em>appellant</em> (or <em>petitioner</em>), and the other party is the <em>appellee</em> (or <em>respondent</em>). Case names usually list the plaintiff first, so in <a href="https://www.courtlistener.com/opinion/3528000/dodge-v-ford-motor-co/"><em>Dodge v. Ford Motor Co.</em></a>, this chapter's featured case, the Dodge brothers sued Ford Motor Company. Some appellate courts list the appellant first, so the order can switch.</p>
+<div class="term" data-block-id="1bvku4" data-audio-id="1bvku4">
+<blockquote>
+<p><strong>Plaintiff</strong> — The party who starts a lawsuit.</p>
+<p><strong>Defendant</strong> — The party against whom a lawsuit is brought.</p>
+</blockquote>
+</div>
+<h2 data-number="1.4" id="classifications-of-law" data-block-id="stb4j2" data-audio-id="stb4j2"><span class="header-section-number">1.4</span> Classifications of Law</h2>
+<p data-block-id="ftlfbb" data-audio-id="ftlfbb">Law can be sorted in several ways. Each classification answers a different question, so a single legal rule usually belongs to several categories at once.</p>
+<table data-block-id="6ei414" data-audio-id="6ei414">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Classification</th>
+<th>The question it answers</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Civil</strong> or <strong>criminal</strong></td>
+<td>Who brings the case, and what is the penalty?</td>
+<td>A breach of contract suit (civil); an embezzlement prosecution (criminal)</td>
+</tr>
+<tr>
+<td><strong>Substantive</strong> or <strong>procedural</strong></td>
+<td>Does the rule create rights and duties, or set the steps for enforcing them?</td>
+<td>The elements of a valid contract (substantive); the deadline to answer a complaint (procedural)</td>
+</tr>
+<tr>
+<td><strong>Public</strong> or <strong>private</strong></td>
+<td>Is the government a party to the relationship the rule governs?</td>
+<td>Tax and environmental law (public); contract and property law between private parties (private)</td>
+</tr>
+<tr>
+<td><strong>Federal</strong> or <strong>state</strong></td>
+<td>Which government made the rule?</td>
+<td>Federal securities law; state corporation law</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="1.4.1" id="civil-and-criminal-law" data-block-id="dn6ves" data-audio-id="dn6ves"><span class="header-section-number">1.4.1</span> Civil and Criminal Law</h3>
+<p data-block-id="ggsb44" data-audio-id="ggsb44"><strong>Civil law</strong> governs disputes between private parties. The plaintiff seeks a remedy, usually money, and must prove the case by a <strong>preponderance of the evidence</strong>, meaning more likely than not. <strong>Criminal law</strong> deals with wrongs against society. A prosecutor brings the case, the penalty can include fines and prison, and guilt must be proved <strong>beyond a reasonable doubt</strong>. The same act can lead to both: an employee who steals from the company can be prosecuted by the state and sued by the company. <a href="4.html#criminal-law-and-business" class="book-link">Chapter 4. Criminal Law and Business</a> covers this in detail.</p>
+<div class="caution" data-block-id="rci5q1" data-audio-id="rci5q1">
+<blockquote>
+<p>"Civil law" also means the <strong>civil-law system</strong> of continental Europe, Latin America, and Louisiana, in which the main source of law is a comprehensive legislative code rather than case law. Read the context.</p>
+</blockquote>
+</div>
+<h3 data-number="1.4.2" id="substantive-procedural-public-and-private-law" data-block-id="tmkoum" data-audio-id="tmkoum"><span class="header-section-number">1.4.2</span> Substantive, Procedural, Public, and Private Law</h3>
+<p data-block-id="a69jr3" data-audio-id="a69jr3"><strong>Substantive law</strong> defines rights and duties. <strong>Procedural law</strong> sets out how they are enforced. Businesses tend to underestimate procedural law: a company with a strong claim can lose it entirely by missing a filing deadline. <strong>Public law</strong> (constitutional, administrative, criminal, and tax law) governs relationships with the government. <strong>Private law</strong> (contract, tort, and property law) governs relationships between private parties. Regulated industries live under a heavy layer of both.</p>
+<h3 data-number="1.4.3" id="international-and-comparative-law" data-block-id="abpwkr" data-audio-id="abpwkr"><span class="header-section-number">1.4.3</span> International and Comparative Law</h3>
+<p data-block-id="2zc4rp" data-audio-id="2zc4rp">A business that trades across borders also deals with <strong>international law</strong>, such as treaties like the United Nations Convention on Contracts for the International Sale of Goods (CISG). <strong>Comparative law</strong> studies how different countries handle the same problems, especially the contrast between common-law countries (the United States, the United Kingdom, India) and civil-law countries (France, Germany, most of Latin America). <a href="14.html#government-regulation-and-international-business" class="book-link">Chapter 14. Government Regulation and International Business</a> returns to these topics.</p>
+<h2 data-number="1.5" id="reading-the-law" data-block-id="cneyrj" data-audio-id="cneyrj"><span class="header-section-number">1.5</span> Reading the Law</h2>
+<p data-block-id="g0pwxw" data-audio-id="g0pwxw">Business students don't need to become legal researchers, but they do need to read a citation, find a statute, and make sense of a court opinion that affects their company.</p>
+<h3 data-number="1.5.1" id="reading-a-case-citation" data-block-id="mvjt1o" data-audio-id="mvjt1o"><span class="header-section-number">1.5.1</span> Reading a Case Citation</h3>
+<p data-block-id="jcbwcn" data-audio-id="jcbwcn">A <strong>citation</strong> tells you where to find a court opinion. Take the featured case in this chapter:</p>
+<blockquote data-block-id="tfvrwz" data-audio-id="tfvrwz">
+<p><em>Dodge v. Ford Motor Co.</em>, 204 Mich. 459, 170 N.W. 668 (1919)</p>
+</blockquote>
+<ul>
+<li data-block-id="7o0a8r" data-audio-id="7o0a8r"><strong><em>Dodge v. Ford Motor Co.</em></strong> is the case name.</li>
+<li data-block-id="cdbrei" data-audio-id="cdbrei"><strong>204 Mich. 459</strong> means the opinion begins on page 459 of volume 204 of the <em>Michigan Reports</em>, the Michigan Supreme Court's official reporter.</li>
+<li data-block-id="72586n" data-audio-id="72586n"><strong>170 N.W. 668</strong> is a <strong>parallel citation</strong> to the same opinion in the <em>North Western Reporter</em>, a regional reporter covering several states.</li>
+<li data-block-id="2avene" data-audio-id="2avene"><strong>(1919)</strong> is the year. If the reporter doesn't show the court, the citation names it: "(S.D.N.Y. 2023)" means the U.S. District Court for the Southern District of New York.</li>
+</ul>
+<p data-block-id="g8kctc" data-audio-id="g8kctc">U.S. Supreme Court decisions are cited to the <em>United States Reports</em> (347 U.S. 483), federal appellate decisions to the <em>Federal Reporter</em> (F.3d, F.4th), and published federal trial court decisions to the <em>Federal Supplement</em> (F. Supp.). Every case in this book is linked to a free copy of the full opinion.</p>
+<h3 data-number="1.5.2" id="finding-a-statute-or-regulation" data-block-id="5fwjiy" data-audio-id="5fwjiy"><span class="header-section-number">1.5.2</span> Finding a Statute or Regulation</h3>
+<p data-block-id="puhq7e" data-audio-id="puhq7e">Statutes are cited by title and section: "42 U.S.C. § 2000e-2" is title 42 of the <em>United States Code</em>, section 2000e-2. "29 C.F.R. pt. 1910" is title 29 of the <em>Code of Federal Regulations</em>, part 1910. The U.S. House of Representatives' online U.S. Code, the government's eCFR site, and state legislature websites are free official sources. Make sure you are reading the current version, and check for court decisions that interpret it.</p>
+<h3 data-number="1.5.3" id="briefing-a-case" data-block-id="7yxcwb" data-audio-id="7yxcwb"><span class="header-section-number">1.5.3</span> Briefing a Case</h3>
+<p data-block-id="8pbpbt" data-audio-id="8pbpbt">A <strong>case brief</strong> is a short summary of a court opinion in a standard format. You'll use this template all semester.</p>
+<div class="tip" data-block-id="y9h0eq" data-audio-id="y9h0eq">
+<blockquote>
+<p><strong>Case brief template</strong></p>
+<ol type="1">
+<li><strong>Citation.</strong> Case name, reporter citation, court, and year.</li>
+<li><strong>Facts.</strong> The key facts, in a few sentences: who did what to whom, and why they ended up in court.</li>
+<li><strong>Procedural history.</strong> What the lower courts decided, and who appealed.</li>
+<li><strong>Issue.</strong> The legal question the court had to answer, phrased as a yes-or-no question.</li>
+<li><strong>Holding.</strong> The court's answer to the issue, and what it ordered (affirmed, reversed, or remanded).</li>
+<li><strong>Reasoning.</strong> Why the court decided as it did: the rules it applied and how it applied them to the facts.</li>
+<li><strong>Significance.</strong> Why the case matters, and how it might apply to a business decision.</li>
+</ol>
+</blockquote>
+</div>
+<h3 data-number="1.5.4" id="a-sample-brief-step-by-step" data-block-id="r7xqm5" data-audio-id="r7xqm5"><span class="header-section-number">1.5.4</span> A Sample Brief, Step by Step</h3>
+<p data-block-id="92iuoy" data-audio-id="92iuoy">Here is the template applied to <a href="https://www.courtlistener.com/opinion/2092339/shlensky-v-wrigley/"><em>Shlensky v. Wrigley</em></a> (1968), a short opinion that pairs well with this chapter's featured case.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Work in five steps:</p>
+<ol type="1">
+<li data-block-id="b462bg" data-audio-id="b462bg"><strong>Read the whole opinion once without taking notes</strong>, just to get the story.</li>
+<li data-block-id="6mkpmc" data-audio-id="6mkpmc"><strong>Pick out the facts that mattered to the court</strong>, leaving out background that didn't affect the result.</li>
+<li data-block-id="2ktpuh" data-audio-id="2ktpuh"><strong>Find the issue.</strong> Look for a sentence such as "The question is . . ." or "We must determine whether . . ."</li>
+<li data-block-id="74pgi6" data-audio-id="74pgi6"><strong>Separate the holding from the reasoning.</strong> The holding answers the issue; the reasoning explains it.</li>
+<li data-block-id="1fx0ix" data-audio-id="1fx0ix"><strong>Write it up in your own words.</strong> If you can't explain the holding without copying the court, read the opinion again.</li>
+</ol>
+<p data-block-id="sg8kjw" data-audio-id="sg8kjw">The finished brief:</p>
+<ol type="1">
+<li data-block-id="uwo787" data-audio-id="uwo787"><strong>Citation.</strong> <em>Shlensky v. Wrigley</em>, 95 Ill. App. 2d 173, 237 N.E.2d 776 (Ill. App. Ct. 1968).</li>
+<li data-block-id="8phuxp" data-audio-id="8phuxp"><strong>Facts.</strong> Shlensky was a minority shareholder of the corporation that owned the Chicago Cubs; Philip K. Wrigley, its president, owned a large majority. The Cubs played all home games in daylight, while other teams' night games drew bigger crowds. Shlensky alleged that Wrigley refused to install lights at Wrigley Field because he believed baseball was a daytime sport and night games would hurt the neighborhood, not for any business reason, that the other directors went along, and that the corporation was losing money as a result.</li>
+<li data-block-id="tuf6g3" data-audio-id="tuf6g3"><strong>Procedural history.</strong> Shlensky brought a <strong>derivative suit</strong>, a suit by a shareholder on the corporation's behalf, against the directors. The trial court dismissed his complaint, and he appealed.</li>
+<li data-block-id="s7paoz" data-audio-id="s7paoz"><strong>Issue.</strong> Does a complaint state a claim against corporate directors when it alleges that their decision was unwise and cost the company money, but does not allege fraud, illegality, or a conflict of interest?</li>
+<li data-block-id="8h5iyj" data-audio-id="8h5iyj"><strong>Holding.</strong> No. The appellate court affirmed the dismissal.</li>
+<li data-block-id="hutj4g" data-audio-id="hutj4g"><strong>Reasoning.</strong> Courts don't second-guess directors' business decisions unless the decision involves fraud, illegality, or a conflict of interest, or at least comes close to one. Shlensky alleged none of these. The court also noted that directors could reasonably consider the effect of night games on the neighborhood around the ballpark, since a deteriorating neighborhood could hurt attendance and the value of the property. Whether that decision was correct was not for the court to decide.</li>
+<li data-block-id="ngtsuv" data-audio-id="ngtsuv"><strong>Significance.</strong> The case illustrates the <strong>business judgment rule</strong>: courts defer to directors' good-faith business decisions, even ones that look like a mistake. It also shows directors considering interests beyond short-term profit, such as a neighborhood, and a court allowing it. Compare it with <em>Dodge v. Ford Motor Co.</em> below.</li>
+</ol>
+<div class="term" data-block-id="wxyyhc" data-audio-id="wxyyhc">
+<blockquote>
+<p><strong>Business judgment rule</strong> — The rule that courts will not second-guess the good-faith business decisions of a corporation's directors and officers, absent fraud, illegality, or a conflict of interest. <a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a> covers it in depth.</p>
+</blockquote>
+</div>
+<h2 data-number="1.6" id="ethics-and-business-decision-making" data-block-id="93ues8" data-audio-id="93ues8"><span class="header-section-number">1.6</span> Ethics and Business Decision-Making</h2>
+<p data-block-id="3htu60" data-audio-id="3htu60">Law sets a floor. It doesn't tell a business what it <em>should</em> do in the large space above that floor. That question belongs to ethics, the study of right and wrong conduct. <strong>Business ethics</strong> applies it to how a business treats employees, customers, suppliers, and communities, and how it weighs profit against harm.</p>
+<div class="term" data-block-id="hei0mp" data-audio-id="hei0mp">
+<blockquote>
+<p><strong>Business ethics</strong> — The application of moral principles to business decisions and conduct.</p>
+</blockquote>
+</div>
+<h3 data-number="1.6.1" id="legal-is-not-the-same-as-ethical" data-block-id="vesw4x" data-audio-id="vesw4x"><span class="header-section-number">1.6.1</span> Legal Is Not the Same as Ethical</h3>
+<p data-block-id="9hl5q6" data-audio-id="9hl5q6">Picture two overlapping circles, one for what is legal and one for what is ethical. Most business conduct sits in both. But a company can legally close a plant a town depends on, and an employee who leaks documents to expose wrongdoing may act ethically while breaking a confidentiality agreement. Ethics also tends to come first: workplace safety and anti-discrimination laws followed public outrage at conduct that was once legal. Conduct that is legal but widely seen as wrong damages reputation, drives away employees and customers, and invites new regulation. A manager who asks only "Is it legal?" will eventually make a decision that costs more than any lawsuit.</p>
+<h3 data-number="1.6.2" id="duty-based-ethics" data-block-id="u2bhov" data-audio-id="u2bhov"><span class="header-section-number">1.6.2</span> Duty-Based Ethics</h3>
+<p data-block-id="s45rv9" data-audio-id="s45rv9"><strong>Duty-based ethics</strong> (also called <em>deontological ethics</em>) holds that some actions are right or wrong in themselves, whatever their consequences. Its most influential version comes from the philosopher Immanuel Kant, who argued that people should act only in ways they would accept as a universal rule, and should always treat people as ends in themselves, never merely as means. A business applying Kant asks: What if every company did this? Are we using someone as a mere tool? Duty-based ethics protects individuals from being sacrificed for the many. Its weakness is that duties can conflict, and it doesn't always say which one wins.</p>
+<h3 data-number="1.6.3" id="outcome-based-ethics" data-block-id="5jbrl6" data-audio-id="5jbrl6"><span class="header-section-number">1.6.3</span> Outcome-Based Ethics</h3>
+<p data-block-id="2yztio" data-audio-id="2yztio"><strong>Outcome-based ethics</strong>, most commonly <strong>utilitarianism</strong>, judges an action by its consequences: the right action produces the greatest good for the greatest number. It comes naturally to business, because it resembles cost-benefit analysis. Its weakness is that it can justify serious harm to a minority if the majority gains enough, and many harms are hard to put a number on.</p>
+<h3 data-number="1.6.4" id="stakeholder-theory-and-shareholder-primacy" data-block-id="16qfjd" data-audio-id="16qfjd"><span class="header-section-number">1.6.4</span> Stakeholder Theory and Shareholder Primacy</h3>
+<p data-block-id="7dy3uq" data-audio-id="7dy3uq">Whom does a business owe these duties to? Two views have competed for more than a century.</p>
+<p data-block-id="5hltwo" data-audio-id="5hltwo"><strong>Shareholder primacy</strong> holds that managers work for the owners, and their job is to maximize shareholder value within the law. The economist Milton Friedman put it most famously in a 1970 <em>New York Times Magazine</em> essay: the social responsibility of business is to increase its profits, while staying within the rules of the game. Managers who spend company money on social causes, on this view, are spending other people's money.</p>
+<p data-block-id="x15exe" data-audio-id="x15exe"><strong>Stakeholder theory</strong> holds that a corporation should consider everyone with a stake in its decisions: employees, customers, suppliers, creditors, and the community, as well as shareholders. In 2019, more than 180 CEOs of major U.S. companies signed a Business Roundtable statement committing to deliver value to all stakeholders, a public departure from the group's earlier endorsement of shareholder primacy.</p>
+<p data-block-id="xdp274" data-audio-id="xdp274">The legal position is more nuanced than either slogan. In <a href="https://www.courtlistener.com/opinion/2423041/ebay-domestic-holdings-inc-v-newmark/"><em>eBay Domestic Holdings, Inc. v. Newmark</em></a> (2010), the founders of craigslist, who controlled the company, adopted defensive measures against eBay, a minority shareholder, partly to protect the site's community-focused culture. The Delaware Court of Chancery held that they had breached their fiduciary duties: having chosen the for-profit corporate form, they could not use those measures to defend a strategy that openly rejected maximizing value for stockholders.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> At the same time, the business judgment rule gives directors broad room to spend on employees, customers, and communities when the spending can be tied to the company's long-term interests, as in <em>Shlensky</em>. Most stakeholder-friendly decisions are protected. What gets companies in trouble is saying, or showing, that the shareholders' interests don't count.</p>
+<h3 data-number="1.6.5" id="corporate-social-responsibility-and-benefit-corporations" data-block-id="6y5vcx" data-audio-id="6y5vcx"><span class="header-section-number">1.6.5</span> Corporate Social Responsibility and Benefit Corporations</h3>
+<p data-block-id="87gbcc" data-audio-id="87gbcc"><strong>Corporate social responsibility (CSR)</strong> is the idea that businesses should act in socially beneficial ways beyond what the law requires. Supporters see it as good ethics and good business. Critics see it either as public relations or as managers spending shareholders' money on their own values.</p>
+<p data-block-id="ih7ura" data-audio-id="ih7ura">For founders who want to pursue social goals without that legal risk, most states now offer the <strong>benefit corporation</strong>, a for-profit corporation whose charter commits it to a public benefit alongside profit. Delaware's version, the public benefit corporation, requires directors to balance the stockholders' financial interests, the interests of those materially affected by the corporation's conduct, and the public benefit named in its charter.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> A benefit corporation is a legal form. It is different from "B Corp" certification, which is a private label granted by a nonprofit organization to companies that meet its standards, whatever their legal form.</p>
+<h3 data-number="1.6.6" id="a-framework-for-ethical-decisions" data-block-id="v61tk6" data-audio-id="v61tk6"><span class="header-section-number">1.6.6</span> A Framework for Ethical Decisions</h3>
+<p data-block-id="ay4ftg" data-audio-id="ay4ftg">Later chapters return to ethical questions, from employee monitoring to product safety. Work through these steps:</p>
+<ol type="1">
+<li data-block-id="9qqfxa" data-audio-id="9qqfxa"><strong>State the decision.</strong> What is being decided, by whom, and by when?</li>
+<li data-block-id="xxc4oi" data-audio-id="xxc4oi"><strong>Get the facts.</strong> What do you know, and what are you assuming? Many ethical disputes are really disagreements about facts.</li>
+<li data-block-id="5njo6e" data-audio-id="5njo6e"><strong>Check the law.</strong> An illegal option is off the table. If the law is unclear, find out.</li>
+<li data-block-id="nmo47f" data-audio-id="nmo47f"><strong>Identify the stakeholders.</strong> Who will be affected, and how? Include people who aren't in the room.</li>
+<li data-block-id="lfnnh6" data-audio-id="lfnnh6"><strong>Apply both lenses.</strong> <em>Duty:</em> Does any option break a promise, deceive someone, or use someone merely as a means? <em>Outcome:</em> Which option does the most good and least harm?</li>
+<li data-block-id="e1t6cc" data-audio-id="e1t6cc"><strong>Test the decision.</strong> Would you be comfortable seeing it on the front page of the local paper? Could you explain it to the people most hurt by it?</li>
+<li data-block-id="qn9ihp" data-audio-id="qn9ihp"><strong>Decide, document, and follow up.</strong> Record the reasons and the options rejected, and check later whether the decision worked.</li>
+</ol>
+<div class="caution" data-block-id="4ja6en" data-audio-id="4ja6en">
+<blockquote>
+<p>A good ethical analysis is not the same thing as good legal protection. In the featured case below, Henry Ford had arguments that his plan was ethical. What hurt him in court was how he explained it. The framework's last step, documenting the reasons, matters legally as well as ethically.</p>
+</blockquote>
+</div>
+<h2 data-number="1.7" id="featured-case-dodge-v.-ford-motor-co." data-block-id="gf1mc3" data-audio-id="gf1mc3"><span class="header-section-number">1.7</span> Featured Case: <em>Dodge v. Ford Motor Co.</em></h2>
+<p data-block-id="eor85b"><span class="audio-chunk" data-audio-id="esg2br"><strong><a href="https://www.courtlistener.com/opinion/3528000/dodge-v-ford-motor-co/"><em>Dodge v. Ford Motor Co.</em></a>, 204 Mich. 459, 170 N.W. 668 (1919).</strong> By 1916, Ford Motor Company was enormously profitable. Henry Ford, its president, owned about 58 percent of its stock. Brothers John and Horace Dodge, who were building their own car company, owned 10 percent. For years Ford had paid a regular dividend plus large special dividends. In 1916 Henry Ford announced that the company would pay no more special dividends. Instead, it would put its large cash surplus into expanding production, including a new smelting plant at River Rouge, and would keep cutting the price of its cars. </span><span class="audio-chunk" data-audio-id="rth3tw">Ford explained his goal publicly: "My ambition is to employ still more men, to spread the benefits of this industrial system to the greatest possible number." Ford's board, which he controlled, went along.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></span></p>
+<p data-block-id="kf4jdk" data-audio-id="kf4jdk">The Dodge brothers sued to force the company to pay a dividend and to stop the expansion. The trial court ordered a special dividend of about $19.3 million and blocked the smelting plant. The Michigan Supreme Court affirmed the dividend order but reversed the injunction, allowing the expansion to go forward. The court made three key points:</p>
+<ul>
+<li data-block-id="23pfnk" data-audio-id="23pfnk"><strong>The purpose of a business corporation is profit for its shareholders.</strong> In the court's words, "A business corporation is organized and carried on primarily for the profit of the stockholders. The powers of the directors are to be employed for that end." Directors have discretion in choosing the <em>means</em> to reach that end, but not to change the end itself, to cut profits, or to withhold them from shareholders in order to devote them to other purposes.</li>
+<li data-block-id="7c8kn8" data-audio-id="7c8kn8"><strong>Withholding this dividend was an abuse of discretion.</strong> Directors normally decide when to pay dividends. But given the enormous surplus and Ford's own statements that he was running the company to benefit workers and customers rather than shareholders, the court concluded that refusing a special dividend was arbitrary.</li>
+<li data-block-id="99o8bm" data-audio-id="99o8bm"><strong>The court would not stop the expansion.</strong> The plan to grow the business was a business decision, and courts defer to such decisions. As the court put it, "judges are not business experts." The court said it was not satisfied that the expansion plan threatened the shareholders' interests.</li>
+</ul>
+<p data-block-id="exsusy" data-audio-id="exsusy"><strong>Why this case:</strong> It sets up the debate that runs through this course: should a company serve only its shareholders, or all its stakeholders? It also shows the business judgment rule at work, since the court deferred to Ford on the expansion and overruled him on the dividend. It is a good opinion to practice briefing, and <a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a> returns to it when it covers directors' duties.</p>
+<p data-block-id="gox5g8" data-audio-id="gox5g8"><strong>Discussion question:</strong> Was Henry Ford acting ethically, legally, both, or neither? Would the result be different if Ford Motor Company had been a benefit corporation under today's statutes?</p>
+<div class="caution" data-block-id="q5gvdt" data-audio-id="q5gvdt">
+<blockquote>
+<p><em>Dodge v. Ford</em> is often cited as holding that directors must maximize shareholder profit in every decision. It doesn't. The court let a huge, profit-reducing expansion go ahead because it was a business decision. Ford lost on the dividend largely because of what he said: he described his plan as benefiting others at the shareholders' expense. Some scholars argue the case was as much about a controlling owner squeezing minority shareholders, who were also his competitors, as about corporate purpose.</p>
+</blockquote>
+</div>
+<h3 data-number="1.7.1" id="practice-brief-the-board-on-a-founders-dividend-decision" data-block-id="lilzxx" data-audio-id="lilzxx"><span class="header-section-number">1.7.1</span> Practice: Brief the Board on a Founder's Dividend Decision</h3>
+<p data-block-id="l6usss" data-audio-id="l6usss">Reading a case is one skill. Getting the facts from a powerful person who has already made up her mind, and telling a board honestly where the risks lie, is another. Your own AI assistant plays the majority owner and CEO of a family company who wants to stop paying special dividends "because it's the right thing to do." You interview her as the board's student analyst, then get a debrief on how well you drew out the facts and applied <em>Dodge v. Ford</em>, the business judgment rule, and the chapter's ethical frameworks.</p>
+<div id="founders-dividend" class="interview">
+</div>
+<h2 data-number="1.8" id="should-a-business-use-ai-for-legal-advice" data-block-id="lx166q" data-audio-id="lx166q"><span class="header-section-number">1.8</span> Should a Business Use AI for Legal Advice?</h2>
+<p data-block-id="ok5b92" data-audio-id="ok5b92">A small-business owner gets a letter from a competitor's lawyer claiming the business's new logo infringes the competitor's trademark. It is 9 p.m., the owner's lawyer charges $350 an hour, and an AI chatbot is open on the laptop. Should the owner ask it what to do?</p>
+<p data-block-id="zd4g22" data-audio-id="zd4g22">This book's position: it is reasonable to use an AI tool for an initial, high-level overview of a business law question, but never to rely on one for definitive legal advice. AI is a good first-draft and brainstorming partner, but it lacks a lawyer's judgment about the client's situation, reliable current knowledge of the law in a given jurisdiction, and professional accountability.</p>
+<h3 data-number="1.8.1" id="capabilities-versus-limitations" data-block-id="kdfdgw" data-audio-id="kdfdgw"><span class="header-section-number">1.8.1</span> Capabilities Versus Limitations</h3>
+<table data-block-id="uh844r" data-audio-id="uh844r">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>AI tools (large language models)</th>
+<th>Human attorneys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best used for</td>
+<td>Preliminary research, summarizing long documents, drafting templates, brainstorming questions</td>
+<td>Strategy, risk analysis in context, negotiation, representation in court</td>
+</tr>
+<tr>
+<td>Speed and cost</td>
+<td>Instant, with near-zero cost per question</td>
+<td>Slower, with high hourly rates</td>
+</tr>
+<tr>
+<td>Accuracy risk</td>
+<td>Can "hallucinate," inventing cases and citations, and may rely on outdated training data</td>
+<td>Bound by professional standards; malpractice liability gives clients recourse for errors</td>
+</tr>
+<tr>
+<td>Privilege and privacy</td>
+<td>Putting information into a public AI tool can waive attorney-client privilege and expose trade secrets</td>
+<td>Bound by duties of confidentiality and protected by attorney-client privilege</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="vtp4e7" data-audio-id="vtp4e7"><strong>Accuracy.</strong> A large language model generates text that is statistically likely to follow from the prompt. Its answers are fluent and confident whether or not they are true. It may miss a statute amended last year, or blend several states' law into an answer that is right nowhere.</p>
+<p data-block-id="ez7i2a" data-audio-id="ez7i2a"><strong>Privilege.</strong> <strong>Attorney-client privilege</strong> protects confidential communications between a client and a lawyer made to get legal advice. It generally doesn't cover communications with third parties, and an AI provider is a third party. What you type may be stored, reviewed, or used for training, depending on the tool's terms. The facts of a dispute typed into a public chatbot can become a record the other side may try to obtain, and a pasted trade secret may lose protection. How courts will treat AI conversations under privilege rules is still being worked out.</p>
+<p data-block-id="ea3tqt" data-audio-id="ea3tqt">Regulators have also acted against AI tools sold as substitutes for lawyers. In 2025, the FTC finalized an order against DoNotPay, which had marketed "the world's first robot lawyer." The FTC alleged the company had never tested its chatbot's legal work against a human lawyer's and employed no attorneys to check it. The order required it to pay $193,000, notify past subscribers, and stop claiming without evidence that its service could substitute for a lawyer.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<h3 data-number="1.8.2" id="three-rules-for-using-ai-on-a-legal-question" data-block-id="8hc975" data-audio-id="8hc975"><span class="header-section-number">1.8.2</span> Three Rules for Using AI on a Legal Question</h3>
+<ol type="1">
+<li data-block-id="6csafi" data-audio-id="6csafi"><strong>Keep confidential information out of public tools.</strong> Don't paste unsigned contracts, trade secrets, employee records, or the details of a dispute into a public AI tool. Strip out names and identifying details, or use a tool your company has approved under a contract that protects confidentiality.</li>
+<li data-block-id="bjb6fc" data-audio-id="bjb6fc"><strong>Check every authority yourself.</strong> Treat each case, statute, and regulation an AI tool mentions as unconfirmed until you find it in a reliable source, such as an official government website, a free case-law repository, or a commercial legal database. Confirm that it exists, says what the tool claims, and is still good law.</li>
+<li data-block-id="iyshi5" data-audio-id="iyshi5"><strong>Use it to frame the question, not to make the decision.</strong> Ask the tool to explain the issues and suggest what to ask a lawyer. The lawyer decides the strategy.</li>
+</ol>
+<div class="tip" data-block-id="0u3fgb" data-audio-id="0u3fgb">
+<blockquote>
+<p>A good prompt for this purpose asks for issues and questions, not answers. For example: "Without giving legal advice, explain the general legal issues a small business should understand when it receives a trademark infringement letter, and list the questions it should ask its lawyer." Then check what comes back.</p>
+</blockquote>
+</div>
+<div class="note" data-block-id="33h0eo" data-audio-id="33h0eo">
+<blockquote>
+<p><strong>Tech Focus: AI Ethics, Governance, and Fake Citations</strong></p>
+<p>When a business adopts AI, it makes an ethical decision as well as a technical one, and the frameworks in this chapter apply directly.</p>
+<p><strong>Stakeholders.</strong> An AI hiring tool affects applicants who never meet a human. A pricing algorithm affects customers who can't see how their price was set. A chatbot affects customers who may not know they're talking to software, and employees whose jobs change. Stakeholder thinking asks a business to identify these people before deploying the tool, not after a complaint. Duty-based ethics asks whether the tool treats people merely as data points; utilitarian ethics asks whether the gains outweigh the harms, including errors that fall on a few.</p>
+<p><strong>Transparency.</strong> A recurring principle in AI ethics is that people should know when they are dealing with AI and, for important decisions, get an explanation and a way to reach a human. Law is starting to require this. The European Union's AI Act requires, from August 2, 2026, that people be told when they are interacting with an AI system and that certain AI-generated content be labeled.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> Amendments adopted in 2026 pushed the Act's main rules for "high-risk" systems, such as AI used in hiring, back to December 2027 (August 2028 for AI built into regulated products), but did not delay the transparency duties. The United States has no comprehensive federal AI statute as of this writing. Agencies such as the FTC apply existing law, especially the ban on deceptive practices, to AI products, and several states have passed their own AI laws. How those state laws will fit with federal policy is unsettled.</p>
+<p><strong>Governance.</strong> <strong>AI governance</strong> means the policies, people, and processes a business uses to decide which AI tools to use, for what, and with what safeguards: someone responsible for AI risk, an inventory of tools in use, rules about what data can go into them, human review of important outputs, and testing for errors and bias. Voluntary frameworks such as the National Institute of Standards and Technology's AI Risk Management Framework offer a structure.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> Whether directors' duty of oversight requires boards to understand and monitor their company's AI risks is an open question that <a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a> takes up.</p>
+<p><strong>Hallucinated citations.</strong> The clearest warning about trusting AI on legal questions came from a personal injury suit. Roberto Mata sued the airline Avianca, claiming a metal serving cart injured his knee on a flight. His lawyers filed a brief that cited at least six court decisions that did not exist, complete with invented quotations. One lawyer had done the research with ChatGPT and had asked it whether the cases were real; it said they were. When nobody else could find the cases, the lawyers didn't promptly admit the problem. In <a href="https://www.courtlistener.com/opinion/9885417/mata-v-avianca-inc/"><em>Mata v. Avianca, Inc.</em></a> (S.D.N.Y. 2023), Judge P. Kevin Castel sanctioned the two lawyers and their firm under Rule 11 of the Federal Rules of Civil Procedure, imposing a $5,000 penalty and requiring them to send letters to their client and to each judge falsely named as the author of a fake opinion.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> The court said there is nothing inherently improper about using a reliable AI tool for assistance, but that lawyers have a gatekeeping duty to ensure the accuracy of what they file. The fake citations didn't change the outcome of the case: the court dismissed Mata's claim anyway, because he had filed it after the two-year deadline set by the Montreal Convention, the treaty that governs international air travel.</p>
+<p><em>Mata</em> was not an isolated event. Courts have since sanctioned many lawyers, and some self-represented litigants, for AI-fabricated citations; researchers tracking these incidents had counted well over a thousand court decisions involving them worldwide by mid-2026, and many courts now require lawyers to disclose or certify their use of AI. The lesson for business is the same as for lawyers: whoever signs the document is responsible for it, whoever, or whatever, wrote the first draft.</p>
+</blockquote>
+</div>
+<h2 data-number="1.9" id="an-ethics-dilemma-for-class-discussion" data-block-id="adyk9w" data-audio-id="adyk9w"><span class="header-section-number">1.9</span> An Ethics Dilemma for Class Discussion</h2>
+<p data-block-id="gzqhfl" data-audio-id="gzqhfl">Work through this scenario with the seven-step framework from earlier in the chapter.</p>
+<blockquote data-block-id="swq350" data-audio-id="swq350">
+<p>Rivera Outdoor Gear, a profitable tent and backpack maker with 300 employees, wants an AI system to handle about 70 percent of customer-service chats. The vendor projects savings of $1.8 million a year, mostly by not replacing 22 workers as they leave over two years; no one would be laid off. The system would introduce itself as "Sam," and the vendor advises not saying Sam is software, because customers rate conversations higher when they think they're talking to a person. An investor who owns 40 percent of the shares wants the savings paid out as a special dividend. The customer-service supervisor warns that in a pilot test the system gave wrong warranty information 4 percent of the time.</p>
+</blockquote>
+<ol type="1">
+<li data-block-id="4lga7n" data-audio-id="4lga7n">Is anything about this plan illegal? What would you need to find out?</li>
+<li data-block-id="wcb2g6" data-audio-id="wcb2g6">Who are the stakeholders, and how does each gain or lose?</li>
+<li data-block-id="ssahrz" data-audio-id="ssahrz">Apply a duty-based analysis to the "Sam" introduction, then a utilitarian one. Do they agree?</li>
+<li data-block-id="3zginc" data-audio-id="3zginc">Does the company owe the investor a dividend? How would <em>Dodge v. Ford</em> and the business judgment rule apply?</li>
+<li data-block-id="59xzwq" data-audio-id="59xzwq">What governance steps would you require before the system goes live?</li>
+<li data-block-id="pul214" data-audio-id="pul214">Write a two-sentence public statement about the decision that you'd be comfortable seeing on the front page of the local paper.</li>
+</ol>
+<h2 data-number="1.10" id="exercises" data-block-id="s6uqs5" data-audio-id="s6uqs5"><span class="header-section-number">1.10</span> Exercises</h2>
+<p data-block-id="24wsw0" data-audio-id="24wsw0"><strong>1. Sources of law.</strong> Identify the source of law (constitution, statute, ordinance, regulation, or case law) and the level of government for each:</p>
+<ol type="a">
+<li data-block-id="orcvhj" data-audio-id="orcvhj">A city rule that food trucks may not park within 200 feet of a restaurant.</li>
+<li data-block-id="fnboor" data-audio-id="fnboor">A federal agency rule setting the maximum level of a chemical in drinking water.</li>
+<li data-block-id="igyi79" data-audio-id="igyi79">A state supreme court decision holding that a landlord must take reasonable steps to keep common areas safe.</li>
+<li data-block-id="qkaqwf" data-audio-id="qkaqwf">A state law requiring employers to give employees a meal break after five hours of work.</li>
+<li data-block-id="95gjyw" data-audio-id="95gjyw">The rule that the government may not punish a business for criticizing a public official.</li>
+</ol>
+<p data-block-id="ivpx0w" data-audio-id="ivpx0w"><strong>2. Classify the case.</strong> Is the law involved civil or criminal, substantive or procedural, public or private?</p>
+<ol type="a">
+<li data-block-id="g926gr" data-audio-id="g926gr">A customer sues a gym after being injured by a broken treadmill.</li>
+<li data-block-id="54wgs4" data-audio-id="54wgs4">A state prosecutes a contractor for taking deposits for jobs it never meant to do.</li>
+<li data-block-id="ag6mml" data-audio-id="ag6mml">A company loses a lawsuit because it answered the complaint 10 days late.</li>
+</ol>
+<p data-block-id="3rdk4u" data-audio-id="3rdk4u"><strong>3. Precedent.</strong> A trial court in State A finds three earlier decisions on point: one from State A's supreme court, one from neighboring State B's supreme court, and one from another State A trial court. Which must it follow, and which may it consider? If the State A supreme court case had somewhat different facts, what could the losing side argue?</p>
+<p data-block-id="kkwlbt" data-audio-id="kkwlbt"><strong>4. Brief a case.</strong> Using the template in this chapter, brief <em>Dodge v. Ford Motor Co.</em> from the full opinion linked in the Featured Case. Keep the brief to one page. Then write two sentences comparing its reasoning on the plant expansion with the reasoning in <em>Shlensky v. Wrigley</em>.</p>
+<p data-block-id="0u4m7n" data-audio-id="0u4m7n"><strong>5. Shareholders and stakeholders.</strong> A family-owned furniture maker earns record profits. The founder, who owns 55 percent of the shares, wants to spend $2 million to keep a money-losing plant open in the company's hometown, saying, "We owe that town." Three minority shareholders object. Argue both sides using <em>Dodge v. Ford</em>, <em>Shlensky v. Wrigley</em>, and this chapter's ethical frameworks. How should the founder present the decision to the board?</p>
+<p data-block-id="mxxat2" data-audio-id="mxxat2"><strong>6. Test an AI tool.</strong> Choose a business law question from this chapter, such as "Can a majority shareholder stop paying dividends?" or "What is the difference between a remedy at law and a remedy in equity?"</p>
+<ol type="a">
+<li data-block-id="jz1qhb" data-audio-id="jz1qhb">Ask a public AI tool the question, following the three rules in this chapter: no confidential details, and ask for issues and questions to raise with a lawyer rather than a final answer.</li>
+<li data-block-id="x656we" data-audio-id="x656we">Ask the tool to list three court cases that support its answer. Check each one in a free source such as CourtListener or Justia. Does each case exist? Does it say what the tool claimed?</li>
+<li data-block-id="qr5oo3" data-audio-id="qr5oo3">Write a short memo describing what the tool did well, what it got wrong or left out, and what you would still need a lawyer to answer. How do your results compare with what happened in <em>Mata v. Avianca</em>?</li>
+</ol>
+<h2 data-number="1.11" id="short-case-summaries" data-block-id="ucnro1" data-audio-id="ucnro1"><span class="header-section-number">1.11</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="49ooi4" data-audio-id="49ooi4"><strong><em>Marbury v. Madison</em>, 5 U.S. (1 Cranch) 137 (1803).</strong> The Supreme Court held that an act of Congress conflicting with the Constitution is void, establishing the courts' power of judicial review. <em>(Sources of American law)</em></li>
+<li data-block-id="nb7up2" data-audio-id="nb7up2"><strong><em>Plessy v. Ferguson</em>, 163 U.S. 537 (1896).</strong> The Supreme Court upheld a Louisiana law requiring separate railway cars for Black and white passengers under the doctrine of "separate but equal." <em>(Departing from precedent)</em></li>
+<li data-block-id="iw4hi2" data-audio-id="iw4hi2"><strong><em>Brown v. Board of Education</em>, 347 U.S. 483 (1954).</strong> The Supreme Court held that racially segregated public schools violate the Equal Protection Clause, rejecting the "separate but equal" doctrine of <em>Plessy</em> in public education. <em>(Departing from precedent)</em></li>
+<li data-block-id="mqin2g" data-audio-id="mqin2g"><strong><em>Shlensky v. Wrigley</em>, 95 Ill. App. 2d 173, 237 N.E.2d 776 (1968).</strong> A minority shareholder's suit challenging the Cubs directors' refusal to schedule night games was dismissed, because it alleged no fraud, illegality, or conflict of interest, and courts defer to directors' business judgment. <em>(Reading the law; business judgment rule)</em></li>
+<li data-block-id="aun9kl" data-audio-id="aun9kl"><strong><em>eBay Domestic Holdings, Inc. v. Newmark</em>, 16 A.3d 1 (Del. Ch. 2010).</strong> The controlling directors of craigslist breached their fiduciary duties by using defensive measures to protect a business culture that openly rejected maximizing stockholder value. <em>(Stakeholder theory and shareholder primacy)</em></li>
+<li data-block-id="14735b" data-audio-id="14735b"><strong><em>Dodge v. Ford Motor Co.</em>, 204 Mich. 459, 170 N.W. 668 (1919).</strong> A business corporation exists primarily for the profit of its stockholders; the court ordered a special dividend that Ford's controlling shareholder had withheld to benefit workers and customers, but refused to stop the company's expansion, deferring to business judgment. <em>(Featured case)</em></li>
+<li data-block-id="4cphi5" data-audio-id="4cphi5"><strong><em>Mata v. Avianca, Inc.</em>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023).</strong> Lawyers who filed a brief citing nonexistent cases generated by ChatGPT, and then stood by them, were sanctioned under Rule 11. <em>(Tech Focus)</em></li>
+</ul>
+<h2 data-number="1.12" id="summary" data-block-id="e90lbi" data-audio-id="e90lbi"><span class="header-section-number">1.12</span> Summary</h2>
+<p data-block-id="pbk4v4" data-audio-id="pbk4v4">Law is a body of enforceable rules, backed by the government, that keeps order, settles disputes, protects rights and property, and makes commerce predictable. Natural law, legal positivism, legal realism, and the historical school offer different answers to what makes a rule law.</p>
+<p data-block-id="osrdjd" data-audio-id="osrdjd">American law comes from constitutions, statutes and ordinances, regulations, and case law, at both federal and state levels. The Constitution is supreme, federal law preempts conflicting state law, and statutes override the common law. The common law develops through precedent and <em>stare decisis</em>, and courts depart from precedent only rarely. The old division between law and equity survives in remedies: money damages at law, and specific performance, injunctions, and rescission in equity when money is not enough. Law can be classified as civil or criminal, substantive or procedural, public or private, and federal or state. A case brief sorts an opinion into facts, procedural history, issue, holding, reasoning, and significance.</p>
+<p data-block-id="02jxqu" data-audio-id="02jxqu">Ethics asks what a business should do above the floor the law sets. Duty-based ethics focuses on principles, utilitarianism on outcomes, and shareholder primacy and stakeholder theory disagree about whom a corporation serves. <em>Dodge v. Ford Motor Co.</em> says a business corporation exists primarily for its stockholders' profit, but it also shows courts deferring to business judgment, and modern law gives directors wide room to consider other stakeholders, especially in benefit corporations.</p>
+<p data-block-id="ie00r9" data-audio-id="ie00r9">AI tools can help frame a legal question, but they can invent authorities, miss current law, and expose confidential information. Use them to prepare questions for a lawyer, check every authority they cite, and keep confidential information out of public tools. Adopting AI also raises questions about stakeholders, transparency, and oversight that the law is only beginning to answer.</p>
+<p data-block-id="a76ly8" data-audio-id="a76ly8">The next chapter, <a href="2.html#courts-and-dispute-resolution" class="book-link">Chapter 2. Courts and Dispute Resolution</a>, looks at the institutions that apply all of this law: how state and federal courts are organized, how a lawsuit moves from complaint to judgment, and how businesses use negotiation, mediation, and arbitration to settle disputes without going to court.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>U.S. Const. art. VI, cl. 2.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Marbury v. Madison</em>, 5 U.S. (1 Cranch) 137, 177 (1803).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>42 U.S.C. § 2000e-2.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>29 C.F.R. pt. 1910.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Plessy v. Ferguson</em>, 163 U.S. 537 (1896).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Brown v. Board of Education</em>, 347 U.S. 483, 495 (1954).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Shlensky v. Wrigley</em>, 95 Ill. App. 2d 173, 237 N.E.2d 776 (Ill. App. Ct. 1968).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>eBay Domestic Holdings, Inc. v. Newmark</em>, 16 A.3d 1 (Del. Ch. 2010).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Del. Code Ann. tit. 8, § 365(a).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><em>Dodge v. Ford Motor Co.</em>, 204 Mich. 459, 170 N.W. 668 (1919).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Decision and Order, <em>In re DoNotPay, Inc.</em>, FTC File No. 232-3042 (Jan. 2025).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 Laying Down Harmonised Rules on Artificial Intelligence (Artificial Intelligence Act), arts. 50, 113, 2024 O.J. (L 1689).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Nat'l Inst. of Standards &amp; Tech., <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, NIST AI 100-1 (2023).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Mata v. Avianca, Inc.</em>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023); <em>see</em> Fed. R. Civ. P. 11.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"m8nj65","src":"/audio/blaw/m8nj65.mp3"},{"id":"8vrnar","src":"/audio/blaw/8vrnar.mp3"},{"id":"wd368y","src":"/audio/blaw/wd368y.mp3"},{"id":"mhjmrq","src":"/audio/blaw/mhjmrq.mp3"},{"id":"b2f9h3","src":"/audio/blaw/b2f9h3.mp3"},{"id":"jyfxda","src":"/audio/blaw/jyfxda.mp3"},{"id":"un9oex","src":"/audio/blaw/un9oex.mp3"},{"id":"xnggjn","src":"/audio/blaw/xnggjn.mp3"},{"id":"liz5a4","src":"/audio/blaw/liz5a4.mp3"},{"id":"mz7uhn","src":"/audio/blaw/mz7uhn.mp3"},{"id":"rcz0bk","src":"/audio/blaw/rcz0bk.mp3"},{"id":"ie6jo3","src":"/audio/blaw/ie6jo3.mp3"},{"id":"qc25es","src":"/audio/blaw/qc25es.mp3"},{"id":"imb85v","src":"/audio/blaw/imb85v.mp3"},{"id":"oons8t","src":"/audio/blaw/oons8t.mp3"},{"id":"0f15d3","src":"/audio/blaw/0f15d3.mp3"},{"id":"4k03om","src":"/audio/blaw/4k03om.mp3"},{"id":"qeiqve","src":"/audio/blaw/qeiqve.mp3"},{"id":"kmf1c7","src":"/audio/blaw/kmf1c7.mp3"},{"id":"iiytwc","src":"/audio/blaw/iiytwc.mp3"},{"id":"hk83ir","src":"/audio/blaw/hk83ir.mp3"},{"id":"txcoyu","src":"/audio/blaw/txcoyu.mp3"},{"id":"0flzqg","src":"/audio/blaw/0flzqg.mp3"},{"id":"05km4k","src":"/audio/blaw/05km4k.mp3"},{"id":"7vekir","src":"/audio/blaw/7vekir.mp3"},{"id":"ubbwbs","src":"/audio/blaw/ubbwbs.mp3"},{"id":"gkymz9","src":"/audio/blaw/gkymz9.mp3"},{"id":"0bjifl","src":"/audio/blaw/0bjifl.mp3"},{"id":"wbnznq","src":"/audio/blaw/wbnznq.mp3"},{"id":"g3tejw","src":"/audio/blaw/g3tejw.mp3"},{"id":"d572ox","src":"/audio/blaw/d572ox.mp3"},{"id":"x77rss","src":"/audio/blaw/x77rss.mp3"},{"id":"t0wczd","src":"/audio/blaw/t0wczd.mp3"},{"id":"0bhab4","src":"/audio/blaw/0bhab4.mp3"},{"id":"zcr1tn","src":"/audio/blaw/zcr1tn.mp3"},{"id":"3opfku","src":"/audio/blaw/3opfku.mp3"},{"id":"k1kq23","src":"/audio/blaw/k1kq23.mp3"},{"id":"5l0zxr","src":"/audio/blaw/5l0zxr.mp3"},{"id":"3pl8kv","src":"/audio/blaw/3pl8kv.mp3"},{"id":"yhc13k","src":"/audio/blaw/yhc13k.mp3"},{"id":"k0iayq","src":"/audio/blaw/k0iayq.mp3"},{"id":"z327rw","src":"/audio/blaw/z327rw.mp3"},{"id":"yfi5vg","src":"/audio/blaw/yfi5vg.mp3"},{"id":"q40p4g","src":"/audio/blaw/q40p4g.mp3"},{"id":"16sqli","src":"/audio/blaw/16sqli.mp3"},{"id":"pqsg7i","src":"/audio/blaw/pqsg7i.mp3"},{"id":"cjyuvb","src":"/audio/blaw/cjyuvb.mp3"},{"id":"jsi6ug","src":"/audio/blaw/jsi6ug.mp3"},{"id":"elkciw","src":"/audio/blaw/elkciw.mp3"},{"id":"1hrspz","src":"/audio/blaw/1hrspz.mp3"},{"id":"ak5r5f","src":"/audio/blaw/ak5r5f.mp3"},{"id":"gljv7i","src":"/audio/blaw/gljv7i.mp3"},{"id":"o67u0h","src":"/audio/blaw/o67u0h.mp3"},{"id":"t0p13b","src":"/audio/blaw/t0p13b.mp3"},{"id":"dmm5vf","src":"/audio/blaw/dmm5vf.mp3"},{"id":"tdvchx","src":"/audio/blaw/tdvchx.mp3"},{"id":"3qf06h","src":"/audio/blaw/3qf06h.mp3"},{"id":"7a92t4","src":"/audio/blaw/7a92t4.mp3"},{"id":"wux4la","src":"/audio/blaw/wux4la.mp3"},{"id":"g4r7hw","src":"/audio/blaw/g4r7hw.mp3"},{"id":"fttcd2","src":"/audio/blaw/fttcd2.mp3"},{"id":"w1cucu","src":"/audio/blaw/w1cucu.mp3"},{"id":"nc6227","src":"/audio/blaw/nc6227.mp3"},{"id":"3i5whe","src":"/audio/blaw/3i5whe.mp3"},{"id":"1bvku4","src":"/audio/blaw/1bvku4.mp3"},{"id":"stb4j2","src":"/audio/blaw/stb4j2.mp3"},{"id":"ftlfbb","src":"/audio/blaw/ftlfbb.mp3"},{"id":"6ei414","src":"/audio/blaw/6ei414.mp3"},{"id":"dn6ves","src":"/audio/blaw/dn6ves.mp3"},{"id":"ggsb44","src":"/audio/blaw/ggsb44.mp3"},{"id":"rci5q1","src":"/audio/blaw/rci5q1.mp3"},{"id":"tmkoum","src":"/audio/blaw/tmkoum.mp3"},{"id":"a69jr3","src":"/audio/blaw/a69jr3.mp3"},{"id":"abpwkr","src":"/audio/blaw/abpwkr.mp3"},{"id":"2zc4rp","src":"/audio/blaw/2zc4rp.mp3"},{"id":"cneyrj","src":"/audio/blaw/cneyrj.mp3"},{"id":"g0pwxw","src":"/audio/blaw/g0pwxw.mp3"},{"id":"mvjt1o","src":"/audio/blaw/mvjt1o.mp3"},{"id":"jcbwcn","src":"/audio/blaw/jcbwcn.mp3"},{"id":"tfvrwz","src":"/audio/blaw/tfvrwz.mp3"},{"id":"7o0a8r","src":"/audio/blaw/7o0a8r.mp3"},{"id":"cdbrei","src":"/audio/blaw/cdbrei.mp3"},{"id":"72586n","src":"/audio/blaw/72586n.mp3"},{"id":"2avene","src":"/audio/blaw/2avene.mp3"},{"id":"g8kctc","src":"/audio/blaw/g8kctc.mp3"},{"id":"5fwjiy","src":"/audio/blaw/5fwjiy.mp3"},{"id":"puhq7e","src":"/audio/blaw/puhq7e.mp3"},{"id":"7yxcwb","src":"/audio/blaw/7yxcwb.mp3"},{"id":"8pbpbt","src":"/audio/blaw/8pbpbt.mp3"},{"id":"y9h0eq","src":"/audio/blaw/y9h0eq.mp3"},{"id":"r7xqm5","src":"/audio/blaw/r7xqm5.mp3"},{"id":"92iuoy","src":"/audio/blaw/92iuoy.mp3"},{"id":"b462bg","src":"/audio/blaw/b462bg.mp3"},{"id":"6mkpmc","src":"/audio/blaw/6mkpmc.mp3"},{"id":"2ktpuh","src":"/audio/blaw/2ktpuh.mp3"},{"id":"74pgi6","src":"/audio/blaw/74pgi6.mp3"},{"id":"1fx0ix","src":"/audio/blaw/1fx0ix.mp3"},{"id":"sg8kjw","src":"/audio/blaw/sg8kjw.mp3"},{"id":"uwo787","src":"/audio/blaw/uwo787.mp3"},{"id":"8phuxp","src":"/audio/blaw/8phuxp.mp3"},{"id":"tuf6g3","src":"/audio/blaw/tuf6g3.mp3"},{"id":"s7paoz","src":"/audio/blaw/s7paoz.mp3"},{"id":"8h5iyj","src":"/audio/blaw/8h5iyj.mp3"},{"id":"hutj4g","src":"/audio/blaw/hutj4g.mp3"},{"id":"ngtsuv","src":"/audio/blaw/ngtsuv.mp3"},{"id":"wxyyhc","src":"/audio/blaw/wxyyhc.mp3"},{"id":"93ues8","src":"/audio/blaw/93ues8.mp3"},{"id":"3htu60","src":"/audio/blaw/3htu60.mp3"},{"id":"hei0mp","src":"/audio/blaw/hei0mp.mp3"},{"id":"vesw4x","src":"/audio/blaw/vesw4x.mp3"},{"id":"9hl5q6","src":"/audio/blaw/9hl5q6.mp3"},{"id":"u2bhov","src":"/audio/blaw/u2bhov.mp3"},{"id":"s45rv9","src":"/audio/blaw/s45rv9.mp3"},{"id":"5jbrl6","src":"/audio/blaw/5jbrl6.mp3"},{"id":"2yztio","src":"/audio/blaw/2yztio.mp3"},{"id":"16qfjd","src":"/audio/blaw/16qfjd.mp3"},{"id":"7dy3uq","src":"/audio/blaw/7dy3uq.mp3"},{"id":"5hltwo","src":"/audio/blaw/5hltwo.mp3"},{"id":"x15exe","src":"/audio/blaw/x15exe.mp3"},{"id":"xdp274","src":"/audio/blaw/xdp274.mp3"},{"id":"6y5vcx","src":"/audio/blaw/6y5vcx.mp3"},{"id":"87gbcc","src":"/audio/blaw/87gbcc.mp3"},{"id":"ih7ura","src":"/audio/blaw/ih7ura.mp3"},{"id":"v61tk6","src":"/audio/blaw/v61tk6.mp3"},{"id":"ay4ftg","src":"/audio/blaw/ay4ftg.mp3"},{"id":"9qqfxa","src":"/audio/blaw/9qqfxa.mp3"},{"id":"xxc4oi","src":"/audio/blaw/xxc4oi.mp3"},{"id":"5njo6e","src":"/audio/blaw/5njo6e.mp3"},{"id":"nmo47f","src":"/audio/blaw/nmo47f.mp3"},{"id":"lfnnh6","src":"/audio/blaw/lfnnh6.mp3"},{"id":"e1t6cc","src":"/audio/blaw/e1t6cc.mp3"},{"id":"qn9ihp","src":"/audio/blaw/qn9ihp.mp3"},{"id":"4ja6en","src":"/audio/blaw/4ja6en.mp3"},{"id":"gf1mc3","src":"/audio/blaw/gf1mc3.mp3"},{"id":"esg2br","src":"/audio/blaw/esg2br.mp3"},{"id":"rth3tw","src":"/audio/blaw/rth3tw.mp3"},{"id":"kf4jdk","src":"/audio/blaw/kf4jdk.mp3"},{"id":"23pfnk","src":"/audio/blaw/23pfnk.mp3"},{"id":"7c8kn8","src":"/audio/blaw/7c8kn8.mp3"},{"id":"99o8bm","src":"/audio/blaw/99o8bm.mp3"},{"id":"exsusy","src":"/audio/blaw/exsusy.mp3"},{"id":"gox5g8","src":"/audio/blaw/gox5g8.mp3"},{"id":"q5gvdt","src":"/audio/blaw/q5gvdt.mp3"},{"id":"lilzxx","src":"/audio/blaw/lilzxx.mp3"},{"id":"l6usss","src":"/audio/blaw/l6usss.mp3"},{"id":"lx166q","src":"/audio/blaw/lx166q.mp3"},{"id":"ok5b92","src":"/audio/blaw/ok5b92.mp3"},{"id":"zd4g22","src":"/audio/blaw/zd4g22.mp3"},{"id":"kdfdgw","src":"/audio/blaw/kdfdgw.mp3"},{"id":"uh844r","src":"/audio/blaw/uh844r.mp3"},{"id":"vtp4e7","src":"/audio/blaw/vtp4e7.mp3"},{"id":"ez7i2a","src":"/audio/blaw/ez7i2a.mp3"},{"id":"ea3tqt","src":"/audio/blaw/ea3tqt.mp3"},{"id":"8hc975","src":"/audio/blaw/8hc975.mp3"},{"id":"6csafi","src":"/audio/blaw/6csafi.mp3"},{"id":"bjb6fc","src":"/audio/blaw/bjb6fc.mp3"},{"id":"iyshi5","src":"/audio/blaw/iyshi5.mp3"},{"id":"0u3fgb","src":"/audio/blaw/0u3fgb.mp3"},{"id":"33h0eo","src":"/audio/blaw/33h0eo.mp3"},{"id":"adyk9w","src":"/audio/blaw/adyk9w.mp3"},{"id":"gzqhfl","src":"/audio/blaw/gzqhfl.mp3"},{"id":"swq350","src":"/audio/blaw/swq350.mp3"},{"id":"4lga7n","src":"/audio/blaw/4lga7n.mp3"},{"id":"wcb2g6","src":"/audio/blaw/wcb2g6.mp3"},{"id":"ssahrz","src":"/audio/blaw/ssahrz.mp3"},{"id":"3zginc","src":"/audio/blaw/3zginc.mp3"},{"id":"59xzwq","src":"/audio/blaw/59xzwq.mp3"},{"id":"pul214","src":"/audio/blaw/pul214.mp3"},{"id":"s6uqs5","src":"/audio/blaw/s6uqs5.mp3"},{"id":"24wsw0","src":"/audio/blaw/24wsw0.mp3"},{"id":"orcvhj","src":"/audio/blaw/orcvhj.mp3"},{"id":"fnboor","src":"/audio/blaw/fnboor.mp3"},{"id":"igyi79","src":"/audio/blaw/igyi79.mp3"},{"id":"qkaqwf","src":"/audio/blaw/qkaqwf.mp3"},{"id":"95gjyw","src":"/audio/blaw/95gjyw.mp3"},{"id":"ivpx0w","src":"/audio/blaw/ivpx0w.mp3"},{"id":"g926gr","src":"/audio/blaw/g926gr.mp3"},{"id":"54wgs4","src":"/audio/blaw/54wgs4.mp3"},{"id":"ag6mml","src":"/audio/blaw/ag6mml.mp3"},{"id":"3rdk4u","src":"/audio/blaw/3rdk4u.mp3"},{"id":"kkwlbt","src":"/audio/blaw/kkwlbt.mp3"},{"id":"0u4m7n","src":"/audio/blaw/0u4m7n.mp3"},{"id":"mxxat2","src":"/audio/blaw/mxxat2.mp3"},{"id":"jz1qhb","src":"/audio/blaw/jz1qhb.mp3"},{"id":"x656we","src":"/audio/blaw/x656we.mp3"},{"id":"qr5oo3","src":"/audio/blaw/qr5oo3.mp3"},{"id":"ucnro1","src":"/audio/blaw/ucnro1.mp3"},{"id":"49ooi4","src":"/audio/blaw/49ooi4.mp3"},{"id":"nb7up2","src":"/audio/blaw/nb7up2.mp3"},{"id":"iw4hi2","src":"/audio/blaw/iw4hi2.mp3"},{"id":"mqin2g","src":"/audio/blaw/mqin2g.mp3"},{"id":"aun9kl","src":"/audio/blaw/aun9kl.mp3"},{"id":"14735b","src":"/audio/blaw/14735b.mp3"},{"id":"4cphi5","src":"/audio/blaw/4cphi5.mp3"},{"id":"e90lbi","src":"/audio/blaw/e90lbi.mp3"},{"id":"pbk4v4","src":"/audio/blaw/pbk4v4.mp3"},{"id":"osrdjd","src":"/audio/blaw/osrdjd.mp3"},{"id":"02jxqu","src":"/audio/blaw/02jxqu.mp3"},{"id":"ie00r9","src":"/audio/blaw/ie00r9.mp3"},{"id":"a76ly8","src":"/audio/blaw/a76ly8.mp3"}]</script></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Employment and Labor Law</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="c4xezg" data-audio-id="c4xezg">Chapter 11: Employment and Labor Law</h1><div class="learning" data-block-id="90zjrt" data-audio-id="90zjrt">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain the employment-at-will doctrine and its exceptions, including wrongful discharge based on public policy, implied contracts, and whistleblower protections.</li>
+<li>Describe the main federal statutes governing wages, hours, leave, workplace safety, and benefits (FLSA, FMLA, OSHA, ERISA, and workers' compensation).</li>
+<li>Explain the National Labor Relations Act and employees' rights to organize, bargain collectively, and engage in concerted activity.</li>
+<li>Analyze claims of discrimination under Title VII, the ADEA, and the ADA, including disparate treatment, disparate impact, harassment, retaliation, and reasonable accommodation.</li>
+<li>Evaluate employer practices around employee privacy, monitoring, drug testing, and immigration compliance.</li>
+<li>Explain why an employer is responsible for discrimination caused by an AI hiring tool it buys from a vendor, and describe the main laws on AI in hiring as of this writing.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="36x0yk" data-audio-id="36x0yk">Employment is one of the most heavily regulated relationships in business. A company can usually pick its suppliers and set its prices with little interference from the law. It can't pick, pay, or fire its employees that way. Federal, state, and local laws reach the job posting, the interview, the paycheck, the safety goggles, and the termination meeting. Most of these laws are enforced by employees themselves, through agency charges and lawsuits, and one bad decision by one supervisor can become the company's problem.</p>
+<p data-block-id="eycjfa" data-audio-id="eycjfa">This chapter builds on <a href="10.html#agency" class="book-link">Chapter 10. Agency</a>, which explained that employees are agents and that employers answer for what their agents do on the job. Here the question is what the employer owes its employees. The chapter follows roughly the order in which a manager meets these issues: the at-will rule, pay and leave, safety, unions, discrimination, and finally privacy and immigration. The featured case, <a href="https://www.law.cornell.edu/supremecourt/text/17-1618"><em>Bostock v. Clayton County</em></a>, is also a lesson in reading a statute, which links back to <a href="1.html#law,-the-legal-system,-and-business-ethics" class="book-link">Chapter 1. Law, the Legal System, and Business Ethics</a>.</p>
+<p data-block-id="2j0sfg" data-audio-id="2j0sfg">One theme runs through the whole chapter: more and more employment decisions are made or shaped by software. A résumé-screening tool that rejects older applicants isn't a technical glitch. It may be age discrimination, and the employer that chose the tool is responsible for it.</p>
+<h2 data-number="11.1" id="employment-at-will" data-block-id="i9zpph" data-audio-id="i9zpph"><span class="header-section-number">11.1</span> Employment at Will</h2>
+<p data-block-id="8cs5jf" data-audio-id="8cs5jf">In most of the United States, the default rule is <strong>employment at will</strong>. Unless a contract or statute says otherwise, either side can end the relationship at any time, for any reason or no reason, with or without notice. An employee can quit without notice. An employer can fire an employee because a manager dislikes their haircut. What an employer can't do is fire someone for an <em>illegal</em> reason, and most of this chapter is a list of those reasons. Montana is the one state that has largely replaced at-will employment by statute: after a probationary period, an employer there needs good cause to fire.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="term" data-block-id="0ck4mf" data-audio-id="0ck4mf">
+<blockquote>
+<p><strong>Employment at will</strong> — The default rule that either party may end an employment relationship at any time, for any lawful reason or for no reason.</p>
+</blockquote>
+</div>
+<h3 data-number="11.1.1" id="exceptions-and-wrongful-discharge" data-block-id="nfyn1u" data-audio-id="nfyn1u"><span class="header-section-number">11.1.1</span> Exceptions and Wrongful Discharge</h3>
+<p data-block-id="o3y2j4" data-audio-id="o3y2j4">A firing that falls within one of the following exceptions is <strong>wrongful discharge</strong>, and the employee can sue.</p>
+<p data-block-id="9iwwxc" data-audio-id="9iwwxc"><strong>Implied contract.</strong> If a handbook says employees "will be terminated only for just cause," or lays out a discipline process that "will be followed," many state courts treat that promise as part of an implied contract. Oral assurances ("You'll have a job here as long as you do good work") can have the same effect. That's why most handbooks carry a prominent statement that employment is at will and that the handbook is not a contract.</p>
+<p data-block-id="ob97is" data-audio-id="ob97is"><strong>Implied covenant of good faith.</strong> A minority of states read a duty of good faith into employment. The classic example is firing a salesperson the week before a large commission comes due, to avoid paying it.</p>
+<p data-block-id="60x589" data-audio-id="60x589"><strong>Public policy.</strong> Most states won't let an employer fire someone for a reason that violates a clear public policy, such as serving on a jury, filing a workers' compensation claim, refusing to falsify records, or reporting a crime. The policy usually must come from a statute, regulation, or constitution.</p>
+<p data-block-id="f4brh5" data-audio-id="f4brh5"><strong>Whistleblower statutes.</strong> Many laws protect employees who report illegal conduct. The Sarbanes-Oxley Act protects employees of public companies who report fraud,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> and the Dodd-Frank Act offers awards and protection to those who report securities violations to the SEC.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Most workplace statutes in this chapter also bar retaliation against employees who complain.</p>
+<div class="term" data-block-id="mh041a" data-audio-id="mh041a">
+<blockquote>
+<p><strong>Wrongful discharge</strong> — Firing an employee for a reason that violates a contract, a statute, or public policy.</p>
+<p><strong>Whistleblower</strong> — An employee who reports an employer's illegal or unsafe conduct to managers, regulators, or law enforcement.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="phevh0" data-audio-id="phevh0">
+<blockquote>
+<p>At-will employment is a legal default, not a defense strategy. When a fired employee sues, the employer will have to explain <em>why</em> it fired them, because the employee will say the real reason was illegal. Document performance problems as they happen, and make sure the stated reason for a termination is the true one.</p>
+</blockquote>
+</div>
+<h2 data-number="11.2" id="wages-hours-leave-and-benefits" data-block-id="m7nr4p" data-audio-id="m7nr4p"><span class="header-section-number">11.2</span> Wages, Hours, Leave, and Benefits</h2>
+<h3 data-number="11.2.1" id="the-fair-labor-standards-act" data-block-id="2w3rgm" data-audio-id="2w3rgm"><span class="header-section-number">11.2.1</span> The Fair Labor Standards Act</h3>
+<p data-block-id="hk0voq" data-audio-id="hk0voq">The <strong>Fair Labor Standards Act (FLSA)</strong> is the main federal wage-and-hour law.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> It sets a minimum wage ($7.25 an hour since 2009, although many states and cities set higher ones, and the employer must pay the highest that applies). It requires overtime at one and a half times the regular rate for hours over 40 in a <strong>workweek</strong>, without averaging across weeks. It restricts child labor: most nonfarm workers must be at least 14, those under 16 have limited hours, and those under 18 can't do hazardous jobs. And it requires accurate records of hours and pay.</p>
+<p data-block-id="h8h56c" data-audio-id="h8h56c">The most litigated FLSA question is who is <strong>exempt</strong> from overtime. An executive, administrative, or professional employee is exempt only if paid a salary at or above a set level <em>and</em> their actual duties fit the exemption. The federal salary level is $684 a week as of this writing, after a federal court in 2024 struck down the Department of Labor's attempt to raise it.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Some states set higher levels. A job title proves nothing: an "assistant manager" who spends the day running a register is probably nonexempt. The FLSA also covers only <em>employees</em>; <a href="10.html#agency" class="book-link">Chapter 10. Agency</a> explains how to tell an employee from an independent contractor.</p>
+<div class="term" data-block-id="kmhiw6" data-audio-id="kmhiw6">
+<blockquote>
+<p><strong>FLSA</strong> — The Fair Labor Standards Act, the federal law setting the minimum wage, overtime pay, child labor limits, and wage recordkeeping.</p>
+<p><strong>Exempt employee</strong> — An employee not covered by the FLSA's overtime requirement, usually because they are paid a salary above a set level and do executive, administrative, or professional work.</p>
+</blockquote>
+</div>
+<div class="caution" data-block-id="resbxw" data-audio-id="resbxw">
+<blockquote>
+<p>Misclassifying workers as exempt is one of the most expensive common mistakes. FLSA claims are often brought as collective actions for a whole job category, and the employer can owe back pay, an equal amount in liquidated damages, and the employees' attorney's fees.</p>
+</blockquote>
+</div>
+<h3 data-number="11.2.2" id="the-family-and-medical-leave-act" data-block-id="whuu16" data-audio-id="whuu16"><span class="header-section-number">11.2.2</span> The Family and Medical Leave Act</h3>
+<p data-block-id="wdfrse" data-audio-id="wdfrse">The <strong>Family and Medical Leave Act (FMLA)</strong> gives eligible employees up to 12 weeks of unpaid, job-protected leave in a 12-month period for the birth or adoption of a child, their own serious health condition, or the care of a spouse, child, or parent with a serious health condition, plus leave related to a family member's military service.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> It covers employers with 50 or more employees. An employee is eligible after 12 months and 1,250 hours of work in the past year, at a site with 50 employees within 75 miles. The employer must keep up health coverage during the leave and restore the employee to the same or an equivalent job afterward. Several states go further and provide <em>paid</em> family leave.</p>
+<div class="term" data-block-id="428ixf" data-audio-id="428ixf">
+<blockquote>
+<p><strong>FMLA</strong> — The Family and Medical Leave Act, which gives eligible employees of covered employers up to 12 weeks of unpaid, job-protected leave for family and medical reasons.</p>
+</blockquote>
+</div>
+<h3 data-number="11.2.3" id="benefits-social-security-and-unemployment" data-block-id="xzpcea" data-audio-id="xzpcea"><span class="header-section-number">11.2.3</span> Benefits, Social Security, and Unemployment</h3>
+<p data-block-id="08avt7" data-audio-id="08avt7">No federal law requires a private employer to offer a pension, and only large employers face tax penalties for not offering health coverage. If an employer does offer a plan, federal law regulates it.</p>
+<ul>
+<li data-block-id="w430po" data-audio-id="w430po"><strong>ERISA</strong>, the Employee Retirement Income Security Act, sets reporting, vesting, and <strong>fiduciary</strong> standards for private retirement and welfare plans. Plan managers must act solely in participants' interest, and prudently.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></li>
+<li data-block-id="6g92d2" data-audio-id="6g92d2"><strong>COBRA</strong> requires employers with 20 or more employees to let workers who lose group health coverage (for example, by quitting or being laid off) keep it, usually for up to 18 months, at up to 102 percent of the premium.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></li>
+<li data-block-id="ey7uay" data-audio-id="ey7uay"><strong>Social Security and Medicare</strong> are funded by payroll taxes: employer and employee each pay 6.2 percent for Social Security (up to an annual wage cap) and 1.45 percent for Medicare.</li>
+<li data-block-id="o27z2w" data-audio-id="o27z2w"><strong>Unemployment compensation</strong> is run by each state and funded mainly by employer taxes. Workers who lose a job through no fault of their own can collect for a limited time. Those who quit without good cause or are fired for misconduct are usually disqualified.</li>
+</ul>
+<h2 data-number="11.3" id="workplace-safety-and-workers-compensation" data-block-id="awmwch" data-audio-id="awmwch"><span class="header-section-number">11.3</span> Workplace Safety and Workers' Compensation</h2>
+<h3 data-number="11.3.1" id="osha" data-block-id="zgp1df" data-audio-id="zgp1df"><span class="header-section-number">11.3.1</span> OSHA</h3>
+<p data-block-id="pfxj31" data-audio-id="pfxj31">The <strong>Occupational Safety and Health Act</strong> created OSHA to set and enforce safety standards.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Employers must follow the specific standards that apply to their workplace, covering hazards such as falls, trenches, machinery, and chemicals. Where no standard applies, the <strong>general duty clause</strong> still requires each employer to keep its workplace "free from recognized hazards that are causing or are likely to cause death or serious physical harm." OSHA inspects after fatalities, serious injuries, and complaints, and employers can usually insist on a warrant. Violations bring citations and fines, and a willful violation that kills a worker can be a crime. OSHA also protects employees who report hazards.</p>
+<h3 data-number="11.3.2" id="workers-compensation" data-block-id="bpq7qp" data-audio-id="bpq7qp"><span class="header-section-number">11.3.2</span> Workers' Compensation</h3>
+<p data-block-id="f40q4k" data-audio-id="f40q4k">Every state has a <strong>workers' compensation</strong> system built on a bargain struck a century ago. The employee gets benefits <strong>without regard to fault</strong>: they don't have to prove the employer was careless, and their own carelessness doesn't bar recovery. In exchange, workers' compensation is generally the employee's <strong>exclusive remedy</strong> against the employer, so the employee can't sue for negligence or pain and suffering.</p>
+<p data-block-id="fpiicz" data-audio-id="fpiicz">The injury must arise <em>out of</em> and <em>in the course of</em> employment. A warehouse worker who hurts their back lifting a box is covered; an employee hurt on the normal commute usually isn't. Most states allow a lawsuit when the employer <em>intentionally</em> injured the worker, and the worker can always sue third parties, such as the maker of a defective machine, under the rules in <a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>.</p>
+<div class="term" data-block-id="l2lbab" data-audio-id="l2lbab">
+<blockquote>
+<p><strong>Workers' compensation</strong> — A state no-fault insurance system that pays medical costs and lost wages for work-related injuries, generally in place of a lawsuit against the employer.</p>
+</blockquote>
+</div>
+<h2 data-number="11.4" id="labor-law" data-block-id="13okg3" data-audio-id="13okg3"><span class="header-section-number">11.4</span> Labor Law</h2>
+<h3 data-number="11.4.1" id="the-nlra-and-the-nlrb" data-block-id="7myqz0" data-audio-id="7myqz0"><span class="header-section-number">11.4.1</span> The NLRA and the NLRB</h3>
+<p data-block-id="d4inxt" data-audio-id="d4inxt">The <strong>National Labor Relations Act (NLRA)</strong> is the foundation of private-sector labor law.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> Section 7 gives employees the right "to self-organization, to form, join, or assist labor organizations, to bargain collectively through representatives of their own choosing, and to engage in other concerted activities for the purpose of collective bargaining or other mutual aid or protection." It doesn't cover supervisors, independent contractors, farm workers, or government employees.</p>
+<p data-block-id="8vks5b" data-audio-id="8vks5b">The <strong>National Labor Relations Board (NLRB)</strong> runs union elections and decides unfair labor practice cases. Its positions often shift when its membership changes, and since 2025 the Board's membership and the President's power to remove its members have themselves been in litigation. Check the Board's current position before relying on any recent NLRB decision.</p>
+<h3 data-number="11.4.2" id="organizing-and-bargaining" data-block-id="cjksz3" data-audio-id="cjksz3"><span class="header-section-number">11.4.2</span> Organizing and Bargaining</h3>
+<p data-block-id="qfccpp" data-audio-id="qfccpp">A union usually starts by collecting signed authorization cards. If at least 30 percent of the employees in an appropriate unit sign, the union can petition for a secret-ballot election, and if a majority of those voting choose the union, the NLRB certifies it as their exclusive representative. During a campaign, the employer may state its views, but it may not threaten, interrogate, spy on, or promise benefits to employees.</p>
+<p data-block-id="3x2qop" data-audio-id="3x2qop">After certification, the employer and union must engage in <strong>collective bargaining</strong>: meeting at reasonable times and bargaining in good faith over wages, hours, and working conditions. Neither side must accept any proposal, but neither can just go through the motions.</p>
+<div class="term" data-block-id="jqbryd" data-audio-id="jqbryd">
+<blockquote>
+<p><strong>Collective bargaining</strong> — Negotiation between an employer and a union representing its employees over wages, hours, and other terms and conditions of employment.</p>
+</blockquote>
+</div>
+<h3 data-number="11.4.3" id="strikes-lockouts-and-unfair-labor-practices" data-block-id="wk5zow" data-audio-id="wk5zow"><span class="header-section-number">11.4.3</span> Strikes, Lockouts, and Unfair Labor Practices</h3>
+<p data-block-id="ubcev9" data-audio-id="ubcev9"><strong>Economic strikers</strong>, who strike over pay or conditions, can be permanently replaced, though they can be recalled to later openings. <strong>Unfair labor practice strikers</strong>, who strike to protest the employer's illegal conduct, can't be permanently replaced. Wildcat, sit-down, and violent strikes aren't protected. A <strong>lockout</strong>, in which the employer shuts out employees to pressure the union, is generally lawful once bargaining reaches an impasse.</p>
+<p data-block-id="ysxix9" data-audio-id="ysxix9">Section 8 lists <strong>unfair labor practices</strong>. An employer may not interfere with Section 7 rights, dominate a union, discriminate against employees for union activity, retaliate against those who file charges, or refuse to bargain in good faith. A union may not coerce employees, refuse to bargain in good faith, or pressure neutral businesses through certain secondary boycotts.</p>
+<div class="term" data-block-id="e8cnz4" data-audio-id="e8cnz4">
+<blockquote>
+<p><strong>Unfair labor practice</strong> — An action by an employer or a union that violates the National Labor Relations Act, such as firing an employee for union activity or refusing to bargain in good faith.</p>
+</blockquote>
+</div>
+<h3 data-number="11.4.4" id="concerted-activity-without-a-union" data-block-id="v9md44" data-audio-id="v9md44"><span class="header-section-number">11.4.4</span> Concerted Activity Without a Union</h3>
+<p data-block-id="8wzpm2" data-audio-id="8wzpm2">Section 7 protects nonunion employees too. Two or more employees who act together about pay or working conditions, or one employee who acts on behalf of coworkers, are engaged in <strong>protected concerted activity</strong>. Employees who compare paychecks, sign a joint complaint about schedules, or walk out together over unsafe heat are protected. The same goes for social media: the NLRB has repeatedly found that firing employees for a shared Facebook discussion criticizing a supervisor or company practices violated the Act. A purely personal gripe with no link to coworkers' shared concerns usually isn't protected, and neither are maliciously false statements.</p>
+<div class="caution" data-block-id="65yjx4" data-audio-id="65yjx4">
+<blockquote>
+<p>Handbook rules that ban "discussing wages" or "posting anything negative about the company" are a common source of NLRA trouble, even at nonunion companies. A rule that would lead a reasonable employee to think they can't talk with coworkers about pay or working conditions may itself be an unfair labor practice.</p>
+</blockquote>
+</div>
+<h2 data-number="11.5" id="employment-discrimination" data-block-id="h4z6pz" data-audio-id="h4z6pz"><span class="header-section-number">11.5</span> Employment Discrimination</h2>
+<p data-block-id="y5b2jc" data-audio-id="y5b2jc">Federal antidiscrimination law rests on several statutes with a shared structure. Most states have their own versions, which often cover smaller employers and more traits.</p>
+<table data-block-id="k91324" data-audio-id="k91324">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>Statute</th>
+<th>Protects</th>
+<th>Employers covered</th>
+<th>Key point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title VII of the Civil Rights Act of 1964</td>
+<td>Race, color, religion, sex (including pregnancy, sexual orientation, and gender identity), national origin</td>
+<td>15+ employees</td>
+<td>Bans disparate treatment and disparate impact</td>
+</tr>
+<tr>
+<td>Age Discrimination in Employment Act (ADEA)</td>
+<td>Workers 40 and older</td>
+<td>20+ employees</td>
+<td>Disparate impact allowed, but narrower than under Title VII</td>
+</tr>
+<tr>
+<td>Americans with Disabilities Act (ADA), Title I</td>
+<td>Qualified individuals with a disability</td>
+<td>15+ employees</td>
+<td>Requires reasonable accommodation</td>
+</tr>
+<tr>
+<td>Equal Pay Act</td>
+<td>Sex, in pay for equal work</td>
+<td>Nearly all employers</td>
+<td>No intent required</td>
+</tr>
+<tr>
+<td>Genetic Information Nondiscrimination Act (GINA)</td>
+<td>Genetic information, including family medical history</td>
+<td>15+ employees</td>
+<td>Bars use of genetic information</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="11.5.1" id="title-vii-and-the-protected-classes" data-block-id="onfgbt" data-audio-id="onfgbt"><span class="header-section-number">11.5.1</span> Title VII and the Protected Classes</h3>
+<p data-block-id="ndqfbi" data-audio-id="ndqfbi"><strong>Title VII</strong> makes it unlawful for an employer to refuse to hire, to fire, or otherwise to discriminate against any individual in compensation or the terms of employment "because of such individual's race, color, religion, sex, or national origin."<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> It covers applicants as well as employees, and every stage from hiring to discipline.</p>
+<p data-block-id="d2zohu" data-audio-id="d2zohu">"Sex" has grown in meaning. The Pregnancy Discrimination Act of 1978 added pregnancy and childbirth, and the Pregnant Workers Fairness Act of 2023 requires reasonable accommodation of pregnancy-related limitations.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> In 2020, in <em>Bostock</em>, the Supreme Court held that firing someone for being gay or transgender is discrimination because of sex.</p>
+<p data-block-id="le1ks0" data-audio-id="le1ks0">Title VII protects everyone, not only members of minority groups. In <a href="https://www.courtlistener.com/opinion/10599010/ames-v-ohio-department-of-youth-services/"><em>Ames v. Ohio Department of Youth Services</em></a> (2025), a heterosexual woman claimed she was denied a promotion and demoted because of her sexual orientation. The lower court required her, as a member of a "majority group," to show extra "background circumstances" suggesting her employer was the unusual one that discriminates against the majority. A unanimous Supreme Court rejected that rule: the statute sets the same standard for every plaintiff.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></p>
+<h3 data-number="11.5.2" id="disparate-treatment" data-block-id="3lx0he" data-audio-id="3lx0he"><span class="header-section-number">11.5.2</span> Disparate Treatment</h3>
+<p data-block-id="e55dlx" data-audio-id="e55dlx"><strong>Disparate treatment</strong> is intentional discrimination: treating a person worse because of a protected trait. Hostility isn't required. A manager who won't hire a qualified woman for a warehouse job because he assumes she "won't want the heavy lifting" has engaged in disparate treatment, however kindly he means it.</p>
+<p data-block-id="uvfr9k" data-audio-id="uvfr9k">Since few employers admit discrimination, courts use a three-step framework. (1) The employee makes a basic <strong>prima facie</strong> case, for example that they were in a protected class, qualified, and rejected while the employer kept looking. (2) The employer states a legitimate, nondiscriminatory reason. (3) The employee shows that reason is a <strong>pretext</strong>, using evidence such as better treatment of similar employees outside the class, shifting explanations, or departures from the employer's own policies.</p>
+<p data-block-id="p0ldwa" data-audio-id="p0ldwa"><em>Bostock</em> sharpened the causation rule. Under Title VII, a protected trait doesn't have to be the only or main reason for a decision. It's enough that it was a <strong>but-for cause</strong>: if changing the person's sex (or race, or religion) would have changed the outcome, the employer has discriminated.</p>
+<div class="term" data-block-id="30xjrn" data-audio-id="30xjrn">
+<blockquote>
+<p><strong>Disparate treatment</strong> — Intentional discrimination, in which an employer treats an individual less favorably because of a protected characteristic.</p>
+</blockquote>
+</div>
+<h3 data-number="11.5.3" id="disparate-impact" data-block-id="gemrhs" data-audio-id="gemrhs"><span class="header-section-number">11.5.3</span> Disparate Impact</h3>
+<p data-block-id="u00cy6" data-audio-id="u00cy6"><strong>Disparate impact</strong> requires no intent at all. A practice that looks neutral, such as a test, a height minimum, or a degree requirement, is illegal if it screens out a protected group at a substantially higher rate and the employer can't justify it.</p>
+<p data-block-id="wcrk60" data-audio-id="wcrk60">The theory comes from <a href="https://www.courtlistener.com/opinion/108284/griggs-v-duke-power-co/"><em>Griggs v. Duke Power Co.</em></a> (1971). Before Title VII, Duke Power openly confined Black employees at its Dan River Steam Station in North Carolina to the lowest-paid department. When Title VII took effect in 1965, the company dropped that rule but began requiring a high school diploma and passing scores on two general aptitude tests to move into better departments. Both requirements screened out Black applicants at much higher rates, and the company had never studied whether either predicted job performance. White employees hired earlier without meeting them were performing satisfactorily.</p>
+<p data-block-id="3ezpyk" data-audio-id="3ezpyk">A unanimous Supreme Court held that the requirements violated Title VII. The Act, Chief Justice Burger wrote, "proscribes not only overt discrimination but also practices that are fair in form, but discriminatory in operation." Good intent was no defense, because Congress aimed the Act at "the consequences of employment practices, not simply the motivation." A requirement that excludes a protected group must be shown to be related to job performance.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p data-block-id="e59ps2" data-audio-id="e59ps2">Congress wrote <em>Griggs</em> into the statute in 1991.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> A disparate impact case now runs in three steps:</p>
+<ol type="1">
+<li data-block-id="4s1zy4" data-audio-id="4s1zy4"><strong>The plaintiff shows that a particular practice causes a disparate impact</strong>, usually with statistics. Under the federal Uniform Guidelines on Employee Selection Procedures, a group selection rate below four-fifths (80 percent) of the highest group's rate is generally regarded as evidence of adverse impact.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> If the parts of a decision process can't be separated, the whole process can be treated as one practice.</li>
+<li data-block-id="hzcc2y" data-audio-id="hzcc2y"><strong>The employer shows the practice is job related and consistent with business necessity</strong>, usually with a <strong>validation</strong> study showing it actually predicts job success.</li>
+<li data-block-id="ufed82" data-audio-id="ufed82"><strong>The plaintiff can still win</strong> by showing a less discriminatory alternative that would meet the employer's needs, which the employer refused to adopt.</li>
+</ol>
+<p data-block-id="3czwdn" data-audio-id="3czwdn">Remedies differ. Intentional discrimination can bring compensatory and punitive damages, capped by employer size, along with back pay.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> Disparate impact brings equitable relief, such as back pay, hiring, and changes to the practice, but no compensatory or punitive damages. Because disparate impact cases usually involve whole groups of applicants, back pay alone can be large.</p>
+<div class="term" data-block-id="oatq1o" data-audio-id="oatq1o">
+<blockquote>
+<p><strong>Disparate impact</strong> — Discrimination in which a facially neutral employment practice disproportionately excludes a protected group and is not justified as job related and consistent with business necessity.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="r27wzy" data-audio-id="r27wzy">
+<blockquote>
+<p>Disparate treatment asks <em>why</em> the employer acted. Disparate impact asks <em>what</em> the practice does. An employer can be completely free of bias and still lose a disparate impact case.</p>
+</blockquote>
+</div>
+<p data-block-id="317a5z" data-audio-id="317a5z">Federal enforcement of disparate impact has shifted. An April 2025 executive order told federal agencies to deprioritize disparate impact enforcement,<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> and in September 2025 the EEOC directed its field offices to close charges resting only on disparate impact and issue right-to-sue notices. Those steps changed what the <em>agency</em> does, not what the statute says. Title VII's disparate impact provision is still law, private plaintiffs can still sue, and many state agencies still investigate these claims under state law.</p>
+<h3 data-number="11.5.4" id="harassment-and-employer-liability" data-block-id="au74bo" data-audio-id="au74bo"><span class="header-section-number">11.5.4</span> Harassment and Employer Liability</h3>
+<p data-block-id="y8w27i" data-audio-id="y8w27i">Harassment because of a protected trait is a form of discrimination. Sexual harassment takes two forms. <strong>Quid pro quo</strong> harassment occurs when a supervisor conditions a job benefit on submission to sexual demands. <strong>Hostile work environment</strong> harassment occurs when unwelcome conduct based on sex is <strong>severe or pervasive</strong> enough to alter the conditions of employment. One extremely serious incident can be enough, and so can a steady pattern of crude comments and unwanted touching. Occasional teasing usually isn't.</p>
+<p data-block-id="ce3zxc" data-audio-id="ce3zxc">The Supreme Court first recognized hostile environment claims in <a href="https://www.courtlistener.com/opinion/111712/meritor-savings-bank-fsb-v-vinson/"><em>Meritor Savings Bank, FSB v. Vinson</em></a> (1986). A bank employee alleged that her supervisor pressured her into a sexual relationship and harassed her for years. The bank argued that Title VII covered only economic losses. The Court disagreed: harassment severe or pervasive enough to create an abusive environment is sex discrimination even without economic loss, and the question is whether the advances were <em>unwelcome</em>, not whether the employee's participation was "voluntary."<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<p data-block-id="qwoabu" data-audio-id="qwoabu">When is the company liable for the harasser's conduct?</p>
+<table data-block-id="8vojzt" data-audio-id="8vojzt">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Harasser</th>
+<th>What happened</th>
+<th>Employer's liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervisor</td>
+<td>Tangible employment action (firing, demotion, pay cut)</td>
+<td>Automatically liable</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Hostile environment, no tangible action</td>
+<td>Liable unless it proves the affirmative defense</td>
+</tr>
+<tr>
+<td>Coworker or customer</td>
+<td>Hostile environment</td>
+<td>Liable if it knew or should have known and failed to act promptly</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="bb2eje" data-audio-id="bb2eje">The affirmative defense comes from two 1998 decisions, <a href="https://www.law.cornell.edu/supremecourt/text/524/775"><em>Faragher v. City of Boca Raton</em></a> and <a href="https://www.law.cornell.edu/supremecourt/text/97-569"><em>Burlington Industries, Inc. v. Ellerth</em></a>.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> The employer avoids liability if it shows that it used reasonable care to prevent and promptly correct harassment, and that the employee unreasonably failed to use the complaint procedures it offered. That defense is why nearly every employer has an antiharassment policy, training, and more than one channel for complaints.</p>
+<div class="term" data-block-id="7kaj25" data-audio-id="7kaj25">
+<blockquote>
+<p><strong>Hostile work environment</strong> — Harassment based on a protected trait that is severe or pervasive enough to alter the conditions of employment and create an abusive working environment.</p>
+</blockquote>
+</div>
+<h3 data-number="11.5.5" id="retaliation" data-block-id="oahwq3" data-audio-id="oahwq3"><span class="header-section-number">11.5.5</span> Retaliation</h3>
+<p data-block-id="09r8a3"><span class="audio-chunk" data-audio-id="silyov">Every antidiscrimination statute protects employees who complain, file a charge, or take part in an investigation, and retaliation has for years been the charge filed most often with the EEOC. In <a href="https://www.law.cornell.edu/supremecourt/text/05-259"><em>Burlington Northern &amp; Santa Fe Railway Co. v. White</em></a> (2006), the only woman in a railroad maintenance crew complained about her supervisor. She was then moved from forklift duty to dirtier track work and later suspended for 37 days without pay, although the company eventually reinstated her with back pay. </span><span class="audio-chunk" data-audio-id="fehcdz">The Court held that retaliation covers any action that "well might have dissuaded a reasonable worker from making or supporting a charge of discrimination," inside or outside the workplace.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> Retaliation claims often succeed even when the underlying complaint fails, because a manager's angry reaction is easier to prove than the original bias.</span></p>
+<h3 data-number="11.5.6" id="age-discrimination" data-block-id="e29pwo" data-audio-id="e29pwo"><span class="header-section-number">11.5.6</span> Age Discrimination</h3>
+<p data-block-id="0w2iml" data-audio-id="0w2iml">The <strong>ADEA</strong> protects workers 40 and older.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> It covers hiring, firing, pay, and benefits, generally bans mandatory retirement, and bars job notices that state preferences such as "recent graduates." Its causation rule is stricter than Title VII's: age must be <em>the</em> but-for cause of the decision.</p>
+<p data-block-id="2hfngq" data-audio-id="2hfngq">The ADEA allows disparate impact claims in a narrower form. In <a href="https://www.courtlistener.com/opinion/142883/smith-v-city-of-jackson/"><em>Smith v. City of Jackson</em></a> (2005), police officers over 40 challenged a pay plan that gave proportionally bigger raises to junior officers. The Supreme Court held that disparate impact claims are available under the ADEA, but that the plaintiff must identify a specific practice causing the disparity, and the employer has a defense if the practice rests on a <strong>reasonable factor other than age</strong> (an "RFOA"). The officers lost: they hadn't isolated a specific practice, and the city's goal of making junior officers' pay competitive was a reasonable factor other than age.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></p>
+<div class="caution" data-block-id="f2atn5" data-audio-id="f2atn5">
+<blockquote>
+<p>"We want energetic candidates who fit our culture" is the kind of phrase that gets quoted in age discrimination complaints. So are caps on experience ("no more than 7 years") and requests for graduation dates. Each can screen out older applicants without anyone saying the word <em>age</em>.</p>
+</blockquote>
+</div>
+<h3 data-number="11.5.7" id="disability-and-reasonable-accommodation" data-block-id="ra5nfm" data-audio-id="ra5nfm"><span class="header-section-number">11.5.7</span> Disability and Reasonable Accommodation</h3>
+<p data-block-id="w08eob" data-audio-id="w08eob">The <strong>ADA</strong> bars discrimination against a <strong>qualified individual with a disability</strong>: someone with an impairment that substantially limits a major life activity (or a record of one, or who is regarded as having one) who can do the job's essential functions with or without <strong>reasonable accommodation</strong>.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> Accommodations include modified schedules, assistive technology, physical changes to the workplace, transfer to a vacant job, and leave for treatment. The employer must accommodate unless doing so would cause <strong>undue hardship</strong>, meaning significant difficulty or expense given its size and resources. The usual path is an <strong>interactive process</strong>, a good-faith conversation about the employee's limits and what would work. An employer that refuses to engage often loses even if a good accommodation was hard to find.</p>
+<p data-block-id="bnmj5u" data-audio-id="bnmj5u">Before a job offer, an employer can't ask whether an applicant has a disability or require a medical exam. AI tools that score speech, facial expressions, or typing speed can raise ADA issues too, because they may screen out people whose disabilities affect those traits, and an applicant may need an alternative way to be assessed.</p>
+<div class="term" data-block-id="rnovnh" data-audio-id="rnovnh">
+<blockquote>
+<p><strong>Reasonable accommodation</strong> — A change to a job, the work environment, or the way things are usually done that lets a qualified individual with a disability perform the job's essential functions, required unless it would cause undue hardship.</p>
+</blockquote>
+</div>
+<h3 data-number="11.5.8" id="equal-pay" data-block-id="ao21p1" data-audio-id="ao21p1"><span class="header-section-number">11.5.8</span> Equal Pay</h3>
+<p data-block-id="x1t7p9" data-audio-id="x1t7p9">The <strong>Equal Pay Act</strong> requires equal pay for men and women doing substantially equal work (equal skill, effort, and responsibility, under similar conditions) in the same establishment.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> The actual work, not the job title, controls. Once unequal pay for equal work is shown, the employer must prove the difference results from seniority, merit, a system measuring quantity or quality of production, or a factor other than sex. Many states now limit reliance on an employee's prior salary, because it can carry past discrimination forward.</p>
+<h3 data-number="11.5.9" id="defenses-and-the-eeoc-charge-process" data-block-id="zugml4" data-audio-id="zugml4"><span class="header-section-number">11.5.9</span> Defenses and the EEOC Charge Process</h3>
+<p data-block-id="etc4go" data-audio-id="etc4go">A <strong>bona fide occupational qualification (BFOQ)</strong> lets an employer consider religion, sex, national origin, or age when the trait is "reasonably necessary to the normal operation of that particular business."<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> The defense is very narrow: a women's locker-room attendant or an actor cast in a male role. It never applies to race, and customer preference ("our clients prefer younger salespeople") isn't enough. In disparate impact cases, the employer's defense is <strong>business necessity</strong>, or under the ADEA, a reasonable factor other than age.</p>
+<div class="term" data-block-id="qib6x2" data-audio-id="qib6x2">
+<blockquote>
+<p><strong>BFOQ</strong> — A bona fide occupational qualification, a narrow defense that permits an employer to consider religion, sex, national origin, or age when the trait is reasonably necessary to the normal operation of the business. It never applies to race.</p>
+</blockquote>
+</div>
+<p data-block-id="7weqqy" data-audio-id="7weqqy">Before suing under Title VII, the ADEA, or the ADA, an employee must file a <strong>charge</strong> with the <strong>Equal Employment Opportunity Commission (EEOC)</strong>, usually within 180 days of the discriminatory act, or 300 days in states with their own fair-employment agency.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> The EEOC may offer mediation, investigate, try to settle, or sue in its own name. Most often it issues a <strong>notice of right to sue</strong>, after which the employee has 90 days to file in court. Equal Pay Act claims can go straight to court.</p>
+<h2 data-number="11.6" id="featured-case-bostock-v.-clayton-county" data-block-id="fie23y" data-audio-id="fie23y"><span class="header-section-number">11.6</span> Featured Case: <em>Bostock v. Clayton County</em></h2>
+<p data-block-id="cb8km5" data-audio-id="cb8km5"><strong><a href="https://www.law.cornell.edu/supremecourt/text/17-1618"><em>Bostock v. Clayton County</em></a>, 590 U.S. 644 (2020).</strong> The Supreme Court decided three cases together. Gerald Bostock had worked for Clayton County, Georgia, as a child welfare advocate for about a decade. After he began playing in a gay recreational softball league, the county fired him for conduct "unbecoming" a county employee. Donald Zarda, a skydiving instructor in New York, was fired days after mentioning that he was gay. Aimee Stephens had worked at a Michigan funeral home for six years. When she told her employer she planned to live and work as a woman, she was fired. Each sued under Title VII, and the federal courts of appeals had split on whether the statute covered them.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a></p>
+<p data-block-id="rg5u4z" data-audio-id="rg5u4z">By a 6–3 vote, the Court held that an employer who fires an individual merely for being gay or transgender violates Title VII. Justice Gorsuch wrote for the majority. The key points:</p>
+<ul>
+<li data-block-id="s6i9z8" data-audio-id="s6i9z8"><strong>"Because of" means but-for causation.</strong> A trait is a but-for cause if changing it would change the outcome, and a decision can have many but-for causes. "So long as the plaintiff's sex was one but-for cause of that decision, that is enough to trigger the law."</li>
+<li data-block-id="bbsc4x" data-audio-id="bbsc4x"><strong>The statute protects individuals.</strong> The question is whether the employer treated <em>this person</em> worse because of sex. Treating men and women as groups equally badly is no defense.</li>
+<li data-block-id="mu93w1" data-audio-id="mu93w1"><strong>Sex is part of these decisions.</strong> If an employer fires a man for being attracted to men but keeps a woman who is attracted to men, it has penalized him for a trait it accepts in a woman. As the Court put it, "An employer who fires an individual for being homosexual or transgender fires that person for traits or actions it would not have questioned in members of a different sex."</li>
+<li data-block-id="2iqigf" data-audio-id="2iqigf"><strong>Labels and intentions don't matter.</strong> An employer may think of its decision as being about sexual orientation, not sex. If sex is a but-for cause, the label is irrelevant. The Court said it was not deciding questions about bathrooms, locker rooms, dress codes, or religious employers' rights under other laws.</li>
+</ul>
+<p data-block-id="vbwhwd" data-audio-id="vbwhwd">Justice Alito, joined by Justice Thomas, dissented, arguing that in 1964 no one would have understood "discrimination because of sex" to include sexual orientation or gender identity, and that such a change belonged to Congress. Justice Kavanaugh dissented separately, emphasizing the ordinary meaning of the phrase as a whole rather than the literal meaning of each word.</p>
+<p data-block-id="9p2wc0" data-audio-id="9p2wc0"><strong>Why this case:</strong> It is a major recent employment decision, and its but-for test now applies in every Title VII case, well beyond sexual orientation and gender identity. It is also a clear example of statutory interpretation: the majority and both dissents claimed to follow the text.</p>
+<p data-block-id="vc46yo" data-audio-id="vc46yo"><strong>Discussion question:</strong> The majority and the dissents all claimed to follow the text of the statute. How can careful judges reach opposite conclusions from the same words? Which approach would you want a court to take with a statute that affects your business?</p>
+<div class="caution" data-block-id="8dac6k" data-audio-id="8dac6k">
+<blockquote>
+<p>Students sometimes read <em>Bostock</em> as a disparate impact case, or as holding that any policy that affects one sex more than the other is illegal. It is neither. <em>Bostock</em> is about intentional treatment of an individual: would the employer have made the same decision if this person's sex were different? A neutral policy that happens to affect more women than men is analyzed under <em>Griggs</em>, not <em>Bostock</em>.</p>
+</blockquote>
+</div>
+<h3 data-number="11.6.1" id="practice-review-an-ai-hiring-tool-with-a-defensive-hr-director" data-block-id="tfbl5o" data-audio-id="tfbl5o"><span class="header-section-number">11.6.1</span> Practice: Review an AI Hiring Tool with a Defensive HR Director</h3>
+<p data-block-id="p2umfy" data-audio-id="p2umfy">Knowing the difference between disparate treatment and disparate impact is one skill. Getting a proud, defensive manager to tell you exactly how a hiring tool was chosen, tested, and watched is another. In this exercise your own AI assistant plays the HR director of a health-care staffing company who championed an AI screening tool that may be rejecting older applicants and caregivers. You interview her as an intern on the company's internal audit and compliance team, then get a debrief on how well you gathered the facts and explained the law.</p>
+<div id="screened-out-applicant" class="interview">
+</div>
+<h2 data-number="11.7" id="employee-privacy-and-immigration" data-block-id="58z4gw" data-audio-id="58z4gw"><span class="header-section-number">11.7</span> Employee Privacy and Immigration</h2>
+<h3 data-number="11.7.1" id="monitoring-devices-and-social-media" data-block-id="mnekb5" data-audio-id="mnekb5"><span class="header-section-number">11.7.1</span> Monitoring, Devices, and Social Media</h3>
+<p data-block-id="ec68x8" data-audio-id="ec68x8">Private-sector employees have much less privacy at work than they assume. The Constitution limits the government, not private employers, so protection comes from statutes and state tort law, such as the intrusion tort in <a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>. Employers generally may monitor email, messaging, and internet use on company systems, especially after telling employees they will. The federal Electronic Communications Privacy Act bans intercepting communications but has exceptions for system providers, ordinary-course business monitoring, and consent. A few states, including New York and Connecticut, require written notice before electronic monitoring. Monitoring truly private spaces, such as restrooms, is unlawful almost everywhere.</p>
+<p data-block-id="r753f7" data-audio-id="r753f7">When employees use their own phones for work, a written policy should say what the employer may access and what happens to company data when the employee leaves. Many states bar employers from demanding employees' or applicants' social media passwords. And as noted above, disciplining employees for posts about working conditions can violate the NLRA.</p>
+<h3 data-number="11.7.2" id="drug-genetic-and-lie-detector-testing" data-block-id="dbz29r" data-audio-id="dbz29r"><span class="header-section-number">11.7.2</span> Drug, Genetic, and Lie Detector Testing</h3>
+<p data-block-id="h49yhd" data-audio-id="h49yhd">Private employers generally may test for drugs, subject to state rules on procedures and random testing, and transportation workers in safety-sensitive jobs must be tested under federal rules. Marijuana is the fastest-changing area: many legalization states protect off-duty use or limit pre-employment testing for it. <strong>GINA</strong> bars employers with 15 or more employees from requesting or using genetic information, including family medical history.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> Federal law also bans most private employers from requiring lie detector tests.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a></p>
+<h3 data-number="11.7.3" id="background-checks-and-ai-screening" data-block-id="8ifitv" data-audio-id="8ifitv"><span class="header-section-number">11.7.3</span> Background Checks and AI Screening</h3>
+<p data-block-id="cqaxhv" data-audio-id="cqaxhv">An employer that buys a background check from a third party must follow the <strong>Fair Credit Reporting Act</strong>.<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a> It must give a stand-alone written disclosure and get written permission before ordering the report. Before rejecting someone because of it, the employer must send a copy of the report and a summary of rights so the applicant can dispute errors, and afterward it must send a final adverse action notice. Many states and cities have <strong>ban-the-box</strong> laws that delay questions about criminal history, and a blanket policy of rejecting anyone with a record can raise disparate impact issues under Title VII.</p>
+<p data-block-id="re1kil" data-audio-id="re1kil">AI screening tools raise every discrimination issue in this chapter at scale. A hiring tool is a <strong>selection procedure</strong>, and the employer that uses it answers for its results, just as it would for a written test it designed itself. The Tech Focus below covers the details.</p>
+<h3 data-number="11.7.4" id="form-i-9-and-immigration-compliance" data-block-id="wnwj7f" data-audio-id="wnwj7f"><span class="header-section-number">11.7.4</span> Form I-9 and Immigration Compliance</h3>
+<p data-block-id="j8m15a" data-audio-id="j8m15a">Every employer, of any size, must verify each new hire's identity and work authorization on <strong>Form I-9</strong>.<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> The employee completes Section 1 by the first day of work. Within three business days of the start date, the employer must examine original documents the employee chooses from the lists on the form and complete Section 2. Forms must be kept for three years after hire or one year after employment ends, whichever is later. Many employers also use <strong>E-Verify</strong>, an online check against government records that some states and federal contracts require.</p>
+<p data-block-id="p0h1zk" data-audio-id="p0h1zk">Over-verifying is its own violation. An employer may not demand particular documents, ask for more than the form requires, or reject someone because they "look foreign" or hold a temporary work permit. Those practices can violate the immigration law's antidiscrimination provision and Title VII's ban on national origin discrimination.</p>
+<div class="note" data-block-id="njqca8" data-audio-id="njqca8">
+<blockquote>
+<p><strong>Tech Focus: Algorithmic Bias in Hiring</strong></p>
+<p>An AI hiring tool learns patterns from data, often the résumés of past successful hires. If those hires skewed young, male, or continuously employed, the tool may learn to prefer applicants like them. It may also rely on <strong>proxies</strong>: features such as graduation year, years of experience, a gap in work history, or a zip code that track age, sex, or race closely enough to reproduce the same effect. No one has to intend any of this, which is why disparate impact is the main legal risk.</p>
+<p><strong>The employer is responsible.</strong> Federal law has no exception for decisions made by software. If a tool screens out older applicants or women at substantially higher rates, the employer must show the tool is job related and consistent with business necessity, and a vendor's assurance that the tool is "fair" isn't that proof. Vendor contracts usually make things worse: standard terms disclaim warranties, cap the vendor's liability, and put compliance on the customer. <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a> covers how such limits work.</p>
+<p><strong>Can the vendor be liable too?</strong> In <em>Mobley v. Workday</em>, a Black applicant over 40 who says he has anxiety and depression alleges he was rejected for more than 100 jobs at companies that used Workday's screening software. In July 2024, a federal court in California let his claims proceed on the theory that Workday could be liable as an <strong>agent</strong> of the employers that delegated screening to it. In May 2025, the court preliminarily certified a nationwide ADEA collective of applicants 40 and older, and notice went out with an opt-in deadline in March 2026. That same month, the court rejected Workday's argument that the ADEA's disparate impact provision doesn't protect job applicants, a point on which two federal courts of appeals have ruled the other way in other cases. A June 2026 ruling let some state-law and disability claims proceed.<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> As of this writing, the case is in pretrial proceedings: there is no finding that the software discriminated, the collective could still be narrowed or decertified, and whether a vendor can be liable as an employer's agent is unsettled.</p>
+<p><strong>Federal guidance has pulled back.</strong> In 2022 and 2023 the EEOC published technical assistance on how the ADA and Title VII apply to AI hiring tools, including how to check selection rates against the four-fifths rule. It removed those documents from its website in late January 2025, after a new administration revoked the prior administration's AI executive order, and later in 2025 it stopped pursuing disparate-impact-only charges. Those were changes in guidance and enforcement. Title VII, the ADEA, and the ADA didn't change, and private plaintiffs can still enforce them.</p>
+<p><strong>States and cities are filling the gap.</strong></p>
+<ul>
+<li><strong>New York City's Local Law 144</strong>, enforced since July 2023, bars using an "automated employment decision tool" on candidates in the city unless it has had an independent <strong>bias audit</strong> within the past year, a summary is posted publicly, and candidates get advance notice.<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> The audit reports selection rates by sex and by race and ethnicity, not by age or disability. In December 2025, a New York State Comptroller audit found the city's enforcement ineffective, and the city agency agreed to most of the recommended changes.</li>
+<li><strong>Illinois</strong> amended its Human Rights Act, effective January 1, 2026, to make it a civil rights violation for an employer to use AI that has the effect of discriminating on the basis of a protected class in hiring, promotion, discipline, or discharge, to bar zip codes as a proxy for protected classes, and to require notice when AI is used for those decisions.<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> The state agency proposed rules on the notice in May 2026 and withdrew them in June 2026. As of this writing the statute is in force, but the notice rules aren't final.</li>
+<li><strong>Colorado</strong> passed the first broad state AI law in 2024, requiring developers and deployers of "high-risk" AI systems, including hiring tools, to use reasonable care to avoid algorithmic discrimination. Its effective date was pushed from February 1 to June 30, 2026. Before that date arrived, the legislature in May 2026 repealed and replaced it with a narrower law centered on notice, explanation, and human review for "automated decision-making technology," scheduled to take effect January 1, 2027.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a> The original 2024 duties never took effect.</li>
+</ul>
+<p><strong>What a careful employer does.</strong> Negotiate audit access, data sharing, and indemnity before buying. Turn on only features you can justify as job related. Test the tool on your own applicants by age, sex, race, and disability, before rollout and on a schedule. Keep a person with real authority to override the score, and give applicants notice and a way to ask for an accommodation.</p>
+</blockquote>
+</div>
+<h2 data-number="11.8" id="a-managers-checklist" data-block-id="cn8dpu" data-audio-id="cn8dpu"><span class="header-section-number">11.8</span> A Manager's Checklist</h2>
+<p data-block-id="m9rjs1" data-audio-id="m9rjs1">Most employment lawsuits start with a decision made by a front-line manager. Run through these questions before the two decisions that produce the most claims.</p>
+<p data-block-id="6yvhfw" data-audio-id="6yvhfw"><strong>Before interviewing and hiring:</strong></p>
+<ol type="1">
+<li data-block-id="8x59n7" data-audio-id="8x59n7"><strong>Are the requirements real?</strong> Can you explain why the job needs each listed degree, credential, physical ability, and amount of experience?</li>
+<li data-block-id="ghlvm4" data-audio-id="ghlvm4"><strong>Is the posting free of coded language,</strong> such as "digital native," "recent graduate," or a cap on years of experience?</li>
+<li data-block-id="3zjz2u" data-audio-id="3zjz2u"><strong>Are your questions job related?</strong> Don't ask about age, graduation year, marital status, children or child care, pregnancy, religion, national origin, citizenship (beyond authorization to work), disability, medical history, or arrests.</li>
+<li data-block-id="qjulsu" data-audio-id="qjulsu"><strong>Are you using automated tools?</strong> Do you know what each one measures, which optional settings are on, what its audits cover, and whether anyone has checked its results on your applicants? Does a person review the people it rejects? Do applicants get the notice the law requires?</li>
+<li data-block-id="igjh9v" data-audio-id="igjh9v"><strong>Do background checks follow the FCRA</strong> and any local ban-the-box rules?</li>
+<li data-block-id="ymcedy" data-audio-id="ymcedy"><strong>Was Form I-9 completed on time,</strong> without demanding particular documents?</li>
+</ol>
+<p data-block-id="rhzexl" data-audio-id="rhzexl"><strong>Before terminating:</strong></p>
+<ol type="1">
+<li data-block-id="vrudvf" data-audio-id="vrudvf"><strong>What is the real reason, and was it documented at the time?</strong></li>
+<li data-block-id="uhqb6d" data-audio-id="uhqb6d"><strong>Did you follow your own policies,</strong> including any progressive-discipline steps in the handbook?</li>
+<li data-block-id="07hdjd" data-audio-id="07hdjd"><strong>Are similar employees treated the same way,</strong> regardless of protected traits?</li>
+<li data-block-id="corpq0" data-audio-id="corpq0"><strong>Is there a timing problem?</strong> Has the employee recently complained about discrimination or safety, asked for leave or an accommodation, filed a workers' compensation claim, joined a group complaint, or reported wrongdoing?</li>
+<li data-block-id="ytn3ks" data-audio-id="ytn3ks"><strong>Does a contract, union agreement, or statute limit the decision?</strong></li>
+<li data-block-id="tzn9c4" data-audio-id="tzn9c4"><strong>Are the logistics handled?</strong> Final pay deadlines, COBRA notices, company property, and system access.</li>
+<li data-block-id="1zuh94" data-audio-id="1zuh94"><strong>Should you call counsel first?</strong> If the answer to question 4 is yes, or the documentation is thin, probably so.</li>
+</ol>
+<h2 data-number="11.9" id="exercises" data-block-id="5w5et8" data-audio-id="5w5et8"><span class="header-section-number">11.9</span> Exercises</h2>
+<p data-block-id="9s1wzc" data-audio-id="9s1wzc"><strong>1. At will or not?</strong> Decide whether each employee has a possible wrongful discharge claim, and name the exception that applies, if any:</p>
+<ol type="a">
+<li data-block-id="1i6urr" data-audio-id="1i6urr">A restaurant fires a server for missing three shifts while serving on a jury.</li>
+<li data-block-id="rtdg29" data-audio-id="rtdg29">A handbook with no at-will disclaimer says employees "will be dismissed only for good cause after a written warning." A sales rep is fired without warning so the new manager can hire a friend.</li>
+<li data-block-id="5w46ro" data-audio-id="5w46ro">An accountant at a public company is fired a week after telling the CFO that revenue was being overstated.</li>
+<li data-block-id="h7z1ze" data-audio-id="h7z1ze">A designer is fired because the owner dislikes the designer's taste in music.</li>
+</ol>
+<p data-block-id="fa1o9b" data-audio-id="fa1o9b"><strong>2. Workplace scenarios.</strong> Identify the potential claim (or claims) and the employer's best response:</p>
+<ol type="a">
+<li data-block-id="5ucfst" data-audio-id="5ucfst">A supervisor tells a 58-year-old worker the company needs "fresh blood" and moves his best shifts to younger workers.</li>
+<li data-block-id="2qhit0" data-audio-id="2qhit0">Three nonunion nurses post in a private Facebook group that new staffing ratios are unsafe. The hospital fires the nurse who started the thread.</li>
+<li data-block-id="u6od90" data-audio-id="u6od90">An employee asks for a schedule change to attend physical therapy after surgery. Her manager says, "We don't do special schedules."</li>
+<li data-block-id="ghr2b6" data-audio-id="ghr2b6">A customer repeatedly makes sexual comments to a bank teller. She reports it twice; her manager laughs it off.</li>
+<li data-block-id="jhe9p8" data-audio-id="jhe9p8">Two days after an employee files an EEOC charge, her manager moves her desk to a windowless storage room.</li>
+<li data-block-id="eyc6s0" data-audio-id="eyc6s0">A manufacturer pays its line supervisors a $700 weekly salary and treats them as exempt. They spend about 90 percent of their time working on the line.</li>
+</ol>
+<p data-block-id="exz7m6" data-audio-id="exz7m6"><strong>3. Disparate treatment or disparate impact?</strong> A trucking company requires drivers to be at least 5 feet 8 inches tall because "shorter drivers can't reach the pedals in some older trucks." Women are rejected at five times the rate of men. Which theory applies? Walk through the three steps, and name a less discriminatory alternative the applicants might propose.</p>
+<p data-block-id="vlof9t" data-audio-id="vlof9t"><strong>4. Applying <em>Bostock</em>.</strong> A dress code requires men's hair to be above the collar but lets women wear their hair at any length. A man with shoulder-length hair is fired for violating it. Using <em>Bostock</em>'s but-for test, argue that the firing was discrimination because of sex. Then argue the other side. Why might the Court have said it was not deciding questions about dress codes?</p>
+<p data-block-id="fete9q" data-audio-id="fete9q"><strong>5. Reviewing an AI vendor's contract.</strong> A 300-employee logistics company is about to sign up for an AI résumé-screening tool. The vendor's standard contract says:</p>
+<blockquote data-block-id="me7v7t" data-audio-id="me7v7t">
+<p><strong>4.2 Customer Responsibility.</strong> Customer is solely responsible for all employment decisions made using the Service and for compliance with all applicable laws, including employment and anti-discrimination laws.</p>
+<p><strong>7.1 Disclaimer.</strong> THE SERVICE IS PROVIDED "AS IS." VENDOR DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY THAT THE SERVICE IS FREE FROM BIAS.</p>
+<p><strong>8.3 Limitation of Liability.</strong> Vendor's total liability under this Agreement shall not exceed the fees paid by Customer in the twelve (12) months preceding the claim.</p>
+<p><strong>11.4 Audit Materials.</strong> Upon request, no more than once per year, Vendor will provide Customer with a summary of its most recent independent bias audit.</p>
+</blockquote>
+<ol type="a">
+<li data-block-id="cjoto2" data-audio-id="cjoto2">Explain why clause 4.2 mostly restates what Title VII and the ADEA already provide, rather than shifting new risk to the company.</li>
+<li data-block-id="bamupk" data-audio-id="bamupk">What does clause 11.4 give the company, and what doesn't it? Why would an audit prepared for New York City's law be of limited help to a company worried about age discrimination?</li>
+<li data-block-id="jme5gd" data-audio-id="jme5gd">Draft two replacement or additional clauses the company should ask for, considering testing on its own applicant data, cooperation in investigations, notice of model changes, and indemnity.</li>
+<li data-block-id="5ghvhf" data-audio-id="5ghvhf">The HR manager wants to paste the contract and a spreadsheet of last year's applicants (names, ages, and outcomes) into a public AI chatbot and ask whether the tool is legal. What should they do instead, and what is a public AI tool actually good for here?</li>
+</ol>
+<p data-block-id="ltc6rn" data-audio-id="ltc6rn"><strong>6. Monitoring policy.</strong> A 60-person marketing firm wants software that screenshots remote employees' computers every ten minutes and logs keystrokes. List the legal questions the firm should answer first, and draft a short notice to employees.</p>
+<h2 data-number="11.10" id="short-case-summaries" data-block-id="dlle2w" data-audio-id="dlle2w"><span class="header-section-number">11.10</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="slqbjd" data-audio-id="slqbjd"><strong><em>Griggs v. Duke Power Co.</em>, 401 U.S. 424 (1971).</strong> A high school diploma requirement and aptitude tests that screened out Black applicants at a higher rate, and that had no demonstrated connection to job performance, violated Title VII even without proof of intent. <em>(Disparate impact)</em></li>
+<li data-block-id="gtl1z1" data-audio-id="gtl1z1"><strong><em>Meritor Savings Bank, FSB v. Vinson</em>, 477 U.S. 57 (1986).</strong> A hostile work environment created by sexual harassment is actionable sex discrimination under Title VII, even without economic loss. <em>(Sexual harassment)</em></li>
+<li data-block-id="xli1gz" data-audio-id="xli1gz"><strong><em>Faragher v. City of Boca Raton</em>, 524 U.S. 775 (1998), and <em>Burlington Industries, Inc. v. Ellerth</em>, 524 U.S. 742 (1998).</strong> When a supervisor's harassment results in no tangible employment action, the employer may avoid liability by showing it took reasonable care to prevent and correct harassment and the employee unreasonably failed to use its procedures. <em>(Employer liability for harassment)</em></li>
+<li data-block-id="dh07bv" data-audio-id="dh07bv"><strong><em>Smith v. City of Jackson</em>, 544 U.S. 228 (2005).</strong> The ADEA permits disparate impact claims, but more narrowly than Title VII; the plaintiff must identify a specific practice, and the employer may rely on a reasonable factor other than age. <em>(Age discrimination)</em></li>
+<li data-block-id="gjeqn5" data-audio-id="gjeqn5"><strong><em>Burlington Northern &amp; Santa Fe Railway Co. v. White</em>, 548 U.S. 53 (2006).</strong> Retaliation includes any materially adverse action that might dissuade a reasonable worker from complaining, such as reassignment to worse duties or an unpaid suspension. <em>(Retaliation)</em></li>
+<li data-block-id="115nly" data-audio-id="115nly"><strong><em>Bostock v. Clayton County</em>, 590 U.S. 644 (2020).</strong> Firing an individual for being gay or transgender is discrimination "because of sex" under Title VII; sex need only be one but-for cause of the decision. <em>(Title VII and sex)</em></li>
+<li data-block-id="9c2vbt" data-audio-id="9c2vbt"><strong><em>Ames v. Ohio Department of Youth Services</em>, 605 U.S. 303 (2025).</strong> Title VII plaintiffs who belong to a majority group need not show extra "background circumstances"; the same standard applies to every plaintiff. <em>(Title VII protected classes)</em></li>
+<li data-block-id="w6gt8a" data-audio-id="w6gt8a"><strong><em>Mobley v. Workday, Inc.</em>, No. 3:23-cv-00770-RFL (N.D. Cal.).</strong> A pending case in which a federal court allowed age and other discrimination claims to proceed against an AI hiring software vendor as an agent of employers and preliminarily certified a nationwide ADEA collective. <em>(Tech Focus)</em></li>
+</ul>
+<h2 data-number="11.11" id="summary" data-block-id="33dwxf" data-audio-id="33dwxf"><span class="header-section-number">11.11</span> Summary</h2>
+<p data-block-id="st7z99" data-audio-id="st7z99">Employment in most states is at will: either side can end it at any time for any lawful reason. But an employer can be bound by promises in a handbook, can't fire someone for a reason that violates public policy, and can't punish whistleblowers or employees who use their legal rights. A manager should always be able to give the real, documented reason for a termination.</p>
+<p data-block-id="7nxy7y" data-audio-id="7nxy7y">Federal law sets a floor for pay and conditions. The FLSA requires a minimum wage and overtime for nonexempt employees, and exempt status depends on salary and actual duties. The FMLA provides job-protected leave, ERISA and COBRA regulate benefits, and payroll taxes fund Social Security, Medicare, and unemployment insurance. OSHA requires a safe workplace, and workers' compensation pays for workplace injuries regardless of fault while generally barring suits against the employer. The NLRA protects the right to organize, bargain collectively, and act together about working conditions, including in nonunion workplaces and online.</p>
+<p data-block-id="m9hcf0" data-audio-id="m9hcf0">Title VII, the ADEA, the ADA, and the Equal Pay Act ban discrimination throughout employment. Disparate treatment is intentional, and after <em>Bostock</em> a protected trait need only be one but-for cause of a decision. Disparate impact, from <em>Griggs</em>, needs no intent: a neutral practice that disproportionately excludes a protected group is unlawful unless it is job related and consistent with business necessity. Employers are liable for harassment, subject to the <em>Faragher</em>/<em>Ellerth</em> defense, and for retaliation. The ADA requires reasonable accommodation, the BFOQ defense is narrow, and most claims begin with an EEOC charge.</p>
+<p data-block-id="l3v2s3" data-audio-id="l3v2s3">Privacy and immigration rules complete the picture: monitoring with notice, limits on genetic and lie detector testing, FCRA procedures for background checks, and prompt, nondiscriminatory I-9 verification. An employer is responsible for the AI hiring tools it chooses, even when a vendor built them, and the federal retreat from disparate impact enforcement hasn't changed the statutes. <em>Mobley v. Workday</em> and new laws in New York City, Illinois, and Colorado show that this law is still being written.</p>
+<p data-block-id="ervujp" data-audio-id="ervujp">The next chapter, <a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a>, turns from the people a business hires to the legal form the business takes and the duties owed by those who run it.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Mont. Code Ann. §§ 39-2-901 to -915.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>18 U.S.C. § 1514A.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>15 U.S.C. § 78u-6.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>29 U.S.C. §§ 201–219.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>29 C.F.R. § 541.600.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>29 U.S.C. §§ 2601–2654.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>29 U.S.C. §§ 1001–1461.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>29 U.S.C. §§ 1161–1168.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>29 U.S.C. §§ 651–678; <em>id.</em> § 654(a)(1) (general duty clause).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>29 U.S.C. §§ 151–169; <em>id.</em> § 157 (Section 7); <em>id.</em> § 158 (unfair labor practices).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>42 U.S.C. § 2000e-2(a).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>42 U.S.C. § 2000e(k) (Pregnancy Discrimination Act); 42 U.S.C. §§ 2000gg to 2000gg-6 (Pregnant Workers Fairness Act).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Ames v. Ohio Dep't of Youth Servs.</em>, 605 U.S. 303 (2025).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Griggs v. Duke Power Co.</em>, 401 U.S. 424, 431–32 (1971).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>42 U.S.C. § 2000e-2(k).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>29 C.F.R. § 1607.4(D).<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>42 U.S.C. § 1981a.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Exec. Order No. 14,281, 90 Fed. Reg. 17,537 (Apr. 28, 2025).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Meritor Sav. Bank, FSB v. Vinson</em>, 477 U.S. 57 (1986).<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>Faragher v. City of Boca Raton</em>, 524 U.S. 775 (1998); <em>Burlington Indus., Inc. v. Ellerth</em>, 524 U.S. 742 (1998).<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p><em>Burlington N. &amp; Santa Fe Ry. Co. v. White</em>, 548 U.S. 53, 68 (2006).<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>29 U.S.C. §§ 621–634.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><em>Smith v. City of Jackson</em>, 544 U.S. 228 (2005); <em>see</em> 29 U.S.C. § 623(f)(1).<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>42 U.S.C. §§ 12111–12112.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>29 U.S.C. § 206(d).<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>42 U.S.C. § 2000e-2(e); 29 U.S.C. § 623(f)(1).<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>42 U.S.C. § 2000e-5(e)(1), (f)(1).<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p><em>Bostock v. Clayton County</em>, 590 U.S. 644 (2020).<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>42 U.S.C. §§ 2000ff to 2000ff-11.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>29 U.S.C. §§ 2001–2009.<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>15 U.S.C. § 1681b(b).<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>8 U.S.C. § 1324a; 8 C.F.R. § 274a.2.<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p><em>Mobley v. Workday, Inc.</em>, No. 3:23-cv-00770-RFL (N.D. Cal.) (orders of July 12, 2024, and May 16, 2025, and later orders in 2026).<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>N.Y.C. Admin. Code §§ 20-870 to 20-874; Rules of the City of New York, tit. 6, §§ 5-300 to 5-304.<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>775 Ill. Comp. Stat. 5/2-102(L) (as amended by Pub. Act 103-0804, eff. Jan. 1, 2026).<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>Colo. S.B. 24-205 (2024); Colo. S.B. 25B-004 (2025); Colo. S.B. 26-189 (2026).<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"c4xezg","src":"/audio/blaw/c4xezg.mp3"},{"id":"90zjrt","src":"/audio/blaw/90zjrt.mp3"},{"id":"36x0yk","src":"/audio/blaw/36x0yk.mp3"},{"id":"eycjfa","src":"/audio/blaw/eycjfa.mp3"},{"id":"2j0sfg","src":"/audio/blaw/2j0sfg.mp3"},{"id":"i9zpph","src":"/audio/blaw/i9zpph.mp3"},{"id":"8cs5jf","src":"/audio/blaw/8cs5jf.mp3"},{"id":"0ck4mf","src":"/audio/blaw/0ck4mf.mp3"},{"id":"nfyn1u","src":"/audio/blaw/nfyn1u.mp3"},{"id":"o3y2j4","src":"/audio/blaw/o3y2j4.mp3"},{"id":"9iwwxc","src":"/audio/blaw/9iwwxc.mp3"},{"id":"ob97is","src":"/audio/blaw/ob97is.mp3"},{"id":"60x589","src":"/audio/blaw/60x589.mp3"},{"id":"f4brh5","src":"/audio/blaw/f4brh5.mp3"},{"id":"mh041a","src":"/audio/blaw/mh041a.mp3"},{"id":"phevh0","src":"/audio/blaw/phevh0.mp3"},{"id":"m7nr4p","src":"/audio/blaw/m7nr4p.mp3"},{"id":"2w3rgm","src":"/audio/blaw/2w3rgm.mp3"},{"id":"hk0voq","src":"/audio/blaw/hk0voq.mp3"},{"id":"h8h56c","src":"/audio/blaw/h8h56c.mp3"},{"id":"kmhiw6","src":"/audio/blaw/kmhiw6.mp3"},{"id":"resbxw","src":"/audio/blaw/resbxw.mp3"},{"id":"whuu16","src":"/audio/blaw/whuu16.mp3"},{"id":"wdfrse","src":"/audio/blaw/wdfrse.mp3"},{"id":"428ixf","src":"/audio/blaw/428ixf.mp3"},{"id":"xzpcea","src":"/audio/blaw/xzpcea.mp3"},{"id":"08avt7","src":"/audio/blaw/08avt7.mp3"},{"id":"w430po","src":"/audio/blaw/w430po.mp3"},{"id":"6g92d2","src":"/audio/blaw/6g92d2.mp3"},{"id":"ey7uay","src":"/audio/blaw/ey7uay.mp3"},{"id":"o27z2w","src":"/audio/blaw/o27z2w.mp3"},{"id":"awmwch","src":"/audio/blaw/awmwch.mp3"},{"id":"zgp1df","src":"/audio/blaw/zgp1df.mp3"},{"id":"pfxj31","src":"/audio/blaw/pfxj31.mp3"},{"id":"bpq7qp","src":"/audio/blaw/bpq7qp.mp3"},{"id":"f40q4k","src":"/audio/blaw/f40q4k.mp3"},{"id":"fpiicz","src":"/audio/blaw/fpiicz.mp3"},{"id":"l2lbab","src":"/audio/blaw/l2lbab.mp3"},{"id":"13okg3","src":"/audio/blaw/13okg3.mp3"},{"id":"7myqz0","src":"/audio/blaw/7myqz0.mp3"},{"id":"d4inxt","src":"/audio/blaw/d4inxt.mp3"},{"id":"8vks5b","src":"/audio/blaw/8vks5b.mp3"},{"id":"cjksz3","src":"/audio/blaw/cjksz3.mp3"},{"id":"qfccpp","src":"/audio/blaw/qfccpp.mp3"},{"id":"3x2qop","src":"/audio/blaw/3x2qop.mp3"},{"id":"jqbryd","src":"/audio/blaw/jqbryd.mp3"},{"id":"wk5zow","src":"/audio/blaw/wk5zow.mp3"},{"id":"ubcev9","src":"/audio/blaw/ubcev9.mp3"},{"id":"ysxix9","src":"/audio/blaw/ysxix9.mp3"},{"id":"e8cnz4","src":"/audio/blaw/e8cnz4.mp3"},{"id":"v9md44","src":"/audio/blaw/v9md44.mp3"},{"id":"8wzpm2","src":"/audio/blaw/8wzpm2.mp3"},{"id":"65yjx4","src":"/audio/blaw/65yjx4.mp3"},{"id":"h4z6pz","src":"/audio/blaw/h4z6pz.mp3"},{"id":"y5b2jc","src":"/audio/blaw/y5b2jc.mp3"},{"id":"k91324","src":"/audio/blaw/k91324.mp3"},{"id":"onfgbt","src":"/audio/blaw/onfgbt.mp3"},{"id":"ndqfbi","src":"/audio/blaw/ndqfbi.mp3"},{"id":"d2zohu","src":"/audio/blaw/d2zohu.mp3"},{"id":"le1ks0","src":"/audio/blaw/le1ks0.mp3"},{"id":"3lx0he","src":"/audio/blaw/3lx0he.mp3"},{"id":"e55dlx","src":"/audio/blaw/e55dlx.mp3"},{"id":"uvfr9k","src":"/audio/blaw/uvfr9k.mp3"},{"id":"p0ldwa","src":"/audio/blaw/p0ldwa.mp3"},{"id":"30xjrn","src":"/audio/blaw/30xjrn.mp3"},{"id":"gemrhs","src":"/audio/blaw/gemrhs.mp3"},{"id":"u00cy6","src":"/audio/blaw/u00cy6.mp3"},{"id":"wcrk60","src":"/audio/blaw/wcrk60.mp3"},{"id":"3ezpyk","src":"/audio/blaw/3ezpyk.mp3"},{"id":"e59ps2","src":"/audio/blaw/e59ps2.mp3"},{"id":"4s1zy4","src":"/audio/blaw/4s1zy4.mp3"},{"id":"hzcc2y","src":"/audio/blaw/hzcc2y.mp3"},{"id":"ufed82","src":"/audio/blaw/ufed82.mp3"},{"id":"3czwdn","src":"/audio/blaw/3czwdn.mp3"},{"id":"oatq1o","src":"/audio/blaw/oatq1o.mp3"},{"id":"r27wzy","src":"/audio/blaw/r27wzy.mp3"},{"id":"317a5z","src":"/audio/blaw/317a5z.mp3"},{"id":"au74bo","src":"/audio/blaw/au74bo.mp3"},{"id":"y8w27i","src":"/audio/blaw/y8w27i.mp3"},{"id":"ce3zxc","src":"/audio/blaw/ce3zxc.mp3"},{"id":"qwoabu","src":"/audio/blaw/qwoabu.mp3"},{"id":"8vojzt","src":"/audio/blaw/8vojzt.mp3"},{"id":"bb2eje","src":"/audio/blaw/bb2eje.mp3"},{"id":"7kaj25","src":"/audio/blaw/7kaj25.mp3"},{"id":"oahwq3","src":"/audio/blaw/oahwq3.mp3"},{"id":"silyov","src":"/audio/blaw/silyov.mp3"},{"id":"fehcdz","src":"/audio/blaw/fehcdz.mp3"},{"id":"e29pwo","src":"/audio/blaw/e29pwo.mp3"},{"id":"0w2iml","src":"/audio/blaw/0w2iml.mp3"},{"id":"2hfngq","src":"/audio/blaw/2hfngq.mp3"},{"id":"f2atn5","src":"/audio/blaw/f2atn5.mp3"},{"id":"ra5nfm","src":"/audio/blaw/ra5nfm.mp3"},{"id":"w08eob","src":"/audio/blaw/w08eob.mp3"},{"id":"bnmj5u","src":"/audio/blaw/bnmj5u.mp3"},{"id":"rnovnh","src":"/audio/blaw/rnovnh.mp3"},{"id":"ao21p1","src":"/audio/blaw/ao21p1.mp3"},{"id":"x1t7p9","src":"/audio/blaw/x1t7p9.mp3"},{"id":"zugml4","src":"/audio/blaw/zugml4.mp3"},{"id":"etc4go","src":"/audio/blaw/etc4go.mp3"},{"id":"qib6x2","src":"/audio/blaw/qib6x2.mp3"},{"id":"7weqqy","src":"/audio/blaw/7weqqy.mp3"},{"id":"fie23y","src":"/audio/blaw/fie23y.mp3"},{"id":"cb8km5","src":"/audio/blaw/cb8km5.mp3"},{"id":"rg5u4z","src":"/audio/blaw/rg5u4z.mp3"},{"id":"s6i9z8","src":"/audio/blaw/s6i9z8.mp3"},{"id":"bbsc4x","src":"/audio/blaw/bbsc4x.mp3"},{"id":"mu93w1","src":"/audio/blaw/mu93w1.mp3"},{"id":"2iqigf","src":"/audio/blaw/2iqigf.mp3"},{"id":"vbwhwd","src":"/audio/blaw/vbwhwd.mp3"},{"id":"9p2wc0","src":"/audio/blaw/9p2wc0.mp3"},{"id":"vc46yo","src":"/audio/blaw/vc46yo.mp3"},{"id":"8dac6k","src":"/audio/blaw/8dac6k.mp3"},{"id":"tfbl5o","src":"/audio/blaw/tfbl5o.mp3"},{"id":"p2umfy","src":"/audio/blaw/p2umfy.mp3"},{"id":"58z4gw","src":"/audio/blaw/58z4gw.mp3"},{"id":"mnekb5","src":"/audio/blaw/mnekb5.mp3"},{"id":"ec68x8","src":"/audio/blaw/ec68x8.mp3"},{"id":"r753f7","src":"/audio/blaw/r753f7.mp3"},{"id":"dbz29r","src":"/audio/blaw/dbz29r.mp3"},{"id":"h49yhd","src":"/audio/blaw/h49yhd.mp3"},{"id":"8ifitv","src":"/audio/blaw/8ifitv.mp3"},{"id":"cqaxhv","src":"/audio/blaw/cqaxhv.mp3"},{"id":"re1kil","src":"/audio/blaw/re1kil.mp3"},{"id":"wnwj7f","src":"/audio/blaw/wnwj7f.mp3"},{"id":"j8m15a","src":"/audio/blaw/j8m15a.mp3"},{"id":"p0h1zk","src":"/audio/blaw/p0h1zk.mp3"},{"id":"njqca8","src":"/audio/blaw/njqca8.mp3"},{"id":"cn8dpu","src":"/audio/blaw/cn8dpu.mp3"},{"id":"m9rjs1","src":"/audio/blaw/m9rjs1.mp3"},{"id":"6yvhfw","src":"/audio/blaw/6yvhfw.mp3"},{"id":"8x59n7","src":"/audio/blaw/8x59n7.mp3"},{"id":"ghlvm4","src":"/audio/blaw/ghlvm4.mp3"},{"id":"3zjz2u","src":"/audio/blaw/3zjz2u.mp3"},{"id":"qjulsu","src":"/audio/blaw/qjulsu.mp3"},{"id":"igjh9v","src":"/audio/blaw/igjh9v.mp3"},{"id":"ymcedy","src":"/audio/blaw/ymcedy.mp3"},{"id":"rhzexl","src":"/audio/blaw/rhzexl.mp3"},{"id":"vrudvf","src":"/audio/blaw/vrudvf.mp3"},{"id":"uhqb6d","src":"/audio/blaw/uhqb6d.mp3"},{"id":"07hdjd","src":"/audio/blaw/07hdjd.mp3"},{"id":"corpq0","src":"/audio/blaw/corpq0.mp3"},{"id":"ytn3ks","src":"/audio/blaw/ytn3ks.mp3"},{"id":"tzn9c4","src":"/audio/blaw/tzn9c4.mp3"},{"id":"1zuh94","src":"/audio/blaw/1zuh94.mp3"},{"id":"5w5et8","src":"/audio/blaw/5w5et8.mp3"},{"id":"9s1wzc","src":"/audio/blaw/9s1wzc.mp3"},{"id":"1i6urr","src":"/audio/blaw/1i6urr.mp3"},{"id":"rtdg29","src":"/audio/blaw/rtdg29.mp3"},{"id":"5w46ro","src":"/audio/blaw/5w46ro.mp3"},{"id":"h7z1ze","src":"/audio/blaw/h7z1ze.mp3"},{"id":"fa1o9b","src":"/audio/blaw/fa1o9b.mp3"},{"id":"5ucfst","src":"/audio/blaw/5ucfst.mp3"},{"id":"2qhit0","src":"/audio/blaw/2qhit0.mp3"},{"id":"u6od90","src":"/audio/blaw/u6od90.mp3"},{"id":"ghr2b6","src":"/audio/blaw/ghr2b6.mp3"},{"id":"jhe9p8","src":"/audio/blaw/jhe9p8.mp3"},{"id":"eyc6s0","src":"/audio/blaw/eyc6s0.mp3"},{"id":"exz7m6","src":"/audio/blaw/exz7m6.mp3"},{"id":"vlof9t","src":"/audio/blaw/vlof9t.mp3"},{"id":"fete9q","src":"/audio/blaw/fete9q.mp3"},{"id":"me7v7t","src":"/audio/blaw/me7v7t.mp3"},{"id":"cjoto2","src":"/audio/blaw/cjoto2.mp3"},{"id":"bamupk","src":"/audio/blaw/bamupk.mp3"},{"id":"jme5gd","src":"/audio/blaw/jme5gd.mp3"},{"id":"5ghvhf","src":"/audio/blaw/5ghvhf.mp3"},{"id":"ltc6rn","src":"/audio/blaw/ltc6rn.mp3"},{"id":"dlle2w","src":"/audio/blaw/dlle2w.mp3"},{"id":"slqbjd","src":"/audio/blaw/slqbjd.mp3"},{"id":"gtl1z1","src":"/audio/blaw/gtl1z1.mp3"},{"id":"xli1gz","src":"/audio/blaw/xli1gz.mp3"},{"id":"dh07bv","src":"/audio/blaw/dh07bv.mp3"},{"id":"gjeqn5","src":"/audio/blaw/gjeqn5.mp3"},{"id":"115nly","src":"/audio/blaw/115nly.mp3"},{"id":"9c2vbt","src":"/audio/blaw/9c2vbt.mp3"},{"id":"w6gt8a","src":"/audio/blaw/w6gt8a.mp3"},{"id":"33dwxf","src":"/audio/blaw/33dwxf.mp3"},{"id":"st7z99","src":"/audio/blaw/st7z99.mp3"},{"id":"7nxy7y","src":"/audio/blaw/7nxy7y.mp3"},{"id":"m9hcf0","src":"/audio/blaw/m9hcf0.mp3"},{"id":"l3v2s3","src":"/audio/blaw/l3v2s3.mp3"},{"id":"ervujp","src":"/audio/blaw/ervujp.mp3"}]</script></div>
+</div>
+</body>
+</html>

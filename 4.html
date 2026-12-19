@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Criminal Law and Business</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="2c2uza" data-audio-id="2c2uza">Chapter 4: Criminal Law and Business</h1><div class="learning" data-block-id="d3ob8g" data-audio-id="d3ob8g">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Distinguish criminal law from civil law in purpose, burden of proof, and sanctions.</li>
+<li>Identify the elements of criminal liability (<em>actus reus</em> and <em>mens rea</em>) and explain when corporations and their managers can be held criminally responsible.</li>
+<li>Describe the main white-collar crimes, including fraud, embezzlement, bribery, money laundering, obstruction of justice, and RICO violations.</li>
+<li>Explain the major cyber crimes and the federal laws that address them.</li>
+<li>Outline the constitutional protections that apply in criminal investigations and the stages of criminal procedure.</li>
+<li>Explain how criminals use AI tools such as deepfakes to commit fraud, and how prosecutors and compliance programs are responding.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="tcr19r" data-audio-id="tcr19r">Businesses meet criminal law from both sides. A company can be the victim: an employee steals from the till, a hacker locks up the customer database and demands a ransom, a caller who sounds exactly like the CEO talks the finance team into wiring away millions. A company can also be the defendant. Corporations are indicted, convicted, fined, and put on probation, and the managers who run them can go to prison. Many of the worst outcomes in this chapter started not with a criminal plan but with a manager under pressure who made a bad call about a bribe, a set of books, or a box of documents.</p>
+<p data-block-id="ikert1" data-audio-id="ikert1">This chapter explains how criminal law differs from civil law, when a crime can be charged to a company and to the people inside it, and which crimes come up most often in business. It closes with the constitutional rules that govern a criminal investigation, which build on the Bill of Rights covered in <a href="3.html#constitutional-and-administrative-law" class="book-link">Chapter 3. Constitutional and Administrative Law</a>. Much of the same misconduct can also lead to civil lawsuits, the subject of <a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>.</p>
+<p data-block-id="tokz1w" data-audio-id="tokz1w">The featured case, <em>Arthur Andersen LLP v. United States</em>, involves one of the largest accounting firms in the world and a reminder to "follow the document policy." The firm won in the Supreme Court and still went out of business. Few cases show more clearly why intent matters in criminal law, or why a company's response to an investigation can do more damage than the conduct being investigated.</p>
+<h2 data-number="4.1" id="criminal-law-basics" data-block-id="vf0kc1" data-audio-id="vf0kc1"><span class="header-section-number">4.1</span> Criminal Law Basics</h2>
+<p data-block-id="a9x4lu" data-audio-id="a9x4lu">A <strong>crime</strong> is a wrong against society as a whole, defined by statute and punished by the government. A tort or a breach of contract is a wrong against a particular person, who decides whether to sue. In a criminal case, the government brings the case, the victim is a witness rather than a party, and the penalty can include prison.</p>
+<p data-block-id="k7ieuf" data-audio-id="k7ieuf">Punishment serves <strong>deterrence</strong>, <strong>retribution</strong>, <strong>incapacitation</strong>, and <strong>rehabilitation</strong>. White-collar sentencing leans on deterrence: a prison term for one executive is meant to be read by every other executive.</p>
+<h3 data-number="4.1.1" id="civil-liability-and-criminal-liability-compared" data-block-id="zve3tz" data-audio-id="zve3tz"><span class="header-section-number">4.1.1</span> Civil Liability and Criminal Liability Compared</h3>
+<p data-block-id="hqhkkd" data-audio-id="hqhkkd">The same misconduct can lead to both a civil suit and a criminal prosecution, running at the same time.</p>
+<table data-block-id="2pk9cw" data-audio-id="2pk9cw">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Civil liability</th>
+<th>Criminal liability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who brings the case</td>
+<td>The injured person (the plaintiff)</td>
+<td>The government (the prosecutor)</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Compensate the injured party</td>
+<td>Punish and deter wrongs against society</td>
+</tr>
+<tr>
+<td>Burden of proof</td>
+<td>Preponderance of the evidence (more likely than not)</td>
+<td>Beyond a reasonable doubt</td>
+</tr>
+<tr>
+<td>Intent required</td>
+<td>Often none (negligence or strict liability is enough)</td>
+<td>Usually a guilty state of mind (<em>mens rea</em>)</td>
+</tr>
+<tr>
+<td>Jury verdict</td>
+<td>Often need not be unanimous, depending on the state</td>
+<td>Must be unanimous for serious crimes, in federal and state court</td>
+</tr>
+<tr>
+<td>Sanctions</td>
+<td>Money damages, injunctions</td>
+<td>Fines, probation, imprisonment, forfeiture, restitution</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>A customer sues a store for selling a defective heater</td>
+<td>The state prosecutes the store manager for knowingly selling recalled heaters</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="fpnq2s" data-audio-id="fpnq2s"><strong>Beyond a reasonable doubt</strong>, the highest standard in law, is the key difference. It explains why a person can be acquitted of a crime and still lose a civil case over the same conduct.</p>
+<h3 data-number="4.1.2" id="felonies-and-misdemeanors" data-block-id="ghdtoi" data-audio-id="ghdtoi"><span class="header-section-number">4.1.2</span> Felonies and Misdemeanors</h3>
+<p data-block-id="3yw4i0" data-audio-id="3yw4i0">A <strong>felony</strong> is a crime punishable by death or by imprisonment for more than one year. A <strong>misdemeanor</strong> is a less serious crime punishable by up to one year, usually in a local jail. Federal law draws the line this way, and most states do the same.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Minor violations, such as traffic tickets, are infractions.</p>
+<p data-block-id="9ey5qm" data-audio-id="9ey5qm">A felony conviction reaches beyond the sentence. Individuals can lose the right to vote (in many states), to own a firearm, or to hold certain licenses. A business can be barred from government contracts or, as Arthur Andersen learned, lose the right to do its core work.</p>
+<div class="term" data-block-id="n2dfre" data-audio-id="n2dfre">
+<blockquote>
+<p><strong>Felony</strong> — A serious crime punishable by death or by imprisonment for more than one year.</p>
+<p><strong>Misdemeanor</strong> — A less serious crime punishable by a fine or by imprisonment for up to one year.</p>
+</blockquote>
+</div>
+<h3 data-number="4.1.3" id="the-elements-of-a-crime" data-block-id="c9lb2v" data-audio-id="c9lb2v"><span class="header-section-number">4.1.3</span> The Elements of a Crime</h3>
+<p data-block-id="9e053i" data-audio-id="9e053i">To convict, the prosecution must prove two elements beyond a reasonable doubt, and that they happened together:</p>
+<ol type="1">
+<li data-block-id="76rpaz" data-audio-id="76rpaz"><strong>The guilty act (<em>actus reus</em>).</strong> The defendant performed a prohibited act, such as taking property, signing a false statement, or shredding a subpoenaed document. Failing to act when there is a legal duty to act, such as failing to file a required tax return, can also count.</li>
+<li data-block-id="d56s68" data-audio-id="d56s68"><strong>The guilty mind (<em>mens rea</em>).</strong> The defendant had the mental state the statute requires. The usual mental states, from most to least blameworthy, are acting <strong>purposely</strong>, <strong>knowingly</strong>, <strong>recklessly</strong> (consciously disregarding a substantial risk), and <strong>negligently</strong> (failing to see a risk a reasonable person would see).</li>
+</ol>
+<p data-block-id="1mbbbd" data-audio-id="1mbbbd">Many white-collar appeals, including the featured case, turn on what mental state a statute requires and whether the jury was told about it correctly.</p>
+<p data-block-id="cql72f" data-audio-id="cql72f">A few regulatory offenses are <strong>strict liability</strong> crimes, which require no guilty mind at all. Selling contaminated food or mislabeled drugs can be a crime even if the seller didn't know about the problem. They usually carry light penalties. <em>United States v. Park</em>, discussed below, involves one of them.</p>
+<div class="term" data-block-id="soxb95" data-audio-id="soxb95">
+<blockquote>
+<p><strong><em>Actus reus</em></strong> — The guilty act: the prohibited conduct, or the failure to act when there is a legal duty to act, that a crime requires.</p>
+<p><strong><em>Mens rea</em></strong> — The guilty mind: the mental state, such as intent or knowledge, that a statute requires for a conviction.</p>
+</blockquote>
+</div>
+<h3 data-number="4.1.4" id="defenses" data-block-id="kr3dps" data-audio-id="kr3dps"><span class="header-section-number">4.1.4</span> Defenses</h3>
+<p data-block-id="821ca7" data-audio-id="821ca7">A defense may excuse or justify conduct even when both elements are present:</p>
+<ul>
+<li data-block-id="ltyrhz" data-audio-id="ltyrhz"><strong>Justifiable use of force.</strong> A person may use reasonable force to defend themselves or others against an imminent threat. <strong>Deadly force</strong> is justified only against a threat of death or serious bodily harm. Property may be protected only with nondeadly force.</li>
+<li data-block-id="4c019t" data-audio-id="4c019t"><strong>Necessity.</strong> A defendant who broke the law to avoid a greater harm may be excused, such as a driver who breaks a car window to pull out a child left in the heat.</li>
+<li data-block-id="8hztr3" data-audio-id="8hztr3"><strong>Duress.</strong> A defendant who committed a crime because of an unlawful threat of immediate death or serious injury may be excused. Pressure to keep a job is not duress. "My boss told me to do it" has never been a defense to a crime.</li>
+<li data-block-id="sg8g8c" data-audio-id="sg8g8c"><strong>Entrapment.</strong> The government may not persuade someone to commit a crime they were not already inclined to commit. In <a href="https://www.law.cornell.edu/supremecourt/text/503/540"><em>Jacobson v. United States</em></a> (1992), after agents spent 26 months sending a man mailings from fictitious groups, the Supreme Court reversed his conviction because the government hadn't proved he was predisposed to commit the crime.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></li>
+<li data-block-id="nfagy5" data-audio-id="nfagy5"><strong>Statute of limitations.</strong> Most crimes must be charged within a set time. The general federal limit for noncapital crimes is five years.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Some offenses have longer limits, and murder has none.</li>
+<li data-block-id="zv6v0l" data-audio-id="zv6v0l"><strong>Mistake and insanity.</strong> A genuine <strong>mistake of fact</strong> can negate the required mental state (taking someone else's identical umbrella by accident is not theft). A <strong>mistake of law</strong> almost never excuses a crime. The <strong>insanity</strong> defense, for a defendant whose mental disease left them unable to understand the wrongfulness of the act, rarely arises in business cases.</li>
+</ul>
+<h2 data-number="4.2" id="corporate-criminal-liability" data-block-id="5fffhg" data-audio-id="5fffhg"><span class="header-section-number">4.2</span> Corporate Criminal Liability</h2>
+<p data-block-id="4sw01l" data-audio-id="4sw01l">A corporation can be charged with a crime and punished with fines, probation, restitution, forfeiture, and sometimes a ban on government contracts. Those penalties fall on shareholders and employees who did nothing wrong, which makes corporate prosecutions controversial.</p>
+<h3 data-number="4.2.1" id="when-the-company-is-liable" data-block-id="ip7n4m" data-audio-id="ip7n4m"><span class="header-section-number">4.2.1</span> When the Company Is Liable</h3>
+<p data-block-id="dd4e57" data-audio-id="dd4e57">Federal courts hold a corporation criminally liable for a crime committed by any employee or agent acting <strong>within the scope of their employment</strong> and at least in part <strong>to benefit the company</strong>. This is the civil doctrine of <em>respondeat superior</em> ("let the master answer") carried into criminal law. In <a href="https://supreme.justia.com/cases/federal/us/212/481/"><em>New York Central &amp; Hudson River Railroad Co. v. United States</em></a> (1909), the railroad's assistant traffic manager paid illegal rebates to the American Sugar Refining Company. The Supreme Court held that Congress could impute the agent's act to the corporation, reasoning that the civil rule already did so and the criminal rule went "only a step farther."<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p data-block-id="t7v55f" data-audio-id="t7v55f">The federal rule is broad: the employee can be low-level, the crime can violate company policy, and the board need not have known. Some states follow the narrower Model Penal Code approach, which for most crimes requires that the board or a "high managerial agent" authorized, commanded, or recklessly tolerated the offense.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<h3 data-number="4.2.2" id="the-responsible-corporate-officer-doctrine" data-block-id="izy4no" data-audio-id="izy4no"><span class="header-section-number">4.2.2</span> The Responsible Corporate Officer Doctrine</h3>
+<p data-block-id="9nhjm1"><span class="audio-chunk" data-audio-id="ft5uz6">Individuals who commit crimes on the job are personally liable for them. Under the <strong>responsible corporate officer doctrine</strong>, an executive can sometimes be convicted of a public-welfare offense, such as a food safety violation, that they didn't commit and didn't know about. In <a href="https://www.courtlistener.com/opinion/109264/united-states-v-park/"><em>United States v. Park</em></a> (1975), John Park was the CEO of Acme Markets, a national grocery chain with about 36,000 employees and 874 stores. Inspectors found rodent infestations in Acme's Baltimore warehouse after the FDA had warned Park by letter about similar conditions elsewhere. Park said he had delegated sanitation to trusted subordinates. </span><span class="audio-chunk" data-audio-id="qd96xq">The Supreme Court upheld his conviction: officers who stand in a "responsible relation" to a violation, and have the power to prevent or correct it, can be convicted without proof that they knew about it.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Park was fined $50 per count. The penalty was small; the principle was not.</span></p>
+<div class="caution" data-block-id="gg181h" data-audio-id="gg181h">
+<blockquote>
+<p><em>Park</em> applies to strict-liability public-welfare statutes such as the Food, Drug, and Cosmetic Act. It doesn't make executives criminally liable for every crime committed anywhere in their company. Fraud, bribery, and obstruction all require proof of the defendant's own guilty mind.</p>
+</blockquote>
+</div>
+<h3 data-number="4.2.3" id="how-prosecutors-decide-whether-to-charge-the-company" data-block-id="g9osov" data-audio-id="g9osov"><span class="header-section-number">4.2.3</span> How Prosecutors Decide Whether to Charge the Company</h3>
+<p data-block-id="90l4vl" data-audio-id="90l4vl">Justice Department policy directs prosecutors deciding whether to charge a company to weigh how serious and widespread the misconduct was, the company's history, whether it voluntarily disclosed the problem and cooperated, whether it had an effective compliance program, what it did to fix the problem, and the harm a prosecution would do to innocent employees and shareholders.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The Department also stresses charging responsible individuals, and a company seeking cooperation credit is expected to identify them.</p>
+<p data-block-id="ii7gw9" data-audio-id="ii7gw9">Prosecutors have options short of an indictment and trial:</p>
+<ul>
+<li data-block-id="4ewx8w" data-audio-id="4ewx8w"><strong>Declination.</strong> The government decides not to charge the company, often in exchange for disclosure, cooperation, and repayment of profits.</li>
+<li data-block-id="5eq7o2" data-audio-id="5eq7o2"><strong>Non-prosecution agreement (NPA).</strong> The government agrees not to file charges if the company pays a penalty, cooperates, and meets other conditions.</li>
+<li data-block-id="m078q7" data-audio-id="m078q7"><strong>Deferred prosecution agreement (DPA).</strong> The government files charges but agrees to dismiss them after a period, often three years, if the company meets conditions such as a large payment, compliance improvements, and sometimes an outside <strong>monitor</strong> who reports to the government.</li>
+</ul>
+<p data-block-id="6rk0un" data-audio-id="6rk0un">These agreements became common after the Arthur Andersen prosecution showed that convicting a company can destroy it. Critics say they let companies buy their way out of convictions; supporters say they punish wrongdoing while sparing innocent employees.</p>
+<h3 data-number="4.2.4" id="the-sentencing-guidelines-and-compliance-programs" data-block-id="t0ortb" data-audio-id="t0ortb"><span class="header-section-number">4.2.4</span> The Sentencing Guidelines and Compliance Programs</h3>
+<p data-block-id="8y55ia" data-audio-id="8y55ia">When a company is convicted, the judge consults the <strong>U.S. Sentencing Guidelines</strong>, which set a recommended fine range based on the seriousness of the offense and the company's <strong>culpability score</strong>. The score rises if high-level personnel took part in or tolerated the crime, if the company had a history of violations, or if it <strong>obstructed the investigation</strong>. It falls if the company reported the crime itself, cooperated, accepted responsibility, or had an <strong>effective compliance and ethics program</strong>.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p data-block-id="7gzj35" data-audio-id="7gzj35">An effective program includes written standards; oversight by the board and a senior officer with real authority; screening of people placed in authority; training; monitoring, auditing, and a safe way to report concerns; consistent discipline and incentives; and a response to misconduct that fixes the underlying problem. A paper program earns no credit.</p>
+<div class="tip" data-block-id="0breiq" data-audio-id="0breiq">
+<blockquote>
+<p>A compliance program is an investment a company makes before it knows whether it will need it. Prosecutors evaluate it with three questions: Is it well designed? Is it adequately resourced and empowered? Does it work in practice?</p>
+</blockquote>
+</div>
+<h3 data-number="4.2.5" id="internal-investigations-and-the-upjohn-warning" data-block-id="9lv79r" data-audio-id="9lv79r"><span class="header-section-number">4.2.5</span> Internal Investigations and the <em>Upjohn</em> Warning</h3>
+<p data-block-id="wi6kq1" data-audio-id="wi6kq1">When a company suspects wrongdoing, its lawyers usually investigate first. Their interviews with employees are generally protected by the <strong>attorney-client privilege</strong>, which shields confidential communications between a client and its lawyer. In <a href="https://www.courtlistener.com/opinion/110374/upjohn-co-v-united-states/"><em>Upjohn Co. v. United States</em></a> (1981), Upjohn's general counsel sent questionnaires to managers worldwide about payments to foreign officials and interviewed dozens of employees. When the IRS demanded them, the Supreme Court held that the privilege covers communications from employees at every level, not just top management, because counsel can't give sound advice without facts from the people who did the work. But it protects communications, not facts: the government can still ask employees what happened.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p data-block-id="nr4xko" data-audio-id="nr4xko">Here is the catch for the employee. The client is the <strong>company</strong>. The privilege belongs to the company, and the company can waive it and hand what the employee said to prosecutors. So lawyers who interview employees begin with what practitioners call an <strong><em>Upjohn</em> warning</strong> (sometimes a "corporate Miranda" warning): the lawyer represents the company, not the employee; the conversation is privileged, but the privilege belongs to the company; and the company may share what the employee says with the government. Lawyers' ethics rules require them to explain whom they represent when the company's and the employee's interests may conflict, and not to advise an unrepresented employee beyond suggesting they get a lawyer.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<div class="caution" data-block-id="m82pxz" data-audio-id="m82pxz">
+<blockquote>
+<p>An employee who hears "this conversation is privileged" may assume the company's lawyers are on their side. They aren't, at least not necessarily. If the employee's interests and the company's split, the company's lawyers follow the company's. A good <em>Upjohn</em> warning is plain, given at the start, and recorded in the interview notes.</p>
+</blockquote>
+</div>
+<h2 data-number="4.3" id="white-collar-crime" data-block-id="gyn22d" data-audio-id="gyn22d"><span class="header-section-number">4.3</span> White-Collar Crime</h2>
+<p data-block-id="ncvhfz" data-audio-id="ncvhfz"><strong>White-collar crime</strong> is nonviolent crime committed in a business or professional setting, usually through deception, for financial gain. Most of it is prosecuted under federal statutes.</p>
+<div class="term" data-block-id="8rbcsf" data-audio-id="8rbcsf">
+<blockquote>
+<p><strong>White-collar crime</strong> — Nonviolent crime, usually involving deception, committed by individuals or organizations in the course of business for financial gain.</p>
+</blockquote>
+</div>
+<h3 data-number="4.3.1" id="embezzlement" data-block-id="cflttt" data-audio-id="cflttt"><span class="header-section-number">4.3.1</span> Embezzlement</h3>
+<p data-block-id="1e08a8" data-audio-id="1e08a8"><strong>Embezzlement</strong> is the fraudulent taking of money or property by someone who was lawfully entrusted with it. That separates it from ordinary theft: the bookkeeper who writes company checks to herself already had access to the checkbook. Embezzlement is usually a state crime, though federal law covers settings such as banks. Paying the money back is not a defense, though it may reduce the sentence.</p>
+<div class="term" data-block-id="xwghya" data-audio-id="xwghya">
+<blockquote>
+<p><strong>Embezzlement</strong> — The fraudulent taking of money or property by a person who was lawfully entrusted with it.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="63kayw" data-audio-id="63kayw">
+<blockquote>
+<p>The best protection against embezzlement is <strong>segregation of duties</strong>. The person who logs incoming checks shouldn't be the person who makes deposits or reconciles the bank statement. Require two people for payments above a set amount, and have someone outside accounting review the bank statements each month.</p>
+</blockquote>
+</div>
+<h3 data-number="4.3.2" id="mail-and-wire-fraud" data-block-id="jt4yop" data-audio-id="jt4yop"><span class="header-section-number">4.3.2</span> Mail and Wire Fraud</h3>
+<p data-block-id="grjaio" data-audio-id="grjaio">The <strong>mail fraud</strong> and <strong>wire fraud</strong> statutes are federal prosecutors' most-used tools against white-collar crime. They make it a crime to devise a scheme to defraud, or to obtain money or property by false pretenses, and to use the mail, a private carrier, or interstate wire communications (phone, email, internet, wire transfers) to carry it out.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> Each mailing or transmission can be a separate count carrying up to 20 years in prison, or 30 if the scheme affects a financial institution. Because nearly all business communication now crosses state lines electronically, wire fraud reaches almost any scheme to cheat people.</p>
+<p data-block-id="5yxgt3" data-audio-id="5yxgt3">Congress has also made it a crime to deprive another of "the intangible right of honest services." Enron's former CEO, Jeffrey Skilling, was convicted partly under this theory. In <a href="https://www.law.cornell.edu/supremecourt/text/08-1394"><em>Skilling v. United States</em></a> (2010), the Supreme Court held that the honest-services statute covers only bribery and kickback schemes, which Skilling wasn't accused of, so that theory could not support his conviction.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<div class="term" data-block-id="5seftw" data-audio-id="5seftw">
+<blockquote>
+<p><strong>Wire fraud</strong> — Using interstate wire communications, including phone calls, email, and the internet, to carry out a scheme to defraud or to obtain money or property by false pretenses.</p>
+</blockquote>
+</div>
+<h3 data-number="4.3.3" id="bribery" data-block-id="05vair" data-audio-id="05vair"><span class="header-section-number">4.3.3</span> Bribery</h3>
+<p data-block-id="loo3i1" data-audio-id="loo3i1"><strong>Bribery</strong> is offering, giving, soliciting, or accepting something of value to influence an official act. Federal law makes it a crime to bribe a federal official.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> States criminalize bribery of their own officials, and many also criminalize <strong>commercial bribery</strong>, such as a kickback to a customer's purchasing agent.</p>
+<p data-block-id="ff4i1a" data-audio-id="ff4i1a">A bribe is a payment to influence a future act, a <em>quid pro quo</em>. In <a href="https://www.law.cornell.edu/supremecourt/text/23-108"><em>Snyder v. United States</em></a> (2024), the mayor of Portage, Indiana, took a $13,000 check from a truck dealership after the city bought about $1.1 million in garbage trucks from it. The Supreme Court reversed his conviction, holding that the federal statute on corruption of state and local officials covers bribes agreed to before the official act, not <strong>gratuities</strong> given afterward as a thank-you.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> Many states and cities still forbid such gifts.</p>
+<p data-block-id="u8i34c" data-audio-id="u8i34c"><strong>The Foreign Corrupt Practices Act.</strong> The <strong>FCPA</strong> makes it a crime for U.S. companies, companies whose securities trade on U.S. exchanges, and anyone acting within the United States to bribe a foreign official to obtain or keep business. Its <strong>accounting provisions</strong> separately require public companies to keep accurate books and adequate internal controls, so a bribe disguised as a "consulting fee" can violate the FCPA twice.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> Small <strong>facilitating payments</strong> for routine government actions are a narrow exception.</p>
+<p data-block-id="abql1j" data-audio-id="abql1j">FCPA enforcement has shifted. A February 2025 executive order paused new FCPA investigations pending review, and June 2025 Justice Department guidelines focus enforcement on cases tied to cartels and transnational criminal organizations, on conduct that harms U.S. companies' ability to compete, and on serious misconduct by individuals.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> The statute itself didn't change. Conduct today could be prosecuted later under different priorities, and the SEC and foreign governments enforce their own anti-bribery laws. <a href="14.html#government-regulation-and-international-business" class="book-link">Chapter 14. Government Regulation and International Business</a> returns to the FCPA.</p>
+<div class="term" data-block-id="io13kx" data-audio-id="io13kx">
+<blockquote>
+<p><strong>Bribery</strong> — Offering, giving, soliciting, or receiving something of value in exchange for influence over an official act or business decision.</p>
+</blockquote>
+</div>
+<h3 data-number="4.3.4" id="bankruptcy-fraud-insider-trading-and-trade-secret-theft" data-block-id="d3wl5v" data-audio-id="d3wl5v"><span class="header-section-number">4.3.4</span> Bankruptcy Fraud, Insider Trading, and Trade Secret Theft</h3>
+<p data-block-id="2q210r" data-audio-id="2q210r"><strong>Bankruptcy fraud</strong> includes hiding assets from the bankruptcy court, lying on bankruptcy forms, and filing false claims. An owner who moves equipment to a relative's garage before filing, so creditors can't reach it, commits a federal crime punishable by up to five years in prison.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p data-block-id="imn2iq" data-audio-id="imn2iq"><strong>Insider trading</strong> is trading a company's securities on material information the public doesn't have, in breach of a duty to keep it confidential. It can be prosecuted as a crime and pursued civilly by the SEC. <a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a> covers it with securities regulation.</p>
+<p data-block-id="85zdcl" data-audio-id="85zdcl">A <strong>trade secret</strong> is business information, such as a formula, customer list, or source code, that gets its value from being secret and that its owner takes reasonable steps to protect. The <strong>Economic Espionage Act</strong> makes stealing trade secrets a federal crime, with higher penalties when the theft benefits a foreign government, and the Defend Trade Secrets Act of 2016 added a civil claim to the same statute.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> The most common defendant is a departing employee who downloads files on the way out.</p>
+<h3 data-number="4.3.5" id="money-laundering" data-block-id="jbe9hc" data-audio-id="jbe9hc"><span class="header-section-number">4.3.5</span> Money Laundering</h3>
+<p data-block-id="yociu2" data-audio-id="yociu2"><strong>Money laundering</strong> is conducting financial transactions with the proceeds of crime to hide where the money came from, to promote more crime, or to avoid reporting requirements. A separate statute makes it a crime simply to spend more than $10,000 of money known to come from crime in a transaction through a bank.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> Banks must report large cash transactions and suspicious activity, and breaking up deposits to stay under the reporting threshold is itself a crime.</p>
+<div class="term" data-block-id="50fq69" data-audio-id="50fq69">
+<blockquote>
+<p><strong>Money laundering</strong> — Conducting financial transactions with the proceeds of crime to disguise their source, promote further crime, or evade reporting requirements.</p>
+</blockquote>
+</div>
+<h3 data-number="4.3.6" id="rico" data-block-id="sxotr8" data-audio-id="sxotr8"><span class="header-section-number">4.3.6</span> RICO</h3>
+<p data-block-id="5857wc" data-audio-id="5857wc">The <strong>Racketeer Influenced and Corrupt Organizations Act (RICO)</strong> was passed in 1970 to fight organized crime, but most RICO cases today involve ordinary businesses. RICO makes it a crime to use a <strong>pattern of racketeering activity</strong>, meaning at least two related acts within ten years, to acquire, run, or invest in an <strong>enterprise</strong>.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> Racketeering acts include mail fraud, wire fraud, bribery, and money laundering, so nearly any repeated fraud can be charged under RICO.</p>
+<p data-block-id="sgumzx" data-audio-id="sgumzx">Criminal RICO carries up to 20 years in prison and forfeiture of any interest in the enterprise. <strong>Civil RICO</strong> lets a person injured in their business or property sue for <strong>treble damages</strong> (three times their actual loss) plus attorney's fees, a favorite claim in business disputes.</p>
+<div class="term" data-block-id="hhnrqk" data-audio-id="hhnrqk">
+<blockquote>
+<p><strong>RICO</strong> — A federal law that punishes using a pattern of racketeering activity (such as repeated fraud or bribery) in connection with an enterprise, and gives injured parties a civil claim for treble damages.</p>
+</blockquote>
+</div>
+<h3 data-number="4.3.7" id="obstruction-of-justice-and-document-destruction" data-block-id="dg9802" data-audio-id="dg9802"><span class="header-section-number">4.3.7</span> Obstruction of Justice and Document Destruction</h3>
+<p data-block-id="gyqxvi" data-audio-id="gyqxvi">Many executives are convicted not for the underlying conduct but for covering it up. Several overlapping <strong>obstruction of justice</strong> statutes matter to any business with records:</p>
+<ul>
+<li data-block-id="3q3uv6" data-audio-id="3q3uv6"><strong>Corrupt persuasion (18 U.S.C. § 1512(b)).</strong> It is a crime to "knowingly . . . corruptly persuade" another person to withhold, destroy, or alter documents with intent to make them unavailable for an official proceeding.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> This is the statute in <a href="https://www.courtlistener.com/opinion/142899/arthur-andersen-llp-v-united-states/"><em>Arthur Andersen LLP v. United States</em></a>, the featured case, where the Supreme Court held that it reaches only people <strong>conscious of wrongdoing</strong>.</li>
+<li data-block-id="utzghe" data-audio-id="utzghe"><strong>Destroying records (18 U.S.C. § 1519).</strong> Passed in 2002 as part of the <strong>Sarbanes-Oxley Act</strong>, after Enron, this statute makes it a crime to knowingly destroy, alter, or falsify a record, document, or tangible object with intent to impede a federal investigation, "or in relation to or contemplation of any such matter." It carries up to 20 years and requires no persuasion and no pending proceeding.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> In <a href="https://www.law.cornell.edu/supremecourt/text/13-7451"><em>Yates v. United States</em></a> (2015), a fishing captain had undersized grouper thrown overboard before inspectors could measure them. The Court held that a fish is not a "tangible object" under § 1519, which is aimed at objects used to record or preserve information.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></li>
+<li data-block-id="dlkc1p" data-audio-id="dlkc1p"><strong>Destroying evidence for a proceeding (18 U.S.C. § 1512(c)).</strong> This Sarbanes-Oxley provision punishes corruptly destroying or concealing a record with intent to impair its availability for an official proceeding, such as a grand jury investigation. In <a href="https://supreme.justia.com/cases/federal/us/603/23-5572/"><em>Fischer v. United States</em></a> (2024), the Court limited the provision's catch-all clause to conduct that impairs the availability or integrity of records, documents, or other things used in a proceeding.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a></li>
+</ul>
+<p data-block-id="kidisz" data-audio-id="kidisz">The lesson is that the timing and purpose of deletion matter enormously. Deleting old files under a real retention schedule, in ordinary times, is normal business. Deleting the same files because an investigation is coming can be a felony.</p>
+<div class="caution" data-block-id="f52oq6" data-audio-id="f52oq6">
+<blockquote>
+<p>Students sometimes read <em>Arthur Andersen</em> as saying that shredding is legal until a subpoena arrives. It doesn't say that. The person must have a particular official proceeding in contemplation, but the proceeding need not be pending. And § 1519 reaches destruction "in contemplation of" a federal investigation, whether or not any subpoena exists yet.</p>
+</blockquote>
+</div>
+<h2 data-number="4.4" id="cyber-crime" data-block-id="ethstj" data-audio-id="ethstj"><span class="header-section-number">4.4</span> Cyber Crime</h2>
+<p data-block-id="jw789s" data-audio-id="jw789s"><strong>Cyber crime</strong> is crime committed with or against computers and networks, from old frauds sent by email to breaking into a network.</p>
+<h3 data-number="4.4.1" id="identity-theft-and-phishing" data-block-id="an4j03" data-audio-id="an4j03"><span class="header-section-number">4.4.1</span> Identity Theft and Phishing</h3>
+<p data-block-id="52udsd" data-audio-id="52udsd"><strong>Identity theft</strong> is using another person's identifying information, such as a Social Security number, account number, or login, to commit fraud. <strong>Aggravated identity theft</strong>, using someone's identity during certain other felonies such as wire fraud, adds a mandatory two-year prison term on top of the sentence for the underlying crime.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></p>
+<p data-block-id="y00mm2" data-audio-id="y00mm2"><strong>Phishing</strong> is the usual starting point: an email or text that appears to come from a bank, a shipping company, or the victim's own IT department tricks the recipient into revealing a password or clicking a malicious link. <strong>Business email compromise</strong> is a targeted version, in which a criminal impersonates an executive or supplier and asks the finance team to wire money or change a vendor's bank details. AI is making it more convincing, as the Tech Focus later in this chapter explains.</p>
+<h3 data-number="4.4.2" id="hacking-and-the-computer-fraud-and-abuse-act" data-block-id="nmddfq" data-audio-id="nmddfq"><span class="header-section-number">4.4.2</span> Hacking and the Computer Fraud and Abuse Act</h3>
+<p data-block-id="d9j62r" data-audio-id="d9j62r">The <strong>Computer Fraud and Abuse Act (CFAA)</strong> is the main federal anti-hacking law. It makes it a crime to access a computer "without authorization" or to "exceed authorized access" and thereby obtain information, commit fraud, or cause damage, and it gives victims a civil claim.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a></p>
+<p data-block-id="ebx2z0" data-audio-id="ebx2z0">In <a href="https://supreme.justia.com/cases/federal/us/593/19-783/"><em>Van Buren v. United States</em></a> (2021), a police sergeant took money to run a license-plate search in a database he was allowed to use. The Supreme Court held 6–3 that he had not violated the CFAA: a person exceeds authorized access by entering parts of a system that are off-limits to them, not by misusing information they were entitled to reach.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> For employers, the lesson is to limit each role's access and rely on contracts, trade secret law, and discipline for misuse.</p>
+<h3 data-number="4.4.3" id="ransomware" data-block-id="nmro8i" data-audio-id="nmro8i"><span class="header-section-number">4.4.3</span> Ransomware</h3>
+<p data-block-id="ted89m" data-audio-id="ted89m"><strong>Ransomware</strong> encrypts a victim's files and demands payment, usually in cryptocurrency, for the key. Deploying ransomware violates the CFAA and extortion laws. Paying a ransom generally isn't a crime for the victim, but the Treasury Department has warned that paying a person or group on a U.S. sanctions list can violate sanctions law, and that it will consider whether the victim reported the attack promptly and cooperated with law enforcement.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> A business hit by ransomware should call its lawyers, its insurer, and the FBI before deciding anything.</p>
+<h3 data-number="4.4.4" id="the-problem-of-borders" data-block-id="o59rvs" data-audio-id="o59rvs"><span class="header-section-number">4.4.4</span> The Problem of Borders</h3>
+<p data-block-id="q47nfc" data-audio-id="q47nfc">Attackers often work from countries that won't extradite them and are paid in cryptocurrency. Investigators depend on evidence-sharing treaties, the Budapest Convention on Cybercrime, and extradition. For a business, prevention, backups, and insurance matter more than the hope of a prosecution.</p>
+<h2 data-number="4.5" id="criminal-procedure" data-block-id="zv6ew8" data-audio-id="zv6ew8"><span class="header-section-number">4.5</span> Criminal Procedure</h2>
+<p data-block-id="7ry0f5" data-audio-id="7ry0f5">The Constitution limits how the government investigates and prosecutes, for businesses and employees alike, with a few differences.</p>
+<h3 data-number="4.5.1" id="the-constitutional-safeguards" data-block-id="c2bhwm" data-audio-id="c2bhwm"><span class="header-section-number">4.5.1</span> The Constitutional Safeguards</h3>
+<p data-block-id="jzn6l9" data-audio-id="jzn6l9"><strong>The Fourth Amendment</strong> protects against unreasonable searches and seizures. A search generally requires a <strong>warrant</strong> issued by a judge on <strong>probable cause</strong>, a reasonable basis to believe evidence of a crime will be found. Businesses have this protection too. In <a href="https://www.courtlistener.com/opinion/4512666/carpenter-v-united-states/"><em>Carpenter v. United States</em></a> (2018), the Supreme Court held that obtaining months of a suspect's cell phone location records from his carriers was a search that generally requires a warrant, even though a third party held the records.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a></p>
+<p data-block-id="5fdz8u" data-audio-id="5fdz8u">The main remedy for a Fourth Amendment violation is the <strong>exclusionary rule</strong>: evidence from an illegal search generally can't be used at trial, nor can evidence derived from it (the "fruit of the poisonous tree"). <a href="https://www.courtlistener.com/opinion/106285/mapp-v-ohio/"><em>Mapp v. Ohio</em></a> (1961) applied the rule to state prosecutions.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a> Courts have since recognized exceptions, such as good-faith reliance on a defective warrant.</p>
+<p data-block-id="4u935d" data-audio-id="4u935d"><strong>The Fifth Amendment</strong> requires a grand jury indictment for serious federal crimes, bars <strong>double jeopardy</strong> (a second trial for the same offense), guarantees <strong>due process</strong>, and protects against <strong>self-incrimination</strong>. In <a href="https://www.courtlistener.com/opinion/107252/miranda-v-arizona/"><em>Miranda v. Arizona</em></a> (1966), the Court held that statements from custodial interrogation can't be used unless the suspect was first warned of the right to remain silent and the right to a lawyer.<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a> An interview by a company's own investigators isn't police interrogation and needs no <em>Miranda</em> warning, which is part of why the <em>Upjohn</em> warning exists.</p>
+<p data-block-id="gfu5bz" data-audio-id="gfu5bz">The privilege against self-incrimination belongs to individuals, not organizations, so a corporation can't refuse to produce its records on Fifth Amendment grounds. In <a href="https://www.law.cornell.edu/supremecourt/text/487/99"><em>Braswell v. United States</em></a> (1988), the Court held that a corporation's records custodian must produce them in response to a subpoena even if they would incriminate the custodian personally, though the government can't use the custodian's own act of handing them over against that person.<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a></p>
+<p data-block-id="wybql9" data-audio-id="wybql9"><strong>The Sixth Amendment</strong> guarantees a speedy and public trial by an impartial jury, the right to confront witnesses, and the right to a lawyer, provided at government expense for a defendant who can't afford one. <strong>The Eighth Amendment</strong> forbids excessive bail, excessive fines, and cruel and unusual punishment.</p>
+<div class="term" data-block-id="djrefw" data-audio-id="djrefw">
+<blockquote>
+<p><strong>Exclusionary rule</strong> — The rule that evidence obtained in violation of a defendant's constitutional rights, and evidence derived from it, generally can't be used against the defendant at trial.</p>
+</blockquote>
+</div>
+<h3 data-number="4.5.2" id="from-investigation-to-verdict" data-block-id="ueglzy" data-audio-id="ueglzy"><span class="header-section-number">4.5.2</span> From Investigation to Verdict</h3>
+<p data-block-id="d187zb" data-audio-id="d187zb">A typical felony case moves through these stages:</p>
+<ol type="1">
+<li data-block-id="25icl6" data-audio-id="25icl6"><strong>Investigation.</strong> In white-collar cases, much evidence comes through <strong>grand jury subpoenas</strong>, often long before any arrest.</li>
+<li data-block-id="zzavy0" data-audio-id="zzavy0"><strong>Arrest.</strong> An arrest requires probable cause.</li>
+<li data-block-id="5tx61m" data-audio-id="5tx61m"><strong>Initial appearance and bail.</strong> A judge states the charges and sets release conditions.</li>
+<li data-block-id="40gcd1" data-audio-id="40gcd1"><strong>Indictment or information.</strong> Federal felonies must be charged by a <strong>grand jury</strong>, citizens who hear evidence in secret and decide whether there is probable cause; their charge is an <strong>indictment</strong>. Many states let prosecutors file an <strong>information</strong> instead.</li>
+<li data-block-id="v2sywr" data-audio-id="v2sywr"><strong>Arraignment.</strong> The defendant hears the charges and pleads guilty, not guilty, or <em>nolo contendere</em> (no contest), which is treated as a conviction but can't be used as an admission in a later civil case.</li>
+<li data-block-id="lor7de" data-audio-id="lor7de"><strong>Plea bargaining.</strong> The defendant pleads guilty, often to fewer or lesser charges, in exchange for a lighter recommended sentence. Well over 90 percent of federal convictions come from guilty pleas.</li>
+<li data-block-id="em19x6" data-audio-id="em19x6"><strong>Trial.</strong> The prosecution must prove every element beyond a reasonable doubt, and a jury's verdict must be unanimous.</li>
+<li data-block-id="euyj4b" data-audio-id="euyj4b"><strong>Sentencing and appeal.</strong> The judge sentences, guided in federal court by the Sentencing Guidelines. The defendant can appeal; the government generally can't appeal an acquittal.</li>
+</ol>
+<div class="term" data-block-id="hk7zqy" data-audio-id="hk7zqy">
+<blockquote>
+<p><strong>Indictment</strong> — A formal written charge of a crime issued by a grand jury after it finds probable cause.</p>
+<p><strong>Plea bargain</strong> — An agreement in which a defendant pleads guilty, usually to fewer or lesser charges or in exchange for a recommended sentence, without going to trial.</p>
+</blockquote>
+</div>
+<h2 data-number="4.6" id="featured-case-arthur-andersen-llp-v.-united-states" data-block-id="cs5rbw" data-audio-id="cs5rbw"><span class="header-section-number">4.6</span> Featured Case: <em>Arthur Andersen LLP v. United States</em></h2>
+<p data-block-id="x28urs"><span class="audio-chunk" data-audio-id="5tvawu"><strong><a href="https://www.courtlistener.com/opinion/142899/arthur-andersen-llp-v-united-states/"><em>Arthur Andersen LLP v. United States</em></a>, 544 U.S. 696 (2005).</strong> Arthur Andersen, one of the "Big Five" accounting firms, audited Enron. In August 2001, Enron's CEO resigned, a senior Enron accountant warned that the company could "implode in a wave of accounting scandals," and the SEC opened an informal inquiry. Andersen formed a crisis-response team that included Nancy Temple, an in-house lawyer, whose October 9 notes said an SEC investigation was "highly probable." The next day, partner Michael Odom urged a training meeting to follow the firm's document retention policy, adding that "if it's destroyed in the course of [the] normal policy and litigation is filed the next day, that's great." Temple then emailed reminders to follow the policy. </span><span class="audio-chunk" data-audio-id="p1nobd">On October 23, David Duncan, the partner in charge of the Enron engagement, called a meeting to make sure his team was complying, and substantial destruction of paper and electronic documents followed. The SEC opened a formal investigation on October 30 and served subpoenas on November 8. The next day Duncan's secretary emailed, "Per Dave — No more shredding." Duncan later pleaded guilty to obstruction.</span></p>
+<p data-block-id="qnj1gz" data-audio-id="qnj1gz">Andersen was indicted under 18 U.S.C. § 1512(b) for "knowingly . . . corruptly persuad[ing]" its employees to withhold and destroy documents meant for official proceedings. A jury convicted the firm in June 2002, and the Fifth Circuit affirmed. The Supreme Court unanimously reversed in an opinion by Chief Justice Rehnquist:</p>
+<ul>
+<li data-block-id="ryu7za" data-audio-id="ryu7za"><strong>"Knowingly" applies to "corruptly persuades."</strong> The Court rejected the government's reading that "corruptly" did little work: "Only persons conscious of wrongdoing can be said to 'knowingly . . . corruptly persuad[e].'"</li>
+<li data-block-id="lu9z39" data-audio-id="lu9z39"><strong>Document retention policies are legitimate.</strong> It is "not wrongful for a manager to instruct his employees to comply with a valid document retention policy under ordinary circumstances."</li>
+<li data-block-id="jqugzb" data-audio-id="jqugzb"><strong>The jury instructions were badly flawed.</strong> They let the jury convict even if the firm "honestly and sincerely believed that its conduct was lawful," and they defined "corruptly" to include merely "impeding" the government, which sweeps in innocent conduct.</li>
+<li data-block-id="gwvdhf" data-audio-id="gwvdhf"><strong>There must be a nexus to a proceeding.</strong> A person can't be guilty without having in contemplation a particular official proceeding in which the documents might be material, though the proceeding need not yet be pending.</li>
+</ul>
+<p data-block-id="lftirv" data-audio-id="lftirv">The government chose not to retry the case. By then it didn't matter. After the conviction, Andersen stopped auditing public companies, its clients left, and most of its roughly 28,000 U.S. employees lost their jobs or moved to other firms. The reversal saved the firm's name, not the firm.</p>
+<p data-block-id="yzrc4s" data-audio-id="yzrc4s"><strong>Why this case:</strong> It shows the <em>mens rea</em> requirement at work, how a corporation can be prosecuted for its employees' acts, and why companies now negotiate deferred prosecution agreements instead of risking a trial. And it shows that the same instruction, "follow the retention policy," can be routine housekeeping or a felony, depending on what the speaker knew and why.</p>
+<p data-block-id="5adrx8" data-audio-id="5adrx8"><strong>Discussion question:</strong> The firm won in the Supreme Court and still went out of business. What does that say about the costs of indicting a company rather than the individuals responsible?</p>
+<div class="caution" data-block-id="2lv68z" data-audio-id="2lv68z">
+<blockquote>
+<p><em>Arthur Andersen</em> is often summarized as "the Supreme Court said shredding was fine." It said nothing of the kind. The Court reversed because the jury was told it could convict without finding a guilty mind. It did not find that Andersen's people acted innocently. Since 2002, § 1519 has also made it easier to prosecute document destruction directly, without proving that anyone persuaded anyone else.</p>
+</blockquote>
+</div>
+<h3 data-number="4.6.1" id="practice-an-internal-interview-after-a-document-purge" data-block-id="u3wykm" data-audio-id="u3wykm"><span class="header-section-number">4.6.1</span> Practice: An Internal Interview After a Document Purge</h3>
+<p data-block-id="0f5xfe" data-audio-id="0f5xfe">Knowing the rule of <em>Arthur Andersen</em> is one skill. Getting the facts from someone who may have repeated it is another. In this exercise your own AI assistant plays an operations manager who deleted a batch of emails and Slack messages after his boss said to "follow the retention policy," just as rumors of a federal investigation were spreading. You are an intern in the company's compliance department, taking the first fact-finding interview for the company's lawyers. Your job is to get the timeline straight, explain plainly why it matters, and be honest about whose side the company's lawyers are on.</p>
+<div id="document-retention" class="interview">
+</div>
+<h2 data-number="4.7" id="inside-the-collapse-where-andersens-controls-failed" data-block-id="pzm5ve" data-audio-id="pzm5ve"><span class="header-section-number">4.7</span> Inside the Collapse: Where Andersen's Controls Failed</h2>
+<p data-block-id="01birb" data-audio-id="01birb">Andersen's collapse began with an audit practice grown too close to a client and ended with a few weeks of decisions that turned a client's scandal into the firm's own crime.</p>
+<p data-block-id="3q6a6p" data-audio-id="3q6a6p"><strong>Independence and history.</strong> Enron paid Andersen tens of millions of dollars a year, much of it for consulting, and Andersen staff worked in Enron's offices. Sarbanes-Oxley later barred auditors from providing many consulting services to audit clients. Andersen had also recently settled SEC charges over its Waste Management audits, and a history of misconduct makes prosecuting the entity more likely.</p>
+<p data-block-id="ryzotl" data-audio-id="ryzotl"><strong>The legal function's role.</strong> Andersen's in-house lawyer recognized that an investigation was "highly probable" and then reminded the team about the retention policy. When an investigation becomes likely, the legal department's job is to <strong>suspend</strong> the policy, not to remind people of it. The most valuable control Andersen lacked was a reflex: once a proceeding is reasonably foreseeable, issue a <strong>legal hold</strong> and stop all deletion of relevant material.</p>
+<p data-block-id="scx5a1" data-audio-id="scx5a1"><strong>Tone from the middle.</strong> Duncan's team meeting, not a board decision, set the destruction in motion. Employees follow their immediate manager, so training them to recognize a wrong instruction, and giving them a safe way to question it, protects a company from its own middle managers.</p>
+<p data-block-id="fifh0o" data-audio-id="fifh0o"><strong>The entity as defendant.</strong> The government indicted the whole partnership, not only the individuals involved. That showed every company that an indictment alone can end a business built on trust, a lesson that drives today's system of cooperation credit and DPAs.</p>
+<div class="note" data-block-id="308rai" data-audio-id="308rai">
+<blockquote>
+<p><strong>Tech Focus: AI-Enabled Fraud and Crime</strong></p>
+<p>Criminals were early adopters of generative AI. The same tools that make marketing videos let a fraudster clone an executive's voice from a few minutes of audio or fake a video call. The crimes are old ones, mainly wire fraud, identity theft, and money laundering. AI makes the deception more convincing and cheaper to repeat.</p>
+<p><strong>Deepfake CEO fraud.</strong> The best-known example involves Arup, the British engineering firm. In early 2024, an employee in its Hong Kong office joined a video call with people who appeared to be the company's chief financial officer and other colleagues. They were AI-generated deepfakes. Following their instructions, the employee made a series of transfers totaling about HK$200 million, roughly US$25 million. Hong Kong police described the scheme publicly in February 2024 without naming the company, and Arup confirmed in May 2024 that it was the victim.<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> The scheme beat the usual advice to "verify by video," because the video was fake.</p>
+<p><strong>Harsher sentences for AI misuse.</strong> In February 2024, then-Deputy Attorney General Lisa Monaco said that where federal prosecutors can seek stiffer sentences for offenses made significantly more dangerous by the misuse of AI, they will.<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> As of this writing, we have not found an AI-specific enhancement in the federal Sentencing Guidelines. Prosecutors instead argue that existing adjustments apply, such as the increases for "sophisticated means" in fraud cases and for the use of a "special skill."<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> The Justice Department's leadership changed in January 2025, and how strongly the current Department presses this policy is not yet clear.</p>
+<p><strong>Compliance programs are expected to address AI.</strong> In September 2024, the Justice Department's Criminal Division updated its <em>Evaluation of Corporate Compliance Programs</em>. Prosecutors are told to ask how the company assesses the impact of new technologies such as AI on its ability to comply with criminal laws, whether AI risk is part of its enterprise risk management, how it is "mitigating the potential for deliberate or reckless misuse of technologies, including by company insiders," what controls keep its AI tools to their intended purposes, and how it trains employees.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a> As of this writing, the September 2024 version is still the one the Criminal Division publishes. The same document asks how companies preserve business communications on messaging apps, personal devices, and "ephemeral" apps that delete messages automatically, which ties directly to this chapter's featured case.</p>
+<p><strong>What a business should do now.</strong></p>
+<ul>
+<li><strong>Never move money on a voice or video request alone.</strong> Require a callback to a number on file, a second approver for large payments, and a waiting period for changes to a vendor's bank details.</li>
+<li><strong>Train for deepfakes specifically.</strong> Few employees are ready for a perfect imitation of their CFO on a live call.</li>
+<li><strong>Treat AI output as records.</strong> Transcripts from AI meeting assistants, logs of internal AI tools, and auto-deleting chats are business records. They belong in the retention schedule and under any legal hold.</li>
+<li><strong>Govern internal AI use.</strong> The same tools can generate fake invoices, receipts, or test results. Controls and audit trails answer the questions prosecutors now ask.</li>
+</ul>
+<p><strong>Using AI to understand your own exposure.</strong> An employee in Marcus's position might be tempted to type the whole story into a public chatbot and ask, "Did I commit a crime?" That's a bad idea. The answer may be wrong, and what they type isn't privileged and may be stored. An AI tool can explain general terms such as "obstruction" or "legal hold," or help list questions to ask a lawyer. It can't tell anyone where they stand.</p>
+</blockquote>
+</div>
+<h2 data-number="4.8" id="when-an-investigation-looms-a-checklist" data-block-id="bosm3m" data-audio-id="bosm3m"><span class="header-section-number">4.8</span> When an Investigation Looms: A Checklist</h2>
+<p data-block-id="doit7e" data-audio-id="doit7e">Work through these questions, in order, whenever a business learns that it, a customer, or an employee may be under investigation.</p>
+<ol type="1">
+<li data-block-id="jq1vax" data-audio-id="jq1vax"><strong>Is a proceeding reasonably foreseeable?</strong> A customer's rumor, a regulator's letter, a news story, a whistleblower complaint, or a demand letter can each be enough. If the answer is "maybe," treat it as yes.</li>
+<li data-block-id="juprl8" data-audio-id="juprl8"><strong>Has legal counsel been told?</strong> The legal department, not operations or IT, decides what to preserve. Report what you know, when you learned it, and from whom.</li>
+<li data-block-id="dl8lkv" data-audio-id="dl8lkv"><strong>Has a legal hold been issued?</strong> It should name the subject, the people likely to have relevant material, and every type of record: email, chat, texts on work and personal phones, shared drives, paper, and AI tool logs and transcripts.</li>
+<li data-block-id="mto5x8" data-audio-id="mto5x8"><strong>Have automatic deletions been suspended?</strong> Retention schedules, auto-delete settings, and backup rotation must be paused for covered material. A valid policy left running can still destroy evidence.</li>
+<li data-block-id="mryucg" data-audio-id="mryucg"><strong>Has anyone deleted anything since the first warning sign?</strong> If so, tell counsel immediately. Don't try to fix it yourself, and don't ask anyone to keep it quiet.</li>
+<li data-block-id="h9sjzc" data-audio-id="h9sjzc"><strong>Are instructions about records plain and in writing?</strong> Avoid "clean up" or "we don't need all that." Say "preserve everything about X."</li>
+<li data-block-id="j1ng9j" data-audio-id="j1ng9j"><strong>Have interviewed employees been told who the company's lawyers represent?</strong> Each should get an <em>Upjohn</em> warning and know they may consult their own lawyer.</li>
+<li data-block-id="216dyd" data-audio-id="216dyd"><strong>Is anyone pressuring employees about what to say or keep?</strong> Pressure to "stick to the story" or to delete material can itself be a crime. Route it to counsel or the compliance hotline.</li>
+</ol>
+<h2 data-number="4.9" id="exercises" data-block-id="dj73qa" data-audio-id="dj73qa"><span class="header-section-number">4.9</span> Exercises</h2>
+<p data-block-id="bye5ol" data-audio-id="bye5ol"><strong>1. Civil, criminal, or both?</strong> Identify possible crimes and civil claims, and who would bring each:</p>
+<ol type="a">
+<li data-block-id="956npt" data-audio-id="956npt">A restaurant's bookkeeper writes $40,000 in company checks to herself over two years.</li>
+<li data-block-id="llsvuf" data-audio-id="llsvuf">A software company's salesperson emails a customer a fake security certification to close a deal.</li>
+<li data-block-id="0r0q0a" data-audio-id="0r0q0a">A trucking company's CEO ignores three written warnings from regulators that the company's drivers are falsifying their logbooks to exceed driving-hour limits.</li>
+</ol>
+<p data-block-id="0ualt1" data-audio-id="0ualt1"><strong>2. Who is liable?</strong> A regional sales manager at a medical device company pays a hospital purchasing director $5,000 in "consulting fees" to switch suppliers. Company policy forbids kickbacks, and the CEO didn't know. Is the company liable under the federal rule? Under the Model Penal Code? Is the CEO liable under <em>Park</em>?</p>
+<p data-block-id="pkgpw1" data-audio-id="pkgpw1"><strong>3. The retention policy memo.</strong> You work in the records department of a mid-size manufacturer. A week ago, a news story reported that the state attorney general is looking into price-fixing in the company's industry. The general counsel asks you to draft a short email to all employees about records. Draft it. Then explain why this sentence, from a vice president's draft, is dangerous: <em>"As always, please follow our retention policy and clear out anything older than 90 days, especially old pricing discussions."</em></p>
+<p data-block-id="dm2jo4" data-audio-id="dm2jo4"><strong>4. Plea or trial?</strong> An executive charged with wire fraud is offered a plea to one count, with the government recommending 30 months in prison. If convicted at trial on all ten counts, the Guidelines range would be 70 to 87 months. What should the executive weigh? Is plea bargaining fair?</p>
+<p data-block-id="mbjr6q" data-audio-id="mbjr6q"><strong>5. Searches and records.</strong> Federal agents arrive at a company's office with a search warrant for "all records relating to Medicare billing for 2023 through 2025," and they ask the office manager for her phone. Which protections apply to the company, and which to the office manager? Can the company refuse to produce records that incriminate it? Use <em>Braswell</em> and <em>Carpenter</em>.</p>
+<p data-block-id="jygfqh" data-audio-id="jygfqh"><strong>6. The deepfake wire request.</strong> A controller at a mid-size distributor gets a video call from someone who looks and sounds exactly like the CEO, asking her to wire $1.8 million to close a confidential acquisition by the end of the day. This scenario is hypothetical.</p>
+<ol type="a">
+<li data-block-id="omxhnb" data-audio-id="omxhnb">What crimes would the caller commit if the controller sends the money? Which federal statutes from this chapter apply?</li>
+<li data-block-id="d93xt1" data-audio-id="d93xt1">Design three controls that would have stopped the transfer without slowing ordinary payments much.</li>
+<li data-block-id="im1130" data-audio-id="im1130">Using the Justice Department's <em>Evaluation of Corporate Compliance Programs</em>, list three questions a prosecutor might ask about the company's AI-related controls if an insider had helped the scheme.</li>
+<li data-block-id="hhy2af" data-audio-id="hhy2af">The controller wants to ask a public AI chatbot whether she could be personally liable. What should she type, what shouldn't she type, and what should she do with the answer?</li>
+</ol>
+<p data-block-id="m4qmeb" data-audio-id="m4qmeb"><strong>7. Discussion.</strong> The government indicted Arthur Andersen as a firm. Make the strongest argument for indicting the firm, and the strongest argument for charging only the individuals involved. Would a deferred prosecution agreement have been a better outcome? For whom?</p>
+<h2 data-number="4.10" id="short-case-summaries" data-block-id="vfbbo3" data-audio-id="vfbbo3"><span class="header-section-number">4.10</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="vq94zn" data-audio-id="vq94zn"><strong><em>New York Central &amp; Hudson River Railroad Co. v. United States</em>, 212 U.S. 481 (1909).</strong> A railroad was criminally liable for illegal rebates its agent paid within the scope of his authority. <em>(Corporate criminal liability)</em></li>
+<li data-block-id="04td2h" data-audio-id="04td2h"><strong><em>United States v. Park</em>, 421 U.S. 658 (1975).</strong> A grocery chain's CEO was liable for rodent-infested warehouses he had the authority to fix, though he didn't know of the conditions. <em>(Corporate criminal liability)</em></li>
+<li data-block-id="stie0g" data-audio-id="stie0g"><strong><em>Upjohn Co. v. United States</em>, 449 U.S. 383 (1981).</strong> The attorney-client privilege covers corporate counsel's communications with employees at every level, but it protects communications, not facts. <em>(Internal investigations)</em></li>
+<li data-block-id="nq7gvr" data-audio-id="nq7gvr"><strong><em>Jacobson v. United States</em>, 503 U.S. 540 (1992).</strong> A conviction was reversed for entrapment because the government didn't prove the defendant was predisposed to commit the crime apart from its 26 months of inducement. <em>(Defenses)</em></li>
+<li data-block-id="ymcbug" data-audio-id="ymcbug"><strong><em>Skilling v. United States</em>, 561 U.S. 358 (2010).</strong> Honest-services fraud covers only bribery and kickback schemes. <em>(Mail and wire fraud)</em></li>
+<li data-block-id="d5bg2w" data-audio-id="d5bg2w"><strong><em>Snyder v. United States</em>, 603 U.S. 1 (2024).</strong> The federal statute on corruption of state and local officials covers bribes, not gratuities given after the official act. <em>(Bribery)</em></li>
+<li data-block-id="qyqdnt" data-audio-id="qyqdnt"><strong><em>Arthur Andersen LLP v. United States</em>, 544 U.S. 696 (2005).</strong> A corrupt-persuasion conviction was reversed because the jury instructions didn't require consciousness of wrongdoing or a nexus to a particular proceeding. <em>(Obstruction of justice; featured case)</em></li>
+<li data-block-id="ejsvg6" data-audio-id="ejsvg6"><strong><em>Yates v. United States</em>, 574 U.S. 528 (2015).</strong> A fish is not a "tangible object" under 18 U.S.C. § 1519, which targets objects that record or preserve information. <em>(Obstruction of justice)</em></li>
+<li data-block-id="7akuec" data-audio-id="7akuec"><strong><em>Fischer v. United States</em>, 603 U.S. 480 (2024).</strong> Section 1512(c)(2) requires impairing, or trying to impair, the availability or integrity of records or other things used in an official proceeding. <em>(Obstruction of justice)</em></li>
+<li data-block-id="xz1uxy" data-audio-id="xz1uxy"><strong><em>Van Buren v. United States</em>, 593 U.S. 374 (2021).</strong> A person "exceeds authorized access" under the CFAA by entering off-limits parts of a system, not by misusing information they may access. <em>(Cyber crime)</em></li>
+<li data-block-id="o8usbs" data-audio-id="o8usbs"><strong><em>Mapp v. Ohio</em>, 367 U.S. 643 (1961).</strong> The exclusionary rule applies in state prosecutions. <em>(Criminal procedure)</em></li>
+<li data-block-id="5m9y72" data-audio-id="5m9y72"><strong><em>Carpenter v. United States</em>, 585 U.S. 296 (2018).</strong> Getting historical cell phone location records is a search that generally requires a warrant. <em>(Criminal procedure)</em></li>
+<li data-block-id="1ej5ah" data-audio-id="1ej5ah"><strong><em>Miranda v. Arizona</em>, 384 U.S. 436 (1966).</strong> Statements from custodial police interrogation are inadmissible unless the suspect was warned of the rights to remain silent and to a lawyer. <em>(Criminal procedure)</em></li>
+<li data-block-id="4y8lmx" data-audio-id="4y8lmx"><strong><em>Braswell v. United States</em>, 487 U.S. 99 (1988).</strong> A corporate records custodian can't refuse a subpoena on Fifth Amendment grounds. <em>(Criminal procedure)</em></li>
+</ul>
+<h2 data-number="4.11" id="summary" data-block-id="wqs09m" data-audio-id="wqs09m"><span class="header-section-number">4.11</span> Summary</h2>
+<p data-block-id="ihc10s" data-audio-id="ihc10s">A crime is a wrong against society, prosecuted by the government and punished with fines, probation, or prison. Guilt must be proved beyond a reasonable doubt, and most crimes require both a guilty act (<em>actus reus</em>) and a guilty mind (<em>mens rea</em>). Defenses such as justifiable force, necessity, duress, entrapment, and the statute of limitations can defeat a charge.</p>
+<p data-block-id="hwlxju" data-audio-id="hwlxju">Corporations can be convicted for crimes employees commit within the scope of their jobs, and under the responsible corporate officer doctrine, executives can be convicted of some public-welfare offenses without knowing of the violation. Prosecutors weigh self-reporting, cooperation, remediation, and the compliance program in deciding whether to charge a company, and many cases end in declinations, NPAs, or DPAs. When a company investigates itself, its lawyers represent the company, not the employees they interview, which is why the <em>Upjohn</em> warning comes first.</p>
+<p data-block-id="77dcy7" data-audio-id="77dcy7">The main white-collar crimes include embezzlement, mail and wire fraud, bribery (including the FCPA), bankruptcy fraud, insider trading, trade secret theft, and money laundering, and RICO adds severe penalties and civil treble damages for a pattern of them. Under <em>Arthur Andersen</em> and the Sarbanes-Oxley statutes, destroying records because an investigation is coming can be a felony before any subpoena arrives. Cyber crimes such as identity theft, hacking, and ransomware fall under statutes including the CFAA. AI has made fraud more convincing, and prosecutors now expect compliance programs to address AI risk.</p>
+<p data-block-id="nmj5lo" data-audio-id="nmj5lo">The Fourth, Fifth, Sixth, and Eighth Amendments limit searches, compelled self-incrimination (a protection corporations lack), trials, and punishment, and most cases end in plea bargains rather than trials. Criminal law marks the outer boundary of acceptable business conduct. The next chapter, <a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>, turns to the much larger body of civil wrongs, where injured people sue businesses for compensation and intent often isn't required at all.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>18 U.S.C. § 3559(a).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Jacobson v. United States</em>, 503 U.S. 540 (1992).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>18 U.S.C. § 3282(a).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>N.Y. Cent. &amp; Hudson River R.R. Co. v. United States</em>, 212 U.S. 481 (1909).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Model Penal Code § 2.07(1)(c) (Am. L. Inst. 1962).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>United States v. Park</em>, 421 U.S. 658, 673–74 (1975).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>U.S. Dep't of Just., Justice Manual § 9-28.300.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>U.S. Sent'g Guidelines Manual §§ 8B2.1, 8C2.5 (U.S. Sent'g Comm'n 2024).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><em>Upjohn Co. v. United States</em>, 449 U.S. 383, 395–96 (1981).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Model Rules of Pro. Conduct r. 1.13(f), 4.3 (Am. Bar Ass'n 2023).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>18 U.S.C. §§ 1341, 1343.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><em>Skilling v. United States</em>, 561 U.S. 358 (2010); 18 U.S.C. § 1346.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>18 U.S.C. § 201.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Snyder v. United States</em>, 603 U.S. 1 (2024); 18 U.S.C. § 666(a)(1)(B).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>15 U.S.C. §§ 78dd-1 to 78dd-3, 78m(b)(2).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Exec. Order No. 14,209 (Feb. 10, 2025); Memorandum from Todd Blanche, Deputy Att'y Gen., Guidelines for Investigations and Enforcement of the Foreign Corrupt Practices Act (June 9, 2025).<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>18 U.S.C. § 152.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>18 U.S.C. §§ 1831–1832, 1836.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>18 U.S.C. §§ 1956–1957.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>18 U.S.C. §§ 1961–1968.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>18 U.S.C. § 1512(b).<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>18 U.S.C. § 1519; Sarbanes-Oxley Act of 2002, Pub. L. No. 107-204, §§ 802, 1102, 116 Stat. 745.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><em>Yates v. United States</em>, 574 U.S. 528 (2015).<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p><em>Fischer v. United States</em>, 603 U.S. 480 (2024).<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>18 U.S.C. §§ 1028, 1028A.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>18 U.S.C. § 1030.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p><em>Van Buren v. United States</em>, 593 U.S. 374 (2021).<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>U.S. Dep't of the Treasury, Off. of Foreign Assets Control, Updated Advisory on Potential Sanctions Risks for Facilitating Ransomware Payments (Sept. 21, 2021).<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p><em>Carpenter v. United States</em>, 585 U.S. 296 (2018).<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p><em>Mapp v. Ohio</em>, 367 U.S. 643 (1961).<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p><em>Miranda v. Arizona</em>, 384 U.S. 436 (1966).<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p><em>Braswell v. United States</em>, 487 U.S. 99 (1988).<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>Kathleen Magramo, <em>British Engineering Giant Arup Revealed as $25 Million Deepfake Scam Victim</em>, CNN (May 17, 2024); Dan Milmo, <em>UK Engineering Firm Arup Falls Victim to £20m Deepfake Scam</em>, The Guardian (May 17, 2024).<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>Lisa O. Monaco, Deputy Att'y Gen., Remarks at the University of Oxford on the Promise and Peril of AI (Feb. 14, 2024).<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>U.S. Sent'g Guidelines Manual §§ 2B1.1(b)(10)(C), 3B1.3 (U.S. Sent'g Comm'n 2024).<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>U.S. Dep't of Just., Crim. Div., Evaluation of Corporate Compliance Programs 3–4 (updated Sept. 2024).<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"2c2uza","src":"/audio/blaw/2c2uza.mp3"},{"id":"d3ob8g","src":"/audio/blaw/d3ob8g.mp3"},{"id":"tcr19r","src":"/audio/blaw/tcr19r.mp3"},{"id":"ikert1","src":"/audio/blaw/ikert1.mp3"},{"id":"tokz1w","src":"/audio/blaw/tokz1w.mp3"},{"id":"vf0kc1","src":"/audio/blaw/vf0kc1.mp3"},{"id":"a9x4lu","src":"/audio/blaw/a9x4lu.mp3"},{"id":"k7ieuf","src":"/audio/blaw/k7ieuf.mp3"},{"id":"zve3tz","src":"/audio/blaw/zve3tz.mp3"},{"id":"hqhkkd","src":"/audio/blaw/hqhkkd.mp3"},{"id":"2pk9cw","src":"/audio/blaw/2pk9cw.mp3"},{"id":"fpnq2s","src":"/audio/blaw/fpnq2s.mp3"},{"id":"ghdtoi","src":"/audio/blaw/ghdtoi.mp3"},{"id":"3yw4i0","src":"/audio/blaw/3yw4i0.mp3"},{"id":"9ey5qm","src":"/audio/blaw/9ey5qm.mp3"},{"id":"n2dfre","src":"/audio/blaw/n2dfre.mp3"},{"id":"c9lb2v","src":"/audio/blaw/c9lb2v.mp3"},{"id":"9e053i","src":"/audio/blaw/9e053i.mp3"},{"id":"76rpaz","src":"/audio/blaw/76rpaz.mp3"},{"id":"d56s68","src":"/audio/blaw/d56s68.mp3"},{"id":"1mbbbd","src":"/audio/blaw/1mbbbd.mp3"},{"id":"cql72f","src":"/audio/blaw/cql72f.mp3"},{"id":"soxb95","src":"/audio/blaw/soxb95.mp3"},{"id":"kr3dps","src":"/audio/blaw/kr3dps.mp3"},{"id":"821ca7","src":"/audio/blaw/821ca7.mp3"},{"id":"ltyrhz","src":"/audio/blaw/ltyrhz.mp3"},{"id":"4c019t","src":"/audio/blaw/4c019t.mp3"},{"id":"8hztr3","src":"/audio/blaw/8hztr3.mp3"},{"id":"sg8g8c","src":"/audio/blaw/sg8g8c.mp3"},{"id":"nfagy5","src":"/audio/blaw/nfagy5.mp3"},{"id":"zv6v0l","src":"/audio/blaw/zv6v0l.mp3"},{"id":"5fffhg","src":"/audio/blaw/5fffhg.mp3"},{"id":"4sw01l","src":"/audio/blaw/4sw01l.mp3"},{"id":"ip7n4m","src":"/audio/blaw/ip7n4m.mp3"},{"id":"dd4e57","src":"/audio/blaw/dd4e57.mp3"},{"id":"t7v55f","src":"/audio/blaw/t7v55f.mp3"},{"id":"izy4no","src":"/audio/blaw/izy4no.mp3"},{"id":"ft5uz6","src":"/audio/blaw/ft5uz6.mp3"},{"id":"qd96xq","src":"/audio/blaw/qd96xq.mp3"},{"id":"gg181h","src":"/audio/blaw/gg181h.mp3"},{"id":"g9osov","src":"/audio/blaw/g9osov.mp3"},{"id":"90l4vl","src":"/audio/blaw/90l4vl.mp3"},{"id":"ii7gw9","src":"/audio/blaw/ii7gw9.mp3"},{"id":"4ewx8w","src":"/audio/blaw/4ewx8w.mp3"},{"id":"5eq7o2","src":"/audio/blaw/5eq7o2.mp3"},{"id":"m078q7","src":"/audio/blaw/m078q7.mp3"},{"id":"6rk0un","src":"/audio/blaw/6rk0un.mp3"},{"id":"t0ortb","src":"/audio/blaw/t0ortb.mp3"},{"id":"8y55ia","src":"/audio/blaw/8y55ia.mp3"},{"id":"7gzj35","src":"/audio/blaw/7gzj35.mp3"},{"id":"0breiq","src":"/audio/blaw/0breiq.mp3"},{"id":"9lv79r","src":"/audio/blaw/9lv79r.mp3"},{"id":"wi6kq1","src":"/audio/blaw/wi6kq1.mp3"},{"id":"nr4xko","src":"/audio/blaw/nr4xko.mp3"},{"id":"m82pxz","src":"/audio/blaw/m82pxz.mp3"},{"id":"gyn22d","src":"/audio/blaw/gyn22d.mp3"},{"id":"ncvhfz","src":"/audio/blaw/ncvhfz.mp3"},{"id":"8rbcsf","src":"/audio/blaw/8rbcsf.mp3"},{"id":"cflttt","src":"/audio/blaw/cflttt.mp3"},{"id":"1e08a8","src":"/audio/blaw/1e08a8.mp3"},{"id":"xwghya","src":"/audio/blaw/xwghya.mp3"},{"id":"63kayw","src":"/audio/blaw/63kayw.mp3"},{"id":"jt4yop","src":"/audio/blaw/jt4yop.mp3"},{"id":"grjaio","src":"/audio/blaw/grjaio.mp3"},{"id":"5yxgt3","src":"/audio/blaw/5yxgt3.mp3"},{"id":"5seftw","src":"/audio/blaw/5seftw.mp3"},{"id":"05vair","src":"/audio/blaw/05vair.mp3"},{"id":"loo3i1","src":"/audio/blaw/loo3i1.mp3"},{"id":"ff4i1a","src":"/audio/blaw/ff4i1a.mp3"},{"id":"u8i34c","src":"/audio/blaw/u8i34c.mp3"},{"id":"abql1j","src":"/audio/blaw/abql1j.mp3"},{"id":"io13kx","src":"/audio/blaw/io13kx.mp3"},{"id":"d3wl5v","src":"/audio/blaw/d3wl5v.mp3"},{"id":"2q210r","src":"/audio/blaw/2q210r.mp3"},{"id":"imn2iq","src":"/audio/blaw/imn2iq.mp3"},{"id":"85zdcl","src":"/audio/blaw/85zdcl.mp3"},{"id":"jbe9hc","src":"/audio/blaw/jbe9hc.mp3"},{"id":"yociu2","src":"/audio/blaw/yociu2.mp3"},{"id":"50fq69","src":"/audio/blaw/50fq69.mp3"},{"id":"sxotr8","src":"/audio/blaw/sxotr8.mp3"},{"id":"5857wc","src":"/audio/blaw/5857wc.mp3"},{"id":"sgumzx","src":"/audio/blaw/sgumzx.mp3"},{"id":"hhnrqk","src":"/audio/blaw/hhnrqk.mp3"},{"id":"dg9802","src":"/audio/blaw/dg9802.mp3"},{"id":"gyqxvi","src":"/audio/blaw/gyqxvi.mp3"},{"id":"3q3uv6","src":"/audio/blaw/3q3uv6.mp3"},{"id":"utzghe","src":"/audio/blaw/utzghe.mp3"},{"id":"dlkc1p","src":"/audio/blaw/dlkc1p.mp3"},{"id":"kidisz","src":"/audio/blaw/kidisz.mp3"},{"id":"f52oq6","src":"/audio/blaw/f52oq6.mp3"},{"id":"ethstj","src":"/audio/blaw/ethstj.mp3"},{"id":"jw789s","src":"/audio/blaw/jw789s.mp3"},{"id":"an4j03","src":"/audio/blaw/an4j03.mp3"},{"id":"52udsd","src":"/audio/blaw/52udsd.mp3"},{"id":"y00mm2","src":"/audio/blaw/y00mm2.mp3"},{"id":"nmddfq","src":"/audio/blaw/nmddfq.mp3"},{"id":"d9j62r","src":"/audio/blaw/d9j62r.mp3"},{"id":"ebx2z0","src":"/audio/blaw/ebx2z0.mp3"},{"id":"nmro8i","src":"/audio/blaw/nmro8i.mp3"},{"id":"ted89m","src":"/audio/blaw/ted89m.mp3"},{"id":"o59rvs","src":"/audio/blaw/o59rvs.mp3"},{"id":"q47nfc","src":"/audio/blaw/q47nfc.mp3"},{"id":"zv6ew8","src":"/audio/blaw/zv6ew8.mp3"},{"id":"7ry0f5","src":"/audio/blaw/7ry0f5.mp3"},{"id":"c2bhwm","src":"/audio/blaw/c2bhwm.mp3"},{"id":"jzn6l9","src":"/audio/blaw/jzn6l9.mp3"},{"id":"5fdz8u","src":"/audio/blaw/5fdz8u.mp3"},{"id":"4u935d","src":"/audio/blaw/4u935d.mp3"},{"id":"gfu5bz","src":"/audio/blaw/gfu5bz.mp3"},{"id":"wybql9","src":"/audio/blaw/wybql9.mp3"},{"id":"djrefw","src":"/audio/blaw/djrefw.mp3"},{"id":"ueglzy","src":"/audio/blaw/ueglzy.mp3"},{"id":"d187zb","src":"/audio/blaw/d187zb.mp3"},{"id":"25icl6","src":"/audio/blaw/25icl6.mp3"},{"id":"zzavy0","src":"/audio/blaw/zzavy0.mp3"},{"id":"5tx61m","src":"/audio/blaw/5tx61m.mp3"},{"id":"40gcd1","src":"/audio/blaw/40gcd1.mp3"},{"id":"v2sywr","src":"/audio/blaw/v2sywr.mp3"},{"id":"lor7de","src":"/audio/blaw/lor7de.mp3"},{"id":"em19x6","src":"/audio/blaw/em19x6.mp3"},{"id":"euyj4b","src":"/audio/blaw/euyj4b.mp3"},{"id":"hk7zqy","src":"/audio/blaw/hk7zqy.mp3"},{"id":"cs5rbw","src":"/audio/blaw/cs5rbw.mp3"},{"id":"5tvawu","src":"/audio/blaw/5tvawu.mp3"},{"id":"p1nobd","src":"/audio/blaw/p1nobd.mp3"},{"id":"qnj1gz","src":"/audio/blaw/qnj1gz.mp3"},{"id":"ryu7za","src":"/audio/blaw/ryu7za.mp3"},{"id":"lu9z39","src":"/audio/blaw/lu9z39.mp3"},{"id":"jqugzb","src":"/audio/blaw/jqugzb.mp3"},{"id":"gwvdhf","src":"/audio/blaw/gwvdhf.mp3"},{"id":"lftirv","src":"/audio/blaw/lftirv.mp3"},{"id":"yzrc4s","src":"/audio/blaw/yzrc4s.mp3"},{"id":"5adrx8","src":"/audio/blaw/5adrx8.mp3"},{"id":"2lv68z","src":"/audio/blaw/2lv68z.mp3"},{"id":"u3wykm","src":"/audio/blaw/u3wykm.mp3"},{"id":"0f5xfe","src":"/audio/blaw/0f5xfe.mp3"},{"id":"pzm5ve","src":"/audio/blaw/pzm5ve.mp3"},{"id":"01birb","src":"/audio/blaw/01birb.mp3"},{"id":"3q6a6p","src":"/audio/blaw/3q6a6p.mp3"},{"id":"ryzotl","src":"/audio/blaw/ryzotl.mp3"},{"id":"scx5a1","src":"/audio/blaw/scx5a1.mp3"},{"id":"fifh0o","src":"/audio/blaw/fifh0o.mp3"},{"id":"308rai","src":"/audio/blaw/308rai.mp3"},{"id":"bosm3m","src":"/audio/blaw/bosm3m.mp3"},{"id":"doit7e","src":"/audio/blaw/doit7e.mp3"},{"id":"jq1vax","src":"/audio/blaw/jq1vax.mp3"},{"id":"juprl8","src":"/audio/blaw/juprl8.mp3"},{"id":"dl8lkv","src":"/audio/blaw/dl8lkv.mp3"},{"id":"mto5x8","src":"/audio/blaw/mto5x8.mp3"},{"id":"mryucg","src":"/audio/blaw/mryucg.mp3"},{"id":"h9sjzc","src":"/audio/blaw/h9sjzc.mp3"},{"id":"j1ng9j","src":"/audio/blaw/j1ng9j.mp3"},{"id":"216dyd","src":"/audio/blaw/216dyd.mp3"},{"id":"dj73qa","src":"/audio/blaw/dj73qa.mp3"},{"id":"bye5ol","src":"/audio/blaw/bye5ol.mp3"},{"id":"956npt","src":"/audio/blaw/956npt.mp3"},{"id":"llsvuf","src":"/audio/blaw/llsvuf.mp3"},{"id":"0r0q0a","src":"/audio/blaw/0r0q0a.mp3"},{"id":"0ualt1","src":"/audio/blaw/0ualt1.mp3"},{"id":"pkgpw1","src":"/audio/blaw/pkgpw1.mp3"},{"id":"dm2jo4","src":"/audio/blaw/dm2jo4.mp3"},{"id":"mbjr6q","src":"/audio/blaw/mbjr6q.mp3"},{"id":"jygfqh","src":"/audio/blaw/jygfqh.mp3"},{"id":"omxhnb","src":"/audio/blaw/omxhnb.mp3"},{"id":"d93xt1","src":"/audio/blaw/d93xt1.mp3"},{"id":"im1130","src":"/audio/blaw/im1130.mp3"},{"id":"hhy2af","src":"/audio/blaw/hhy2af.mp3"},{"id":"m4qmeb","src":"/audio/blaw/m4qmeb.mp3"},{"id":"vfbbo3","src":"/audio/blaw/vfbbo3.mp3"},{"id":"vq94zn","src":"/audio/blaw/vq94zn.mp3"},{"id":"04td2h","src":"/audio/blaw/04td2h.mp3"},{"id":"stie0g","src":"/audio/blaw/stie0g.mp3"},{"id":"nq7gvr","src":"/audio/blaw/nq7gvr.mp3"},{"id":"ymcbug","src":"/audio/blaw/ymcbug.mp3"},{"id":"d5bg2w","src":"/audio/blaw/d5bg2w.mp3"},{"id":"qyqdnt","src":"/audio/blaw/qyqdnt.mp3"},{"id":"ejsvg6","src":"/audio/blaw/ejsvg6.mp3"},{"id":"7akuec","src":"/audio/blaw/7akuec.mp3"},{"id":"xz1uxy","src":"/audio/blaw/xz1uxy.mp3"},{"id":"o8usbs","src":"/audio/blaw/o8usbs.mp3"},{"id":"5m9y72","src":"/audio/blaw/5m9y72.mp3"},{"id":"1ej5ah","src":"/audio/blaw/1ej5ah.mp3"},{"id":"4y8lmx","src":"/audio/blaw/4y8lmx.mp3"},{"id":"wqs09m","src":"/audio/blaw/wqs09m.mp3"},{"id":"ihc10s","src":"/audio/blaw/ihc10s.mp3"},{"id":"hwlxju","src":"/audio/blaw/hwlxju.mp3"},{"id":"77dcy7","src":"/audio/blaw/77dcy7.mp3"},{"id":"nmj5lo","src":"/audio/blaw/nmj5lo.mp3"}]</script></div>
+</div>
+</body>
+</html>

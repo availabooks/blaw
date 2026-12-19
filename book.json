@@ -1,0 +1,862 @@
+{
+  "availabooksVersion": 1,
+  "title": "Introduction to Business Law",
+  "authors": [
+    "Gove Allen"
+  ],
+  "authorBios": {
+    "Gove Allen": {
+      "photo": "gove-allen.jpg",
+      "bio": "Gove Allen is Professor Emeritus of Information Systems at Brigham Young University's Marriott School of Business, where his teaching centered on databases and data modeling. He earned bachelor's and master's degrees in accountancy from BYU and a PhD from the University of Minnesota, and taught at Tulane University before coming to BYU. Before his academic career he founded a corporate training company that taught server and database administration. His research on conceptual modeling, database queries and learning analytics has appeared in *MIS Quarterly* and *Information Systems Research*. Outside the classroom he is a student of colonial American history and has served as president of the Colonial Heritage Foundation, which sponsors the largest living-history celebration of the nation's founding outside the original 13 colonies—the Colonial Heritage Festival."
+    }
+  },
+  "appSlug": "blaw",
+  "pagesProjectName": "book-blaw",
+  "cloudflareAccountId": "0bfdb544606ce71a8c67be03fabd48ee",
+  "versions": {
+    "default": {
+      "chapters": [
+        {
+          "id": "introduction-to-law",
+          "title": "Law, the Legal System, and Business Ethics",
+          "filename": "1.html"
+        },
+        {
+          "id": "courts-and-dispute-resolution",
+          "title": "Courts and Dispute Resolution",
+          "filename": "2.html"
+        },
+        {
+          "id": "constitutional-and-administrative-law",
+          "title": "Constitutional and Administrative Law",
+          "filename": "3.html"
+        },
+        {
+          "id": "criminal-law-and-business",
+          "title": "Criminal Law and Business",
+          "filename": "4.html"
+        },
+        {
+          "id": "torts-and-product-liability",
+          "title": "Torts and Product Liability",
+          "filename": "5.html"
+        },
+        {
+          "id": "contract-formation",
+          "title": "Contracts: Formation",
+          "filename": "6.html"
+        },
+        {
+          "id": "contract-defenses",
+          "title": "Contracts: Capacity, Legality, Assent, and Form",
+          "filename": "7.html"
+        },
+        {
+          "id": "contract-performance-and-remedies",
+          "title": "Contracts: Third Parties, Performance, and Remedies",
+          "filename": "8.html"
+        },
+        {
+          "id": "sales-and-ucc",
+          "title": "Sales, Leases, and Warranties under the UCC",
+          "filename": "9.html"
+        },
+        {
+          "id": "agency",
+          "title": "Agency",
+          "filename": "10.html"
+        },
+        {
+          "id": "employment-law",
+          "title": "Employment and Labor Law",
+          "filename": "11.html"
+        },
+        {
+          "id": "business-organizations",
+          "title": "Business Organizations",
+          "filename": "12.html"
+        },
+        {
+          "id": "property-and-intellectual-property",
+          "title": "Property and Intellectual Property",
+          "filename": "13.html"
+        },
+        {
+          "id": "government-regulation",
+          "title": "Government Regulation and International Business",
+          "filename": "14.html"
+        }
+      ]
+    }
+  },
+  "system": "dev",
+  "chapterLabel": "Chapter",
+  "subject": "Business",
+  "description": "Business law for future managers and entrepreneurs, from courts, contracts, and torts to employment, business organizations, and intellectual property, with real court cases, practice interviews, and AI as a recurring theme.",
+  "audioEnabled": true,
+  "narration": {
+    "headingVoice": "en-US-MichelleNeural",
+    "bodyVoice": "en-US-AndrewMultilingualNeural",
+    "rate": "+0%",
+    "voices": {
+      "heading": "voicewave:academic_logic_depths",
+      "body": "voicewave:academic_philosopher_professor"
+    }
+  },
+  "chapters": [
+    {
+      "label": "Chapter 1",
+      "id": "introduction-to-law",
+      "href": "1.html",
+      "text": "Law, the Legal System, and Business Ethics",
+      "sections": [
+        {
+          "text": "1.1 What Law Is and What It Does",
+          "id": "what-law-is-and-what-it-does"
+        },
+        {
+          "text": "1.2 Sources of American Law",
+          "id": "sources-of-american-law"
+        },
+        {
+          "text": "1.3 The Common Law Tradition",
+          "id": "the-common-law-tradition"
+        },
+        {
+          "text": "1.4 Classifications of Law",
+          "id": "classifications-of-law"
+        },
+        {
+          "text": "1.5 Reading the Law",
+          "id": "reading-the-law"
+        },
+        {
+          "text": "1.6 Ethics and Business Decision-Making",
+          "id": "ethics-and-business-decision-making"
+        },
+        {
+          "text": "1.7 Featured Case: Dodge v. Ford Motor Co.",
+          "id": "featured-case-dodge-v.-ford-motor-co."
+        },
+        {
+          "text": "1.8 Should a Business Use AI for Legal Advice?",
+          "id": "should-a-business-use-ai-for-legal-advice"
+        },
+        {
+          "text": "1.9 An Ethics Dilemma for Class Discussion",
+          "id": "an-ethics-dilemma-for-class-discussion"
+        },
+        {
+          "text": "1.10 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "1.11 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "1.12 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "e72c98064076"
+    },
+    {
+      "label": "Chapter 2",
+      "id": "courts-and-dispute-resolution",
+      "href": "2.html",
+      "text": "Courts and Dispute Resolution",
+      "sections": [
+        {
+          "text": "2.1 Jurisdiction and Venue",
+          "id": "jurisdiction-and-venue"
+        },
+        {
+          "text": "2.2 The State and Federal Court Systems",
+          "id": "the-state-and-federal-court-systems"
+        },
+        {
+          "text": "2.3 Civil Procedure Step by Step",
+          "id": "civil-procedure-step-by-step"
+        },
+        {
+          "text": "2.4 Featured Case: International Shoe Co. v. Washington",
+          "id": "featured-case-international-shoe-co.-v.-washington"
+        },
+        {
+          "text": "2.5 Alternative Dispute Resolution",
+          "id": "alternative-dispute-resolution"
+        },
+        {
+          "text": "2.6 Where Can We Be Sued? A Checklist",
+          "id": "where-can-we-be-sued-a-checklist"
+        },
+        {
+          "text": "2.7 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "2.8 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "2.9 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "64a4b9a7835a"
+    },
+    {
+      "label": "Chapter 3",
+      "id": "constitutional-and-administrative-law",
+      "href": "3.html",
+      "text": "Constitutional and Administrative Law",
+      "sections": [
+        {
+          "text": "3.1 The Constitutional Framework",
+          "id": "the-constitutional-framework"
+        },
+        {
+          "text": "3.2 The Commerce Clause",
+          "id": "the-commerce-clause"
+        },
+        {
+          "text": "3.3 Featured Case: Wickard v. Filburn",
+          "id": "featured-case-wickard-v.-filburn"
+        },
+        {
+          "text": "3.4 The Bill of Rights and Business",
+          "id": "the-bill-of-rights-and-business"
+        },
+        {
+          "text": "3.5 Administrative Agencies",
+          "id": "administrative-agencies"
+        },
+        {
+          "text": "3.6 Limits on Agency Power",
+          "id": "limits-on-agency-power"
+        },
+        {
+          "text": "3.7 Checklist: Responding to a Government Regulation",
+          "id": "checklist-responding-to-a-government-regulation"
+        },
+        {
+          "text": "3.8 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "3.9 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "3.10 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "70dab15bbd38"
+    },
+    {
+      "label": "Chapter 4",
+      "id": "criminal-law-and-business",
+      "href": "4.html",
+      "text": "Criminal Law and Business",
+      "sections": [
+        {
+          "text": "4.1 Criminal Law Basics",
+          "id": "criminal-law-basics"
+        },
+        {
+          "text": "4.2 Corporate Criminal Liability",
+          "id": "corporate-criminal-liability"
+        },
+        {
+          "text": "4.3 White-Collar Crime",
+          "id": "white-collar-crime"
+        },
+        {
+          "text": "4.4 Cyber Crime",
+          "id": "cyber-crime"
+        },
+        {
+          "text": "4.5 Criminal Procedure",
+          "id": "criminal-procedure"
+        },
+        {
+          "text": "4.6 Featured Case: Arthur Andersen LLP v. United States",
+          "id": "featured-case-arthur-andersen-llp-v.-united-states"
+        },
+        {
+          "text": "4.7 Inside the Collapse: Where Andersen's Controls Failed",
+          "id": "inside-the-collapse-where-andersens-controls-failed"
+        },
+        {
+          "text": "4.8 When an Investigation Looms: A Checklist",
+          "id": "when-an-investigation-looms-a-checklist"
+        },
+        {
+          "text": "4.9 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "4.10 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "4.11 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "a9993db96744"
+    },
+    {
+      "label": "Chapter 5",
+      "id": "torts-and-product-liability",
+      "href": "5.html",
+      "text": "Torts and Product Liability",
+      "sections": [
+        {
+          "text": "5.1 Tort Basics",
+          "id": "tort-basics"
+        },
+        {
+          "text": "5.2 Intentional Torts Against Persons",
+          "id": "intentional-torts-against-persons"
+        },
+        {
+          "text": "5.3 Business Torts and Torts Against Property",
+          "id": "business-torts-and-torts-against-property"
+        },
+        {
+          "text": "5.4 Negligence",
+          "id": "negligence"
+        },
+        {
+          "text": "5.5 Featured Case: Palsgraf v. Long Island Railroad Co.",
+          "id": "featured-case-palsgraf-v.-long-island-railroad-co."
+        },
+        {
+          "text": "5.6 Strict Liability",
+          "id": "strict-liability"
+        },
+        {
+          "text": "5.7 Product Liability",
+          "id": "product-liability"
+        },
+        {
+          "text": "5.8 Product Recalls: Law and Ethics",
+          "id": "product-recalls-law-and-ethics"
+        },
+        {
+          "text": "5.9 A Negligence Analysis Worksheet",
+          "id": "a-negligence-analysis-worksheet"
+        },
+        {
+          "text": "5.10 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "5.11 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "5.12 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "856fb020535b"
+    },
+    {
+      "label": "Chapter 6",
+      "id": "contract-formation",
+      "href": "6.html",
+      "text": "Contracts: Formation",
+      "sections": [
+        {
+          "text": "6.1 What Is a Contract?",
+          "id": "what-is-a-contract"
+        },
+        {
+          "text": "6.2 Types of Contracts",
+          "id": "types-of-contracts"
+        },
+        {
+          "text": "6.3 The Offer",
+          "id": "the-offer"
+        },
+        {
+          "text": "6.4 Featured Case: Lucy v. Zehmer",
+          "id": "featured-case-lucy-v.-zehmer"
+        },
+        {
+          "text": "6.5 How an Offer Ends",
+          "id": "how-an-offer-ends"
+        },
+        {
+          "text": "6.6 Acceptance",
+          "id": "acceptance"
+        },
+        {
+          "text": "6.7 Consideration",
+          "id": "consideration"
+        },
+        {
+          "text": "6.8 Agreement in the Digital Age",
+          "id": "agreement-in-the-digital-age"
+        },
+        {
+          "text": "6.9 A Contract Formation Checklist",
+          "id": "a-contract-formation-checklist"
+        },
+        {
+          "text": "6.10 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "6.11 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "6.12 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "5af702b55547"
+    },
+    {
+      "label": "Chapter 7",
+      "id": "contract-defenses",
+      "href": "7.html",
+      "text": "Contracts: Capacity, Legality, Assent, and Form",
+      "sections": [
+        {
+          "text": "7.1 Capacity",
+          "id": "capacity"
+        },
+        {
+          "text": "7.2 Legality",
+          "id": "legality"
+        },
+        {
+          "text": "7.3 Featured Case: Williams v. Walker-Thomas Furniture Co.",
+          "id": "featured-case-williams-v.-walker-thomas-furniture-co."
+        },
+        {
+          "text": "7.4 Genuine Assent",
+          "id": "genuine-assent"
+        },
+        {
+          "text": "7.5 The Statute of Frauds",
+          "id": "the-statute-of-frauds"
+        },
+        {
+          "text": "7.6 The Parol Evidence Rule and Contract Interpretation",
+          "id": "the-parol-evidence-rule-and-contract-interpretation"
+        },
+        {
+          "text": "7.7 A Contract Defenses Checklist",
+          "id": "a-contract-defenses-checklist"
+        },
+        {
+          "text": "7.8 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "7.9 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "7.10 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "36ce4ea59f10"
+    },
+    {
+      "label": "Chapter 8",
+      "id": "contract-performance-and-remedies",
+      "href": "8.html",
+      "text": "Contracts: Third Parties, Performance, and Remedies",
+      "sections": [
+        {
+          "text": "8.1 Third-Party Rights",
+          "id": "third-party-rights"
+        },
+        {
+          "text": "8.2 Performance and Breach",
+          "id": "performance-and-breach"
+        },
+        {
+          "text": "8.3 Discharge",
+          "id": "discharge"
+        },
+        {
+          "text": "8.4 Damages",
+          "id": "damages"
+        },
+        {
+          "text": "8.5 Featured Case: Hadley v. Baxendale",
+          "id": "featured-case-hadley-v.-baxendale"
+        },
+        {
+          "text": "8.6 Equitable Remedies and Limits on Remedies",
+          "id": "equitable-remedies-and-limits-on-remedies"
+        },
+        {
+          "text": "8.7 A Breach and Remedies Checklist",
+          "id": "a-breach-and-remedies-checklist"
+        },
+        {
+          "text": "8.8 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "8.9 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "8.10 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "b598b65a56f0"
+    },
+    {
+      "label": "Chapter 9",
+      "id": "sales-and-ucc",
+      "href": "9.html",
+      "text": "Sales, Leases, and Warranties under the UCC",
+      "sections": [
+        {
+          "text": "9.1 Scope of Articles 2 and 2A",
+          "id": "scope-of-articles-2-and-2a"
+        },
+        {
+          "text": "9.2 Formation Under the UCC",
+          "id": "formation-under-the-ucc"
+        },
+        {
+          "text": "9.3 Title and Risk of Loss",
+          "id": "title-and-risk-of-loss"
+        },
+        {
+          "text": "9.4 Performance and Remedies",
+          "id": "performance-and-remedies"
+        },
+        {
+          "text": "9.5 Warranties",
+          "id": "warranties"
+        },
+        {
+          "text": "9.6 Featured Case: Hill v. Gateway 2000",
+          "id": "featured-case-hill-v.-gateway-2000"
+        },
+        {
+          "text": "9.7 A Sales Contract Checklist",
+          "id": "a-sales-contract-checklist"
+        },
+        {
+          "text": "9.8 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "9.9 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "9.10 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "23ee90c304e7"
+    },
+    {
+      "label": "Chapter 10",
+      "id": "agency",
+      "href": "10.html",
+      "text": "Agency",
+      "sections": [
+        {
+          "text": "10.1 Agency Relationships",
+          "id": "agency-relationships"
+        },
+        {
+          "text": "10.2 Formation of Agency",
+          "id": "formation-of-agency"
+        },
+        {
+          "text": "10.3 Duties of Agents and Principals",
+          "id": "duties-of-agents-and-principals"
+        },
+        {
+          "text": "10.4 Contract Liability",
+          "id": "contract-liability"
+        },
+        {
+          "text": "10.5 Tort and Crime Liability",
+          "id": "tort-and-crime-liability"
+        },
+        {
+          "text": "10.6 Featured Case: Ira S. Bushey & Sons, Inc. v. United States",
+          "id": "featured-case-ira-s.-bushey-sons-inc.-v.-united-states"
+        },
+        {
+          "text": "10.7 Termination of Agency",
+          "id": "termination-of-agency"
+        },
+        {
+          "text": "10.8 An Agency Liability Checklist",
+          "id": "an-agency-liability-checklist"
+        },
+        {
+          "text": "10.9 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "10.10 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "10.11 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "d65a2b695dd1"
+    },
+    {
+      "label": "Chapter 11",
+      "id": "employment-law",
+      "href": "11.html",
+      "text": "Employment and Labor Law",
+      "sections": [
+        {
+          "text": "11.1 Employment at Will",
+          "id": "employment-at-will"
+        },
+        {
+          "text": "11.2 Wages, Hours, Leave, and Benefits",
+          "id": "wages-hours-leave-and-benefits"
+        },
+        {
+          "text": "11.3 Workplace Safety and Workers' Compensation",
+          "id": "workplace-safety-and-workers-compensation"
+        },
+        {
+          "text": "11.4 Labor Law",
+          "id": "labor-law"
+        },
+        {
+          "text": "11.5 Employment Discrimination",
+          "id": "employment-discrimination"
+        },
+        {
+          "text": "11.6 Featured Case: Bostock v. Clayton County",
+          "id": "featured-case-bostock-v.-clayton-county"
+        },
+        {
+          "text": "11.7 Employee Privacy and Immigration",
+          "id": "employee-privacy-and-immigration"
+        },
+        {
+          "text": "11.8 A Manager's Checklist",
+          "id": "a-managers-checklist"
+        },
+        {
+          "text": "11.9 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "11.10 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "11.11 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "50adff3becf6"
+    },
+    {
+      "label": "Chapter 12",
+      "id": "business-organizations",
+      "href": "12.html",
+      "text": "Business Organizations",
+      "sections": [
+        {
+          "text": "12.1 The Main Forms at a Glance",
+          "id": "the-main-forms-at-a-glance"
+        },
+        {
+          "text": "12.2 Sole Proprietorships and Franchises",
+          "id": "sole-proprietorships-and-franchises"
+        },
+        {
+          "text": "12.3 Partnerships",
+          "id": "partnerships"
+        },
+        {
+          "text": "12.4 Limited Liability Companies",
+          "id": "limited-liability-companies"
+        },
+        {
+          "text": "12.5 Corporations",
+          "id": "corporations"
+        },
+        {
+          "text": "12.6 Corporate Governance",
+          "id": "corporate-governance"
+        },
+        {
+          "text": "12.7 Featured Case: Meinhard v. Salmon",
+          "id": "featured-case-meinhard-v.-salmon"
+        },
+        {
+          "text": "12.8 Securities Regulation Overview",
+          "id": "securities-regulation-overview"
+        },
+        {
+          "text": "12.9 Choosing and Running a Business Form: A Checklist",
+          "id": "choosing-and-running-a-business-form-a-checklist"
+        },
+        {
+          "text": "12.10 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "12.11 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "12.12 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "e5318742b64a"
+    },
+    {
+      "label": "Chapter 13",
+      "id": "property-and-intellectual-property",
+      "href": "13.html",
+      "text": "Property and Intellectual Property",
+      "sections": [
+        {
+          "text": "13.1 Personal Property",
+          "id": "personal-property"
+        },
+        {
+          "text": "13.2 Real Property",
+          "id": "real-property"
+        },
+        {
+          "text": "13.3 Landlord and Tenant",
+          "id": "landlord-and-tenant"
+        },
+        {
+          "text": "13.4 Intellectual Property at a Glance",
+          "id": "intellectual-property-at-a-glance"
+        },
+        {
+          "text": "13.5 Trademarks and Related Property",
+          "id": "trademarks-and-related-property"
+        },
+        {
+          "text": "13.6 Patents",
+          "id": "patents"
+        },
+        {
+          "text": "13.7 Copyrights",
+          "id": "copyrights"
+        },
+        {
+          "text": "13.8 Featured Case: Campbell v. Acuff-Rose Music, Inc.",
+          "id": "featured-case-campbell-v.-acuff-rose-music-inc."
+        },
+        {
+          "text": "13.9 Intellectual Property and Artificial Intelligence",
+          "id": "intellectual-property-and-artificial-intelligence"
+        },
+        {
+          "text": "13.10 Trade Secrets",
+          "id": "trade-secrets"
+        },
+        {
+          "text": "13.11 International Protection",
+          "id": "international-protection"
+        },
+        {
+          "text": "13.12 An IP Protection Checklist",
+          "id": "an-ip-protection-checklist"
+        },
+        {
+          "text": "13.13 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "13.14 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "13.15 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "0501610df195"
+    },
+    {
+      "label": "Chapter 14",
+      "id": "government-regulation",
+      "href": "14.html",
+      "text": "Government Regulation and International Business",
+      "sections": [
+        {
+          "text": "14.1 A Map of the Regulators",
+          "id": "a-map-of-the-regulators"
+        },
+        {
+          "text": "14.2 Consumer Protection",
+          "id": "consumer-protection"
+        },
+        {
+          "text": "14.3 Data Privacy and Security",
+          "id": "data-privacy-and-security"
+        },
+        {
+          "text": "14.4 Antitrust Law",
+          "id": "antitrust-law"
+        },
+        {
+          "text": "14.5 Featured Case: United States v. Microsoft Corp.",
+          "id": "featured-case-united-states-v.-microsoft-corp."
+        },
+        {
+          "text": "14.6 Environmental Law",
+          "id": "environmental-law"
+        },
+        {
+          "text": "14.7 International Business Law",
+          "id": "international-business-law"
+        },
+        {
+          "text": "14.8 Bringing It Together: A Capstone Case",
+          "id": "bringing-it-together-a-capstone-case"
+        },
+        {
+          "text": "14.9 A Regulatory Risk Checklist",
+          "id": "a-regulatory-risk-checklist"
+        },
+        {
+          "text": "14.10 Exercises",
+          "id": "exercises"
+        },
+        {
+          "text": "14.11 Short Case Summaries",
+          "id": "short-case-summaries"
+        },
+        {
+          "text": "14.12 Summary",
+          "id": "summary"
+        }
+      ],
+      "contentHash": "148928171a79"
+    }
+  ]
+}

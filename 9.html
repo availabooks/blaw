@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Sales, Leases, and Warranties under the UCC</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="ik1so2" data-audio-id="ik1so2">Chapter 9: Sales, Leases, and Warranties under the UCC</h1><div class="learning" data-block-id="gxcmgn" data-audio-id="gxcmgn">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Determine when UCC Article 2 (sales) or Article 2A (leases) applies instead of the common law, including mixed contracts for goods and services.</li>
+<li>Explain the UCC's more flexible rules for contract formation, including open terms, firm offers, the battle of the forms under §2-207, and the merchant's exception to the Statute of Frauds.</li>
+<li>Determine when title and risk of loss pass, including under common shipping terms.</li>
+<li>Describe the obligations of sellers and buyers, including the perfect tender rule and its exceptions, and the remedies each side has after a breach.</li>
+<li>Distinguish express warranties, the implied warranties of merchantability and fitness for a particular purpose, and warranty disclaimers.</li>
+<li>Explain how the 2022 UCC amendments treat goods bundled with software or services, and apply sales and warranty rules to goods with AI features and to orders placed by AI purchasing agents.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="9v8lsm" data-audio-id="9v8lsm">A restaurant buys flour, napkins, a walk-in freezer, and a delivery van. A manufacturer buys steel and a robotic welder. A family buys a laptop. Every one of those deals is a <strong>sale of goods</strong>, governed by Article 2 of the Uniform Commercial Code (UCC). Goods change hands more often than any other kind of property, so for most businesses Article 2 is the contract law they actually live under.</p>
+<p data-block-id="3g0gz5" data-audio-id="3g0gz5"><a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> flagged several places where the UCC changes the common-law rules, and it left one big topic for this chapter: the <strong>battle of the forms</strong>, which happens when a buyer's purchase order and a seller's acknowledgment don't match. This chapter covers that and the rest of Article 2: scope, formation, risk of loss, performance, remedies, and warranties. Remedies build on <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a>, and warranties overlap with <a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>, because a defective product can lead to both a contract claim and a tort claim.</p>
+<p data-block-id="77m70b" data-audio-id="77m70b">One theme runs through all of it. The UCC was written for people who do business. Where the common law asks whether the parties' words match exactly, the UCC asks whether they meant to make a deal, and then fills the gaps with commercially reasonable terms.</p>
+<h2 data-number="9.1" id="scope-of-articles-2-and-2a" data-block-id="8zokps" data-audio-id="8zokps"><span class="header-section-number">9.1</span> Scope of Articles 2 and 2A</h2>
+<p data-block-id="mwkc0p" data-audio-id="mwkc0p">The UCC is a model statute written by two private bodies, the American Law Institute and the Uniform Law Commission. It becomes law only when a state adopts it. Every state except Louisiana has adopted Article 2, sometimes with changes, so a lawyer always checks the version in force in the relevant state. In this chapter, "§2-207" means section 2-207 of the model UCC.</p>
+<h3 data-number="9.1.1" id="goods-and-merchants" data-block-id="pylwfh" data-audio-id="pylwfh"><span class="header-section-number">9.1.1</span> Goods and Merchants</h3>
+<p data-block-id="2dh9rs" data-audio-id="2dh9rs">Article 2 applies to "transactions in goods."<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <strong>Goods</strong> are things that are movable when they are identified to the contract: coffee beans, a forklift, a used car, and, under special rules, growing crops and unborn animals. Land, services, securities, and intangible rights such as patents are not goods. A <strong>sale</strong> is the passing of title from seller to buyer for a price.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="term" data-block-id="xmb8qz" data-audio-id="xmb8qz">
+<blockquote>
+<p><strong>Goods</strong> — Tangible things that are movable at the time they are identified to the contract for sale. Land, services, securities, and intangible rights are not goods.</p>
+</blockquote>
+</div>
+<p data-block-id="cvvss6" data-audio-id="cvvss6">Most of Article 2 applies to everyone, including a student selling a bike online. Some rules apply only to <strong>merchants</strong>: people who deal in goods of the kind involved, or who by occupation hold themselves out as having knowledge or skill about the goods or the practices involved.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> There are really two kinds of merchants:</p>
+<ul>
+<li data-block-id="4o03rd" data-audio-id="4o03rd"><strong>Merchants in the goods.</strong> A restaurant-supply company is a merchant in espresso machines. Only a merchant in the goods gives the implied warranty of merchantability.</li>
+<li data-block-id="drkix8" data-audio-id="drkix8"><strong>Merchants in business practices.</strong> For the rules on firm offers, confirmations, and the battle of the forms, the UCC's official commentary says nearly every person in business counts, because businesspeople are expected to handle paperwork. A café owner is not a merchant in espresso machines but is likely a merchant for the forms rules.</li>
+</ul>
+<div class="term" data-block-id="md0rtc" data-audio-id="md0rtc">
+<blockquote>
+<p><strong>Merchant</strong> — A person who deals in goods of the kind involved, or who by occupation holds themselves out as having knowledge or skill about those goods or the business practices involved.</p>
+</blockquote>
+</div>
+<h3 data-number="9.1.2" id="mixed-contracts-and-the-predominant-factor-test" data-block-id="b6bjh0" data-audio-id="b6bjh0"><span class="header-section-number">9.1.2</span> Mixed Contracts and the Predominant-Factor Test</h3>
+<p data-block-id="t6y1w4" data-audio-id="t6y1w4">Many deals combine goods and services: a contractor sells and installs a furnace, or a vendor sells servers and configures them. Most courts use the <strong>predominant-factor test</strong>. They ask whether the main thrust of the deal is a sale of goods with labor incidentally involved, or a service with goods incidentally involved. Whichever predominates governs the whole contract.</p>
+<p data-block-id="o6h089" data-audio-id="o6h089">In <a href="https://law.justia.com/cases/federal/appellate-courts/F2/499/951/2208/"><em>Bonebrake v. Cox</em></a> (1974), a seller agreed to sell and install used bowling lanes and equipment. The installation took substantial work, but the Eighth Circuit held that the contract was predominantly a sale of goods, looking at the contract's language, its list of equipment sold, and its warranty. Substantial labor does not by itself take a contract out of the Code.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Courts also weigh how the price splits between goods and labor and what the seller's business is. The 2022 UCC amendments add a statutory rule for "hybrid" transactions, discussed in the Tech Focus below.</p>
+<div class="term" data-block-id="my6nig" data-audio-id="my6nig">
+<blockquote>
+<p><strong>Predominant-factor test</strong> — The test most courts use to decide whether a contract for both goods and services is governed by Article 2 or by the common law, by asking which element is the main purpose of the deal.</p>
+</blockquote>
+</div>
+<h3 data-number="9.1.3" id="leases-under-article-2a" data-block-id="irvhmz" data-audio-id="irvhmz"><span class="header-section-number">9.1.3</span> Leases Under Article 2A</h3>
+<p data-block-id="wrlwgd"><span class="audio-chunk" data-audio-id="662f8t">Businesses lease copiers, trucks, and kitchen equipment at least as often as they buy them. <strong>Article 2A</strong> governs leases of goods, meaning transfers of the right to possess and use goods for a term in return for payment.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> It largely copies Article 2's rules, adjusted for the fact that the <strong>lessor</strong> gets the goods back from the <strong>lessee</strong>. Two points come up often. First, a "lease" the lessee can't end, with ownership passing at the end for little or nothing, is really a sale with financing. Second, in a <strong>finance lease</strong>, a leasing company buys equipment the lessee chose and leases it to the lessee. </span><span class="audio-chunk" data-audio-id="88m57g">The finance lessor gives no warranties of its own (the lessee gets the supplier's), and once the lessee accepts the goods its duty to pay is generally irrevocable, even if the goods fail.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> A café that leases a $30,000 machine this way keeps paying while it fights with the supplier.</span></p>
+<h3 data-number="9.1.4" id="software-and-digital-goods-a-gray-area" data-block-id="kueoi3" data-audio-id="kueoi3"><span class="header-section-number">9.1.4</span> Software and Digital Goods: A Gray Area</h3>
+<p data-block-id="yfhkvy" data-audio-id="yfhkvy">Buyers of software mostly want the code, and they usually get a license rather than ownership. Courts have split. Many apply Article 2 to off-the-shelf software sold with a device and treat custom development as a service. Downloads and cloud subscriptions fit Article 2 poorly, which matters more as nearly every machine now runs software.</p>
+<h3 data-number="9.1.5" id="common-law-and-article-2-compared" data-block-id="e4fx1z" data-audio-id="e4fx1z"><span class="header-section-number">9.1.5</span> Common Law and Article 2 Compared</h3>
+<table data-block-id="y0brjm" data-audio-id="y0brjm">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Common law</th>
+<th>UCC Article 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applies to</td>
+<td>Services, real estate, employment, intangibles</td>
+<td>Sales of goods</td>
+</tr>
+<tr>
+<td>Definiteness</td>
+<td>Essential terms, including price, must be stated</td>
+<td>Open terms are filled in if the parties intended a deal; quantity is the key term</td>
+</tr>
+<tr>
+<td>Irrevocable offers</td>
+<td>Only with consideration (an option)</td>
+<td>A merchant's signed written firm offer, for up to three months</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Mirror image rule</td>
+<td>A definite acceptance can form a contract despite new terms (§2-207)</td>
+</tr>
+<tr>
+<td>Modification</td>
+<td>Requires new consideration</td>
+<td>Requires only good faith</td>
+</tr>
+<tr>
+<td>Statute of Frauds</td>
+<td>Land, one-year contracts, and other categories</td>
+<td>Sales of $500 or more, with a merchant's-confirmation exception</td>
+</tr>
+<tr>
+<td>Performance standard</td>
+<td>Substantial performance</td>
+<td>Perfect tender, with exceptions</td>
+</tr>
+<tr>
+<td>Implied quality promises</td>
+<td>Few</td>
+<td>Merchantability and fitness</td>
+</tr>
+<tr>
+<td>Good faith</td>
+<td>Implied in some states</td>
+<td>Required in every UCC contract</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="9.2" id="formation-under-the-ucc" data-block-id="bl9dtb" data-audio-id="bl9dtb"><span class="header-section-number">9.2</span> Formation Under the UCC</h2>
+<p data-block-id="m7or0d" data-audio-id="m7or0d">A contract for the sale of goods "may be made in any manner sufficient to show agreement, including conduct by both parties which recognizes the existence of such a contract."<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Nobody needs to identify the moment it was made, and it doesn't fail for indefiniteness if the parties intended a contract and there is a reasonably certain basis for a remedy.</p>
+<h3 data-number="9.2.1" id="open-terms-requirements-and-output" data-block-id="ilwk0s" data-audio-id="ilwk0s"><span class="header-section-number">9.2.1</span> Open Terms, Requirements, and Output</h3>
+<p data-block-id="d22jeq" data-audio-id="d22jeq">When terms are left open, the UCC supplies <strong>gap fillers</strong>: a reasonable price at the time of delivery, delivery at the seller's place of business, performance within a reasonable time, and payment when the buyer receives the goods.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> Quantity is the one term the UCC won't supply. A court can work out a reasonable price for coffee, but not whether the parties meant 500 pounds or 5,000.</p>
+<p data-block-id="d90ulh" data-audio-id="d90ulh">Quantity can be set by formula. In a <strong>requirements contract</strong>, the buyer agrees to buy all it needs of something from one seller. In an <strong>output contract</strong>, the seller agrees to sell all it produces to one buyer. Neither promise is illusory, because each side gives up dealing with others. The quantity is what the party actually needs or produces in good faith, and not an amount unreasonably out of proportion to any estimate or to normal prior amounts.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> A buyer can't triple its "requirements" to resell when prices spike.</p>
+<h3 data-number="9.2.2" id="firm-offers-and-acceptance" data-block-id="m739zq" data-audio-id="m739zq"><span class="header-section-number">9.2.2</span> Firm Offers and Acceptance</h3>
+<p data-block-id="6mhn9s" data-audio-id="6mhn9s">At common law an offer can be revoked unless the offeree paid for an option. Under the UCC, a <strong>firm offer</strong> (a merchant's signed written offer to buy or sell goods that gives assurance it will be held open) can't be revoked for the stated time, or a reasonable time, up to three months, even without consideration.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> If the assurance is on a form the offeree supplied, the offeror must sign that term separately.</p>
+<p data-block-id="cv7erk" data-audio-id="cv7erk">Unless the offer says otherwise, it can be accepted in any reasonable manner. An order for prompt shipment can be accepted by a promise to ship or by shipping.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> Shipping <strong>nonconforming</strong> goods is both an acceptance and a breach, unless the seller tells the buyer the shipment is only an <strong>accommodation</strong>, which makes it a counteroffer.</p>
+<div class="term" data-block-id="8d0x3v" data-audio-id="8d0x3v">
+<blockquote>
+<p><strong>Firm offer</strong> — A merchant's signed, written offer to buy or sell goods that promises to stay open. It cannot be revoked for the stated period, up to three months, even without consideration.</p>
+</blockquote>
+</div>
+<h3 data-number="9.2.3" id="the-battle-of-the-forms" data-block-id="7s07v6" data-audio-id="7s07v6"><span class="header-section-number">9.2.3</span> The Battle of the Forms</h3>
+<p data-block-id="jjl83w" data-audio-id="jjl83w">A buyer sends a purchase order with standard terms on the back. The seller sends an acknowledgment with <em>its</em> standard terms on the back. Nobody reads the other side's terms, the goods ship, and the buyer pays. When something goes wrong, each side reaches for its own form. Under the common law's mirror image rule, the acknowledgment would be a counteroffer accepted when the buyer took the goods, so whoever sent the last form would win. UCC §2-207 was written to change that.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> It answers questions in order.</p>
+<div class="term" data-block-id="kftmv0" data-audio-id="kftmv0">
+<blockquote>
+<p><strong>Battle of the forms</strong> — A dispute over a contract formed by exchanging standard forms, such as a purchase order and an acknowledgment, whose printed terms conflict. UCC §2-207 decides whether a contract was formed and what its terms are.</p>
+</blockquote>
+</div>
+<p data-block-id="5qia9p" data-audio-id="5qia9p"><strong>1. Is there a contract?</strong> A <strong>definite and seasonable expression of acceptance</strong> is an acceptance even if it states additional or different terms. The exception is a response "expressly made conditional on assent to the additional or different terms." Courts read that narrowly: the responder must clearly say it won't go ahead unless the other side agrees to its terms. Boilerplate such as "subject to the terms on the reverse" usually isn't enough.</p>
+<p data-block-id="0i6xwu" data-audio-id="0i6xwu"><strong>2. What are the terms?</strong> If a contract formed, the offer's terms control, and the question is what happens to the offeree's new ones.</p>
+<ul>
+<li data-block-id="4k0bg0" data-audio-id="4k0bg0"><strong>Additional terms</strong> (on subjects the offer didn't address) are <strong>proposals</strong>. If either party is not a merchant, a proposal joins the contract only if the other side expressly agrees.</li>
+<li data-block-id="s4rgpp" data-audio-id="s4rgpp"><strong>Between merchants</strong>, additional terms join the contract automatically <em>unless</em> the offer expressly limits acceptance to its own terms, the new terms <strong>materially alter</strong> the contract, or the offeror objects within a reasonable time. A term materially alters the contract if it would cause surprise or hardship if added without the other side's express awareness. The UCC's comments say a clause disclaiming the warranty of merchantability materially alters. A clause charging reasonable interest on overdue invoices, or setting a customary time for complaints, usually doesn't. Courts split on arbitration clauses.</li>
+<li data-block-id="q63hja" data-audio-id="q63hja"><strong>Different terms</strong> (terms that conflict with the offer) aren't clearly covered by the statute. Most courts apply the <strong>knockout rule</strong>: the conflicting terms cancel out and UCC gap fillers replace them. A minority treat different terms like additional ones, and a few let the offeror's term control.</li>
+</ul>
+<p data-block-id="cgt6eo" data-audio-id="cgt6eo"><strong>3. What if the writings don't make a contract, but the parties act as if they did?</strong> If the acknowledgment was expressly conditional, or the forms disagree on basics like price, but the seller ships and the buyer pays, §2-207(3) says conduct created a contract. Its terms are those on which the writings agree, plus gap fillers. Neither side's boilerplate wins.</p>
+<h3 data-number="9.2.4" id="a-worked-example" data-block-id="7wywxn" data-audio-id="7wywxn"><span class="header-section-number">9.2.4</span> A Worked Example</h3>
+<p data-block-id="nepkbs" data-audio-id="nepkbs">Harvest Table Group, which runs four restaurants, sends a purchase order to Prairie Mill &amp; Grain for 400 bags of bread flour at $31 a bag, delivered in four monthly installments. Its form says:</p>
+<blockquote data-block-id="1fcrvo" data-audio-id="1fcrvo">
+<ol start="4" type="1">
+<li>Seller warrants that all goods will be merchantable and fit for Buyer's purposes.</li>
+<li>Any dispute shall be resolved in the state courts of Buyer's home county.</li>
+</ol>
+</blockquote>
+<p data-block-id="cfmvsa" data-audio-id="cfmvsa">Prairie Mill replies, "We are pleased to confirm your order as follows," repeating the quantity, price, and schedule, and its form adds:</p>
+<blockquote data-block-id="kktys8" data-audio-id="kktys8">
+<ol start="3" type="1">
+<li>SELLER MAKES NO WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</li>
+<li>Invoices unpaid after 30 days bear interest at 1.5% per month.</li>
+<li>Any dispute shall be resolved by binding arbitration in Seller's home state.</li>
+</ol>
+</blockquote>
+<p data-block-id="qu6czr" data-audio-id="qu6czr">The third shipment is infested with insects, and the restaurants lose a weekend of bread sales. Harvest Table wants to sue for breach of the warranty of merchantability. Prairie Mill points to its disclaimer and arbitration clause.</p>
+<ol type="1">
+<li data-block-id="q6wl2h" data-audio-id="q6wl2h"><strong>Contract?</strong> Yes. The acknowledgment confirms the order and matches the negotiated terms, and it isn't expressly conditional on Harvest Table accepting Prairie Mill's terms. The contract formed on the purchase order.</li>
+<li data-block-id="slqc5f" data-audio-id="slqc5f"><strong>Merchants?</strong> Both are businesses, so the between-merchants rule applies.</li>
+<li data-block-id="4ywktq" data-audio-id="4ywktq"><strong>Interest (clause 6)</strong> is an additional term of the kind the UCC comments call immaterial. Unless Harvest Table objected, it is part of the contract.</li>
+<li data-block-id="q96i02" data-audio-id="q96i02"><strong>Disclaimer (clause 3)</strong> conflicts with Harvest Table's clause 4, so it is a different term. Under the knockout rule both drop out, and the gap filler, the implied warranty of merchantability from a merchant seller, applies. Even a court that treats the disclaimer as an additional term would exclude it as a material alteration. Harvest Table keeps its warranty.</li>
+<li data-block-id="o6avpo" data-audio-id="o6avpo"><strong>Arbitration (clause 7)</strong> conflicts with Harvest Table's forum clause. Under the knockout rule both drop out, so Harvest Table can sue in any court with jurisdiction, but can't insist on its home county.</li>
+</ol>
+<div class="tip" data-block-id="dhgjzy" data-audio-id="dhgjzy">
+<blockquote>
+<p>Buyers should limit acceptance to their purchase order's terms and object in writing to new terms. Sellers that truly need their terms must say they won't ship without the buyer's agreement, and then wait for it. Better still, when a supply relationship matters, sign a master agreement that controls over any purchase order or acknowledgment.</p>
+</blockquote>
+</div>
+<h3 data-number="9.2.5" id="modifications-and-the-statute-of-frauds" data-block-id="6kdvci" data-audio-id="6kdvci"><span class="header-section-number">9.2.5</span> Modifications and the Statute of Frauds</h3>
+<p data-block-id="d695nb" data-audio-id="d695nb">At common law, a promise to pay more for the same performance lacks consideration. Under the UCC, a modification needs no consideration, only good faith.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> A supplier facing higher costs can agree with its buyer on a higher price, but a modification extorted by threatening to stop performing, without a legitimate commercial reason, is unenforceable. A contract can require that modifications be in a signed writing.</p>
+<p data-block-id="wj3jnd" data-audio-id="wj3jnd">A contract for the sale of goods for <strong>$500 or more</strong> must be evidenced by a writing (or electronic record) signed by the party against whom it is enforced. The writing can be informal, such as an email or an order confirmation, but the contract isn't enforceable beyond the quantity it shows.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a> covers the Statute of Frauds generally. The UCC adds four exceptions:</p>
+<ul>
+<li data-block-id="tdtdxk" data-audio-id="tdtdxk"><strong>Merchant's confirmation.</strong> Between merchants, a written confirmation sent within a reasonable time that binds the sender also binds the recipient, unless the recipient objects in writing within <strong>ten days</strong>.</li>
+<li data-block-id="b90qmm" data-audio-id="b90qmm"><strong>Specially manufactured goods</strong> that aren't suitable for sale to others, once the seller has substantially begun making them.</li>
+<li data-block-id="dwedvp" data-audio-id="dwedvp"><strong>Admission</strong> in court that a contract was made, up to the quantity admitted.</li>
+<li data-block-id="2ttzsn" data-audio-id="2ttzsn"><strong>Partial performance</strong>: goods paid for and accepted, or received and accepted.</li>
+</ul>
+<h2 data-number="9.3" id="title-and-risk-of-loss" data-block-id="tj8aq8" data-audio-id="tj8aq8"><span class="header-section-number">9.3</span> Title and Risk of Loss</h2>
+<p data-block-id="070qea" data-audio-id="070qea"><strong>Title</strong> (ownership) matters mostly to creditors and tax collectors. <strong>Risk of loss</strong> matters to the parties, because it decides who absorbs a loss neither caused.</p>
+<h3 data-number="9.3.1" id="identification-insurable-interest-and-title" data-block-id="9h24kd" data-audio-id="9h24kd"><span class="header-section-number">9.3.1</span> Identification, Insurable Interest, and Title</h3>
+<p data-block-id="mrzusn" data-audio-id="mrzusn">Before any interest can pass, goods must be <strong>identified</strong> to the contract, meaning the specific goods are designated. That happens when the contract is made for existing, specified goods (this used truck) or when the seller ships, marks, or sets aside goods for the buyer.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> On identification, the buyer gets an <strong>insurable interest</strong> and can insure the goods. The seller keeps one while it has title or a security interest.</p>
+<p data-block-id="ghasym" data-audio-id="ghasym">Unless the parties agree otherwise, title passes when the seller completes physical delivery: on handing the goods to the carrier in a shipment contract, or on tender at the destination in a destination contract.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<h3 data-number="9.3.2" id="shipment-and-destination-contracts" data-block-id="5jkbsd" data-audio-id="5jkbsd"><span class="header-section-number">9.3.2</span> Shipment and Destination Contracts</h3>
+<ul>
+<li data-block-id="6ak8cv" data-audio-id="6ak8cv">In a <strong>shipment contract</strong>, the seller must hand the goods to a carrier and arrange reasonable transport. Risk passes to the buyer when the carrier receives the goods.</li>
+<li data-block-id="eeicc0" data-audio-id="eeicc0">In a <strong>destination contract</strong>, the seller must deliver to a particular place. Risk passes when the goods are tendered there.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></li>
+</ul>
+<p data-block-id="sbva47" data-audio-id="sbva47">The UCC presumes a shipment contract unless the terms clearly require delivery at a destination. If a truck crashes en route under a shipment contract, the buyer bears the loss and looks to the carrier or its insurer.</p>
+<div class="term" data-block-id="q0jqry" data-audio-id="q0jqry">
+<blockquote>
+<p><strong>Shipment contract</strong> — A contract requiring the seller to deliver goods to a carrier. Risk of loss passes to the buyer when the carrier receives them.</p>
+<p><strong>Destination contract</strong> — A contract requiring the seller to deliver goods to a particular place. Risk of loss passes when the goods are tendered there.</p>
+<p><strong>Risk of loss</strong> — The financial burden of goods being lost, damaged, or destroyed without either party's fault.</p>
+</blockquote>
+</div>
+<h3 data-number="9.3.3" id="shipping-terms-and-incoterms" data-block-id="26ade3" data-audio-id="26ade3"><span class="header-section-number">9.3.3</span> Shipping Terms and Incoterms</h3>
+<table data-block-id="7xflb3" data-audio-id="7xflb3">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F.O.B. place of shipment</strong></td>
+<td>"Free on board." Seller delivers to the carrier at the shipping point.</td>
+<td>Shipment</td>
+</tr>
+<tr>
+<td><strong>F.O.B. place of destination</strong></td>
+<td>Seller bears the cost and risk to the named destination.</td>
+<td>Destination</td>
+</tr>
+<tr>
+<td><strong>C.I.F.</strong></td>
+<td>Price includes cost, insurance, and freight to the named port.</td>
+<td>Shipment</td>
+</tr>
+<tr>
+<td><strong>C. &amp; F.</strong></td>
+<td>Cost and freight, without insurance.</td>
+<td>Shipment</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="3a9vd9" data-audio-id="3a9vd9">International trade, and much domestic trade, uses <strong>Incoterms</strong>, standard trade terms published by the International Chamber of Commerce. The current version is Incoterms 2020, with terms such as EXW (ex works), FCA (free carrier), DAP (delivered at place), and DDP (delivered duty paid). Incoterms apply only if the contract adopts them ("FCA Memphis, Incoterms 2020"), and some meanings differ from the UCC's. Incoterms' FOB, for example, is only for sea and inland waterway shipments. A contract should say which definitions it uses.</p>
+<h3 data-number="9.3.4" id="delivery-without-movement-and-the-effect-of-breach" data-block-id="mfpr15" data-audio-id="mfpr15"><span class="header-section-number">9.3.4</span> Delivery Without Movement and the Effect of Breach</h3>
+<p data-block-id="586yne" data-audio-id="586yne">If the goods aren't moving, other rules apply.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> For goods in a warehouse, risk passes when the buyer gets a negotiable document of title or the warehouse acknowledges the buyer's right to the goods. Otherwise, a <strong>merchant</strong> seller keeps the risk until the buyer actually <em>receives</em> the goods, while a non-merchant seller passes it on <em>tender</em>. The merchant still has the goods on its premises and its insurance.</p>
+<p data-block-id="lm41jm" data-audio-id="lm41jm">Breach can shift risk.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> If the seller's goods are so nonconforming that the buyer may reject them, risk stays with the seller until cure or acceptance. If the buyer rightfully revokes acceptance, the seller bears the loss to the extent the buyer's insurance doesn't cover it. If the buyer repudiates after conforming goods are identified, the buyer bears the loss for a commercially reasonable time, to the extent the seller's insurance doesn't cover it.</p>
+<h3 data-number="9.3.5" id="voidable-title-and-entrustment" data-block-id="21fwms" data-audio-id="21fwms"><span class="header-section-number">9.3.5</span> Voidable Title and Entrustment</h3>
+<p data-block-id="kjklaq" data-audio-id="kjklaq">A thief has no title and can pass none, so the owner can recover stolen goods even from an innocent buyer. But a person who gets goods by fraud, such as paying with a bad check, has <strong>voidable title</strong> and can pass good title to a <strong>good-faith purchaser for value</strong>.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> And under the <strong>entrustment</strong> rule, an owner who leaves goods with a merchant who deals in goods of that kind gives the merchant power to transfer the owner's rights to a buyer in the ordinary course of business. If a jeweler sells a watch a customer left for repair, the shopper keeps it, and the owner's claim is against the jeweler.</p>
+<h2 data-number="9.4" id="performance-and-remedies" data-block-id="xixh3f" data-audio-id="xixh3f"><span class="header-section-number">9.4</span> Performance and Remedies</h2>
+<p data-block-id="ytnm6k" data-audio-id="ytnm6k">Every UCC contract imposes an obligation of <strong>good faith</strong>: honesty in fact and the observance of reasonable commercial standards of fair dealing.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> It limits how parties use discretion, such as setting a price.</p>
+<h3 data-number="9.4.1" id="the-sellers-duty-and-the-perfect-tender-rule" data-block-id="8odef1" data-audio-id="8odef1"><span class="header-section-number">9.4.1</span> The Seller's Duty and the Perfect Tender Rule</h3>
+<p data-block-id="70jhgb" data-audio-id="70jhgb">The seller must <strong>tender</strong> conforming goods: put and hold them at the buyer's disposition, with notice, at a reasonable hour.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> Under the <strong>perfect tender rule</strong>, if the goods or the tender "fail in any respect to conform to the contract," the buyer may reject the whole, accept the whole, or accept some commercial units and reject the rest.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> That is far stricter than the common law's substantial performance. A buyer who ordered 400 bags can reject 398.</p>
+<div class="term" data-block-id="f76mql" data-audio-id="f76mql">
+<blockquote>
+<p><strong>Perfect tender rule</strong> — The UCC rule that a buyer may reject goods that fail to conform to the contract in any respect.</p>
+</blockquote>
+</div>
+<p data-block-id="nxh4wo" data-audio-id="nxh4wo">The rule has important exceptions:</p>
+<ul>
+<li data-block-id="psimb2" data-audio-id="psimb2"><strong>Agreement.</strong> The contract can limit the right to reject, often by limiting the remedy to repair or replacement.</li>
+<li data-block-id="3wrm63" data-audio-id="3wrm63"><strong>Cure.</strong> If the buyer rejects before the time for performance has run out, the seller may notify the buyer and make a conforming delivery in time. If the seller reasonably believed the tender would be acceptable, it may get a further reasonable time.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a></li>
+<li data-block-id="s1wsko" data-audio-id="s1wsko"><strong>Installment contracts.</strong> The buyer may reject an installment only if the defect <strong>substantially impairs</strong> its value and can't be cured, and may cancel the whole contract only if the defect substantially impairs the whole.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></li>
+<li data-block-id="qs7olz" data-audio-id="qs7olz"><strong>Commercial impracticability.</strong> Performance is excused when an unforeseen event, whose nonoccurrence was a basic assumption of the deal, makes it impracticable. A mere rise in cost isn't enough.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a> covers this and <em>force majeure</em> clauses in more depth.</li>
+</ul>
+<div class="term" data-block-id="48p0yp" data-audio-id="48p0yp">
+<blockquote>
+<p><strong>Cure</strong> — A seller's right, after a buyer rejects nonconforming goods, to make a conforming delivery within the contract time, or within a further reasonable time in some cases.</p>
+</blockquote>
+</div>
+<h3 data-number="9.4.2" id="the-buyers-duties" data-block-id="wmc264" data-audio-id="wmc264"><span class="header-section-number">9.4.2</span> The Buyer's Duties</h3>
+<p data-block-id="390ar0" data-audio-id="390ar0">The buyer must accept and pay for conforming goods, after a reasonable chance to <strong>inspect</strong> them. A buyer <strong>accepts</strong> goods by signaling that they conform or that it will keep them anyway, by failing to reject within a reasonable time, or by acting as owner, for example by reselling them.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> A <strong>rejection</strong> must come within a reasonable time and be seasonably communicated to the seller.</p>
+<p data-block-id="dzz6xe" data-audio-id="dzz6xe">Acceptance changes everything. The buyer can no longer reject, must pay the price (though it can recover damages), and must <strong>notify the seller of any breach within a reasonable time</strong> after discovering it, or lose any remedy.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> The notice can be informal. It just has to tell the seller the deal is troubled. A buyer who stays silent for months can lose its claim.</p>
+<p data-block-id="1ib9p2" data-audio-id="1ib9p2">A buyer may <strong>revoke acceptance</strong> if a defect <strong>substantially impairs</strong> the goods' value to the buyer and the buyer accepted them expecting a cure that never came, or without discovering a defect that was hard to find.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> Revocation must come within a reasonable time. It is the tool for a machine that keeps breaking down after repeated repairs.</p>
+<h3 data-number="9.4.3" id="anticipatory-repudiation-and-adequate-assurance" data-block-id="lf4yob" data-audio-id="lf4yob"><span class="header-section-number">9.4.3</span> Anticipatory Repudiation and Adequate Assurance</h3>
+<p data-block-id="tx5pl4" data-audio-id="tx5pl4">If a party clearly says before performance is due that it won't perform, the other side may wait a commercially reasonable time or pursue remedies at once.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a> When the signs are less clear, such as rumors that a supplier is failing, a party with reasonable grounds for insecurity may demand <strong>adequate assurance</strong> in writing and suspend its own performance. Failure to give assurance within a reasonable time, up to 30 days, is a repudiation.<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a></p>
+<h3 data-number="9.4.4" id="remedies" data-block-id="lxsw9n" data-audio-id="lxsw9n"><span class="header-section-number">9.4.4</span> Remedies</h3>
+<p data-block-id="l694st" data-audio-id="l694st">The UCC's remedies aim to put the injured party where performance would have.</p>
+<table data-block-id="7zpthy" data-audio-id="7zpthy">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th>If the buyer breaches, the seller may</th>
+<th>If the seller breaches, the buyer may</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Withhold delivery, or stop goods in transit</td>
+<td>Reject or revoke acceptance, cancel, and get back payments</td>
+</tr>
+<tr>
+<td>Resell and recover the contract price minus the resale price</td>
+<td><strong>Cover</strong> (buy substitutes) and recover the extra cost</td>
+</tr>
+<tr>
+<td>Recover the contract price minus the market price, or lost profits if that falls short</td>
+<td>Recover the market price minus the contract price</td>
+</tr>
+<tr>
+<td>Recover the full price if the buyer accepted the goods, they were lost after risk passed, or they can't be resold</td>
+<td>For accepted goods, recover the value as warranted minus the value as delivered</td>
+</tr>
+<tr>
+<td>Recover incidental damages</td>
+<td>Recover incidental and consequential damages; get specific performance of unique goods</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="3hw0ft" data-audio-id="3hw0ft">Cover is the buyer's most-used remedy, because it gets the business the goods it needs.<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> Consequential damages, such as a restaurant's lost profits while equipment is down, are recoverable only if they were foreseeable under the <em>Hadley v. Baxendale</em> rule covered in <a href="8.html#contracts:-third-parties,-performance,-and-remedies" class="book-link">Chapter 8. Contracts: Third Parties, Performance, and Remedies</a> and couldn't reasonably have been avoided by cover.<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a></p>
+<div class="term" data-block-id="fysdi5" data-audio-id="fysdi5">
+<blockquote>
+<p><strong>Cover</strong> — A buyer's remedy of buying substitute goods after the seller's breach and recovering the extra cost from the seller.</p>
+</blockquote>
+</div>
+<h3 data-number="9.4.5" id="limitation-of-remedies" data-block-id="hzmxwq" data-audio-id="hzmxwq"><span class="header-section-number">9.4.5</span> Limitation of Remedies</h3>
+<p data-block-id="gtedxh" data-audio-id="gtedxh">The parties can limit remedies. A seller may make <strong>repair or replacement</strong> of defective parts the buyer's exclusive remedy, and may exclude consequential damages unless that is unconscionable.<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> Excluding consequential damages for personal injury from consumer goods is presumed unconscionable. Excluding lost profits between businesses usually is not.</p>
+<p data-block-id="0yesvw" data-audio-id="0yesvw">There is a safety valve. When a limited remedy <strong>fails of its essential purpose</strong>, typically because the seller can't make the goods work within a reasonable time, the buyer may use the UCC's general remedies. Courts split on whether a separate exclusion of consequential damages survives that failure. Finally, a buyer must sue within <strong>four years</strong> after the breach, and a warranty is generally breached when the goods are tendered, whether or not the buyer knows of the defect.<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a></p>
+<h2 data-number="9.5" id="warranties" data-block-id="mrz1u9" data-audio-id="mrz1u9"><span class="header-section-number">9.5</span> Warranties</h2>
+<p data-block-id="ad5wi2" data-audio-id="ad5wi2">A <strong>warranty</strong> is a seller's assurance about the goods. The UCC recognizes warranties of title, express warranties, and implied warranties.</p>
+<h3 data-number="9.5.1" id="title-and-express-warranties" data-block-id="64fcyk" data-audio-id="64fcyk"><span class="header-section-number">9.5.1</span> Title and Express Warranties</h3>
+<p data-block-id="ahdigy" data-audio-id="ahdigy">A seller warrants that it has good title, that the transfer is rightful, and that the goods are free of liens the buyer doesn't know about. A merchant also warrants that the goods don't infringe anyone's patent or trademark.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a></p>
+<p data-block-id="dq1vjh" data-audio-id="dq1vjh">An <strong>express warranty</strong> is created by an affirmation of fact or promise about the goods, a description of them, or a sample or model, if it becomes <strong>part of the basis of the bargain</strong>.<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a> The seller needn't say "warrant" or intend a warranty. Express warranties can be oral or written, and can appear in a brochure, a website, a label, or a chat window. <strong>Puffery</strong>, meaning the seller's opinion or general praise ("best machine on the market," "built to last"), is not a warranty. The more specific and measurable the statement, and the more the seller knows compared with the buyer, the more likely it is a warranty.</p>
+<p data-block-id="7j70gg" data-audio-id="7j70gg">In <a href="https://law.justia.com/cases/virginia/supreme-court/1992/910054-1.html"><em>Daughtrey v. Ashe</em></a> (1992), a jeweler sold a $15,000 diamond bracelet with an appraisal form describing the stones as "H" color and "v.v.s." clarity, which are specific trade grades. The stones turned out to be lower grade. The Supreme Court of Virginia held that the grade description was a statement of fact that was part of the basis of the bargain, and therefore an express warranty. The buyer didn't have to prove specific reliance on it.<a href="#fn38" class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a></p>
+<p data-block-id="dwyaho" data-audio-id="dwyaho">In <a href="https://www.courtlistener.com/opinion/1059820/bayliner-marine-corp-v-crow/"><em>Bayliner Marine Corp. v. Crow</em></a> (1999), a buyer wanted a fishing boat that would reach about 30 miles per hour. Bayliner's speed charts listed 30 mph for that model, but with a different propeller and much lighter equipment than the buyer's boat had. Its brochure said the boat had the performance "you need to get to the prime offshore fishing areas." The same court held that neither was an express warranty. The charts described a different boat, and the brochure was mere commendation.<a href="#fn39" class="footnote-ref" id="fnref39" role="doc-noteref"><sup>39</sup></a></p>
+<div class="term" data-block-id="anofg9" data-audio-id="anofg9">
+<blockquote>
+<p><strong>Express warranty</strong> — A seller's affirmation of fact, promise, description, sample, or model about goods that becomes part of the basis of the bargain.</p>
+<p><strong>Puffery</strong> — Sales talk that expresses opinion or general praise rather than a specific, verifiable fact. It does not create a warranty.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="262cn2" data-audio-id="262cn2">
+<blockquote>
+<p>Sales teams create express warranties every day. A specific number in an email, a chat, or a spec sheet ("cools to 34°F in 20 minutes") can bind the company. Train salespeople to stick to published specifications, and train buyers to get important performance claims in writing.</p>
+</blockquote>
+</div>
+<h3 data-number="9.5.2" id="implied-warranties" data-block-id="wydu56" data-audio-id="wydu56"><span class="header-section-number">9.5.2</span> Implied Warranties</h3>
+<p data-block-id="7q5v9z" data-audio-id="7q5v9z"><strong>Merchantability.</strong> Unless excluded, a seller who is a <strong>merchant with respect to goods of that kind</strong> impliedly warrants that they are merchantable: at least fit for the ordinary purposes for which such goods are used, able to pass without objection in the trade, and adequately packaged and labeled.<a href="#fn40" class="footnote-ref" id="fnref40" role="doc-noteref"><sup>40</sup></a> An espresso machine that can't hold boiler pressure is not merchantable. A neighbor selling a used machine at a yard sale gives no such warranty.</p>
+<p data-block-id="laywf0" data-audio-id="laywf0">Merchantability is measured against what is ordinary, not against perfection. In <a href="https://www.courtlistener.com/opinion/2217282/webster-v-blue-ship-tea-room-inc/"><em>Webster v. Blue Ship Tea Room, Inc.</em></a> (1964), a diner at a Boston restaurant got a fish bone lodged in her throat while eating fish chowder. After reviewing New England chowder recipes, none of which called for removing every bone, the Supreme Judicial Court of Massachusetts held that there was no breach. Diners should expect to find a bone in fish chowder.<a href="#fn41" class="footnote-ref" id="fnref41" role="doc-noteref"><sup>41</sup></a></p>
+<p data-block-id="9teg8d" data-audio-id="9teg8d"><strong>Fitness for a particular purpose.</strong> This warranty arises when the seller has reason to know of a particular purpose the buyer needs the goods for, and that the buyer is relying on the seller's skill or judgment to pick suitable goods.<a href="#fn42" class="footnote-ref" id="fnref42" role="doc-noteref"><sup>42</sup></a> Any seller can give it, merchant or not. In <em>Bayliner</em>, the fitness claim failed because the buyer, though he mentioned offshore fishing and discussed speed, didn't show he told the salesperson he needed a specific top speed.</p>
+<p data-block-id="yw4hf8" data-audio-id="yw4hf8"><strong>Course of dealing and usage of trade.</strong> Other implied warranties can arise from how the parties have dealt with each other before or from regular practices in the trade.<a href="#fn43" class="footnote-ref" id="fnref43" role="doc-noteref"><sup>43</sup></a></p>
+<div class="term" data-block-id="49bge6" data-audio-id="49bge6">
+<blockquote>
+<p><strong>Implied warranty of merchantability</strong> — A merchant seller's implied promise that goods are fit for their ordinary purposes and would pass without objection in the trade.</p>
+</blockquote>
+</div>
+<h3 data-number="9.5.3" id="disclaimers" data-block-id="61d9kl" data-audio-id="61d9kl"><span class="header-section-number">9.5.3</span> Disclaimers</h3>
+<p data-block-id="k7xszd" data-audio-id="k7xszd">The UCC regulates how sellers can exclude warranties.<a href="#fn44" class="footnote-ref" id="fnref44" role="doc-noteref"><sup>44</sup></a></p>
+<ul>
+<li data-block-id="6wh1m8" data-audio-id="6wh1m8"><strong>Express warranties</strong> are hard to disclaim. A seller can't promise "400 shots a day" and erase it with "no warranties" in fine print, because the disclaimer is ineffective where it can't reasonably be read consistently with the promise. The bigger obstacle for a buyer is often the <strong>parol evidence rule</strong>: if the parties signed a final written contract saying it is their entire agreement, a court may not consider earlier promises left out of it.</li>
+<li data-block-id="r19wl7" data-audio-id="r19wl7"><strong>Merchantability</strong> can be disclaimed only by language that mentions merchantability, and a written disclaimer must be <strong>conspicuous</strong>.</li>
+<li data-block-id="p9kjd4" data-audio-id="p9kjd4"><strong>Fitness</strong> can be disclaimed only by a conspicuous writing.</li>
+<li data-block-id="sghf3p" data-audio-id="sghf3p"><strong>"As is"</strong> or "with all faults" excludes all implied warranties.</li>
+<li data-block-id="mcamwy" data-audio-id="mcamwy"><strong>Examination.</strong> There is no implied warranty about defects the buyer's inspection (or refused inspection) should have revealed.</li>
+</ul>
+<p data-block-id="bt0gcf" data-audio-id="bt0gcf">A term is <strong>conspicuous</strong> if a reasonable person ought to have noticed it, such as a heading in capitals or contrasting type. A disclaimer in the same small gray type as everything else often fails.</p>
+<div class="term" data-block-id="b8kwbl" data-audio-id="b8kwbl">
+<blockquote>
+<p><strong>Disclaimer</strong> — Contract language that excludes or limits a warranty. A disclaimer of merchantability must mention merchantability, and a written disclaimer of implied warranties must be conspicuous.</p>
+</blockquote>
+</div>
+<div class="caution" data-block-id="blyghr" data-audio-id="blyghr">
+<blockquote>
+<p>A <strong>disclaimer</strong> and a <strong>limitation of remedy</strong> are different tools, and contracts usually use both. A disclaimer limits <em>what the seller promised</em>. A limitation of remedy limits <em>what the buyer gets</em> when a promise is broken ("repair or replacement only"). A buyer can win on the first and still be stuck with the second, unless the limited remedy fails of its essential purpose.</p>
+</blockquote>
+</div>
+<h3 data-number="9.5.4" id="privity-and-the-magnuson-moss-warranty-act" data-block-id="r59enu" data-audio-id="r59enu"><span class="header-section-number">9.5.4</span> Privity and the Magnuson-Moss Warranty Act</h3>
+<p data-block-id="57saos" data-audio-id="57saos">Traditionally only the buyer, in <strong>privity</strong> with the seller, could sue for breach of warranty. The UCC extends warranties at least to the buyer's household members and guests injured by the goods, and many states go further.<a href="#fn45" class="footnote-ref" id="fnref45" role="doc-noteref"><sup>45</sup></a></p>
+<p data-block-id="22ixqg" data-audio-id="22ixqg">The federal <strong>Magnuson-Moss Warranty Act</strong> governs written warranties on <strong>consumer products</strong>, goods normally used for personal, family, or household purposes.<a href="#fn46" class="footnote-ref" id="fnref46" role="doc-noteref"><sup>46</sup></a> It doesn't require a warranty, but one that is given must be disclosed clearly, made available before the sale, and labeled "full" or "limited." A supplier that gives a written warranty can't disclaim the implied warranties, though a limited warranty may limit their duration to that of the written warranty. Consumers who win can recover attorney's fees. A commercial espresso machine for a café probably isn't a consumer product, but a home machine is.</p>
+<h2 data-number="9.6" id="featured-case-hill-v.-gateway-2000" data-block-id="lnxput" data-audio-id="lnxput"><span class="header-section-number">9.6</span> Featured Case: <em>Hill v. Gateway 2000</em></h2>
+<p data-block-id="b2vb0b" data-audio-id="b2vb0b"><strong><a href="https://www.courtlistener.com/opinion/734160/rich-hill-and-enza-hill-on-behalf-of-a-class-of-persons-similarly-situated/"><em>Hill v. Gateway 2000, Inc.</em></a>, 105 F.3d 1147 (7th Cir. 1997).</strong> Rich and Enza Hill ordered a Gateway computer by telephone and paid with a credit card. The box arrived with Gateway's "Standard Terms," which said they would govern unless the customer returned the computer within 30 days. One term was an arbitration clause. The Hills kept the computer longer than 30 days, then complained about its components and performance and filed a class action in federal court. The district court refused Gateway's request to send the case to arbitration. The Seventh Circuit, in an opinion by Judge Frank Easterbrook, reversed and ordered arbitration.<a href="#fn47" class="footnote-ref" id="fnref47" role="doc-noteref"><sup>47</sup></a></p>
+<p data-block-id="xaeoud" data-audio-id="xaeoud">The court relied on its decision a year earlier in <a href="https://www.courtlistener.com/opinion/720542/procd-inc-v-zeidenberg/"><em>ProCD, Inc. v. Zeidenberg</em></a>, which held that a license inside a software box bound a buyer who used the software after having a chance to read the license and reject it by returning the product.<a href="#fn48" class="footnote-ref" id="fnref48" role="doc-noteref"><sup>48</sup></a> Its key points:</p>
+<ul>
+<li data-block-id="7yqvm8" data-audio-id="7yqvm8"><strong>The seller can invite acceptance by conduct.</strong> Gateway's offer was in effect: keep the computer past 30 days and you accept our terms, or return it. Under UCC §2-204, a contract can be formed in any manner that shows agreement, and the Hills accepted by keeping the computer.</li>
+<li data-block-id="wfz3dr" data-audio-id="wfz3dr"><strong>"Money now, terms later" is commercially sensible.</strong> Paying before seeing full terms is common for airline tickets and insurance. Making a phone salesperson read pages of terms aloud would slow every sale without helping buyers, who can ask for the terms in advance if they want them.</li>
+<li data-block-id="4jtcts" data-audio-id="4jtcts"><strong>Unread terms still bind.</strong> A contract need not be read to be effective. People who accept take the risk that unread terms will prove unwelcome.</li>
+<li data-block-id="pl7y4x" data-audio-id="pl7y4x"><strong>§2-207 didn't help the Hills.</strong> The court said the battle-of-the-forms rule was irrelevant to a deal with only one form, and it refused to limit <em>ProCD</em> to software.</li>
+</ul>
+<p data-block-id="i9v2hf" data-audio-id="i9v2hf"><strong>Why this case:</strong> It applies the UCC's flexible formation rule to a transaction every student recognizes: buying something and finding the terms inside the box. Today's order confirmations with linked terms and app licenses descend from it.</p>
+<p data-block-id="53ulb2" data-audio-id="53ulb2"><strong>Discussion question:</strong> Is "money now, terms later" fair to consumers? Compare <a href="https://www.courtlistener.com/opinion/7108367/specht-v-netscape-communications-corp/"><em>Specht v. Netscape Communications Corp.</em></a> from <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>, where users weren't bound by terms they had no reason to see.<a href="#fn49" class="footnote-ref" id="fnref49" role="doc-noteref"><sup>49</sup></a> What did the Hills have reason to know that the Netscape users didn't?</p>
+<div class="caution" data-block-id="hnngus" data-audio-id="hnngus">
+<blockquote>
+<p><em>Hill</em> is one circuit's view, not the law everywhere. In <a href="https://www.courtlistener.com/opinion/2503865/klocek-v-gateway-inc/"><em>Klocek v. Gateway, Inc.</em></a> (2000), a federal court in Kansas declined to follow it. The court treated the buyer as the offeror, Gateway as accepting by shipping, and the terms in the box as proposals under §2-207 that a non-merchant buyer didn't accept merely by keeping the computer.<a href="#fn50" class="footnote-ref" id="fnref50" role="doc-noteref"><sup>50</sup></a> Earlier, in <a href="https://www.courtlistener.com/opinion/564982/step-saver-data-systems-inc-v-wyse-technology-and-the-software-link-inc/"><em>Step-Saver Data Systems, Inc. v. Wyse Technology</em></a> (1991), the Third Circuit called a license printed on a software box "one more form in a battle of forms" and held that its warranty disclaimer and limitation of remedies never joined a contract already formed by phone.<a href="#fn51" class="footnote-ref" id="fnref51" role="doc-noteref"><sup>51</sup></a> Many courts have followed <em>Hill</em>, but results depend on the jurisdiction and on when a court finds the contract was formed. And <em>Hill</em> doesn't make every term in the box enforceable. Terms can still be unconscionable, and disclaimers must still meet §2-316.</p>
+</blockquote>
+</div>
+<h3 data-number="9.6.1" id="practice-apply-hill-v.-gateway-to-a-cafés-espresso-machine" data-block-id="4e8hy5" data-audio-id="4e8hy5"><span class="header-section-number">9.6.1</span> Practice: Apply <em>Hill v. Gateway</em> to a Café's Espresso Machine</h3>
+<p data-block-id="lcr9dl" data-audio-id="lcr9dl">Businesses buy equipment the way the Hills bought their computer: a call, a chat, a card number, and a box with a booklet nobody reads. In this exercise your own AI assistant plays the owner of an espresso bar whose $28,400 machine keeps breaking down. You interview him as a purchasing and operations analyst for the restaurant group that now owns most of his business, then get a debrief on how well you gathered the facts and explained the law.</p>
+<div id="terms-in-the-box" class="interview">
+</div>
+<div class="note" data-block-id="g0xq2i" data-audio-id="g0xq2i">
+<blockquote>
+<p><strong>Tech Focus: Smart Goods, Digital Assets, and AI Buyers</strong></p>
+<p>Article 2 was written for tractors and textiles. Today one purchase can bundle hardware, software, cloud services, and AI features, and the buyer may be software.</p>
+<p><strong>The 2022 UCC amendments.</strong> In 2022 the UCC's sponsors approved amendments aimed at emerging technologies. Two parts matter here. A new <strong>Article 12</strong> sets rules for transferring <strong>controllable electronic records</strong>, such as many cryptocurrencies and other blockchain tokens, so that a good-faith buyer who obtains "control" of one for value takes it free of competing claims, and so these assets can serve as collateral under predictable rules. And Articles 2 and 2A now address <strong>hybrid transactions</strong>, single deals that combine goods with services, software, or other property. If the goods aspects predominate, Article 2 applies, though other law may still govern the non-goods aspects. If they don't predominate, Article 2's provisions that relate primarily to the goods still apply to the goods. That replaces the all-or-nothing predominant-factor test with a more targeted one: a machine sold with a cloud subscription can carry Article 2 warranties even if the subscription is governed by other law.</p>
+<p>As of this writing, more than 30 states and the District of Columbia have adopted the amendments, including California, Delaware, and Florida. New York enacted them in December 2025, effective in June 2026. Adoption isn't universal, so check the governing state's current UCC.</p>
+<p><strong>Warranties on goods with AI features.</strong> A grinder that dials in shots automatically or a camera that identifies intruders is still goods, with the warranties covered in this chapter. Some problems are new:</p>
+<ul>
+<li><strong>AI marketing claims are express warranties.</strong> "Our AI catches 99 percent of defects" is a specific statement of fact, not puffery. Regulators watch these claims too. In 2024 the Federal Trade Commission announced "Operation AI Comply," enforcement actions against companies it said made deceptive AI claims. Its priorities have shifted since, so check current guidance.</li>
+<li><strong>Merchantability for a feature that's sometimes wrong.</strong> AI outputs are probabilistic. Courts haven't settled how the ordinary-purpose standard applies to a feature that is right most of the time. The answer will likely turn on what buyers reasonably expect, as in <em>Webster</em>.</li>
+<li><strong>Updates after the sale.</strong> A warranty is generally breached at tender, but AI features change through over-the-air updates. Whether an update that degrades a feature breaches a warranty, or restarts the limitations period, is largely unsettled.</li>
+<li><strong>Licenses.</strong> AI features usually come with a clickwrap license that disclaims implied warranties and limits remedies. Under <em>Hill</em> and <em>ProCD</em>, such terms often bind the buyer if they meet §2-316.</li>
+</ul>
+<p><strong>AI purchasing agents.</strong> Inventory systems reorder supplies, and AI agents now compare suppliers and complete checkout. <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> explained that UETA lets electronic agents form contracts even if no person reviews their actions, and that E-SIGN recognizes contracts formed by agents whose actions are attributable to the person bound.<a href="#fn52" class="footnote-ref" id="fnref52" role="doc-noteref"><sup>52</sup></a> So when a restaurant's agent orders 40 cases of oat milk, the restaurant has made a sale-of-goods contract, and the UCC applies as usual. UETA lets an <em>individual</em> dealing with another party's electronic agent avoid an inadvertent error if the system gave no way to correct it and the individual acts promptly.<a href="#fn53" class="footnote-ref" id="fnref53" role="doc-noteref"><sup>53</sup></a> That doesn't clearly cover a business whose <em>own</em> agent orders 400 cases instead of 40. Whether a business is bound when its agent exceeds its instructions is an agency question, taken up in <a href="10.html#agency" class="book-link">Chapter 10. Agency</a>, and few courts have decided it for AI agents. And when a buyer's bot and a seller's system swap terms, §2-207 still applies, with no human reading either side's terms. A business that lets AI buy for it should set spending limits, require human approval for large or unusual orders, and control which terms its agent can accept.</p>
+</blockquote>
+</div>
+<h2 data-number="9.7" id="a-sales-contract-checklist" data-block-id="boshny" data-audio-id="boshny"><span class="header-section-number">9.7</span> A Sales Contract Checklist</h2>
+<p data-block-id="5djaaa" data-audio-id="5djaaa">Work through these questions for any fact pattern involving goods. They build on the checklist in <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>.</p>
+<ol type="1">
+<li data-block-id="3nh5bx" data-audio-id="3nh5bx"><strong>Does Article 2 or 2A apply?</strong> Are these goods? A sale or a lease? If goods are mixed with services or software, which predominates, and has the state adopted the 2022 hybrid rule?</li>
+<li data-block-id="x0tnd6" data-audio-id="x0tnd6"><strong>Who is a merchant?</strong> Is the seller a merchant in these goods (for merchantability)? Are both parties in business (for firm offers, confirmations, and §2-207)?</li>
+<li data-block-id="9coqys" data-audio-id="9coqys"><strong>Was a contract formed, and when?</strong> Did conduct show agreement? Do gap fillers supply open terms? Was there a firm offer?</li>
+<li data-block-id="4wzmey" data-audio-id="4wzmey"><strong>What are the terms?</strong> If forms were exchanged, apply §2-207. If terms arrived later, does your jurisdiction follow <em>Hill</em> or <em>Klocek</em>?</li>
+<li data-block-id="q0adxd" data-audio-id="q0adxd"><strong>Is there a sufficient writing</strong> for a sale of $500 or more, or an exception?</li>
+<li data-block-id="ribcq5" data-audio-id="ribcq5"><strong>Who bore the risk of loss?</strong> Shipment or destination contract? Goods held by a warehouse? Merchant seller? Did a breach shift the risk?</li>
+<li data-block-id="zeomvh" data-audio-id="zeomvh"><strong>Did each side perform?</strong> Perfect tender or an exception? Did the buyer inspect, accept, reject, or revoke in time, and give notice of breach?</li>
+<li data-block-id="ylzpp6" data-audio-id="ylzpp6"><strong>What warranties were given, and were any disclaimed?</strong> Does Magnuson-Moss apply?</li>
+<li data-block-id="npnxie" data-audio-id="npnxie"><strong>What remedies are available?</strong> Is a remedy limited, and has it failed of its essential purpose? Is the claim within four years?</li>
+<li data-block-id="ymj7f3" data-audio-id="ymj7f3"><strong>Did software or an AI agent make any part of the deal?</strong> Whose actions are they legally?</li>
+</ol>
+<h2 data-number="9.8" id="exercises" data-block-id="ct0ufv" data-audio-id="ct0ufv"><span class="header-section-number">9.8</span> Exercises</h2>
+<p data-block-id="s4dp47" data-audio-id="s4dp47"><strong>1. Goods or services?</strong> Decide whether Article 2 applies, and why:</p>
+<ol type="a">
+<li data-block-id="cdtmgu" data-audio-id="cdtmgu">A bakery pays a contractor $42,000 to supply and install a deck oven, of which $6,000 is labor.</li>
+<li data-block-id="tnxykj" data-audio-id="tnxykj">A hospital buys a year of access to a cloud scheduling platform.</li>
+<li data-block-id="m03zza" data-audio-id="m03zza">A restaurant hires a muralist to paint its dining room. The muralist supplies the paint.</li>
+<li data-block-id="g2lziy" data-audio-id="g2lziy">A café buys an espresso machine with a two-year remote-monitoring subscription. Would your answer change under the 2022 hybrid-transaction rule?</li>
+</ol>
+<p data-block-id="kf235h" data-audio-id="kf235h"><strong>2. The battle of the forms.</strong> Coastal Kitchens sends Delmar Paper Co. this purchase order:</p>
+<blockquote data-block-id="9yz49l" data-audio-id="9yz49l">
+<p><strong>PURCHASE ORDER 1187.</strong> 2,000 cases of 12-oz compostable cups at $46 per case, F.O.B. Buyer's warehouse, delivery by November 15. (a) Seller warrants goods merchantable. (b) Buyer may return defective goods for full credit within 60 days. (c) This order is limited to its own terms; Buyer objects to any additional or different terms.</p>
+</blockquote>
+<p data-block-id="ckn8ty" data-audio-id="ckn8ty">Delmar replies:</p>
+<blockquote data-block-id="m2faoe" data-audio-id="m2faoe">
+<p><strong>ORDER ACKNOWLEDGMENT.</strong> We confirm PO 1187 for 2,000 cases at $46, ship by November 15. Seller's terms apply: (1) Goods sold without warranty of merchantability. (2) Seller's liability is limited to replacement of defective goods. (3) Claims must be made within 10 days of delivery. (4) Disputes go to arbitration in Delmar's home city.</p>
+</blockquote>
+<ol type="a">
+<li data-block-id="39mrsb" data-audio-id="39mrsb">Was a contract formed, and on whose terms?</li>
+<li data-block-id="sxbt9f" data-audio-id="sxbt9f">Which of Delmar's four terms, if any, are part of the contract? Treat each separately.</li>
+<li data-block-id="6ww1ky" data-audio-id="6ww1ky">Would your answers change if the purchase order lacked term (c)?</li>
+<li data-block-id="2yeetz" data-audio-id="2yeetz">Rewrite one sentence of Delmar's acknowledgment so that its terms would control next time, and explain what that costs Delmar.</li>
+<li data-block-id="d3l3ug" data-audio-id="d3l3ug">The truck carrying the cups crashes on the highway. Who bears the loss?</li>
+</ol>
+<p data-block-id="ouhcna" data-audio-id="ouhcna"><strong>3. Risk of loss.</strong> A furniture dealer sells a sectional to a customer, who pays and says they'll pick it up Saturday. On Thursday a fire destroys the showroom and the sectional. Who bears the loss? What if the seller were a neighbor selling from their garage?</p>
+<p data-block-id="bdus5z" data-audio-id="bdus5z"><strong>4. Warranty or puffery?</strong> Does each statement create an express warranty?</p>
+<ol type="a">
+<li data-block-id="9tv7p2" data-audio-id="9tv7p2">"This walk-in cooler is the best in its class."</li>
+<li data-block-id="kkmhnj" data-audio-id="kkmhnj">"This cooler holds 36°F with the door opened 60 times an hour."</li>
+<li data-block-id="ggwakm" data-audio-id="ggwakm">A salesperson's chat message: "Most customers get ten years out of this unit."</li>
+<li data-block-id="3c1w7t" data-audio-id="3c1w7t">"Our AI-powered oven never burns a batch."</li>
+</ol>
+<p data-block-id="nrv8pf" data-audio-id="nrv8pf"><strong>5. Remedies.</strong> A caterer buys a $19,000 refrigerated van and accepts it despite a small dent. Three weeks later the refrigeration fails, spoiling $2,500 of food. The dealer repairs it twice, and it fails again. The contract limits remedies to repair of defective parts and excludes consequential damages. What are the caterer's options? Discuss acceptance, revocation, notice, failure of essential purpose, and the damages exclusion.</p>
+<p data-block-id="bf4cev" data-audio-id="bf4cev"><strong>6. The AI purchasing agent.</strong> A bakery sets up an AI agent to reorder supplies within a $5,000 weekly budget. After a sensor error, the agent orders 40 tons of butter instead of 4 from a dairy whose system accepts automatically. The dairy's online terms, which the agent "agreed" to, include a no-returns clause and an arbitration clause.</p>
+<ol type="a">
+<li data-block-id="i8vm4g" data-audio-id="i8vm4g">Is there a contract? Use UETA and the UCC formation rules.</li>
+<li data-block-id="rxu7q7" data-audio-id="rxu7q7">Can the bakery use UETA's error provision? Why might it not apply?</li>
+<li data-block-id="pi1z6v" data-audio-id="pi1z6v">The owner wants to ask a public AI tool whether the bakery is stuck with the butter. What should and shouldn't the owner type in, and what should they do with the answer?</li>
+<li data-block-id="f9gj50" data-audio-id="f9gj50">Write three rules the bakery should set for its agent.</li>
+</ol>
+<h2 data-number="9.9" id="short-case-summaries" data-block-id="xm66m8" data-audio-id="xm66m8"><span class="header-section-number">9.9</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="5i9oqq" data-audio-id="5i9oqq"><strong><em>Bonebrake v. Cox</em>, 499 F.2d 951 (8th Cir. 1974).</strong> A contract to sell and install used bowling equipment was predominantly a sale of goods under the UCC despite substantial installation work. <em>(Scope of Article 2)</em></li>
+<li data-block-id="lxhgtu" data-audio-id="lxhgtu"><strong><em>Step-Saver Data Systems, Inc. v. Wyse Technology</em>, 939 F.2d 91 (3d Cir. 1991).</strong> A license printed on a software box was treated under §2-207, and its warranty disclaimer and remedy limitation did not become part of a contract already formed. <em>(Battle of the forms)</em></li>
+<li data-block-id="87sr3t" data-audio-id="87sr3t"><strong><em>ProCD, Inc. v. Zeidenberg</em>, 86 F.3d 1447 (7th Cir. 1996).</strong> A shrinkwrap software license was enforceable against a buyer who used the software after having the chance to read and reject the terms. <em>(Formation under the UCC)</em></li>
+<li data-block-id="x4uc74" data-audio-id="x4uc74"><strong><em>Hill v. Gateway 2000, Inc.</em>, 105 F.3d 1147 (7th Cir. 1997).</strong> Terms in the box with a computer, including an arbitration clause, bound buyers who kept it past the 30-day return period. <em>(Formation under the UCC)</em></li>
+<li data-block-id="atglt3" data-audio-id="atglt3"><strong><em>Klocek v. Gateway, Inc.</em>, 104 F. Supp. 2d 1332 (D. Kan. 2000).</strong> Declining to follow <em>Hill</em>, the court treated terms in the box as §2-207 proposals that a consumer didn't accept by keeping the computer. <em>(Formation under the UCC)</em></li>
+<li data-block-id="h2o27j" data-audio-id="h2o27j"><strong><em>Specht v. Netscape Communications Corp.</em>, 306 F.3d 17 (2d Cir. 2002).</strong> Users who downloaded software without seeing license terms below the download button weren't bound by them. <em>(Featured case comparison)</em></li>
+<li data-block-id="6k7s4b" data-audio-id="6k7s4b"><strong><em>Daughtrey v. Ashe</em>, 243 Va. 73, 413 S.E.2d 336 (1992).</strong> A jeweler's appraisal describing diamonds by specific grades created an express warranty. <em>(Express warranties)</em></li>
+<li data-block-id="9hq69c" data-audio-id="9hq69c"><strong><em>Bayliner Marine Corp. v. Crow</em>, 257 Va. 121, 509 S.E.2d 499 (1999).</strong> Speed charts for a differently equipped boat and a brochure's general praise were not express warranties, and the implied-warranty claims also failed. <em>(Express warranties and puffery)</em></li>
+<li data-block-id="c3b8rz" data-audio-id="c3b8rz"><strong><em>Webster v. Blue Ship Tea Room, Inc.</em>, 347 Mass. 421, 198 N.E.2d 309 (1964).</strong> A fish bone in fish chowder didn't breach the implied warranty of merchantability, because diners should expect one. <em>(Implied warranties)</em></li>
+</ul>
+<h2 data-number="9.10" id="summary" data-block-id="p50lzf" data-audio-id="p50lzf"><span class="header-section-number">9.10</span> Summary</h2>
+<p data-block-id="9omypu" data-audio-id="9omypu">UCC Article 2 governs sales of goods, and Article 2A governs leases of them. For contracts mixing goods and services, most courts ask which predominates, and the 2022 amendments add a more targeted hybrid-transaction rule where adopted. Some rules apply only to merchants, either merchants in the goods or, more broadly, anyone in business.</p>
+<p data-block-id="l2x6re" data-audio-id="l2x6re">The UCC makes contracts easier to form. Conduct can show agreement, gap fillers supply open terms, a merchant's signed firm offer is irrevocable for up to three months, and modifications need no consideration. Under §2-207, a definite acceptance forms a contract despite new terms; between merchants, additional terms join unless they materially alter the deal or draw an objection, and most courts knock out conflicting terms. <em>Hill v. Gateway</em> holds that a buyer can accept terms that arrive with the goods by keeping them, though not every court agrees. Sales of $500 or more need a signed writing, subject to exceptions such as the merchant's confirmation.</p>
+<p data-block-id="gzwn6t" data-audio-id="gzwn6t">Risk of loss passes on delivery to the carrier in a shipment contract and on tender at the destination in a destination contract. The seller owes a perfect tender, softened by cure, installment rules, and impracticability, and the buyer must accept or reject in time and give notice of breach. Remedies such as resale and cover aim to put the injured party where performance would have, and limited remedies are enforced unless they fail of their essential purpose.</p>
+<p data-block-id="fsygyd" data-audio-id="fsygyd">Sellers give warranties of title, express warranties, and the implied warranties of merchantability and fitness. Implied warranties can be disclaimed by specific, conspicuous language or "as is," but express warranties are hard to disclaim, and Magnuson-Moss limits disclaimers on consumer products. These rules now reach goods with AI features and orders placed by AI agents, where many questions are unsettled.</p>
+<p data-block-id="64ipk3" data-audio-id="64ipk3">Sales run through people and tools acting for others: the salesperson promising volume in a chat, the manager signing a purchase order, and now the software agent that clicks "buy." The next chapter, <a href="10.html#agency" class="book-link">Chapter 10. Agency</a>, asks when they can bind the business they act for.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>U.C.C. §§ 2-102, 2-105(1) (Am. L. Inst. &amp; Unif. L. Comm'n).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>U.C.C. § 2-106(1).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>U.C.C. § 2-104(1) &amp; cmt. 2.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>Bonebrake v. Cox</em>, 499 F.2d 951 (8th Cir. 1974).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>U.C.C. § 2A-103(1)(j).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>U.C.C. §§ 2A-103(1)(g), 2A-209, 2A-407.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>U.C.C. § 2-204.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>U.C.C. §§ 2-305, 2-308, 2-309, 2-310.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>U.C.C. § 2-306(1).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>U.C.C. § 2-205.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>U.C.C. § 2-206.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>U.C.C. § 2-207 &amp; cmts. 4–6.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>U.C.C. § 2-209.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>U.C.C. § 2-201.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>U.C.C. § 2-501.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>U.C.C. § 2-401.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>U.C.C. §§ 2-319, 2-320, 2-503, 2-504, 2-509(1).<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>U.C.C. § 2-509(2)–(3).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>U.C.C. § 2-510.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>U.C.C. § 2-403.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>U.C.C. §§ 1-201(b)(20), 1-304.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>U.C.C. § 2-503(1).<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>U.C.C. § 2-601.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>U.C.C. § 2-508.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>U.C.C. § 2-612.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>U.C.C. § 2-615.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>U.C.C. §§ 2-513, 2-602, 2-606.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>U.C.C. § 2-607(2)–(3).<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>U.C.C. § 2-608.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>U.C.C. § 2-610.<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>U.C.C. § 2-609.<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>U.C.C. §§ 2-703 to 2-716.<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>U.C.C. § 2-715(2).<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>U.C.C. § 2-719.<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>U.C.C. § 2-725.<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>U.C.C. § 2-312.<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn37"><p>U.C.C. § 2-313.<a href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn38"><p><em>Daughtrey v. Ashe</em>, 243 Va. 73, 413 S.E.2d 336 (1992).<a href="#fnref38" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn39"><p><em>Bayliner Marine Corp. v. Crow</em>, 257 Va. 121, 509 S.E.2d 499 (1999).<a href="#fnref39" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn40"><p>U.C.C. § 2-314.<a href="#fnref40" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn41"><p><em>Webster v. Blue Ship Tea Room, Inc.</em>, 347 Mass. 421, 198 N.E.2d 309 (1964).<a href="#fnref41" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn42"><p>U.C.C. § 2-315.<a href="#fnref42" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn43"><p>U.C.C. §§ 1-303, 2-314(3).<a href="#fnref43" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn44"><p>U.C.C. §§ 1-201(b)(10), 2-202, 2-316.<a href="#fnref44" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn45"><p>U.C.C. § 2-318.<a href="#fnref45" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn46"><p>Magnuson-Moss Warranty—Federal Trade Commission Improvement Act, 15 U.S.C. §§ 2301–2312; 16 C.F.R. pts. 700–703.<a href="#fnref46" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn47"><p><em>Hill v. Gateway 2000, Inc.</em>, 105 F.3d 1147 (7th Cir. 1997).<a href="#fnref47" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn48"><p><em>ProCD, Inc. v. Zeidenberg</em>, 86 F.3d 1447 (7th Cir. 1996).<a href="#fnref48" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn49"><p><em>Specht v. Netscape Commc'ns Corp.</em>, 306 F.3d 17 (2d Cir. 2002).<a href="#fnref49" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn50"><p><em>Klocek v. Gateway, Inc.</em>, 104 F. Supp. 2d 1332 (D. Kan. 2000).<a href="#fnref50" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn51"><p><em>Step-Saver Data Sys., Inc. v. Wyse Tech.</em>, 939 F.2d 91 (3d Cir. 1991).<a href="#fnref51" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn52"><p>Unif. Elec. Transactions Act § 14 (Unif. L. Comm'n 1999); 15 U.S.C. § 7001(h).<a href="#fnref52" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn53"><p>Unif. Elec. Transactions Act § 10(2).<a href="#fnref53" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"ik1so2","src":"/audio/blaw/ik1so2.mp3"},{"id":"gxcmgn","src":"/audio/blaw/gxcmgn.mp3"},{"id":"9v8lsm","src":"/audio/blaw/9v8lsm.mp3"},{"id":"3g0gz5","src":"/audio/blaw/3g0gz5.mp3"},{"id":"77m70b","src":"/audio/blaw/77m70b.mp3"},{"id":"8zokps","src":"/audio/blaw/8zokps.mp3"},{"id":"mwkc0p","src":"/audio/blaw/mwkc0p.mp3"},{"id":"pylwfh","src":"/audio/blaw/pylwfh.mp3"},{"id":"2dh9rs","src":"/audio/blaw/2dh9rs.mp3"},{"id":"xmb8qz","src":"/audio/blaw/xmb8qz.mp3"},{"id":"cvvss6","src":"/audio/blaw/cvvss6.mp3"},{"id":"4o03rd","src":"/audio/blaw/4o03rd.mp3"},{"id":"drkix8","src":"/audio/blaw/drkix8.mp3"},{"id":"md0rtc","src":"/audio/blaw/md0rtc.mp3"},{"id":"b6bjh0","src":"/audio/blaw/b6bjh0.mp3"},{"id":"t6y1w4","src":"/audio/blaw/t6y1w4.mp3"},{"id":"o6h089","src":"/audio/blaw/o6h089.mp3"},{"id":"my6nig","src":"/audio/blaw/my6nig.mp3"},{"id":"irvhmz","src":"/audio/blaw/irvhmz.mp3"},{"id":"662f8t","src":"/audio/blaw/662f8t.mp3"},{"id":"88m57g","src":"/audio/blaw/88m57g.mp3"},{"id":"kueoi3","src":"/audio/blaw/kueoi3.mp3"},{"id":"yfhkvy","src":"/audio/blaw/yfhkvy.mp3"},{"id":"e4fx1z","src":"/audio/blaw/e4fx1z.mp3"},{"id":"y0brjm","src":"/audio/blaw/y0brjm.mp3"},{"id":"bl9dtb","src":"/audio/blaw/bl9dtb.mp3"},{"id":"m7or0d","src":"/audio/blaw/m7or0d.mp3"},{"id":"ilwk0s","src":"/audio/blaw/ilwk0s.mp3"},{"id":"d22jeq","src":"/audio/blaw/d22jeq.mp3"},{"id":"d90ulh","src":"/audio/blaw/d90ulh.mp3"},{"id":"m739zq","src":"/audio/blaw/m739zq.mp3"},{"id":"6mhn9s","src":"/audio/blaw/6mhn9s.mp3"},{"id":"cv7erk","src":"/audio/blaw/cv7erk.mp3"},{"id":"8d0x3v","src":"/audio/blaw/8d0x3v.mp3"},{"id":"7s07v6","src":"/audio/blaw/7s07v6.mp3"},{"id":"jjl83w","src":"/audio/blaw/jjl83w.mp3"},{"id":"kftmv0","src":"/audio/blaw/kftmv0.mp3"},{"id":"5qia9p","src":"/audio/blaw/5qia9p.mp3"},{"id":"0i6xwu","src":"/audio/blaw/0i6xwu.mp3"},{"id":"4k0bg0","src":"/audio/blaw/4k0bg0.mp3"},{"id":"s4rgpp","src":"/audio/blaw/s4rgpp.mp3"},{"id":"q63hja","src":"/audio/blaw/q63hja.mp3"},{"id":"cgt6eo","src":"/audio/blaw/cgt6eo.mp3"},{"id":"7wywxn","src":"/audio/blaw/7wywxn.mp3"},{"id":"nepkbs","src":"/audio/blaw/nepkbs.mp3"},{"id":"1fcrvo","src":"/audio/blaw/1fcrvo.mp3"},{"id":"cfmvsa","src":"/audio/blaw/cfmvsa.mp3"},{"id":"kktys8","src":"/audio/blaw/kktys8.mp3"},{"id":"qu6czr","src":"/audio/blaw/qu6czr.mp3"},{"id":"q6wl2h","src":"/audio/blaw/q6wl2h.mp3"},{"id":"slqc5f","src":"/audio/blaw/slqc5f.mp3"},{"id":"4ywktq","src":"/audio/blaw/4ywktq.mp3"},{"id":"q96i02","src":"/audio/blaw/q96i02.mp3"},{"id":"o6avpo","src":"/audio/blaw/o6avpo.mp3"},{"id":"dhgjzy","src":"/audio/blaw/dhgjzy.mp3"},{"id":"6kdvci","src":"/audio/blaw/6kdvci.mp3"},{"id":"d695nb","src":"/audio/blaw/d695nb.mp3"},{"id":"wj3jnd","src":"/audio/blaw/wj3jnd.mp3"},{"id":"tdtdxk","src":"/audio/blaw/tdtdxk.mp3"},{"id":"b90qmm","src":"/audio/blaw/b90qmm.mp3"},{"id":"dwedvp","src":"/audio/blaw/dwedvp.mp3"},{"id":"2ttzsn","src":"/audio/blaw/2ttzsn.mp3"},{"id":"tj8aq8","src":"/audio/blaw/tj8aq8.mp3"},{"id":"070qea","src":"/audio/blaw/070qea.mp3"},{"id":"9h24kd","src":"/audio/blaw/9h24kd.mp3"},{"id":"mrzusn","src":"/audio/blaw/mrzusn.mp3"},{"id":"ghasym","src":"/audio/blaw/ghasym.mp3"},{"id":"5jkbsd","src":"/audio/blaw/5jkbsd.mp3"},{"id":"6ak8cv","src":"/audio/blaw/6ak8cv.mp3"},{"id":"eeicc0","src":"/audio/blaw/eeicc0.mp3"},{"id":"sbva47","src":"/audio/blaw/sbva47.mp3"},{"id":"q0jqry","src":"/audio/blaw/q0jqry.mp3"},{"id":"26ade3","src":"/audio/blaw/26ade3.mp3"},{"id":"7xflb3","src":"/audio/blaw/7xflb3.mp3"},{"id":"3a9vd9","src":"/audio/blaw/3a9vd9.mp3"},{"id":"mfpr15","src":"/audio/blaw/mfpr15.mp3"},{"id":"586yne","src":"/audio/blaw/586yne.mp3"},{"id":"lm41jm","src":"/audio/blaw/lm41jm.mp3"},{"id":"21fwms","src":"/audio/blaw/21fwms.mp3"},{"id":"kjklaq","src":"/audio/blaw/kjklaq.mp3"},{"id":"xixh3f","src":"/audio/blaw/xixh3f.mp3"},{"id":"ytnm6k","src":"/audio/blaw/ytnm6k.mp3"},{"id":"8odef1","src":"/audio/blaw/8odef1.mp3"},{"id":"70jhgb","src":"/audio/blaw/70jhgb.mp3"},{"id":"f76mql","src":"/audio/blaw/f76mql.mp3"},{"id":"nxh4wo","src":"/audio/blaw/nxh4wo.mp3"},{"id":"psimb2","src":"/audio/blaw/psimb2.mp3"},{"id":"3wrm63","src":"/audio/blaw/3wrm63.mp3"},{"id":"s1wsko","src":"/audio/blaw/s1wsko.mp3"},{"id":"qs7olz","src":"/audio/blaw/qs7olz.mp3"},{"id":"48p0yp","src":"/audio/blaw/48p0yp.mp3"},{"id":"wmc264","src":"/audio/blaw/wmc264.mp3"},{"id":"390ar0","src":"/audio/blaw/390ar0.mp3"},{"id":"dzz6xe","src":"/audio/blaw/dzz6xe.mp3"},{"id":"1ib9p2","src":"/audio/blaw/1ib9p2.mp3"},{"id":"lf4yob","src":"/audio/blaw/lf4yob.mp3"},{"id":"tx5pl4","src":"/audio/blaw/tx5pl4.mp3"},{"id":"lxsw9n","src":"/audio/blaw/lxsw9n.mp3"},{"id":"l694st","src":"/audio/blaw/l694st.mp3"},{"id":"7zpthy","src":"/audio/blaw/7zpthy.mp3"},{"id":"3hw0ft","src":"/audio/blaw/3hw0ft.mp3"},{"id":"fysdi5","src":"/audio/blaw/fysdi5.mp3"},{"id":"hzmxwq","src":"/audio/blaw/hzmxwq.mp3"},{"id":"gtedxh","src":"/audio/blaw/gtedxh.mp3"},{"id":"0yesvw","src":"/audio/blaw/0yesvw.mp3"},{"id":"mrz1u9","src":"/audio/blaw/mrz1u9.mp3"},{"id":"ad5wi2","src":"/audio/blaw/ad5wi2.mp3"},{"id":"64fcyk","src":"/audio/blaw/64fcyk.mp3"},{"id":"ahdigy","src":"/audio/blaw/ahdigy.mp3"},{"id":"dq1vjh","src":"/audio/blaw/dq1vjh.mp3"},{"id":"7j70gg","src":"/audio/blaw/7j70gg.mp3"},{"id":"dwyaho","src":"/audio/blaw/dwyaho.mp3"},{"id":"anofg9","src":"/audio/blaw/anofg9.mp3"},{"id":"262cn2","src":"/audio/blaw/262cn2.mp3"},{"id":"wydu56","src":"/audio/blaw/wydu56.mp3"},{"id":"7q5v9z","src":"/audio/blaw/7q5v9z.mp3"},{"id":"laywf0","src":"/audio/blaw/laywf0.mp3"},{"id":"9teg8d","src":"/audio/blaw/9teg8d.mp3"},{"id":"yw4hf8","src":"/audio/blaw/yw4hf8.mp3"},{"id":"49bge6","src":"/audio/blaw/49bge6.mp3"},{"id":"61d9kl","src":"/audio/blaw/61d9kl.mp3"},{"id":"k7xszd","src":"/audio/blaw/k7xszd.mp3"},{"id":"6wh1m8","src":"/audio/blaw/6wh1m8.mp3"},{"id":"r19wl7","src":"/audio/blaw/r19wl7.mp3"},{"id":"p9kjd4","src":"/audio/blaw/p9kjd4.mp3"},{"id":"sghf3p","src":"/audio/blaw/sghf3p.mp3"},{"id":"mcamwy","src":"/audio/blaw/mcamwy.mp3"},{"id":"bt0gcf","src":"/audio/blaw/bt0gcf.mp3"},{"id":"b8kwbl","src":"/audio/blaw/b8kwbl.mp3"},{"id":"blyghr","src":"/audio/blaw/blyghr.mp3"},{"id":"r59enu","src":"/audio/blaw/r59enu.mp3"},{"id":"57saos","src":"/audio/blaw/57saos.mp3"},{"id":"22ixqg","src":"/audio/blaw/22ixqg.mp3"},{"id":"lnxput","src":"/audio/blaw/lnxput.mp3"},{"id":"b2vb0b","src":"/audio/blaw/b2vb0b.mp3"},{"id":"xaeoud","src":"/audio/blaw/xaeoud.mp3"},{"id":"7yqvm8","src":"/audio/blaw/7yqvm8.mp3"},{"id":"wfz3dr","src":"/audio/blaw/wfz3dr.mp3"},{"id":"4jtcts","src":"/audio/blaw/4jtcts.mp3"},{"id":"pl7y4x","src":"/audio/blaw/pl7y4x.mp3"},{"id":"i9v2hf","src":"/audio/blaw/i9v2hf.mp3"},{"id":"53ulb2","src":"/audio/blaw/53ulb2.mp3"},{"id":"hnngus","src":"/audio/blaw/hnngus.mp3"},{"id":"4e8hy5","src":"/audio/blaw/4e8hy5.mp3"},{"id":"lcr9dl","src":"/audio/blaw/lcr9dl.mp3"},{"id":"g0xq2i","src":"/audio/blaw/g0xq2i.mp3"},{"id":"boshny","src":"/audio/blaw/boshny.mp3"},{"id":"5djaaa","src":"/audio/blaw/5djaaa.mp3"},{"id":"3nh5bx","src":"/audio/blaw/3nh5bx.mp3"},{"id":"x0tnd6","src":"/audio/blaw/x0tnd6.mp3"},{"id":"9coqys","src":"/audio/blaw/9coqys.mp3"},{"id":"4wzmey","src":"/audio/blaw/4wzmey.mp3"},{"id":"q0adxd","src":"/audio/blaw/q0adxd.mp3"},{"id":"ribcq5","src":"/audio/blaw/ribcq5.mp3"},{"id":"zeomvh","src":"/audio/blaw/zeomvh.mp3"},{"id":"ylzpp6","src":"/audio/blaw/ylzpp6.mp3"},{"id":"npnxie","src":"/audio/blaw/npnxie.mp3"},{"id":"ymj7f3","src":"/audio/blaw/ymj7f3.mp3"},{"id":"ct0ufv","src":"/audio/blaw/ct0ufv.mp3"},{"id":"s4dp47","src":"/audio/blaw/s4dp47.mp3"},{"id":"cdtmgu","src":"/audio/blaw/cdtmgu.mp3"},{"id":"tnxykj","src":"/audio/blaw/tnxykj.mp3"},{"id":"m03zza","src":"/audio/blaw/m03zza.mp3"},{"id":"g2lziy","src":"/audio/blaw/g2lziy.mp3"},{"id":"kf235h","src":"/audio/blaw/kf235h.mp3"},{"id":"9yz49l","src":"/audio/blaw/9yz49l.mp3"},{"id":"ckn8ty","src":"/audio/blaw/ckn8ty.mp3"},{"id":"m2faoe","src":"/audio/blaw/m2faoe.mp3"},{"id":"39mrsb","src":"/audio/blaw/39mrsb.mp3"},{"id":"sxbt9f","src":"/audio/blaw/sxbt9f.mp3"},{"id":"6ww1ky","src":"/audio/blaw/6ww1ky.mp3"},{"id":"2yeetz","src":"/audio/blaw/2yeetz.mp3"},{"id":"d3l3ug","src":"/audio/blaw/d3l3ug.mp3"},{"id":"ouhcna","src":"/audio/blaw/ouhcna.mp3"},{"id":"bdus5z","src":"/audio/blaw/bdus5z.mp3"},{"id":"9tv7p2","src":"/audio/blaw/9tv7p2.mp3"},{"id":"kkmhnj","src":"/audio/blaw/kkmhnj.mp3"},{"id":"ggwakm","src":"/audio/blaw/ggwakm.mp3"},{"id":"3c1w7t","src":"/audio/blaw/3c1w7t.mp3"},{"id":"nrv8pf","src":"/audio/blaw/nrv8pf.mp3"},{"id":"bf4cev","src":"/audio/blaw/bf4cev.mp3"},{"id":"i8vm4g","src":"/audio/blaw/i8vm4g.mp3"},{"id":"rxu7q7","src":"/audio/blaw/rxu7q7.mp3"},{"id":"pi1z6v","src":"/audio/blaw/pi1z6v.mp3"},{"id":"f9gj50","src":"/audio/blaw/f9gj50.mp3"},{"id":"xm66m8","src":"/audio/blaw/xm66m8.mp3"},{"id":"5i9oqq","src":"/audio/blaw/5i9oqq.mp3"},{"id":"lxhgtu","src":"/audio/blaw/lxhgtu.mp3"},{"id":"87sr3t","src":"/audio/blaw/87sr3t.mp3"},{"id":"x4uc74","src":"/audio/blaw/x4uc74.mp3"},{"id":"atglt3","src":"/audio/blaw/atglt3.mp3"},{"id":"h2o27j","src":"/audio/blaw/h2o27j.mp3"},{"id":"6k7s4b","src":"/audio/blaw/6k7s4b.mp3"},{"id":"9hq69c","src":"/audio/blaw/9hq69c.mp3"},{"id":"c3b8rz","src":"/audio/blaw/c3b8rz.mp3"},{"id":"p50lzf","src":"/audio/blaw/p50lzf.mp3"},{"id":"9omypu","src":"/audio/blaw/9omypu.mp3"},{"id":"l2x6re","src":"/audio/blaw/l2x6re.mp3"},{"id":"gzwn6t","src":"/audio/blaw/gzwn6t.mp3"},{"id":"fsygyd","src":"/audio/blaw/fsygyd.mp3"},{"id":"64ipk3","src":"/audio/blaw/64ipk3.mp3"}]</script></div>
+</div>
+</body>
+</html>

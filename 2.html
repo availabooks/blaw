@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Courts and Dispute Resolution</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="64z0oa" data-audio-id="64z0oa">Chapter 2: Courts and Dispute Resolution</h1><div class="learning" data-block-id="az3zhw" data-audio-id="az3zhw">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Explain jurisdiction (subject-matter, personal, and <em>in rem</em>), venue, and standing to sue.</li>
+<li>Describe how state and federal court systems are structured and how they relate to each other.</li>
+<li>Follow a civil lawsuit from pleadings through discovery, trial, and appeal.</li>
+<li>Compare negotiation, mediation, and arbitration as alternatives to litigation, and evaluate when each one fits a business dispute.</li>
+<li>Analyze how jurisdiction works for online business activity.</li>
+<li>Describe how courts are responding to generative AI in litigation, including disclosure orders and sanctions for fabricated citations.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="lvuahg" data-audio-id="lvuahg">Every business eventually has a dispute it can't settle over the phone. A customer says a product failed, or a supplier says an invoice went unpaid. The owner's first questions are practical. Where will this be decided? Do I have to travel there? What will it cost? The answers depend on rules most people never think about until they are served with a lawsuit.</p>
+<p data-block-id="cikmhr" data-audio-id="cikmhr">Before any court can hear a case on its merits, three threshold questions must be answered: does the court have power over this kind of case, does it have power over these parties, and is this the right location? This chapter answers those questions, follows one lawsuit from start to finish, and closes with the alternatives most businesses prefer to a trial: negotiation, mediation, and arbitration.</p>
+<p data-block-id="y5645r" data-audio-id="y5645r">The chapter builds on <a href="1.html#law,-the-legal-system,-and-business-ethics" class="book-link">Chapter 1. Law, the Legal System, and Business Ethics</a>, which introduced the sources of American law. The limits on where a business can be sued come from the Due Process Clause, which <a href="3.html#constitutional-and-administrative-law" class="book-link">Chapter 3. Constitutional and Administrative Law</a> examines further. And because many disputes are steered out of court by an arbitration clause in a contract, this chapter connects directly to <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>, which covers when online terms like those are binding at all.</p>
+<h2 data-number="2.1" id="jurisdiction-and-venue" data-block-id="hhe4co" data-audio-id="hhe4co"><span class="header-section-number">2.1</span> Jurisdiction and Venue</h2>
+<p data-block-id="enaeg1" data-audio-id="enaeg1"><strong>Jurisdiction</strong> is a court's power to hear a case and issue a binding decision. A court without jurisdiction can't decide a case, and a judgment it issues anyway can be attacked as void. A court needs power over the <em>type of case</em> (subject-matter jurisdiction) and power over the <em>parties or property</em> (personal or <em>in rem</em> jurisdiction).</p>
+<div class="term" data-block-id="gf3crh" data-audio-id="gf3crh">
+<blockquote>
+<p><strong>Jurisdiction</strong> — The authority of a court to hear and decide a particular case. A court needs both subject-matter jurisdiction and jurisdiction over the parties or the property.</p>
+</blockquote>
+</div>
+<h3 data-number="2.1.1" id="subject-matter-jurisdiction" data-block-id="dbph34" data-audio-id="dbph34"><span class="header-section-number">2.1.1</span> Subject-Matter Jurisdiction</h3>
+<p data-block-id="v1d575" data-audio-id="v1d575"><strong>Subject-matter jurisdiction</strong> is power over a category of cases. Courts of <em>limited</em> jurisdiction hear only certain cases: a probate court handles wills and estates, and a small claims court handles cases below a dollar limit. Courts of <em>general</em> jurisdiction, such as the main trial court in most states, can hear almost any case. Parties can't create subject-matter jurisdiction by agreeing to it. If a court lacks it, the case must be dismissed.</p>
+<h3 data-number="2.1.2" id="federal-courts-federal-questions-and-diversity" data-block-id="21o9an" data-audio-id="21o9an"><span class="header-section-number">2.1.2</span> Federal Courts: Federal Questions and Diversity</h3>
+<p data-block-id="30ali5" data-audio-id="30ali5">Federal courts are courts of limited jurisdiction. Under Article III of the Constitution and the statutes passed under it, a federal district court can hear two main kinds of civil cases.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p data-block-id="saxuvc" data-audio-id="saxuvc"><strong>Federal question cases.</strong> A case "arising under" the Constitution, a federal statute, or a treaty can be heard in federal court, whatever the amount at stake.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> A claim that a business violated federal employment discrimination law, trademark law, or antitrust law is a federal question case.</p>
+<p data-block-id="cbbtz2" data-audio-id="cbbtz2"><strong>Diversity of citizenship cases.</strong> A case between citizens of different states can be heard in federal court if the amount in controversy exceeds $75,000.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The rule exists because the framers worried that state courts might favor their own residents. Two details trip students up:</p>
+<ul>
+<li data-block-id="wn3syd" data-audio-id="wn3syd">Diversity must be <strong>complete</strong>. No plaintiff may be a citizen of the same state as any defendant.</li>
+<li data-block-id="1m13og" data-audio-id="1m13og">A corporation is a citizen of <strong>both</strong> its state of incorporation and the state of its principal place of business. A Delaware corporation headquartered in Utah is a citizen of Delaware and Utah.</li>
+</ul>
+<p data-block-id="3z8ccr" data-audio-id="3z8ccr">In a diversity case, the federal court applies the same state law a state court would. The parties get a federal forum, not different rules for who wins.</p>
+<div class="term" data-block-id="nv611m" data-audio-id="nv611m">
+<blockquote>
+<p><strong>Diversity of citizenship</strong> — A basis for federal jurisdiction when the plaintiffs and defendants are citizens of different states (complete diversity) and the amount in controversy exceeds $75,000.</p>
+</blockquote>
+</div>
+<h3 data-number="2.1.3" id="exclusive-and-concurrent-jurisdiction" data-block-id="eb467m" data-audio-id="eb467m"><span class="header-section-number">2.1.3</span> Exclusive and Concurrent Jurisdiction</h3>
+<p data-block-id="e3y0l1" data-audio-id="e3y0l1">Federal courts have <strong>exclusive jurisdiction</strong> over some cases, including bankruptcy, patent and copyright cases, and federal crimes.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> State courts alone hear most state-law cases that don't meet the diversity requirements, such as divorces and most contract and injury cases between residents of the same state.</p>
+<p data-block-id="z9r38q" data-audio-id="z9r38q">When both systems can hear a case, they have <strong>concurrent jurisdiction</strong>. If the plaintiff files in state court, the defendant can generally <strong>remove</strong> the case to federal court, as long as the federal court would have had jurisdiction in the first place.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Businesses sued far from home often prefer federal court, where they expect procedures to be more predictable.</p>
+<h3 data-number="2.1.4" id="personal-jurisdiction" data-block-id="31ucen" data-audio-id="31ucen"><span class="header-section-number">2.1.4</span> Personal Jurisdiction</h3>
+<p data-block-id="f1q72r" data-audio-id="f1q72r"><strong>Personal jurisdiction</strong> is a court's power over the parties. A plaintiff consents to it by filing suit, and a state's courts have power over people and businesses based in the state. The hard question is power over an out-of-state defendant. Two layers of law limit it:</p>
+<ol type="1">
+<li data-block-id="9aq4uz" data-audio-id="9aq4uz"><strong>The state's long-arm statute.</strong> Every state has a statute listing when its courts may reach defendants outside its borders, such as when they transact business or commit a wrong in the state. Many reach as far as the Constitution allows.</li>
+<li data-block-id="mul3mi" data-audio-id="mul3mi"><strong>The Due Process Clause.</strong> The Fourteenth Amendment forbids a state to deprive anyone of property without due process of law.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Forcing a business to defend itself in a distant state can violate that guarantee. The <strong>minimum-contacts test</strong> from this chapter's featured case, <em>International Shoe Co. v. Washington</em>, decides how far a state may reach.</li>
+</ol>
+<div class="term" data-block-id="ugdvxx" data-audio-id="ugdvxx">
+<blockquote>
+<p><strong>Personal jurisdiction</strong> — A court's power over the parties to a lawsuit, especially the defendant.</p>
+<p><strong>Long-arm statute</strong> — A state law that authorizes the state's courts to exercise personal jurisdiction over defendants located outside the state, within the limits of due process.</p>
+</blockquote>
+</div>
+<p data-block-id="p4xeou" data-audio-id="p4xeou"><strong>General and specific jurisdiction.</strong> Courts now distinguish two kinds of personal jurisdiction.</p>
+<ul>
+<li data-block-id="knf97m" data-audio-id="knf97m"><strong>General jurisdiction</strong> lets a court hear <em>any</em> claim against a defendant. For a business, it exists only where the business is "at home." In <a href="https://www.courtlistener.com/opinion/2649076/daimler-ag-v-bauman/"><em>Daimler AG v. Bauman</em></a> (2014), the Supreme Court held that a corporation is ordinarily at home only in its state of incorporation and the state of its principal place of business. Large sales in California didn't make the German carmaker subject to suit there over events in Argentina.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></li>
+<li data-block-id="fviba2" data-audio-id="fviba2"><strong>Specific jurisdiction</strong> lets a court hear claims that <strong>arise out of or relate to</strong> the defendant's contacts with the state. The defendant must have <strong>purposefully</strong> reached into the state, by selling, advertising, or shipping there, and the lawsuit must connect to that activity. Most suits against out-of-state businesses depend on specific jurisdiction.</li>
+</ul>
+<p data-block-id="hivgjm" data-audio-id="hivgjm">In <a href="https://www.courtlistener.com/opinion/4867543/ford-motor-co-v-montana-eighth-judicial-dist/"><em>Ford Motor Co. v. Montana Eighth Judicial District Court</em></a> (2021), Ford argued that Montana and Minnesota courts couldn't hear claims about crashes there, because the particular cars had been designed, built, and first sold in other states. The Supreme Court disagreed. Ford advertised, sold, and serviced the same models throughout both states. "When a company like Ford serves a market for a product in a State and that product causes injury in the State to one of its residents," the Court wrote, "the State's courts may entertain the resulting suit."<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<h3 data-number="2.1.5" id="in-rem-jurisdiction" data-block-id="c7oowk" data-audio-id="c7oowk"><span class="header-section-number">2.1.5</span> <em>In Rem</em> Jurisdiction</h3>
+<p data-block-id="w3amzv" data-audio-id="w3amzv">A court also has power over <strong>property</strong> within its territory. This is <strong><em>in rem</em></strong> jurisdiction ("against the thing"). A dispute over who owns a warehouse in Ogden can be decided in Utah, wherever the claimants live.</p>
+<h3 data-number="2.1.6" id="venue" data-block-id="s10l9h" data-audio-id="s10l9h"><span class="header-section-number">2.1.6</span> Venue</h3>
+<p data-block-id="1ftkk6" data-audio-id="1ftkk6"><strong>Venue</strong> is about location within a court system. Once it's settled that a state's courts, or the federal courts, have jurisdiction, venue rules decide <em>which</em> county or federal district should hear the case. Venue is usually proper where the defendant resides or where the events behind the claim happened.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> A court can transfer a case to a more convenient venue "in the interest of justice."<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<div class="term" data-block-id="xmjlwl" data-audio-id="xmjlwl">
+<blockquote>
+<p><strong>Venue</strong> — The particular geographic location (county or federal district) within a court system where a case should be heard.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="2koxwo" data-audio-id="2koxwo">
+<blockquote>
+<p>Unlike subject-matter jurisdiction, personal jurisdiction and venue objections can be <strong>waived</strong>. A defendant who wants to argue that a distant court has no power over them must raise the objection at the start, in the first response or motion. A defendant who answers on the merits without objecting has generally given up the argument.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+</blockquote>
+</div>
+<h3 data-number="2.1.7" id="standing" data-block-id="s3flny" data-audio-id="s3flny"><span class="header-section-number">2.1.7</span> Standing</h3>
+<p data-block-id="kcunqh" data-audio-id="kcunqh">Even when a court has jurisdiction, only a party with <strong>standing</strong> may bring the case. In federal court, standing requires an <strong>injury</strong> (a concrete harm, not just disagreement with what the defendant did), <strong>causation</strong> (the defendant's conduct caused the harm), and <strong>redressability</strong> (a court decision could fix it). A shareholder who dislikes a company's environmental record but has lost nothing has no standing to sue. A neighbor whose well was polluted by the company's plant does.</p>
+<div class="term" data-block-id="lwa58m" data-audio-id="lwa58m">
+<blockquote>
+<p><strong>Standing</strong> — The requirement that a plaintiff have a sufficient personal stake in a dispute (an actual injury, caused by the defendant, that a court can remedy) to bring a lawsuit.</p>
+</blockquote>
+</div>
+<h3 data-number="2.1.8" id="jurisdiction-in-cyberspace" data-block-id="f4l8n7" data-audio-id="f4l8n7"><span class="header-section-number">2.1.8</span> Jurisdiction in Cyberspace</h3>
+<p data-block-id="wd9f10" data-audio-id="wd9f10">The minimum-contacts test was written for salespeople carrying sample cases. Today a one-person shop can sell in all fifty states without leaving home, and courts have had to decide when a website counts as reaching into a state.</p>
+<p data-block-id="mk1tb4" data-audio-id="mk1tb4"><strong>The <em>Zippo</em> sliding scale.</strong> The most influential early answer came in <a href="https://www.courtlistener.com/opinion/1432344/zippo-manufacturing-co-v-zippo-dot-com-inc/"><em>Zippo Manufacturing Co. v. Zippo Dot Com, Inc.</em></a> (1997). Zippo, the Pennsylvania lighter maker, sued a California internet news service that used "Zippo" in its domain names. The service had no offices or employees in Pennsylvania, but it had sold subscriptions to about 3,000 Pennsylvania residents. The federal court held that it could be sued in Pennsylvania, explaining that "the likelihood that personal jurisdiction can be constitutionally exercised is directly proportionate to the nature and quality of commercial activity that an entity conducts over the Internet."<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<table data-block-id="4gq48b" data-audio-id="4gq48b">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Type of website</th>
+<th>Example</th>
+<th>Likely result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Passive.</strong> Posts information only.</td>
+<td>A shop's site with photos, hours, and a phone number</td>
+<td>Generally not enough</td>
+</tr>
+<tr>
+<td><strong>Interactive.</strong> Users exchange information with the site.</td>
+<td>A site with a quote request form</td>
+<td>Depends on how much interaction and how commercial it is</td>
+</tr>
+<tr>
+<td><strong>Doing business.</strong> Used to make contracts and knowingly sell to residents repeatedly.</td>
+<td>An online store that ships orders into the state</td>
+<td>Jurisdiction is usually proper</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="m7c53j" data-audio-id="m7c53j"><strong>After <em>Zippo</em>.</strong> The sliding scale is still widely cited, but many courts now treat it as only a starting point. They ask the question <em>International Shoe</em> asked: did this defendant purposefully direct its activity at <em>this</em> state, and does the claim relate to that activity? A website anyone can reach from anywhere isn't aimed at every state. Advertising targeted at a state's residents, or a steady flow of orders knowingly shipped there, often is. Courts are not uniform about where to draw the line, especially when a seller has made only a handful of sales into a state. As of this writing, the U.S. Supreme Court has not adopted a special test for internet contacts, so the general minimum-contacts rules still govern.</p>
+<div class="caution" data-block-id="2wefkb" data-audio-id="2wefkb">
+<blockquote>
+<p>"I only sell online, so I can only be sued at home" is a common and dangerous belief among small sellers. A business that knowingly and regularly ships products into a state, especially after advertising there, should expect that a customer there may be able to sue it there over those products.</p>
+</blockquote>
+</div>
+<h2 data-number="2.2" id="the-state-and-federal-court-systems" data-block-id="dl7k0k" data-audio-id="dl7k0k"><span class="header-section-number">2.2</span> The State and Federal Court Systems</h2>
+<p data-block-id="bn4mtq" data-audio-id="bn4mtq">The United States has one federal court system and a separate system in each state. Both are organized in three levels.</p>
+<p data-block-id="8zfzf0" data-audio-id="8zfzf0"><strong>Trial courts</strong> are where cases begin. They hear witnesses, receive evidence, and decide the facts, with a jury or the judge alone. The federal trial courts are the <strong>U.S. district courts</strong>, in 94 districts with at least one in every state. States name their trial courts differently; New York's is, confusingly, called the supreme court. Most states also have courts of limited jurisdiction, such as <strong>small claims courts</strong>, which decide disputes below a set amount using simple procedures (in Utah, up to $20,000),<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> and <strong>probate courts</strong>, which handle wills and estates. The federal system has specialized courts too, including <strong>bankruptcy courts</strong>, which are units of the district courts.</p>
+<p data-block-id="wd0y6s" data-audio-id="wd0y6s"><strong>Intermediate appellate courts</strong> review trial courts' decisions. A party who loses at trial generally has a right to one appeal. Federal appeals go to one of 13 <strong>U.S. courts of appeals</strong>: twelve regional circuits plus the Federal Circuit, which hears patent appeals and certain claims against the government. Utah is in the Tenth Circuit, in Denver. Appellate courts don't hear witnesses. They review the trial record for <strong>errors of law</strong>, such as a wrong jury instruction, and give great deference to the trial court's findings of fact.</p>
+<p data-block-id="natdgc" data-audio-id="natdgc"><strong>Courts of last resort</strong> have the final word. Each state's highest court, usually called its supreme court, is final on that state's law. The <strong>Supreme Court of the United States</strong> is final on federal law and the Constitution.</p>
+<p data-block-id="xzxhc9" data-audio-id="xzxhc9"><strong>Reaching the U.S. Supreme Court.</strong> The Supreme Court chooses almost all of its cases. A party seeking review files a petition for a <strong>writ of <em>certiorari</em></strong>, which is granted if four of the nine justices vote to hear the case. Of thousands of petitions a year, the Court usually grants fewer than 100. Its rules say review "is not a matter of right, but of judicial discretion," granted "only for compelling reasons."<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> The most common reason is a <strong>split</strong>: lower courts have given conflicting answers to the same question of federal law. A denial of <em>certiorari</em> doesn't mean the Court agreed with the decision below.</p>
+<table data-block-id="4onei6" data-audio-id="4onei6">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>Level</th>
+<th>Federal system</th>
+<th>Typical state system</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial</td>
+<td>U.S. district courts (plus bankruptcy and other specialized courts)</td>
+<td>District, superior, or circuit courts; small claims and probate courts</td>
+<td>Find the facts and apply the law</td>
+</tr>
+<tr>
+<td>Intermediate appeal</td>
+<td>U.S. courts of appeals (13 circuits)</td>
+<td>Court of appeals</td>
+<td>Review for legal error; usually a matter of right</td>
+</tr>
+<tr>
+<td>Last resort</td>
+<td>Supreme Court of the United States</td>
+<td>State supreme court</td>
+<td>Settle important legal questions; review is mostly discretionary</td>
+</tr>
+</tbody>
+</table>
+<div class="tip" data-block-id="p3lc2e" data-audio-id="p3lc2e">
+<blockquote>
+<p>The U.S. Supreme Court can review a state court's decision only on a question of federal law. When a case turns entirely on state law, such as whether a contract was formed under Utah common law, the Utah Supreme Court's answer ends the matter.</p>
+</blockquote>
+</div>
+<h2 data-number="2.3" id="civil-procedure-step-by-step" data-block-id="qhusym" data-audio-id="qhusym"><span class="header-section-number">2.3</span> Civil Procedure Step by Step</h2>
+<p data-block-id="jlmdua" data-audio-id="jlmdua">Civil procedure is the set of rules that governs how a lawsuit moves forward. In federal court, the Federal Rules of Civil Procedure apply, and most states have similar rules. To see how the stages fit together, follow one dispute from start to finish.</p>
+<p data-block-id="oiauew" data-audio-id="oiauew"><strong>The running example.</strong> Granite Peak Coffee Roasters, a Utah company, buys a commercial roaster for $240,000 from BrewTech Equipment, an Ohio corporation. BrewTech's sales representative visited Granite Peak's plant in Salt Lake City, and its technicians installed the machine there. Within three months the roaster overheats, scorches several large batches, and shuts down. Granite Peak loses three weeks of production and a grocery chain account. BrewTech says Granite Peak's staff misused the machine. Negotiation fails.</p>
+<h3 data-number="2.3.1" id="hiring-an-attorney" data-block-id="lp7b8s" data-audio-id="lp7b8s"><span class="header-section-number">2.3.1</span> Hiring an Attorney</h3>
+<p data-block-id="9weyfv" data-audio-id="9weyfv">Granite Peak's owner brings the contract, invoices, and emails to a lawyer. The lawyer checks for an arbitration or forum-selection clause (there isn't one) and confirms that the <strong>statute of limitations</strong>, the deadline for filing suit, hasn't run. They weigh the likely recovery against the cost of litigation, which can reach six figures and take years. Lawyers commonly bill by the hour or take a <strong>contingency fee</strong>, a percentage of any recovery.</p>
+<h3 data-number="2.3.2" id="the-pleadings" data-block-id="y7w899" data-audio-id="y7w899"><span class="header-section-number">2.3.2</span> The Pleadings</h3>
+<p data-block-id="ryruhn" data-audio-id="ryruhn">Granite Peak files a <strong>complaint</strong> in the U.S. District Court for the District of Utah. It names the parties, explains the basis for jurisdiction (diversity: a Utah plaintiff, an Ohio defendant, and more than $75,000 at stake), sets out the facts, states the legal claims (breach of contract and breach of warranty), and asks for damages.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> Granite Peak then <strong>serves</strong> BrewTech with a <strong>summons</strong> and the complaint, formally notifying it of the suit.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> In federal court, a defendant generally has 21 days after service to respond.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p data-block-id="1nq88j" data-audio-id="1nq88j">BrewTech's <strong>answer</strong> admits or denies each allegation and raises <strong>affirmative defenses</strong>, such as misuse of the product and a contract clause limiting damages. It could also file a <strong>counterclaim</strong>, for example for an unpaid service bill.</p>
+<p data-block-id="j3h0pr" data-audio-id="j3h0pr">Instead of answering, a defendant can file a <strong>motion to dismiss</strong>, arguing lack of subject-matter or personal jurisdiction, improper venue, or <strong>failure to state a claim</strong> (even if everything in the complaint is true, the law gives no remedy).<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> Could BrewTech argue that Utah lacks personal jurisdiction over it? Not persuasively. It sent a sales rep to Utah, shipped the machine there, and installed it there, and the claim arises from those contacts.</p>
+<div class="term" data-block-id="8hr5ka" data-audio-id="8hr5ka">
+<blockquote>
+<p><strong>Complaint</strong> — The document that starts a lawsuit. It states the facts, the legal claims, and the relief the plaintiff seeks.</p>
+<p><strong>Answer</strong> — The defendant's response to the complaint, admitting or denying each allegation and raising any defenses or counterclaims.</p>
+</blockquote>
+</div>
+<h3 data-number="2.3.3" id="discovery" data-block-id="u9cvzt" data-audio-id="u9cvzt"><span class="header-section-number">2.3.3</span> Discovery</h3>
+<p data-block-id="3fsup2" data-audio-id="3fsup2"><strong>Discovery</strong> lets each side get information from the other before trial, so that neither is surprised and both can judge whether to settle. A party may obtain information relevant to a claim or defense and proportional to the needs of the case.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> The main tools are <strong>depositions</strong> (sworn questioning of a witness outside court, such as Granite Peak's questioning of BrewTech's lead technician), <strong>interrogatories</strong> (written questions answered under oath), <strong>requests for production</strong> of documents (such as BrewTech's internal emails about other customers' overheating complaints), and <strong>requests for admission</strong>.</p>
+<p data-block-id="ul1smg" data-audio-id="ul1smg">Most business evidence is now electronic: email, chat messages, even sensor data from the roaster's control panel. <strong>E-discovery</strong> treats this information like any other document. Once a business reasonably anticipates litigation, it must preserve relevant information, and one that destroys it can face serious sanctions, including a jury instruction that the lost evidence may be presumed unfavorable.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
+<div class="term" data-block-id="bdemzc" data-audio-id="bdemzc">
+<blockquote>
+<p><strong>Discovery</strong> — The pretrial process in which the parties obtain evidence from each other through depositions, interrogatories, document requests, and similar tools.</p>
+</blockquote>
+</div>
+<div class="caution" data-block-id="w0e8wc" data-audio-id="w0e8wc">
+<blockquote>
+<p>When a lawsuit is threatened, don't clean up your files. Tell employees in writing to preserve everything related to the dispute (a <strong>litigation hold</strong>), and turn off automatic deletion settings. Deleting messages after a dispute arises can turn a winnable case into a losing one.</p>
+</blockquote>
+</div>
+<h3 data-number="2.3.4" id="summary-judgment" data-block-id="9x958j" data-audio-id="9x958j"><span class="header-section-number">2.3.4</span> Summary Judgment</h3>
+<p data-block-id="1v902v" data-audio-id="1v902v">After discovery, either side can move for <strong>summary judgment</strong>. The court grants it when there is "no genuine dispute as to any material fact" and the moving party is entitled to judgment as a matter of law.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> BrewTech moves for summary judgment, arguing the contract excluded damages for lost profits. The judge grants the motion in part: lost profits are out, but whether the roaster was defective must go to trial, because the experts disagree. Most civil cases never reach trial. They settle or are decided on motions, and discovery and summary judgment are big reasons why.</p>
+<div class="term" data-block-id="fp1yto" data-audio-id="fp1yto">
+<blockquote>
+<p><strong>Summary judgment</strong> — A judgment entered without a trial because there is no genuine dispute about any material fact and one party is entitled to win as a matter of law.</p>
+</blockquote>
+</div>
+<h3 data-number="2.3.5" id="trial" data-block-id="3qlidq" data-audio-id="3qlidq"><span class="header-section-number">2.3.5</span> Trial</h3>
+<p data-block-id="49945c" data-audio-id="49945c">Either side can demand a jury in a case for money damages.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> Potential jurors are questioned in <em>voir dire</em>, and a juror who once worked for BrewTech, say, can be excused <strong>for cause</strong>. At trial, each side gives an opening statement, calls its witnesses for <strong>direct examination</strong>, and questions the other side's witnesses on <strong>cross-examination</strong>. After closing arguments, the judge instructs the jury on the law.</p>
+<p data-block-id="18jarq" data-audio-id="18jarq">In a civil case, the plaintiff must prove its claims by a <strong>preponderance of the evidence</strong>, meaning more likely true than not, a lower standard than the "beyond a reasonable doubt" standard covered in <a href="4.html#criminal-law-and-business" class="book-link">Chapter 4. Criminal Law and Business</a>. The jury returns a <strong>verdict</strong> for Granite Peak of $310,000.</p>
+<div class="term" data-block-id="dip4y0" data-audio-id="dip4y0">
+<blockquote>
+<p><strong>Verdict</strong> — The jury's formal decision on the factual questions submitted to it, such as whether the defendant is liable and the amount of damages.</p>
+</blockquote>
+</div>
+<h3 data-number="2.3.6" id="post-trial-motions-and-appeal" data-block-id="gky8sz" data-audio-id="gky8sz"><span class="header-section-number">2.3.6</span> Post-Trial Motions and Appeal</h3>
+<p data-block-id="toandr" data-audio-id="toandr">BrewTech asks the judge for <strong>judgment as a matter of law</strong>, arguing that no reasonable jury could have reached the verdict, and alternatively for a <strong>new trial</strong>.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> The judge denies both. BrewTech then files an <strong>appeal</strong> with the Tenth Circuit. After written briefs and, sometimes, short oral arguments, a three-judge panel decides whether a legal error affected the outcome. It may <strong>affirm</strong>, <strong>reverse</strong>, or <strong>remand</strong> (send the case back). The Tenth Circuit affirms. A petition for <em>certiorari</em> would almost certainly be denied, because the case raises no important question of federal law.</p>
+<div class="term" data-block-id="29ngwi" data-audio-id="29ngwi">
+<blockquote>
+<p><strong>Appeal</strong> — A request to a higher court to review a lower court's decision for legal error.</p>
+</blockquote>
+</div>
+<h3 data-number="2.3.7" id="enforcing-the-judgment" data-block-id="8uxaps" data-audio-id="8uxaps"><span class="header-section-number">2.3.7</span> Enforcing the Judgment</h3>
+<p data-block-id="v7p2sq" data-audio-id="v7p2sq">A judgment isn't a check. If BrewTech doesn't pay, Granite Peak can use court processes to <strong>garnish</strong> its bank accounts or have a sheriff <strong>seize and sell</strong> its property. Because BrewTech's assets are in Ohio, Granite Peak may register the judgment there.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> Under the Full Faith and Credit Clause, each state must respect the valid judgments of the others.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> A judgment against a defendant with no assets may be worth little, which is why a careful plaintiff asks early whether the defendant can pay.</p>
+<h3 data-number="2.3.8" id="a-civil-lawsuit-from-complaint-to-judgment" data-block-id="p66e10" data-audio-id="p66e10"><span class="header-section-number">2.3.8</span> A Civil Lawsuit from Complaint to Judgment</h3>
+<table data-block-id="yu96cq" data-audio-id="yu96cq">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Granite Peak v. BrewTech</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pre-filing</td>
+<td>Investigate, check deadlines and contract clauses, try to negotiate</td>
+<td>No arbitration clause; talks fail</td>
+</tr>
+<tr>
+<td>2. Complaint and service</td>
+<td>Plaintiff files and serves the summons and complaint</td>
+<td>Filed in federal court in Utah on diversity</td>
+</tr>
+<tr>
+<td>3. Response</td>
+<td>Defendant answers or moves to dismiss</td>
+<td>BrewTech answers, raising misuse</td>
+</tr>
+<tr>
+<td>4. Discovery</td>
+<td>Depositions, interrogatories, document requests, e-discovery</td>
+<td>Emails show other overheating complaints</td>
+</tr>
+<tr>
+<td>5. Summary judgment</td>
+<td>Issues with no factual dispute are decided without trial</td>
+<td>Lost profits excluded; defect claim goes to trial</td>
+</tr>
+<tr>
+<td>6. Trial</td>
+<td>Jury selection, evidence, verdict</td>
+<td>$310,000 verdict for Granite Peak</td>
+</tr>
+<tr>
+<td>7. Post-trial motions</td>
+<td>Judgment as a matter of law or new trial</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>8. Appeal</td>
+<td>Review for legal error</td>
+<td>Affirmed</td>
+</tr>
+<tr>
+<td>9. Enforcement</td>
+<td>Garnishment or seizure</td>
+<td>Judgment registered in Ohio</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="tiz8pq" data-audio-id="tiz8pq">At almost every stage, the case could leave this path through settlement.</p>
+<h2 data-number="2.4" id="featured-case-international-shoe-co.-v.-washington" data-block-id="ygnbws" data-audio-id="ygnbws"><span class="header-section-number">2.4</span> Featured Case: <em>International Shoe Co. v. Washington</em></h2>
+<p data-block-id="oe27vm" data-audio-id="oe27vm"><strong><a href="https://www.courtlistener.com/opinion/104200/international-shoe-co-v-washington/"><em>International Shoe Co. v. Washington</em></a>, 326 U.S. 310 (1945).</strong> International Shoe was a Delaware corporation with its principal place of business in St. Louis, Missouri. It had no office in Washington State, kept no merchandise there, and made no contracts there. But for several years it employed eleven to thirteen salesmen who lived in Washington, worked under sales managers in St. Louis, and were paid on commission. They displayed sample shoes, sometimes in rented rooms, and sent orders to St. Louis for acceptance. The shoes were then shipped into Washington from outside the state.</p>
+<p data-block-id="gvzzix" data-audio-id="gvzzix">Washington sued to collect unpaid contributions to its unemployment compensation fund, based on the salesmen's wages, serving notice on a Washington salesman and mailing a copy to St. Louis. International Shoe argued that it wasn't "present" in Washington, so holding it to answer there violated due process.</p>
+<p data-block-id="oykpo0" data-audio-id="oykpo0">The Supreme Court ruled for Washington. It made three key points:</p>
+<ul>
+<li data-block-id="s4dyh5" data-audio-id="s4dyh5"><strong>Physical presence is no longer the test.</strong> A corporation's "presence" is only a label for the activities carried on in its name. The real question is about those activities.</li>
+<li data-block-id="6rfc2c" data-audio-id="6rfc2c"><strong>The minimum-contacts standard.</strong> Due process requires only that a defendant not present in the state "have certain minimum contacts with it such that the maintenance of the suit does not offend 'traditional notions of fair play and substantial justice.'"</li>
+<li data-block-id="egb502" data-audio-id="egb502"><strong>Benefits bring obligations.</strong> The company's activities in Washington were "systematic and continuous," produced a large volume of business, and gave rise to the obligation sued on. A company that enjoys the benefits and protection of a state's laws must accept obligations arising from that business, including answering suits there.</li>
+</ul>
+<p data-block-id="2llv3d" data-audio-id="2llv3d"><strong>Why this case:</strong> The minimum-contacts test is still the starting point for deciding where a business can be sued, including for online sales. Replace the salesmen with targeted ads and a shopping cart, and the questions are much the same.</p>
+<p data-block-id="yl7na8" data-audio-id="yl7na8"><strong>Discussion question:</strong> A small online shop in Ohio sells one handmade item to a buyer in Oregon through its website. The shop has never advertised in Oregon and has no other Oregon customers. Can the buyer sue the shop in Oregon? What additional facts would change your answer?</p>
+<div class="caution" data-block-id="g6v6yk" data-audio-id="g6v6yk">
+<blockquote>
+<p>Students sometimes read <em>International Shoe</em> as saying that <em>any</em> contact with a state is enough. It doesn't. The Court stressed that the company's activity in Washington was systematic and continuous and that the suit arose out of it. A single, isolated sale, or a contact created entirely by the plaintiff's own choices, is a much weaker basis. Later cases, including <em>Ford</em>, also require that the claim arise out of or relate to the defendant's contacts with the state.</p>
+</blockquote>
+</div>
+<h3 data-number="2.4.1" id="practice-apply-international-shoe-to-an-online-seller-sued-far-from-home" data-block-id="y4yw54" data-audio-id="y4yw54"><span class="header-section-number">2.4.1</span> Practice: Apply <em>International Shoe</em> to an Online Seller Sued Far from Home</h3>
+<p data-block-id="ab2r0b" data-audio-id="ab2r0b">Knowing the minimum-contacts test is one skill. Getting an anxious owner to tell you every way her business has touched another state, including the parts she doesn't think matter, is another. In this exercise your own AI assistant plays a Utah leather-goods maker just served with a New Jersey lawsuit. You interview her as a law-firm intern, then get a debrief on how well you drew out the facts and explained jurisdiction, venue, and the arbitration question.</p>
+<div id="out-of-state-lawsuit" class="interview">
+</div>
+<h2 data-number="2.5" id="alternative-dispute-resolution" data-block-id="ofi4ar" data-audio-id="ofi4ar"><span class="header-section-number">2.5</span> Alternative Dispute Resolution</h2>
+<p data-block-id="7j4w1g" data-audio-id="7j4w1g">Litigation is slow, expensive, and public, and it rarely preserves a business relationship. <strong>Alternative dispute resolution (ADR)</strong> is the general name for settling disputes outside a courtroom trial.</p>
+<h3 data-number="2.5.1" id="negotiation-and-mediation" data-block-id="xez9o0" data-audio-id="xez9o0"><span class="header-section-number">2.5.1</span> Negotiation and Mediation</h3>
+<p data-block-id="jcc4l4" data-audio-id="jcc4l4">In <strong>negotiation</strong>, the parties or their lawyers talk directly and try to settle without a third party. It is the most common and cheapest method, and most lawsuits end in a negotiated settlement that includes a <strong>release</strong> of all claims.</p>
+<p data-block-id="iyxplv" data-audio-id="iyxplv">In <strong>mediation</strong>, a neutral <strong>mediator</strong> helps the parties reach their own agreement but has no power to impose one. A good mediator meets with each side privately, tests each side's assumptions, and looks for solutions a court couldn't order, such as a future discount or a revised supply contract. Mediation is generally confidential and is especially useful when the parties want to keep doing business together. Many courts require parties to try it before trial.</p>
+<div class="term" data-block-id="kq2mqu" data-audio-id="kq2mqu">
+<blockquote>
+<p><strong>Mediation</strong> — A process in which a neutral third party helps disputing parties negotiate a voluntary settlement. The mediator cannot impose a decision.</p>
+</blockquote>
+</div>
+<h3 data-number="2.5.2" id="arbitration" data-block-id="8lxed5" data-audio-id="8lxed5"><span class="header-section-number">2.5.2</span> Arbitration</h3>
+<p data-block-id="omrsgr" data-audio-id="omrsgr">In <strong>arbitration</strong>, the parties submit their dispute to a neutral <strong>arbitrator</strong> (or a panel of three), who hears evidence and issues a decision called an <strong>award</strong>. It works like a private trial, but faster and less formal: the rules of evidence are relaxed, discovery is limited, and proceedings are private. <strong>Binding</strong> arbitration is final. <strong>Nonbinding</strong> arbitration is advisory, and either side can reject the award and go to court. Most business arbitration happens because a contract contains a <strong>predispute arbitration clause</strong> requiring it.</p>
+<div class="term" data-block-id="6kkngl" data-audio-id="6kkngl">
+<blockquote>
+<p><strong>Arbitration</strong> — A process in which the parties submit a dispute to a neutral third party, who hears evidence and issues a decision.</p>
+<p><strong>Award</strong> — The arbitrator's decision. A binding award can be confirmed by a court and enforced like a judgment.</p>
+</blockquote>
+</div>
+<p data-block-id="o3exc4" data-audio-id="o3exc4"><strong>The Federal Arbitration Act.</strong> The <strong>Federal Arbitration Act (FAA)</strong> of 1925 makes written arbitration agreements in contracts involving interstate commerce "valid, irrevocable, and enforceable, save upon such grounds as exist at law or in equity for the revocation of any contract."<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> A party who signed an arbitration clause and then files a lawsuit can expect the other side to move to <strong>compel arbitration</strong>, and courts usually grant that motion. Courts review awards very narrowly. They may vacate an award for fraud or corruption, evident partiality, serious misconduct, or arbitrators exceeding their powers,<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> but not just because the arbitrator got the facts or the law wrong. That finality is part of what parties buy, and part of the risk.</p>
+<h3 data-number="2.5.3" id="arbitration-in-consumer-and-employment-contracts" data-block-id="9973mv" data-audio-id="9973mv"><span class="header-section-number">2.5.3</span> Arbitration in Consumer and Employment Contracts</h3>
+<p data-block-id="h0m3gz" data-audio-id="h0m3gz">Arbitration clauses are common in consumer contracts and employment agreements, often with a <strong>class-action waiver</strong> requiring each customer or worker to bring claims individually. Critics say these clauses let businesses escape accountability for small harms spread across many people, since no one will arbitrate a $30 claim alone. Businesses respond that arbitration is cheaper and faster for everyone. The Supreme Court has strongly enforced these clauses. In <a href="https://www.courtlistener.com/opinion/2959735/att-mobility-llc-v-concepcion/"><em>AT&amp;T Mobility LLC v. Concepcion</em></a> (2011), customers charged about $30 in sales tax on phones advertised as free tried to bring a class action, though their contract required individual arbitration. California courts treated most class-action waivers in consumer contracts as unconscionable. The Supreme Court held that the FAA <strong>preempts</strong> that rule, because requiring classwide arbitration interferes with fundamental features of arbitration the Act protects.<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a></p>
+<p data-block-id="n8cl7w" data-audio-id="n8cl7w">There are limits. An arbitration clause is still a contract term, so a court won't enforce it if no contract was formed, for example when a customer never had reasonable notice of the terms (see <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>), or if a general contract defense such as unconscionability applies (see <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a>). Congress has also carved out exceptions. Since 2022, a person bringing a sexual harassment or sexual assault claim can choose to go to court despite a predispute arbitration agreement.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a> returns to workplace arbitration.</p>
+<h3 data-number="2.5.4" id="forum-selection-clauses" data-block-id="ksem0t" data-audio-id="ksem0t"><span class="header-section-number">2.5.4</span> Forum-Selection Clauses</h3>
+<p data-block-id="32qs9g" data-audio-id="32qs9g">A <strong>forum-selection clause</strong> chooses the court where any lawsuit must be filed ("any action shall be brought in the state or federal courts located in Salt Lake County, Utah"). A <strong>choice-of-law clause</strong> chooses which state's law governs. Courts generally enforce forum-selection clauses, even in form contracts. In <a href="https://www.courtlistener.com/opinion/112577/carnival-cruise-lines-inc-v-shute/"><em>Carnival Cruise Lines, Inc. v. Shute</em></a> (1991), a Washington couple's cruise tickets required suits to be brought in Florida. Mrs. Shute was injured on board and sued in Washington. The Supreme Court enforced the clause, noting the cruise line's legitimate interest in limiting where it could be sued, the possibility of lower fares, and the fact that the Shutes had notice of the clause. Such clauses remain subject to review for <strong>fundamental fairness</strong>.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a></p>
+<div class="tip" data-block-id="3sexk0" data-audio-id="3sexk0">
+<blockquote>
+<p>A forum-selection clause in your own terms of service is one of the cheapest protections a small online business can have, but only if customers actually agree to it. Put a clear "I agree" step at checkout, and keep records of which version each customer accepted.</p>
+</blockquote>
+</div>
+<h3 data-number="2.5.5" id="hybrid-methods-and-online-dispute-resolution" data-block-id="48o85v" data-audio-id="48o85v"><span class="header-section-number">2.5.5</span> Hybrid Methods and Online Dispute Resolution</h3>
+<p data-block-id="gk6vko" data-audio-id="gk6vko">Some processes mix features of the others. In <strong>med-arb</strong>, the parties mediate, and if that fails, the neutral decides the remaining issues as an arbitrator. In a <strong>summary jury trial</strong>, lawyers present short versions of their cases to a mock jury, whose nonbinding verdict gives both sides a reality check for settlement.</p>
+<p data-block-id="9mu8py" data-audio-id="9mu8py"><strong>Online dispute resolution (ODR)</strong> moves some or all of the process online. Marketplaces and payment companies use it to handle huge numbers of buyer complaints, and some courts use it too. In Utah, parties to small claims cases filed in participating courts must first try to settle through an online platform with a neutral facilitator before any trial.<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a> Supporters say ODR saves time off work and travel. Critics point to parties who never log in and lose by default, so a business sued in a court that uses ODR should treat its online deadlines as seriously as a summons.</p>
+<div class="term" data-block-id="b6ace5" data-audio-id="b6ace5">
+<blockquote>
+<p><strong>Online dispute resolution (ODR)</strong> — The use of online platforms to negotiate, mediate, or decide disputes, used by marketplaces, payment services, and some courts.</p>
+</blockquote>
+</div>
+<h3 data-number="2.5.6" id="comparing-the-options" data-block-id="w8f1y7" data-audio-id="w8f1y7"><span class="header-section-number">2.5.6</span> Comparing the Options</h3>
+<table data-block-id="pvm1v6" data-audio-id="pvm1v6">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Negotiation</th>
+<th>Mediation</th>
+<th>Arbitration</th>
+<th>Litigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who decides</td>
+<td>The parties</td>
+<td>The parties, with help</td>
+<td>The arbitrator</td>
+<td>A judge or jury</td>
+</tr>
+<tr>
+<td>Binding?</td>
+<td>Only if they sign a settlement</td>
+<td>Only if they sign a settlement</td>
+<td>Usually yes; very limited review</td>
+<td>Yes, subject to appeal</td>
+</tr>
+<tr>
+<td>Cost and speed</td>
+<td>Lowest and fastest</td>
+<td>Low; often a day or two</td>
+<td>Moderate; months</td>
+<td>Highest; often years</td>
+</tr>
+<tr>
+<td>Privacy</td>
+<td>Private</td>
+<td>Private and usually confidential</td>
+<td>Usually private</td>
+<td>Public record</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Most disputes, as a first step</td>
+<td>Ongoing relationships</td>
+<td>Technical disputes; a desire for finality and privacy</td>
+<td>Need for precedent, an injunction, or a public ruling</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="2.5.7" id="drafting-a-dispute-resolution-clause" data-block-id="zj1fyy" data-audio-id="zj1fyy"><span class="header-section-number">2.5.7</span> Drafting a Dispute-Resolution Clause</h3>
+<p data-block-id="mn6oqg" data-audio-id="mn6oqg">A sound clause settles in advance the <strong>steps</strong> (negotiation, then mediation, then arbitration or a lawsuit, with deadlines), the <strong>forum</strong> (which court, or which arbitration provider and rules), where and how hearings happen, which disputes are <strong>covered</strong> (small claims and emergency court orders are often excluded), which state's <strong>law</strong> governs, who pays the <strong>costs</strong>, and whether there is a clearly disclosed <strong>class-action waiver</strong>. In consumer contracts, pushing all fees onto the customer invites a challenge.</p>
+<div class="note" data-block-id="etu0k5" data-audio-id="etu0k5">
+<blockquote>
+<p><strong>Tech Focus: AI in the Courts</strong></p>
+<p>Generative AI has reached both sides of the bench. Lawyers and self-represented litigants use it to draft filings, and some judges and court staff use it too. Courts have responded in different ways, and the rules are still changing.</p>
+<p><strong>Fabricated citations and sanctions.</strong> AI tools can "hallucinate" case names, quotations, and citations that look real but don't exist. The best-known example is <a href="https://www.courtlistener.com/opinion/9885417/mata-v-avianca-inc/"><em>Mata v. Avianca, Inc.</em></a> (2023). Lawyers in a personal injury suit against an airline filed a brief citing court opinions that ChatGPT had invented. When the other side and the court couldn't find them, the lawyers didn't promptly withdraw the brief or come clean. Judge P. Kevin Castel found bad faith and fined the lawyers and their firm $5,000 under Rule 11 of the Federal Rules of Civil Procedure, which requires a lawyer who signs a filing to certify that its legal contentions are warranted by existing law. He also ordered them to send his opinion to each real judge falsely named as the author of a fake opinion.<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> <em>Mata</em> wasn't the last such case. By mid-2026, a widely cited database kept by the researcher Damien Charlotin listed roughly 1,600 such decisions worldwide, more than 1,000 from U.S. courts, and its compiler notes that it isn't a complete count.<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> Penalties vary: fines, referrals to disciplinary authorities, or removal from the case. In <em>Johnson v. Dunn</em> (2025), a federal judge in Alabama imposed no fine but disqualified three lawyers from the case after they filed motions with citations fabricated by ChatGPT.<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> Self-represented parties have been sanctioned too.</p>
+<p><strong>Disclosure orders: no single rule.</strong> After <em>Mata</em>, some individual federal judges issued <strong>standing orders</strong> about AI. In May 2023, Judge Brantley Starr of the Northern District of Texas began requiring lawyers to certify either that no generative AI was used in a filing or that a human checked any AI-drafted language. Other orders range from warnings, to requirements to disclose which tool was used and how, to limits on AI use. Many courts and judges have no special rule. The Fifth Circuit proposed a certification rule in 2023 but announced in June 2024 that it would not adopt one, after lawyers argued existing rules already require accurate filings. The Illinois Supreme Court's AI policy, effective January 1, 2025, permits AI use and says disclosure should not be required in a pleading, while holding lawyers and litigants accountable for their work.<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> As of this writing, there is no single nationwide rule on disclosing AI use in court filings. Anyone filing in an unfamiliar court has to check its local rules and the assigned judge's standing orders.</p>
+<p><strong>Judges and AI evidence.</strong> In 2025, two federal judges withdrew orders containing errors and later told the Senate Judiciary Committee's chairman that staff had used generative AI to draft them. The judiciary's AI task force issued interim, voluntary guidance in July 2025 cautioning against delegating core judicial functions to AI.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a> A proposed Federal Rule of Evidence 707, published for comment in 2025, would apply expert-reliability standards to machine-generated evidence. As of this writing it has not been adopted; in May 2026 the evidence rules committee chose to study it further rather than recommend approval.<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a></p>
+<p><strong>What this means for a business.</strong> None of these rules makes AI off-limits. They put the duty to check on the person who files. If your company uses AI to help prepare a demand letter, a small claims filing, or a response to a lawsuit, verify every case, statute, and quotation against a reliable source, never paste confidential information into a public tool, and ask your lawyer how the court handling your case treats AI.</p>
+</blockquote>
+</div>
+<h2 data-number="2.6" id="where-can-we-be-sued-a-checklist" data-block-id="hp23xe" data-audio-id="hp23xe"><span class="header-section-number">2.6</span> Where Can We Be Sued? A Checklist</h2>
+<p data-block-id="akpgmm" data-audio-id="akpgmm">Use this checklist when a business is sued, or expects to be sued, in another state. It helps gather facts for a lawyer; it doesn't replace one.</p>
+<ol type="1">
+<li data-block-id="kwnede" data-audio-id="kwnede"><strong>What's the deadline?</strong> When was the business served, and when is a response due? Missing it can lead to a <strong>default judgment</strong>.</li>
+<li data-block-id="h7ipmn" data-audio-id="h7ipmn"><strong>Is the business "at home" there?</strong> If it is incorporated or headquartered in the state, it can be sued there on almost any claim.</li>
+<li data-block-id="00yfsg" data-audio-id="00yfsg"><strong>What are its contacts with the state?</strong> Sales volume shipped there, advertising aimed there, employees or sales representatives, offices or property, trade shows or visits, and contracts with businesses there.</li>
+<li data-block-id="axoie8" data-audio-id="axoie8"><strong>Were the contacts purposeful, and does the claim relate to them?</strong> Did the business choose to reach into this state? Did this customer find it or buy through those contacts?</li>
+<li data-block-id="z97xkc" data-audio-id="z97xkc"><strong>Would defending there be fundamentally unfair?</strong> Weigh the burden on the business, the state's interest in protecting its residents, and the plaintiff's interest in a convenient forum.</li>
+<li data-block-id="59stqy" data-audio-id="59stqy"><strong>Is there a contract clause?</strong> Does an arbitration or forum-selection clause apply, and did the customer clearly agree to it?</li>
+<li data-block-id="acsvbp" data-audio-id="acsvbp"><strong>Which court system, and which venue?</strong> Could the case be removed to federal court? Is venue proper within the state?</li>
+<li data-block-id="2u2c0n" data-audio-id="2u2c0n"><strong>Raise objections at the start.</strong> Personal jurisdiction and venue objections are generally waived if not raised in the first response.</li>
+<li data-block-id="qev9uo" data-audio-id="qev9uo"><strong>Make the business decision.</strong> Compare the cost of defending, including travel and local counsel, with the cost of settling, and consider mediation or ODR.</li>
+</ol>
+<h2 data-number="2.7" id="exercises" data-block-id="vglivw" data-audio-id="vglivw"><span class="header-section-number">2.7</span> Exercises</h2>
+<p data-block-id="7gxnps" data-audio-id="7gxnps"><strong>1. Can a federal court hear it?</strong> For each case, decide whether a federal district court has subject-matter jurisdiction, and on what basis. If the case starts in state court, could the defendant remove it?</p>
+<ol type="a">
+<li data-block-id="gw1z3y" data-audio-id="gw1z3y">A Utah software company sues a former employee who lives in Utah under the federal Defend Trade Secrets Act.</li>
+<li data-block-id="t0vu7z" data-audio-id="t0vu7z">A Colorado restaurant sues a Utah food distributor for $60,000 for spoiled meat.</li>
+<li data-block-id="8x5yjl" data-audio-id="8x5yjl">An Idaho rancher sues a Delaware corporation headquartered in Idaho for $400,000 for breach of contract.</li>
+<li data-block-id="4aa2ve" data-audio-id="4aa2ve">A Nevada customer sues a Utah outdoor-gear maker and its California parts supplier for $250,000 after a tent stove explodes.</li>
+<li data-block-id="ciij0n" data-audio-id="ciij0n">A company files for bankruptcy to reorganize its debts.</li>
+</ol>
+<p data-block-id="9rqpsd" data-audio-id="9rqpsd"><strong>2. Minimum contacts online.</strong> Pinecrest Candles, an Oregon company, sells candles through its own website. For each variation, decide whether a Florida customer could sue Pinecrest in Florida over a candle that caught fire, using <em>International Shoe</em>, <em>Zippo</em>, and <em>Ford</em>:</p>
+<ol type="a">
+<li data-block-id="4sc4so" data-audio-id="4sc4so">The website shows products but takes orders only by phone. The customer bought the candle while visiting Oregon.</li>
+<li data-block-id="cf5hl5" data-audio-id="cf5hl5">The site has a shopping cart. Pinecrest has shipped four orders to Florida in five years, including this one.</li>
+<li data-block-id="77e7v6" data-audio-id="77e7v6">Pinecrest ships about 1,000 orders a year to Florida, runs Facebook ads targeted at Florida retirees, and has a sales rep who places its candles in Miami gift shops.</li>
+</ol>
+<p data-block-id="3es4x2" data-audio-id="3es4x2"><strong>3. Which method fits?</strong> Recommend negotiation, mediation, arbitration, or litigation for each dispute, and explain why. (a) A bakery and its flour supplier of fifteen years disagree over a $9,000 invoice. (b) A software company believes a competitor is copying its code and wants an immediate order stopping it. (c) A hospital and a medical device maker disagree about whether a device met complex technical specifications.</p>
+<p data-block-id="prsx3r" data-audio-id="prsx3r"><strong>4. Clause review.</strong> Tuckett Leather Co.'s template terms of service include the clause below. The terms are linked only at the bottom of the website, and customers don't click to agree.</p>
+<blockquote data-block-id="x0ylvi" data-audio-id="x0ylvi">
+<p>"DISPUTES. Any dispute arising out of or relating to these Terms or any purchase shall be resolved exclusively by final and binding arbitration before a single arbitrator. Customer waives any right to participate in a class action. Customer shall pay all arbitration fees. Any action not subject to arbitration shall be brought only in the courts of the State of Delaware. These Terms are governed by Delaware law."</p>
+</blockquote>
+<ol type="a">
+<li data-block-id="pit8s3" data-audio-id="pit8s3">Identify every issue this clause tries to settle.</li>
+<li data-block-id="58rci7" data-audio-id="58rci7">List at least three problems with it for a small Utah business. Consider where the business is located, who pays fees, and how customers agree to the terms.</li>
+<li data-block-id="j7yjvn" data-audio-id="j7yjvn">Rewrite the clause for Tuckett Leather Co., and describe how the checkout screen should present it, using <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>.</li>
+</ol>
+<p data-block-id="fnm7d2" data-audio-id="fnm7d2"><strong>5. AI in the filing.</strong> A small business owner is handling a small claims case for their company. (Some states let a business appear in small claims without a lawyer; check your state's rule.) The owner asks a public AI chatbot for a short statement of the law supporting the claim, and the chatbot provides three case citations.</p>
+<ol type="a">
+<li data-block-id="m0ngn8" data-audio-id="m0ngn8">What should the owner do with those citations before filing anything? Where can they check them?</li>
+<li data-block-id="76ys0r" data-audio-id="76ys0r">The assigned judge has a standing order requiring parties to disclose any use of generative AI. What should the owner disclose, and what could happen if they don't?</li>
+<li data-block-id="jumr0b" data-audio-id="jumr0b">Using <em>Mata v. Avianca</em> and this book's rules for using AI on legal questions, write three rules the company should follow whenever it uses AI to prepare anything for a court.</li>
+</ol>
+<p data-block-id="s1kuu9" data-audio-id="s1kuu9"><strong>6. Discussion.</strong> Should consumers be able to bring class actions despite arbitration clauses with class-action waivers? Argue both sides, using <em>AT&amp;T Mobility v. Concepcion</em>. Then explain how your answer would affect a small online business like Tuckett Leather Co.</p>
+<h2 data-number="2.8" id="short-case-summaries" data-block-id="13nre8" data-audio-id="13nre8"><span class="header-section-number">2.8</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="vtn7ll" data-audio-id="vtn7ll"><strong><em>International Shoe Co. v. Washington</em>, 326 U.S. 310 (1945).</strong> A shoe company whose commissioned salesmen regularly solicited orders in Washington could be sued there, because it had "certain minimum contacts" with the state. <em>(Personal jurisdiction)</em></li>
+<li data-block-id="kmtck8" data-audio-id="kmtck8"><strong><em>Daimler AG v. Bauman</em>, 571 U.S. 117 (2014).</strong> A corporation is subject to general jurisdiction only where it is "at home," ordinarily its state of incorporation and principal place of business. <em>(General jurisdiction)</em></li>
+<li data-block-id="42ico6" data-audio-id="42ico6"><strong><em>Ford Motor Co. v. Montana Eighth Judicial District Court</em>, 592 U.S. 351 (2021).</strong> Ford could be sued in Montana and Minnesota over crashes there, even though the particular cars were first sold elsewhere, because Ford served a market for those models in those states. <em>(Specific jurisdiction)</em></li>
+<li data-block-id="wymmfv" data-audio-id="wymmfv"><strong><em>Zippo Manufacturing Co. v. Zippo Dot Com, Inc.</em>, 952 F. Supp. 1119 (W.D. Pa. 1997).</strong> An internet service that sold subscriptions to about 3,000 Pennsylvania residents could be sued in Pennsylvania; the court set out a "sliding scale" from passive websites to sites used to do business. <em>(Jurisdiction in cyberspace)</em></li>
+<li data-block-id="4caxii" data-audio-id="4caxii"><strong><em>AT&amp;T Mobility LLC v. Concepcion</em>, 563 U.S. 333 (2011).</strong> The Federal Arbitration Act preempts state rules that would invalidate class-action waivers in consumer arbitration agreements. <em>(Alternative dispute resolution)</em></li>
+<li data-block-id="bv90i4" data-audio-id="bv90i4"><strong><em>Carnival Cruise Lines, Inc. v. Shute</em>, 499 U.S. 585 (1991).</strong> A forum-selection clause in a cruise ticket requiring suits in Florida was enforceable against passengers who had notice of it, subject to review for fundamental fairness. <em>(Forum-selection clauses)</em></li>
+<li data-block-id="d36wtt" data-audio-id="d36wtt"><strong><em>Mata v. Avianca, Inc.</em>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023).</strong> Lawyers who filed a brief citing nonexistent cases generated by ChatGPT, and failed to correct it when questioned, were sanctioned $5,000 under Rule 11. <em>(Tech Focus)</em></li>
+<li data-block-id="yc0e74" data-audio-id="yc0e74"><strong><em>Johnson v. Dunn</em>, No. 2:21-cv-1701 (N.D. Ala. July 23, 2025).</strong> Lawyers who filed discovery motions containing citations fabricated by ChatGPT were disqualified from the case rather than fined. <em>(Tech Focus)</em></li>
+</ul>
+<h2 data-number="2.9" id="summary" data-block-id="6z4lgm" data-audio-id="6z4lgm"><span class="header-section-number">2.9</span> Summary</h2>
+<p data-block-id="99eon4" data-audio-id="99eon4">Before a court can decide a dispute, it must have jurisdiction. Subject-matter jurisdiction is power over the type of case; federal courts hear federal question cases and diversity cases involving more than $75,000, and many cases can be heard in either system. Personal jurisdiction is power over the parties: a business can be sued on any claim where it is at home, and elsewhere on claims that arise out of or relate to its purposeful contacts with the state. <em>In rem</em> jurisdiction is power over property in the state. Venue decides the location within a court system, and standing requires a plaintiff with a real injury that a court can remedy.</p>
+<p data-block-id="msdpum" data-audio-id="msdpum"><em>International Shoe Co. v. Washington</em> set the test that still governs: an out-of-state defendant must answer in a state's courts if it has minimum contacts with the state and the suit doesn't offend traditional notions of fair play and substantial justice. For online sellers, courts began with <em>Zippo</em>'s sliding scale and now generally ask whether the seller purposefully directed its activity at the state, as regular shipments and targeted advertising may show.</p>
+<p data-block-id="6cre6i" data-audio-id="6cre6i">Federal and state court systems each have trial courts, intermediate appellate courts that review for legal error, and a court of last resort. A civil lawsuit moves from complaint and answer through discovery, summary judgment, trial, appeal, and enforcement, though most cases settle first. Many business disputes go instead to negotiation, mediation, or arbitration, and the Federal Arbitration Act requires courts to enforce arbitration agreements, including class-action waivers, as long as a contract was actually formed. Courts are also adapting to generative AI: filers of fabricated citations face sanctions, disclosure rules vary from judge to judge, and the duty to verify rests with whoever signs the filing.</p>
+<p data-block-id="m4bx12" data-audio-id="m4bx12"><em>International Shoe</em> rests on the Due Process Clause, one of many constitutional limits on government power. The next chapter, <a href="3.html#constitutional-and-administrative-law" class="book-link">Chapter 3. Constitutional and Administrative Law</a>, examines those limits and the government agencies whose rules shape nearly every business.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>U.S. Const. art. III, § 2.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>28 U.S.C. § 1331.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>28 U.S.C. § 1332(a), (c)(1).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>See, e.g.</em>, 28 U.S.C. § 1334(a) (bankruptcy cases); 28 U.S.C. § 1338(a) (patent and copyright); 18 U.S.C. § 3231 (federal crimes).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>28 U.S.C. § 1441(a).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>U.S. Const. amend. XIV, § 1.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Daimler AG v. Bauman</em>, 571 U.S. 117 (2014).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>Ford Motor Co. v. Mont. Eighth Jud. Dist. Ct.</em>, 592 U.S. 351 (2021).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><em>See</em> 28 U.S.C. § 1391(b) (venue in federal court).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>28 U.S.C. § 1404(a).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><em>See</em> Fed. R. Civ. P. 12(h)(1).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><em>Zippo Mfg. Co. v. Zippo Dot Com, Inc.</em>, 952 F. Supp. 1119, 1124 (W.D. Pa. 1997).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Utah State Courts, <em>Online Dispute Resolution (ODR)</em>, <a href="https://utcourts.gov/en/self-help/case-categories/consumer/small-claims/odr.html">https://utcourts.gov/en/self-help/case-categories/consumer/small-claims/odr.html</a> (stating the $20,000 small claims limit).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Sup. Ct. R. 10.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>See</em> Fed. R. Civ. P. 8(a).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><em>See</em> Fed. R. Civ. P. 4.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>Fed. R. Civ. P. 12(a)(1)(A)(i).<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Fed. R. Civ. P. 12(b).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>Fed. R. Civ. P. 26(b)(1).<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>See</em> Fed. R. Civ. P. 37(e).<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>Fed. R. Civ. P. 56(a).<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>U.S. Const. amend. VII; Fed. R. Civ. P. 38.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>Fed. R. Civ. P. 50(b), 59.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p><em>See</em> 28 U.S.C. § 1963 (registration of federal judgments in other districts).<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>U.S. Const. art. IV, § 1.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>9 U.S.C. § 2.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>9 U.S.C. § 10(a).<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p><em>AT&amp;T Mobility LLC v. Concepcion</em>, 563 U.S. 333 (2011).<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>Ending Forced Arbitration of Sexual Assault and Sexual Harassment Act of 2021, Pub. L. No. 117-90, 136 Stat. 26 (2022) (codified at 9 U.S.C. §§ 401–402).<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p><em>Carnival Cruise Lines, Inc. v. Shute</em>, 499 U.S. 585 (1991).<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>Utah Sup. Ct. Standing Order No. 13 (online dispute resolution in small claims cases); Utah State Courts, <em>Online Dispute Resolution (ODR)</em>, <em>supra</em> note 13.<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p><em>Mata v. Avianca, Inc.</em>, 678 F. Supp. 3d 443 (S.D.N.Y. 2023); <em>see</em> Fed. R. Civ. P. 11(b)(2).<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>Damien Charlotin, <em>AI Hallucination Cases</em> (online database), figures as reported in June 2026.<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p><em>Johnson v. Dunn</em>, No. 2:21-cv-1701 (N.D. Ala. July 23, 2025) (order on sanctions).<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>Hon. Brantley Starr, <em>Mandatory Certification Regarding Generative Artificial Intelligence</em> (N.D. Tex. 2023); U.S. Court of Appeals for the Fifth Circuit, notice declining to adopt proposed rule on artificial intelligence (June 2024); Ill. Sup. Ct., <em>Policy on Artificial Intelligence</em> (eff. Jan. 1, 2025).<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>Admin. Off. of the U.S. Cts., AI Task Force, interim guidance on the use of artificial intelligence (July 31, 2025).<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn37"><p>Advisory Comm. on Evidence Rules, Report to the Standing Committee (May 2026) (discussing proposed Fed. R. Evid. 707).<a href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"64z0oa","src":"/audio/blaw/64z0oa.mp3"},{"id":"az3zhw","src":"/audio/blaw/az3zhw.mp3"},{"id":"lvuahg","src":"/audio/blaw/lvuahg.mp3"},{"id":"cikmhr","src":"/audio/blaw/cikmhr.mp3"},{"id":"y5645r","src":"/audio/blaw/y5645r.mp3"},{"id":"hhe4co","src":"/audio/blaw/hhe4co.mp3"},{"id":"enaeg1","src":"/audio/blaw/enaeg1.mp3"},{"id":"gf3crh","src":"/audio/blaw/gf3crh.mp3"},{"id":"dbph34","src":"/audio/blaw/dbph34.mp3"},{"id":"v1d575","src":"/audio/blaw/v1d575.mp3"},{"id":"21o9an","src":"/audio/blaw/21o9an.mp3"},{"id":"30ali5","src":"/audio/blaw/30ali5.mp3"},{"id":"saxuvc","src":"/audio/blaw/saxuvc.mp3"},{"id":"cbbtz2","src":"/audio/blaw/cbbtz2.mp3"},{"id":"wn3syd","src":"/audio/blaw/wn3syd.mp3"},{"id":"1m13og","src":"/audio/blaw/1m13og.mp3"},{"id":"3z8ccr","src":"/audio/blaw/3z8ccr.mp3"},{"id":"nv611m","src":"/audio/blaw/nv611m.mp3"},{"id":"eb467m","src":"/audio/blaw/eb467m.mp3"},{"id":"e3y0l1","src":"/audio/blaw/e3y0l1.mp3"},{"id":"z9r38q","src":"/audio/blaw/z9r38q.mp3"},{"id":"31ucen","src":"/audio/blaw/31ucen.mp3"},{"id":"f1q72r","src":"/audio/blaw/f1q72r.mp3"},{"id":"9aq4uz","src":"/audio/blaw/9aq4uz.mp3"},{"id":"mul3mi","src":"/audio/blaw/mul3mi.mp3"},{"id":"ugdvxx","src":"/audio/blaw/ugdvxx.mp3"},{"id":"p4xeou","src":"/audio/blaw/p4xeou.mp3"},{"id":"knf97m","src":"/audio/blaw/knf97m.mp3"},{"id":"fviba2","src":"/audio/blaw/fviba2.mp3"},{"id":"hivgjm","src":"/audio/blaw/hivgjm.mp3"},{"id":"c7oowk","src":"/audio/blaw/c7oowk.mp3"},{"id":"w3amzv","src":"/audio/blaw/w3amzv.mp3"},{"id":"s10l9h","src":"/audio/blaw/s10l9h.mp3"},{"id":"1ftkk6","src":"/audio/blaw/1ftkk6.mp3"},{"id":"xmjlwl","src":"/audio/blaw/xmjlwl.mp3"},{"id":"2koxwo","src":"/audio/blaw/2koxwo.mp3"},{"id":"s3flny","src":"/audio/blaw/s3flny.mp3"},{"id":"kcunqh","src":"/audio/blaw/kcunqh.mp3"},{"id":"lwa58m","src":"/audio/blaw/lwa58m.mp3"},{"id":"f4l8n7","src":"/audio/blaw/f4l8n7.mp3"},{"id":"wd9f10","src":"/audio/blaw/wd9f10.mp3"},{"id":"mk1tb4","src":"/audio/blaw/mk1tb4.mp3"},{"id":"4gq48b","src":"/audio/blaw/4gq48b.mp3"},{"id":"m7c53j","src":"/audio/blaw/m7c53j.mp3"},{"id":"2wefkb","src":"/audio/blaw/2wefkb.mp3"},{"id":"dl7k0k","src":"/audio/blaw/dl7k0k.mp3"},{"id":"bn4mtq","src":"/audio/blaw/bn4mtq.mp3"},{"id":"8zfzf0","src":"/audio/blaw/8zfzf0.mp3"},{"id":"wd0y6s","src":"/audio/blaw/wd0y6s.mp3"},{"id":"natdgc","src":"/audio/blaw/natdgc.mp3"},{"id":"xzxhc9","src":"/audio/blaw/xzxhc9.mp3"},{"id":"4onei6","src":"/audio/blaw/4onei6.mp3"},{"id":"p3lc2e","src":"/audio/blaw/p3lc2e.mp3"},{"id":"qhusym","src":"/audio/blaw/qhusym.mp3"},{"id":"jlmdua","src":"/audio/blaw/jlmdua.mp3"},{"id":"oiauew","src":"/audio/blaw/oiauew.mp3"},{"id":"lp7b8s","src":"/audio/blaw/lp7b8s.mp3"},{"id":"9weyfv","src":"/audio/blaw/9weyfv.mp3"},{"id":"y7w899","src":"/audio/blaw/y7w899.mp3"},{"id":"ryruhn","src":"/audio/blaw/ryruhn.mp3"},{"id":"1nq88j","src":"/audio/blaw/1nq88j.mp3"},{"id":"j3h0pr","src":"/audio/blaw/j3h0pr.mp3"},{"id":"8hr5ka","src":"/audio/blaw/8hr5ka.mp3"},{"id":"u9cvzt","src":"/audio/blaw/u9cvzt.mp3"},{"id":"3fsup2","src":"/audio/blaw/3fsup2.mp3"},{"id":"ul1smg","src":"/audio/blaw/ul1smg.mp3"},{"id":"bdemzc","src":"/audio/blaw/bdemzc.mp3"},{"id":"w0e8wc","src":"/audio/blaw/w0e8wc.mp3"},{"id":"9x958j","src":"/audio/blaw/9x958j.mp3"},{"id":"1v902v","src":"/audio/blaw/1v902v.mp3"},{"id":"fp1yto","src":"/audio/blaw/fp1yto.mp3"},{"id":"3qlidq","src":"/audio/blaw/3qlidq.mp3"},{"id":"49945c","src":"/audio/blaw/49945c.mp3"},{"id":"18jarq","src":"/audio/blaw/18jarq.mp3"},{"id":"dip4y0","src":"/audio/blaw/dip4y0.mp3"},{"id":"gky8sz","src":"/audio/blaw/gky8sz.mp3"},{"id":"toandr","src":"/audio/blaw/toandr.mp3"},{"id":"29ngwi","src":"/audio/blaw/29ngwi.mp3"},{"id":"8uxaps","src":"/audio/blaw/8uxaps.mp3"},{"id":"v7p2sq","src":"/audio/blaw/v7p2sq.mp3"},{"id":"p66e10","src":"/audio/blaw/p66e10.mp3"},{"id":"yu96cq","src":"/audio/blaw/yu96cq.mp3"},{"id":"tiz8pq","src":"/audio/blaw/tiz8pq.mp3"},{"id":"ygnbws","src":"/audio/blaw/ygnbws.mp3"},{"id":"oe27vm","src":"/audio/blaw/oe27vm.mp3"},{"id":"gvzzix","src":"/audio/blaw/gvzzix.mp3"},{"id":"oykpo0","src":"/audio/blaw/oykpo0.mp3"},{"id":"s4dyh5","src":"/audio/blaw/s4dyh5.mp3"},{"id":"6rfc2c","src":"/audio/blaw/6rfc2c.mp3"},{"id":"egb502","src":"/audio/blaw/egb502.mp3"},{"id":"2llv3d","src":"/audio/blaw/2llv3d.mp3"},{"id":"yl7na8","src":"/audio/blaw/yl7na8.mp3"},{"id":"g6v6yk","src":"/audio/blaw/g6v6yk.mp3"},{"id":"y4yw54","src":"/audio/blaw/y4yw54.mp3"},{"id":"ab2r0b","src":"/audio/blaw/ab2r0b.mp3"},{"id":"ofi4ar","src":"/audio/blaw/ofi4ar.mp3"},{"id":"7j4w1g","src":"/audio/blaw/7j4w1g.mp3"},{"id":"xez9o0","src":"/audio/blaw/xez9o0.mp3"},{"id":"jcc4l4","src":"/audio/blaw/jcc4l4.mp3"},{"id":"iyxplv","src":"/audio/blaw/iyxplv.mp3"},{"id":"kq2mqu","src":"/audio/blaw/kq2mqu.mp3"},{"id":"8lxed5","src":"/audio/blaw/8lxed5.mp3"},{"id":"omrsgr","src":"/audio/blaw/omrsgr.mp3"},{"id":"6kkngl","src":"/audio/blaw/6kkngl.mp3"},{"id":"o3exc4","src":"/audio/blaw/o3exc4.mp3"},{"id":"9973mv","src":"/audio/blaw/9973mv.mp3"},{"id":"h0m3gz","src":"/audio/blaw/h0m3gz.mp3"},{"id":"n8cl7w","src":"/audio/blaw/n8cl7w.mp3"},{"id":"ksem0t","src":"/audio/blaw/ksem0t.mp3"},{"id":"32qs9g","src":"/audio/blaw/32qs9g.mp3"},{"id":"3sexk0","src":"/audio/blaw/3sexk0.mp3"},{"id":"48o85v","src":"/audio/blaw/48o85v.mp3"},{"id":"gk6vko","src":"/audio/blaw/gk6vko.mp3"},{"id":"9mu8py","src":"/audio/blaw/9mu8py.mp3"},{"id":"b6ace5","src":"/audio/blaw/b6ace5.mp3"},{"id":"w8f1y7","src":"/audio/blaw/w8f1y7.mp3"},{"id":"pvm1v6","src":"/audio/blaw/pvm1v6.mp3"},{"id":"zj1fyy","src":"/audio/blaw/zj1fyy.mp3"},{"id":"mn6oqg","src":"/audio/blaw/mn6oqg.mp3"},{"id":"etu0k5","src":"/audio/blaw/etu0k5.mp3"},{"id":"hp23xe","src":"/audio/blaw/hp23xe.mp3"},{"id":"akpgmm","src":"/audio/blaw/akpgmm.mp3"},{"id":"kwnede","src":"/audio/blaw/kwnede.mp3"},{"id":"h7ipmn","src":"/audio/blaw/h7ipmn.mp3"},{"id":"00yfsg","src":"/audio/blaw/00yfsg.mp3"},{"id":"axoie8","src":"/audio/blaw/axoie8.mp3"},{"id":"z97xkc","src":"/audio/blaw/z97xkc.mp3"},{"id":"59stqy","src":"/audio/blaw/59stqy.mp3"},{"id":"acsvbp","src":"/audio/blaw/acsvbp.mp3"},{"id":"2u2c0n","src":"/audio/blaw/2u2c0n.mp3"},{"id":"qev9uo","src":"/audio/blaw/qev9uo.mp3"},{"id":"vglivw","src":"/audio/blaw/vglivw.mp3"},{"id":"7gxnps","src":"/audio/blaw/7gxnps.mp3"},{"id":"gw1z3y","src":"/audio/blaw/gw1z3y.mp3"},{"id":"t0vu7z","src":"/audio/blaw/t0vu7z.mp3"},{"id":"8x5yjl","src":"/audio/blaw/8x5yjl.mp3"},{"id":"4aa2ve","src":"/audio/blaw/4aa2ve.mp3"},{"id":"ciij0n","src":"/audio/blaw/ciij0n.mp3"},{"id":"9rqpsd","src":"/audio/blaw/9rqpsd.mp3"},{"id":"4sc4so","src":"/audio/blaw/4sc4so.mp3"},{"id":"cf5hl5","src":"/audio/blaw/cf5hl5.mp3"},{"id":"77e7v6","src":"/audio/blaw/77e7v6.mp3"},{"id":"3es4x2","src":"/audio/blaw/3es4x2.mp3"},{"id":"prsx3r","src":"/audio/blaw/prsx3r.mp3"},{"id":"x0ylvi","src":"/audio/blaw/x0ylvi.mp3"},{"id":"pit8s3","src":"/audio/blaw/pit8s3.mp3"},{"id":"58rci7","src":"/audio/blaw/58rci7.mp3"},{"id":"j7yjvn","src":"/audio/blaw/j7yjvn.mp3"},{"id":"fnm7d2","src":"/audio/blaw/fnm7d2.mp3"},{"id":"m0ngn8","src":"/audio/blaw/m0ngn8.mp3"},{"id":"76ys0r","src":"/audio/blaw/76ys0r.mp3"},{"id":"jumr0b","src":"/audio/blaw/jumr0b.mp3"},{"id":"s1kuu9","src":"/audio/blaw/s1kuu9.mp3"},{"id":"13nre8","src":"/audio/blaw/13nre8.mp3"},{"id":"vtn7ll","src":"/audio/blaw/vtn7ll.mp3"},{"id":"kmtck8","src":"/audio/blaw/kmtck8.mp3"},{"id":"42ico6","src":"/audio/blaw/42ico6.mp3"},{"id":"wymmfv","src":"/audio/blaw/wymmfv.mp3"},{"id":"4caxii","src":"/audio/blaw/4caxii.mp3"},{"id":"bv90i4","src":"/audio/blaw/bv90i4.mp3"},{"id":"d36wtt","src":"/audio/blaw/d36wtt.mp3"},{"id":"yc0e74","src":"/audio/blaw/yc0e74.mp3"},{"id":"6z4lgm","src":"/audio/blaw/6z4lgm.mp3"},{"id":"99eon4","src":"/audio/blaw/99eon4.mp3"},{"id":"msdpum","src":"/audio/blaw/msdpum.mp3"},{"id":"6cre6i","src":"/audio/blaw/6cre6i.mp3"},{"id":"m4bx12","src":"/audio/blaw/m4bx12.mp3"}]</script></div>
+</div>
+</body>
+</html>

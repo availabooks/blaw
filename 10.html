@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Introduction to Business Law</title>
+<!-- external libraries -->
+<script src="https://unpkg.com/turndown/dist/turndown.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.1.nomodule.min.js" type="text/javascript"></script>
+<!-- font links -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<!-- button icon -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link rel="stylesheet" href="https://availabooks.org/dev/css.css"/>
+<script src="https://availabooks.org/dev/reader-store.js" defer></script>
+<script src="https://availabooks.org/dev/synced-storage.js" defer></script>
+<script src="https://availabooks.org/dev/notes-store.js" defer></script>
+<script src="https://availabooks.org/dev/save-status.js" defer></script>
+<script src="https://availabooks.org/dev/page-volume.js" defer></script>
+<script src="https://availabooks.org/dev/system.js" defer></script>
+<script src="https://availabooks.org/dev/interview.js" defer></script>
+<script src="https://availabooks.org/dev/audio-player.js" defer></script>
+<script src="https://availabooks.org/dev/feedback.js" defer></script>
+<script src="https://availabooks.org/dev/annotations-anchor.js" defer></script>
+<script src="https://availabooks.org/dev/annotations.js" defer></script>
+<script type="text/javascript">
+	// `|| location.origin` matters even though https://availabooks.org is
+	// usually "" (root-relative, see the <head> comment above): several
+	// frozen tools/system-files modules (assessment.js, sql.js) branch on
+	// `window.SYSTEM_FILES_BASE` being *truthy* to decide "are we
+	// Cloudflare-hosted at all" before building their own lazy-load URLs —
+	// an empty string would read as false and misroute them into decommissioned
+	// Blogger-JSONP code. This keeps the static tags above root-relative
+	// (fast, no extra hop) while still giving those modules a real,
+	// always-truthy origin to build their own dev-relative
+	// URLs from.
+	const SYSTEM_FILES_BASE = "https://availabooks.org" || location.origin
+	const SYSTEM_VERSION = "dev"
+	// Mirrored onto window so other system modules (sql.js, assessment.js,
+	// etc.) can still build SYSTEM_FILES_BASE/SYSTEM_VERSION-relative URLs
+	// for scripts they only decide to lazily load once the page is already
+	// running (e.g. sql-grader.js).
+	window.SYSTEM_FILES_BASE = SYSTEM_FILES_BASE
+	window.SYSTEM_VERSION = SYSTEM_VERSION
+
+    function loadCrossOrigin(src){
+        const script = document.createElement("script");
+        script.src = src
+        document.head.appendChild(script);
+    }
+
+    // Still needed: other frozen system modules (sql.js, websql.js,
+    // assessment.js) make their own independent Blogger JSONP calls with
+    // &callback=loadCode — this isn't dead code just because our own
+    // system.js/css.css loading stopped using it.
+    function loadCode(x){
+      injectJs(x.feed.entry[0].content.$t)
+    }
+
+    function injectJs(code){
+      const s = document.createElement(`script`)
+      s.replaceChildren(code)
+      document.head.appendChild(s)
+    }
+
+    function loadBook() {
+      // Unlike Blogger, this page's own origin serves book.json as a plain
+      // static JSON asset (see staticSite.js's buildBookJson) — no feed
+      // shape to unwrap, just fetch and hand it to initialize(). Relative
+      // (not root-relative) so it still resolves correctly when served
+      // under a path prefix (e.g. availabooks.org/js/).
+      fetch('book.json')
+        .then((response) => response.json())
+        .then((bookInfo) => initialize(bookInfo));
+    }
+  </script>
+</head>
+<body>
+<div id="msg-galley"></div>
+<div class="index-boxnbt">
+<header class="entry-header" style="display:flex;align-items:center;justify-content:space-between;">
+<button type="button" class="material-symbols-outlined menu-button open-menu-button" onclick="showMenu()" aria-label="Contents and tools" aria-controls="menu" aria-expanded="false">menu</button>
+<h1 class="post-title entry-title" itemprop="headline"><span id='title'>Agency</span></h1>
+<button type="button" class="material-symbols-outlined menu-button login-button" onclick="handleLogin()" title="Log in" aria-label="Log in" aria-expanded="false">person</button>
+</header>
+<div id="menu" role="dialog" aria-label="Contents and tools" hidden></div>
+<div class="post-body entry-content" data-pagefind-body><h1 data-pagefind-meta="title" data-block-id="jbqp5j" data-audio-id="jbqp5j">Chapter 10: Agency</h1><div class="learning" data-block-id="lul4nu" data-audio-id="lul4nu">
+<p>Learning Objectives</p>
+<div class="objectives">
+<ol type="1">
+<li>Define an agency relationship and distinguish employees from independent contractors.</li>
+<li>Explain how agency relationships are formed: by agreement, ratification, estoppel, and operation of law.</li>
+<li>Describe the duties agents and principals owe each other, including the agent's fiduciary duty of loyalty.</li>
+<li>Determine when a principal is bound by an agent's contracts based on actual and apparent authority, and the liability of disclosed, partially disclosed, and undisclosed principals.</li>
+<li>Apply <em>respondeat superior</em> and related doctrines to decide when a principal is liable for an agent's torts and crimes, and explain how an agency relationship ends.</li>
+<li>Explain why an AI tool is not a legal agent, and how authority rules, UETA, and recent decisions are being used to decide when a business is bound by what its AI tools do and say.</li>
+</ol>
+</div>
+</div>
+<p data-block-id="a9ratm" data-audio-id="a9ratm">A business can act only through people. A corporation can't sign a lease, drive a van, or answer a customer's question. Its officers, employees, and contractors do those things for it. Agency law decides when the business is bound by what those people say and do: when their contracts become the company's contracts, and when their mistakes become the company's bills.</p>
+<p data-block-id="spk96d" data-audio-id="spk96d">A purchasing manager orders inventory the owner didn't want. A salesperson promises a discount nobody approved. A delivery driver runs a red light. In each case the question is the same: does the business pay?</p>
+<p data-block-id="ml71iu" data-audio-id="ml71iu">Agency links the chapters before and after it. It draws on <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> and on negligence from <a href="5.html#torts-and-product-liability" class="book-link">Chapter 5. Torts and Product Liability</a>, and it sets up <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a> and <a href="12.html#business-organizations" class="book-link">Chapter 12. Business Organizations</a>, where partners, officers, and managers are all agents. It also takes up a question left open in the contracts chapters: how far an AI tool can bind a company to a deal.</p>
+<h2 data-number="10.1" id="agency-relationships" data-block-id="f1409l" data-audio-id="f1409l"><span class="header-section-number">10.1</span> Agency Relationships</h2>
+<p data-block-id="aih7dn" data-audio-id="aih7dn">The <em>Restatement (Third) of Agency</em> defines <strong>agency</strong> as "the fiduciary relationship that arises when one person (a 'principal') manifests assent to another person (an 'agent') that the agent shall act on the principal's behalf and subject to the principal's control, and the agent manifests assent or otherwise consents so to act."<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Three ideas do the work in that sentence: <strong>consent</strong> on both sides, action <strong>on the principal's behalf</strong>, and the principal's right of <strong>control</strong>.</p>
+<p data-block-id="832cv2" data-audio-id="832cv2">No contract, payment, or document is required. A friend who agrees to pick up concert tickets for you is your agent for that errand. If the facts show consent, action for another, and control, the law treats it as agency whatever the parties call it.</p>
+<div class="term" data-block-id="fsa2ud" data-audio-id="fsa2ud">
+<blockquote>
+<p><strong>Agency</strong> — A relationship in which one person (the agent) agrees to act on behalf of another (the principal) and subject to the principal's control.</p>
+<p><strong>Principal</strong> — The person on whose behalf an agent acts.</p>
+<p><strong>Agent</strong> — A person who agrees to act on behalf of a principal and subject to the principal's control.</p>
+<p><strong>Fiduciary</strong> — A person who must act in another's interest, with loyalty and good faith, rather than in their own interest.</p>
+</blockquote>
+</div>
+<h3 data-number="10.1.1" id="employees-and-independent-contractors" data-block-id="jj3zm4" data-audio-id="jj3zm4"><span class="header-section-number">10.1.1</span> Employees and Independent Contractors</h3>
+<p data-block-id="9k35gt" data-audio-id="9k35gt">Agency law sorts the people who work for a business into two main groups.</p>
+<p data-block-id="daecun" data-audio-id="daecun">An <strong>employee</strong> works under the employer's control over both <em>what</em> gets done and <em>how</em>. Courts still sometimes use the older term <strong>master and servant</strong>. The employer is liable for torts employees commit within the scope of their employment.</p>
+<p data-block-id="u74b9e" data-audio-id="u74b9e">An <strong>independent contractor</strong> is hired to produce a result and controls the means. A contractor may or may not be an agent: a real estate broker negotiating for a seller is an agent but not an employee, while a plumber who fixes the office sink is neither. The key consequence is that a business is generally <em>not</em> liable for an independent contractor's physical torts.</p>
+<div class="term" data-block-id="cdyd8v" data-audio-id="cdyd8v">
+<blockquote>
+<p><strong>Independent contractor</strong> — A person hired to accomplish a result who controls the manner and means of doing the work. The hiring business is generally not liable for the contractor's torts.</p>
+</blockquote>
+</div>
+<h3 data-number="10.1.2" id="telling-them-apart" data-block-id="6udhv6" data-audio-id="6udhv6"><span class="header-section-number">10.1.2</span> Telling Them Apart</h3>
+<p data-block-id="gw5fh8" data-audio-id="gw5fh8">Labels don't decide the question. A business can call a worker a "partner" or a "1099 contractor," and a court will still look at the actual relationship. In <a href="https://www.courtlistener.com/opinion/112710/nationwide-mut-ins-co-v-darden/"><em>Nationwide Mutual Insurance Co. v. Darden</em></a> (1992), the U.S. Supreme Court held that when a federal statute uses the word "employee" without really defining it, courts apply the common-law agency factors, led by the hiring party's right to control the manner and means of the work.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> The factors fall into a few practical groups:</p>
+<table data-block-id="pdrx7m" data-audio-id="pdrx7m">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Points toward employee</th>
+<th>Points toward independent contractor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control over how work is done</td>
+<td>Business sets hours, routes, methods, uniforms</td>
+<td>Worker decides methods and schedule</td>
+</tr>
+<tr>
+<td>Tools and equipment</td>
+<td>Business supplies them</td>
+<td>Worker owns them</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Hourly or salary</td>
+<td>By the job, with a chance of profit or loss</td>
+</tr>
+<tr>
+<td>Length of relationship</td>
+<td>Ongoing, indefinite</td>
+<td>A defined project</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>Little special skill needed; business trains the worker</td>
+<td>Specialized skill the worker brings</td>
+</tr>
+<tr>
+<td>Part of regular business</td>
+<td>The work is what the business sells</td>
+<td>The work is outside the business's core activity</td>
+</tr>
+<tr>
+<td>Other clients</td>
+<td>Works only for this business</td>
+<td>Offers services to the public</td>
+</tr>
+</tbody>
+</table>
+<p data-block-id="6t1md2" data-audio-id="6t1md2">No single factor controls. A courier who drives their own car but must wear the company's shirt, follow its app's routes, and work its shifts may still be an employee.</p>
+<h3 data-number="10.1.3" id="why-classification-matters" data-block-id="58zxyc" data-audio-id="58zxyc"><span class="header-section-number">10.1.3</span> Why Classification Matters</h3>
+<p data-block-id="1zkfgn" data-audio-id="1zkfgn">The label affects tort liability (<em>respondeat superior</em>, covered later, applies to employees), taxes (employers withhold income tax and pay Social Security, Medicare, and unemployment taxes for employees, and the IRS applies its own common-law control test), and nearly every employment statute, from minimum wage and overtime to workers' compensation and anti-discrimination law. Misclassification can mean back taxes, penalties, unpaid overtime, and claims by every worker in the same position.</p>
+<h3 data-number="10.1.4" id="gig-work-and-the-abc-test" data-block-id="nr37ws" data-audio-id="nr37ws"><span class="header-section-number">10.1.4</span> Gig Work and the ABC Test</h3>
+<p data-block-id="m9k95d" data-audio-id="m9k95d">App-based work has put heavy pressure on the line. Ride-hailing and delivery companies say their drivers are independent businesses that choose when to log on. Drivers and regulators say the companies control pricing, assignments, and ratings, and that driving is the companies' whole business. Some states use a stricter test for certain purposes. In <a href="https://www.courtlistener.com/opinion/4493839/dynamex-operations-w-inc-v-superior-court-of-l-a-cnty/"><em>Dynamex Operations West, Inc. v. Superior Court</em></a> (2018), the California Supreme Court, deciding a case brought by delivery drivers, adopted the <strong>ABC test</strong> for California's wage orders. Under it, a worker is presumed to be an employee unless the hiring business proves all three of the following:</p>
+<ul>
+<li data-block-id="tf66z2" data-audio-id="tf66z2"><strong>(A)</strong> the worker is free from the business's control in performing the work, both under the contract and in fact;</li>
+<li data-block-id="o4jayt" data-audio-id="o4jayt"><strong>(B)</strong> the work is outside the usual course of the hiring business; and</li>
+<li data-block-id="s0bbii" data-audio-id="s0bbii"><strong>(C)</strong> the worker is customarily engaged in an independently established trade or business of the same kind.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
+</ul>
+<p data-block-id="7rhfzc" data-audio-id="7rhfzc">Part B is the hard one for courier companies: a courier delivering packages is doing the company's usual business. California wrote the ABC test into its Labor Code in 2019, with many exemptions.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Voters then approved Proposition 22 in 2020, which lets app-based ride and delivery companies treat drivers as contractors if they provide certain benefits, and the California Supreme Court upheld it in 2024. Other states use an ABC test for unemployment insurance or wage laws.</p>
+<p data-block-id="dcz3g7" data-audio-id="dcz3g7">Federal rules keep shifting. The Department of Labor adopted a multi-factor rule under the Fair Labor Standards Act in 2024, said in May 2025 it would stop applying that rule in its investigations, and in February 2026 proposed returning to an approach close to its 2021 rule, which stresses control and the worker's opportunity for profit or loss.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> As of this writing, the replacement had not been finalized.</p>
+<div class="caution" data-block-id="izc0j2" data-audio-id="izc0j2">
+<blockquote>
+<p>A signed "independent contractor agreement" and a Form 1099 don't make someone a contractor. They are evidence, but courts look at how the work is actually done. A business that controls a worker like an employee should expect to be treated as that worker's employer, for taxes, wage laws, and the worker's accidents.</p>
+</blockquote>
+</div>
+<h2 data-number="10.2" id="formation-of-agency" data-block-id="2x7g3n" data-audio-id="2x7g3n"><span class="header-section-number">10.2</span> Formation of Agency</h2>
+<p data-block-id="6t0vdv" data-audio-id="6t0vdv">Most agency relationships are created by agreement, but the law recognizes four ways to form one.</p>
+<h3 data-number="10.2.1" id="by-agreement" data-block-id="0vtlsa" data-audio-id="0vtlsa"><span class="header-section-number">10.2.1</span> By Agreement</h3>
+<p data-block-id="e7ouin" data-audio-id="e7ouin">Most agencies arise from an express agreement, such as an employment contract or a broker's listing agreement, or from an agreement implied by conduct.</p>
+<p data-block-id="6ytrfq" data-audio-id="6ytrfq"><strong>The equal dignity rule.</strong> In many states, if the contract the agent will sign must be in writing under the statute of frauds (a sale of land, for example), the agent's authority must also be in writing. The statute of frauds is covered in <a href="7.html#contracts:-capacity,-legality,-assent,-and-form" class="book-link">Chapter 7. Contracts: Capacity, Legality, Assent, and Form</a>. The rule usually doesn't apply to an executive officer acting in the ordinary course of business, or when the agent signs in the principal's presence.</p>
+<p data-block-id="ph0eqf" data-audio-id="ph0eqf"><strong>Powers of attorney.</strong> A <strong>power of attorney</strong> is a written document appointing an agent, called an <em>attorney-in-fact</em>, who doesn't have to be a lawyer. A <em>general</em> power covers all the principal's business; a <em>special</em> power covers specific acts, such as closing one sale. A <em>durable</em> power stays in effect if the principal becomes incapacitated. Many states have adopted the Uniform Power of Attorney Act, which makes powers durable unless the document says otherwise. Business owners often sign one so someone can run the company if they are disabled.</p>
+<h3 data-number="10.2.2" id="by-ratification" data-block-id="4kfyd5" data-audio-id="4kfyd5"><span class="header-section-number">10.2.2</span> By Ratification</h3>
+<p data-block-id="qnw43k" data-audio-id="qnw43k">A principal can create an agency after the fact by <strong>ratifying</strong> an act done on their behalf without authority, either expressly ("Yes, I'll honor that order") or by conduct, such as keeping and using goods an unauthorized agent bought. The principal must know the material facts and must affirm the entire transaction, not just the good parts. Ratification relates back: the act is treated as authorized from the start.</p>
+<div class="term" data-block-id="htz7ns" data-audio-id="htz7ns">
+<blockquote>
+<p><strong>Ratification</strong> — A principal's approval, express or by conduct, of an act done on their behalf without authority, which makes the act binding as if it had been authorized.</p>
+</blockquote>
+</div>
+<h3 data-number="10.2.3" id="by-estoppel" data-block-id="mix2u8" data-audio-id="mix2u8"><span class="header-section-number">10.2.3</span> By Estoppel</h3>
+<p data-block-id="6y0oxm" data-audio-id="6y0oxm">When a principal's words or conduct lead a third party to reasonably believe someone is the principal's agent, and the third party relies on that belief to their harm, the principal may be <strong>estopped</strong> (prevented) from denying the agency. The belief must come from the principal, not from the would-be agent. Agency by estoppel overlaps heavily with apparent authority, discussed below.</p>
+<h3 data-number="10.2.4" id="by-operation-of-law" data-block-id="gji9p6" data-audio-id="gji9p6"><span class="header-section-number">10.2.4</span> By Operation of Law</h3>
+<p data-block-id="igcv2t" data-audio-id="igcv2t">Sometimes the law creates an agency without agreement. An employee who can't reach the employer in an emergency, such as a truck driver whose rig breaks down far from home, may have authority to authorize repairs. Some states treat a spouse as an agent for buying family necessities.</p>
+<h2 data-number="10.3" id="duties-of-agents-and-principals" data-block-id="k14q2t" data-audio-id="k14q2t"><span class="header-section-number">10.3</span> Duties of Agents and Principals</h2>
+<p data-block-id="7i6si1" data-audio-id="7i6si1">Agency is a <strong>fiduciary</strong> relationship: the agent must act for the principal's benefit, not their own, in matters within the agency. The principal owes duties too, mostly contractual ones.</p>
+<h3 data-number="10.3.1" id="the-agents-duties" data-block-id="retl6k" data-audio-id="retl6k"><span class="header-section-number">10.3.1</span> The Agent's Duties</h3>
+<p data-block-id="n8vjuj" data-audio-id="n8vjuj"><strong>Performance.</strong> An agent must do what they agreed to do, with reasonable care and skill, or with the higher skill they claim, such as a licensed broker's.</p>
+<p data-block-id="hlx8p3" data-audio-id="hlx8p3"><strong>Notification.</strong> An agent must tell the principal facts relevant to the agency. For this reason, what an agent learns about the business of the agency is generally treated as known to the principal.</p>
+<p data-block-id="1g24ay" data-audio-id="1g24ay"><strong>Loyalty.</strong> The duty of loyalty is the heart of agency. An agent must not compete with the principal, secretly deal with the principal (for example, by selling the agent's own property to the principal through a straw buyer), act for a party with conflicting interests without the principal's informed consent, take secret profits or kickbacks, or misuse the principal's confidential information, during or after the agency.</p>
+<p data-block-id="o2wgy2" data-audio-id="o2wgy2">In <a href="https://www.courtlistener.com/opinion/1866348/tarnowski-v-resop/"><em>Tarnowski v. Resop</em></a> (1952), a buyer hired an agent to investigate and negotiate the purchase of a route of coin-operated music machines. The agent did only a superficial investigation, misled the buyer about the business, and secretly took a commission from the sellers. After the buyer rescinded the purchase and got his money back from the sellers, he sued the agent too. The Minnesota Supreme Court held that the agent had to turn over the secret commission, because any profit an agent makes in the course of the agency belongs to the principal. It didn't matter that the buyer had already been made whole by the sellers. The agent was also liable for the buyer's other losses, including the costs of the earlier lawsuit.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p data-block-id="val3gs" data-audio-id="val3gs"><strong>Obedience.</strong> An agent must follow the principal's lawful, reasonable instructions, departing from them only in an emergency or when following them would be illegal.</p>
+<p data-block-id="arpigc" data-audio-id="arpigc"><strong>Accounting.</strong> An agent must keep and account for the principal's money and property and must not mix it with their own (<strong>commingling</strong>).</p>
+<h3 data-number="10.3.2" id="the-principals-duties" data-block-id="4cxya2" data-audio-id="4cxya2"><span class="header-section-number">10.3.2</span> The Principal's Duties</h3>
+<p data-block-id="ehppqz" data-audio-id="ehppqz">The principal must pay the agreed or a reasonable <strong>compensation</strong> (unless the agent agreed to work free); <strong>reimburse</strong> expenses the agent reasonably incurs and <strong>indemnify</strong> the agent for losses suffered while acting within their authority; <strong>cooperate</strong>, for example by not selling through another broker after granting an exclusive listing; and provide <strong>safe working conditions</strong>, a duty now carried mostly by workers' compensation and safety statutes, as <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a> explains.</p>
+<h3 data-number="10.3.3" id="remedies" data-block-id="2la7es" data-audio-id="2la7es"><span class="header-section-number">10.3.3</span> Remedies</h3>
+<p data-block-id="2jvwyw" data-audio-id="2jvwyw">A principal whose agent breaches can sue for damages, recover secret profits (as in <em>Tarnowski</em>), demand an accounting, rescind tainted contracts, and fire the agent. An agent whose principal breaches can sue for unpaid compensation, reimbursement, or indemnification. Courts won't order specific performance of an agency, because they won't force two people to keep working together.</p>
+<h2 data-number="10.4" id="contract-liability" data-block-id="6bpls7" data-audio-id="6bpls7"><span class="header-section-number">10.4</span> Contract Liability</h2>
+<p data-block-id="6jvxez" data-audio-id="6jvxez">When an agent signs a contract, who is bound? The answer turns on two questions: did the agent have <strong>authority</strong>, and did the third party know the agent was acting for a principal?</p>
+<h3 data-number="10.4.1" id="actual-authority" data-block-id="cflclh" data-audio-id="cflclh"><span class="header-section-number">10.4.1</span> Actual Authority</h3>
+<p data-block-id="85z0tq" data-audio-id="85z0tq"><strong>Actual authority</strong> is the authority the principal actually gave the agent. It comes in two forms.</p>
+<p data-block-id="d2bhx7" data-audio-id="d2bhx7"><strong>Express authority</strong> is stated in words: "You can sign purchase orders up to $10,000." <strong>Implied authority</strong> is what is reasonably necessary to carry out the express authority, or customary for the position. A store manager has implied authority to hire clerks, buy ordinary stock, and pay the electric bill. Implied authority can't contradict express instructions: a manager told not to hire anyone has no implied authority to hire. When an agent acts with actual authority, the principal is bound.</p>
+<div class="term" data-block-id="d64h29" data-audio-id="d64h29">
+<blockquote>
+<p><strong>Actual authority</strong> — Authority the principal gives the agent, either expressly in words or by implication.</p>
+<p><strong>Implied authority</strong> — Actual authority that is not stated but is reasonably necessary to carry out the agent's express authority, or customary for the agent's position.</p>
+</blockquote>
+</div>
+<h3 data-number="10.4.2" id="apparent-authority" data-block-id="wl1im1" data-audio-id="wl1im1"><span class="header-section-number">10.4.2</span> Apparent Authority</h3>
+<p data-block-id="kwcgwh" data-audio-id="kwcgwh"><strong>Apparent authority</strong> exists when a third party reasonably believes an agent has authority to act for the principal, and that belief can be traced to something the <strong>principal</strong> said or did.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> The agent may have no actual authority at all. The principal is bound anyway, because the principal created the appearance and the third party relied on it.</p>
+<p data-block-id="x2oh07" data-audio-id="x2oh07">For example, a company gives a manager a title and for years lets her sign contracts with a supplier, then quietly tells her she can't sign anything over $5,000. The supplier, knowing nothing of the limit, takes her signature on a $20,000 order. The company is bound: its own conduct created the appearance, and secret limits don't bind third parties who don't know about them.</p>
+<p data-block-id="nuldk4" data-audio-id="nuldk4">The appearance has to come from the principal, not just the agent. In <a href="https://www.courtlistener.com/opinion/2090529/hoddeson-v-koos-bros/"><em>Hoddeson v. Koos Bros.</em></a> (1957), a customer in a New Jersey furniture store paid $168.50 in cash to a man who acted like a salesman. The store had no record of the sale and said the man was an impostor. The court held that there was no apparent authority: an appearance of authority must be created by the principal's own manifestations, not only by the conduct of the supposed agent. The court suggested, though, that a store may owe its customers reasonable care to protect them from impostors on its sales floor, a separate theory of liability.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<div class="term" data-block-id="wxt7yj" data-audio-id="wxt7yj">
+<blockquote>
+<p><strong>Apparent authority</strong> — The power of an agent to bind a principal when a third party reasonably believes, based on the principal's own words or conduct, that the agent has authority.</p>
+</blockquote>
+</div>
+<div class="tip" data-block-id="96f2zz" data-audio-id="96f2zz">
+<blockquote>
+<p>When a manager leaves or their authority shrinks, tell the vendors, customers, and banks they deal with. Apparent authority lasts until third parties have reason to know it has ended.</p>
+</blockquote>
+</div>
+<p data-block-id="3p48w0" data-audio-id="3p48w0">Even without any authority, a principal becomes bound if it <strong>ratifies</strong> the agent's contract, as described above.</p>
+<h3 data-number="10.4.3" id="disclosed-partially-disclosed-and-undisclosed-principals" data-block-id="sgprpr" data-audio-id="sgprpr"><span class="header-section-number">10.4.3</span> Disclosed, Partially Disclosed, and Undisclosed Principals</h3>
+<p data-block-id="gp67b6" data-audio-id="gp67b6">The second question is what the third party knew.</p>
+<ul>
+<li data-block-id="s9hifx" data-audio-id="s9hifx">A <strong>disclosed principal</strong> is one whose existence and identity the third party knows ("I'm buying this for Acme Corp."). The principal is bound if the agent had authority, and the agent generally is not a party.</li>
+<li data-block-id="ecipvy" data-audio-id="ecipvy">A <strong>partially disclosed principal</strong>, which the <em>Restatement (Third)</em> calls an <strong>unidentified principal</strong>, is one whose existence the third party knows but whose identity they don't ("I'm buying for a client who prefers to stay anonymous"). The principal is bound, and the agent usually is too.</li>
+<li data-block-id="qlpiq5" data-audio-id="qlpiq5">An <strong>undisclosed principal</strong> is one whose existence the third party doesn't know; the agent appears to deal for themselves. Developers use undisclosed agents to assemble adjoining parcels without tipping off sellers. The agent is liable, and once discovered, so is the principal if the agent acted within actual authority.</li>
+</ul>
+<p data-block-id="j8v3fh"><span class="audio-chunk" data-audio-id="al9y85">The leading case on undisclosed principals is English. In <em>Watteau v. Fenwick</em> (1893), the owner of a beerhouse left its manager's name over the door and told him not to buy cigars on credit. The manager bought cigars on credit anyway from a supplier who thought he was the owner. When the supplier discovered the real owner, the court held the owner liable: buying such goods was what a manager of that business would usually do, and a secret limit couldn't defeat the claim.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> The case is controversial, because the supplier never knew a principal existed and so couldn't have relied on anything the principal did. </span><span class="audio-chunk" data-audio-id="92huwq">The <em>Restatement (Third)</em> reaches a similar result more narrowly: an undisclosed principal who has notice that the agent may make such a deal, and doesn't take reasonable steps to warn third parties, can't use the agent's lack of authority as a defense.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></span></p>
+<div class="term" data-block-id="eqdef5" data-audio-id="eqdef5">
+<blockquote>
+<p><strong>Undisclosed principal</strong> — A principal whose existence the third party doesn't know when contracting with the agent.</p>
+</blockquote>
+</div>
+<h3 data-number="10.4.4" id="when-the-agent-is-personally-liable" data-block-id="evswel" data-audio-id="evswel"><span class="header-section-number">10.4.4</span> When the Agent Is Personally Liable</h3>
+<p data-block-id="co2e77" data-audio-id="co2e77">An agent is personally liable when the principal was partially disclosed or undisclosed; when the agent acted without authority, which breaches an implied warranty of authority unless the principal ratifies;<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> or when the agent personally guaranteed the deal. The practical lesson: sign as an agent. "Acme Corp., by Jordan Lee, Purchasing Manager" binds Acme. "Jordan Lee" alone may bind Jordan.</p>
+<h3 data-number="10.4.5" id="who-is-bound-a-chart" data-block-id="xrutmx" data-audio-id="xrutmx"><span class="header-section-number">10.4.5</span> Who Is Bound? A Chart</h3>
+<table data-block-id="gjoqqj" data-audio-id="gjoqqj">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Is the principal bound?</th>
+<th>Is the agent bound?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actual authority (express or implied), disclosed principal</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Actual authority, partially disclosed (unidentified) principal</td>
+<td>Yes</td>
+<td>Usually yes</td>
+</tr>
+<tr>
+<td>Actual authority, undisclosed principal</td>
+<td>Yes, once discovered</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Apparent authority only</td>
+<td>Yes</td>
+<td>No, but liable to the principal for exceeding authority</td>
+</tr>
+<tr>
+<td>No authority, principal ratifies</td>
+<td>Yes</td>
+<td>No (ratification releases the agent)</td>
+</tr>
+<tr>
+<td>No authority, no ratification</td>
+<td>No</td>
+<td>Yes, for breach of the implied warranty of authority</td>
+</tr>
+<tr>
+<td>Undisclosed principal, agent exceeds authority, principal didn't warn</td>
+<td>Possibly, under <em>Watteau</em>-type rules</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="10.4.6" id="e-agents-and-automated-systems" data-block-id="tsalvm" data-audio-id="tsalvm"><span class="header-section-number">10.4.6</span> E-Agents and Automated Systems</h3>
+<p data-block-id="fi99u8" data-audio-id="fi99u8">Many contracts are now formed by software, such as an inventory system that reorders stock automatically. The Uniform Electronic Transactions Act (UETA) calls such programs <strong>electronic agents</strong>: programs or other automated means used to start an action or respond to electronic records "without review or action by an individual."<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> As <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> explained, UETA lets contracts form through electronic agents even when no human reviewed their actions. Despite the name, an electronic agent is not an agent in this chapter's sense; it is a tool, and a business is bound by what its tools do. The Tech Focus below takes up what happens when the tool does something its owner didn't intend.</p>
+<h2 data-number="10.5" id="tort-and-crime-liability" data-block-id="frf8bv" data-audio-id="frf8bv"><span class="header-section-number">10.5</span> Tort and Crime Liability</h2>
+<p data-block-id="emkbqa" data-audio-id="emkbqa">An agent is always liable for their own torts. The question is whether the principal, usually the one with insurance, is liable <em>too</em>.</p>
+<h3 data-number="10.5.1" id="respondeat-superior" data-block-id="kadxfs" data-audio-id="kadxfs"><span class="header-section-number">10.5.1</span> Respondeat Superior</h3>
+<p data-block-id="92ufmi" data-audio-id="92ufmi">Under <strong>respondeat superior</strong> ("let the master answer"), an employer is liable for torts its employees commit within the scope of their employment, even if the employer hired carefully and forbade the conduct. This is <strong>vicarious liability</strong>. Courts justify it on several grounds: the employer controls the work, profits from it, and can spread the cost of accidents through insurance and prices rather than leaving it on an injured stranger.</p>
+<div class="term" data-block-id="xos25p" data-audio-id="xos25p">
+<blockquote>
+<p><strong>Respondeat superior</strong> — The doctrine that makes an employer liable for torts its employees commit within the scope of their employment.</p>
+</blockquote>
+</div>
+<h3 data-number="10.5.2" id="scope-of-employment" data-block-id="7wop4r" data-audio-id="7wop4r"><span class="header-section-number">10.5.2</span> Scope of Employment</h3>
+<p data-block-id="9l3qjy" data-audio-id="9l3qjy">Everything turns on whether the employee was acting within the <strong>scope of employment</strong>. Courts traditionally ask whether the act was the kind of work the employee was hired to do, whether it happened substantially within the authorized time and place, whether it was meant at least partly to serve the employer, whether the employer supplied the instrument of harm (such as a vehicle), and whether the employer had reason to expect it.</p>
+<p data-block-id="jn1v0u" data-audio-id="jn1v0u">The <em>Restatement (Third)</em> says an employee acts within the scope of employment when performing assigned work or engaging in a course of conduct subject to the employer's control, but not when acting within an independent course of conduct not intended to serve any purpose of the employer.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> That puts the employee's <strong>intent to serve</strong> at the center. As the featured case shows, some courts ask instead whether the harm was a characteristic risk of the business.</p>
+<p data-block-id="534fl7" data-audio-id="534fl7">A prohibited act can still be within the scope. A driver told never to speed is still on the job when speeding on a delivery.</p>
+<div class="term" data-block-id="xakkme" data-audio-id="xakkme">
+<blockquote>
+<p><strong>Scope of employment</strong> — The range of conduct, related to the work the employee was hired to do, for which an employer is liable under <em>respondeat superior</em>.</p>
+</blockquote>
+</div>
+<h3 data-number="10.5.3" id="frolic-and-detour" data-block-id="o7chi5" data-audio-id="o7chi5"><span class="header-section-number">10.5.3</span> Frolic and Detour</h3>
+<p data-block-id="yzlghw" data-audio-id="yzlghw">Employees often mix personal business with work. Courts distinguish a <strong>detour</strong>, a minor deviation from the employer's business, from a <strong>frolic</strong>, a substantial departure for the employee's own purposes.</p>
+<p data-block-id="sl9e8o" data-audio-id="sl9e8o">A driver who goes two blocks out of the way for coffee between stops is on a detour; the employer remains liable. A driver who takes the company van forty miles to a weekend party is on a frolic. In between, courts weigh how far, how long, for what purpose, and whether the employer could have expected it.</p>
+<p data-block-id="a1nzq8" data-audio-id="a1nzq8">The harder question is when a frolic ends. Under the traditional rule, an employee <strong>reenters</strong> the scope of employment once they are reasonably close to the authorized route and again acting at least partly for the employer. A driver returning the company van to the depot after a personal errand may be back on the job, depending on the state.</p>
+<div class="term" data-block-id="1bj8eu" data-audio-id="1bj8eu">
+<blockquote>
+<p><strong>Frolic and detour</strong> — The distinction between a minor deviation from the employer's business (a detour, still within the scope of employment) and a substantial departure for the employee's own purposes (a frolic, outside it).</p>
+</blockquote>
+</div>
+<h3 data-number="10.5.4" id="travel-and-commuting" data-block-id="7i099z" data-audio-id="7i099z"><span class="header-section-number">10.5.4</span> Travel and Commuting</h3>
+<p data-block-id="z1egyy"><span class="audio-chunk" data-audio-id="0j2qtq">Under the <strong>going-and-coming rule</strong>, an employee commuting between home and a fixed workplace is generally outside the scope of employment. Exceptions cover employees whose job is travel (such as delivery drivers between stops), special errands for the employer, some commutes in company vehicles, and out-of-town business trips, where meals and some social activity may be within the scope. That last exception can reach a long way. In <a href="https://www.courtlistener.com/opinion/1239557/fruit-v-schreiner/"><em>Fruit v. Schreiner</em></a> (1972), an insurance salesman was required to attend his employer's sales convention, where socializing with other agents was part of the event. </span><span class="audio-chunk" data-audio-id="nyjkcr">Late at night, after drinking with colleagues earlier in the evening, he drove to a bar looking for fellow agents, found none, and on the drive back was in a collision that left another man permanently disabled. The Alaska Supreme Court upheld the jury's finding that the salesman was acting within the scope of his employment. The employer had required attendance and expected the agents to mix, and the risk of an accident while doing so came with the convention.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></span></p>
+<h3 data-number="10.5.5" id="the-employers-own-negligence" data-block-id="szf4hi" data-audio-id="szf4hi"><span class="header-section-number">10.5.5</span> The Employer's Own Negligence</h3>
+<p data-block-id="15aehz" data-audio-id="15aehz">An employer can also be <strong>directly liable</strong> for its own negligence, without any need to show the employee was within the scope of employment: <strong>negligent hiring</strong> (hiring a driver without checking a drunk-driving record), <strong>negligent supervision or retention</strong> (keeping a driver on the road after learning they drank on the job), and <strong>negligent entrustment</strong> (handing keys to someone known to be unfit). Direct liability matters most when the employee was on a frolic.</p>
+<h3 data-number="10.5.6" id="intentional-torts-misrepresentation-and-notice" data-block-id="lsstyy" data-audio-id="lsstyy"><span class="header-section-number">10.5.6</span> Intentional Torts, Misrepresentation, and Notice</h3>
+<p data-block-id="4oaf11" data-audio-id="4oaf11">Employers are less often liable for intentional torts, which rarely serve the employer, but a bouncer who uses excessive force is acting within a job that involves force. Many courts ask whether the conduct was foreseeable given the nature of the work. A principal is also liable for an agent's misrepresentations made within actual or apparent authority, such as a salesperson's lie about a used car's accident history. And a principal is charged with what its agent learns within the agency: if a store's maintenance worker is told about a spill, the store is on notice of it.</p>
+<h3 data-number="10.5.7" id="independent-contractors-torts" data-block-id="1wmr3t" data-audio-id="1wmr3t"><span class="header-section-number">10.5.7</span> Independent Contractors' Torts</h3>
+<p data-block-id="4dfumf" data-audio-id="4dfumf">A business is generally not liable for an independent contractor's torts. The exceptions are <strong>inherently dangerous activities</strong> such as blasting; <strong>nondelegable duties</strong>, such as a store's duty to keep its premises reasonably safe; <strong>negligent selection</strong> of an incompetent contractor; and <strong>misclassification</strong>, where the "contractor" is really an employee.</p>
+<h3 data-number="10.5.8" id="crimes" data-block-id="1ftxud" data-audio-id="1ftxud"><span class="header-section-number">10.5.8</span> Crimes</h3>
+<p data-block-id="e8dl0k"><span class="audio-chunk" data-audio-id="ec1wau">An employer is generally not criminally liable for an employee's crimes unless it authorized or participated in them. A business can be criminally liable, though, for crimes its agents commit within the scope of employment and at least partly to benefit the business. In <a href="https://supreme.justia.com/cases/federal/us/212/481/"><em>New York Central &amp; Hudson River Railroad Co. v. United States</em></a> (1909), a railroad's assistant traffic manager paid illegal rebates to sugar shippers. The railroad argued that a corporation couldn't commit a crime. </span><span class="audio-chunk" data-audio-id="a8bam3">The Supreme Court disagreed and upheld the railroad's conviction, reasoning that a corporation acts only through its agents and that the law may hold it responsible for its agents' acts and intent within the scope of their authority.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> The rule remains the basis of corporate criminal liability, covered in <a href="4.html#criminal-law-and-business" class="book-link">Chapter 4. Criminal Law and Business</a>.</span></p>
+<h2 data-number="10.6" id="featured-case-ira-s.-bushey-sons-inc.-v.-united-states" data-block-id="62lkp6" data-audio-id="62lkp6"><span class="header-section-number">10.6</span> Featured Case: <em>Ira S. Bushey &amp; Sons, Inc. v. United States</em></h2>
+<p data-block-id="kocowm" data-audio-id="kocowm"><strong><a href="https://www.courtlistener.com/opinion/281031/ira-s-bushey-sons-inc-v-united-states/"><em>Ira S. Bushey &amp; Sons, Inc. v. United States</em></a>, 398 F.2d 167 (2d Cir. 1968).</strong> The Coast Guard ship <em>Tamaroa</em> was in a floating drydock owned by Bushey, a private shipyard, for an overhaul. Late one night, a seaman named Lane returned from shore leave, in the words of the court, "in the condition for which seamen are famed." On his way back to the ship, he turned some wheels on the drydock wall that controlled valves for flooding the drydock's tanks. Nobody knows why he did it. The drydock flooded, and the ship slid off and damaged the drydock. Bushey sued the United States, the Coast Guard's employer.</p>
+<p data-block-id="9d1v5l" data-audio-id="9d1v5l">The government argued it couldn't be liable, because Lane's act did nothing to serve the Coast Guard. Under the traditional "motive to serve" test, an employee acting purely for personal reasons is outside the scope of employment. The trial court held the government liable anyway, and the Second Circuit, in an opinion by Judge Henry Friendly, affirmed. The key points:</p>
+<ul>
+<li data-block-id="gvz3wq" data-audio-id="gvz3wq"><strong>Motive to serve is not the test.</strong> Lane plainly wasn't trying to help the Coast Guard. Judge Friendly found the motive test too narrow to explain the cases.</li>
+<li data-block-id="t3t2ys" data-audio-id="t3t2ys"><strong>The test is the characteristic risk of the enterprise.</strong> The question is whether the conduct was foreseeable in a broad sense: characteristic of the employer's activities, so that it is fair to charge the employer with it. Sailors returning from shore leave in uncertain condition are a risk that comes with running a ship, and Lane was on the drydock only because the Coast Guard had put its ship there.</li>
+<li data-block-id="rymo8e" data-audio-id="rymo8e"><strong>Personal life ashore is different.</strong> If Lane had, for example, set fire to the bar where he'd been drinking, the government would not be liable. That harm grows out of the sailor's personal life, not the risks of the Coast Guard's business.</li>
+<li data-block-id="53qkzs" data-audio-id="53qkzs"><strong>Not resource allocation.</strong> Judge Friendly declined to rest the decision on the economic theory that liability pushes employers to take more precautions. He relied instead on a sense of fairness: a business should not disclaim responsibility for accidents that may fairly be said to be characteristic of its activities.</li>
+</ul>
+<p data-block-id="l24h04" data-audio-id="l24h04"><strong>Why this case:</strong> It moves past the traditional "motive to serve" test to a modern rationale for employer liability based on enterprise risk. The facts are memorable and lead to good discussion.</p>
+<p data-block-id="0brwsp" data-audio-id="0brwsp"><strong>Discussion question:</strong> Should employers pay for harm their employees cause when the employees are acting for their own reasons? Which business-planning or insurance choices does this rule encourage?</p>
+<div class="caution" data-block-id="5zwgwg" data-audio-id="5zwgwg">
+<blockquote>
+<p><em>Bushey</em> doesn't mean an employer is liable for everything an employee does. Judge Friendly's own example, the bar fire, marks the limit: harm that grows out of the employee's personal life, rather than out of the risks the business creates, stays outside the scope of employment. <em>Bushey</em> is also a federal admiralty case. Many state courts still apply the traditional factors, and the <em>Restatement (Third)</em> keeps the employee's intent to serve the employer at the center of its test. Check which approach the relevant state follows.</p>
+</blockquote>
+</div>
+<h3 data-number="10.6.1" id="practice-apply-bushey-to-a-couriers-bad-night" data-block-id="3zru18" data-audio-id="3zru18"><span class="header-section-number">10.6.1</span> Practice: Apply <em>Bushey</em> to a Courier's Bad Night</h3>
+<p data-block-id="dnatp6" data-audio-id="dnatp6">Employer liability is easy to state and hard to apply, because the answer depends on facts an owner may not think to mention: who controls the worker, what the vehicle was doing, and what the company knew. In this exercise your own AI assistant plays the owner of a delivery business whose driver hurt a pedestrian after a detour and a drink. You interview her as an intern at the company's insurance broker, then get a debrief on how well you drew out the facts and explained the law.</p>
+<div id="driver-detour" class="interview">
+</div>
+<h2 data-number="10.7" id="termination-of-agency" data-block-id="4j9wyj" data-audio-id="4j9wyj"><span class="header-section-number">10.7</span> Termination of Agency</h2>
+<h3 data-number="10.7.1" id="by-act-of-the-parties" data-block-id="1lua09" data-audio-id="1lua09"><span class="header-section-number">10.7.1</span> By Act of the Parties</h3>
+<p data-block-id="lt0yp2" data-audio-id="lt0yp2">An agency ends at the end of a stated term (or after a reasonable time), when its purpose is achieved, or by mutual agreement. Either party can also end it alone, the principal by <strong>revoking</strong> authority and the agent by <strong>renouncing</strong> it. Because agency rests on consent, each has the <em>power</em> to end it at any time, but not always the <em>right</em>: a principal who fires an agent before a fixed contract term ends still owes damages. The exception is an <strong>agency coupled with an interest</strong>, such as a lender's power to sell a borrower's equipment on default, which exists to protect the agent and can't be revoked by the principal.</p>
+<h3 data-number="10.7.2" id="by-operation-of-law-1" data-block-id="k9h7g2" data-audio-id="k9h7g2"><span class="header-section-number">10.7.2</span> By Operation of Law</h3>
+<p data-block-id="3ond5a" data-audio-id="3ond5a"><strong>Death or insanity</strong> of either party ends the agency. Traditionally this happened instantly, even if the agent didn't know; the <em>Restatement (Third)</em> ends actual authority when the agent has notice of the principal's death.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> A durable power of attorney survives incapacity by design. <strong>Bankruptcy</strong> of the principal generally ends authority over property in the bankruptcy estate. <strong>Impossibility</strong>, such as destruction of the subject matter or a new law making the purpose illegal, ends it too, as can <strong>changed circumstances</strong> the agent should realize the principal wouldn't want them to act under.</p>
+<h3 data-number="10.7.3" id="notice-to-third-parties" data-block-id="a4o2q5" data-audio-id="a4o2q5"><span class="header-section-number">10.7.3</span> Notice to Third Parties</h3>
+<p data-block-id="x1qllp" data-audio-id="x1qllp">Ending an agency doesn't automatically end the agent's <em>apparent</em> authority. A principal should give <strong>actual notice</strong> (a letter, an email, a call) to third parties who dealt with the agent, and <strong>constructive notice</strong> (such as a notice in a trade publication) to others who may have known of the agency. A company that fires its purchasing manager without telling the regular suppliers may end up paying for orders placed after the manager left.</p>
+<div class="note" data-block-id="ls4vh8" data-audio-id="ls4vh8">
+<blockquote>
+<p><strong>Tech Focus: Can an AI Agent Bind the Business?</strong></p>
+<p>Businesses increasingly use "AI agents": software that takes actions, such as buying supplies, negotiating prices with a supplier's software, or issuing customer refunds. The marketing calls these tools agents. The law, so far, does not.</p>
+<p><strong>AI is not a legal agent.</strong> Agency is a relationship between persons, and an AI tool is not a legal person. The <em>Restatement (Third) of Agency</em> says so directly: "a computer program is not capable of acting as a principal or an agent as defined by the common law. At present, computer programs are instrumentalities of the persons who use them."<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> An AI tool can't owe fiduciary duties, be sued, or breach a warranty of authority. The words "at present" leave room for change, and some scholars argue agency law should extend to AI. For now, the law treats an AI agent as a tool, so the business that deploys it is generally responsible for what it does. There is no separate agent to blame.</p>
+<p><strong>Authority, by analogy.</strong> The authority rules don't apply to AI directly, but courts and lawyers reason by analogy:</p>
+<ul>
+<li><em>Actual authority</em> maps onto what the business configured the tool to do: spending limits, approved vendors, its instructions, the accounts it can reach. A purchase within those settings binds the business, as an employee's purchase within express authority would.</li>
+<li><em>Apparent authority</em> maps onto what the business led outsiders to believe. A business that puts a chatbot on its website as the company's assistant and lets it answer pricing and policy questions has made a manifestation to customers. If a customer reasonably relies on it, the business will struggle to say the bot had no authority, just as a company can't rely on secret limits on a manager.</li>
+<li>The hard cases are those where the tool goes beyond its settings, through a bug, a hallucination, or a customer's manipulation. With a human agent, the principal might escape an unauthorized contract and leave the agent liable. With an AI tool there is no agent to hold liable, so the loss falls on the business or on the other party. Courts have had few chances to decide which.</li>
+</ul>
+<p><strong>UETA's rule for electronic agents.</strong> As <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a> explained, UETA lets contracts form through <strong>electronic agents</strong> even when no person reviewed their actions.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> UETA's official commentary treats an electronic agent as a tool of the person who uses it, who is bound by its operations. That rule was written in 1999 for programs following fixed instructions; whether it fits AI systems that make choices their owners didn't anticipate is an open question. UETA does protect one group: an <em>individual</em> who makes an error dealing with a business's electronic agent can avoid its effect if the system gave no chance to prevent or correct it, the individual promptly gives notice, and they return or don't use what they received.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> A business that lets customers transact with an AI agent should build in a confirmation step.</p>
+<p><strong>The chatbot that made a promise.</strong> In <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"><em>Moffatt v. Air Canada</em></a> (2024), discussed in <a href="6.html#contracts:-formation" class="book-link">Chapter 6. Contracts: Formation</a>, Air Canada's website chatbot told a customer they could apply for a bereavement fare after traveling, contrary to the airline's policy. The airline argued that the chatbot was responsible for its own actions. The British Columbia Civil Resolution Tribunal rejected that, holding that the chatbot was part of the airline's website and the airline was responsible for the information on it.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> The decision rested on negligent misrepresentation, not agency, and binds no U.S. court. But its reasoning works like apparent authority: the airline presented the bot as its own voice, the customer reasonably relied on it, and the airline paid.</p>
+<p><strong>"The AI did it" is losing ground as a defense.</strong> Since January 1, 2026, California has barred a civil defendant that developed, modified, or used an AI system alleged to have caused harm from defending on the ground that the AI acted autonomously, though it can still contest causation, foreseeability, and comparative fault.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> Agency theories are also being used against AI <em>vendors</em>. In <em>Mobley v. Workday</em>, a federal court in California let a job applicant proceed on the theory that a software company whose AI screening tools rejected applicants could be liable as the employers' agent under federal anti-discrimination laws. As of this writing, that case is still being litigated. <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a> returns to it.</p>
+<p><strong>What's unsettled.</strong> The law hasn't settled when a business is bound by a deal its AI agent made outside its instructions, or how risk is split when two companies' AI agents negotiate with each other. Until courts decide, contracts will do most of the allocating: the AI vendor's terms of service, the business's terms with its customers, and payment-network rules. Managers should set hard limits on what an AI tool can spend or promise, require human approval above them, keep logs, and tell counterparties what the tool can and can't agree to. Telling outsiders about limits is what defeats apparent authority, for human agents and, by analogy, for software.</p>
+</blockquote>
+</div>
+<h2 data-number="10.8" id="an-agency-liability-checklist" data-block-id="ind3c8" data-audio-id="ind3c8"><span class="header-section-number">10.8</span> An Agency Liability Checklist</h2>
+<p data-block-id="ubafy1" data-audio-id="ubafy1">When a business may be bound by what someone else did, work through these questions in order.</p>
+<p data-block-id="2tjvbx" data-audio-id="2tjvbx"><strong>For contracts:</strong></p>
+<ol type="1">
+<li data-block-id="ngrhyd" data-audio-id="ngrhyd"><strong>Was there an agency?</strong> Did the principal consent to the agent acting for it, subject to its control? If not, was there ratification or estoppel?</li>
+<li data-block-id="eoa1rz" data-audio-id="eoa1rz"><strong>Did the agent have actual authority?</strong> Look for express instructions, then for implied authority that comes with the position. Did any express limit rule out implied authority?</li>
+<li data-block-id="pzlc84" data-audio-id="pzlc84"><strong>If not, did the agent have apparent authority?</strong> Did the <em>principal</em> say or do something that led the third party reasonably to believe the agent had authority? Did the third party know of any limits?</li>
+<li data-block-id="j1y4zf" data-audio-id="j1y4zf"><strong>Did the principal ratify the deal?</strong> Did it, knowing the facts, accept the benefits or affirm the contract?</li>
+<li data-block-id="3wmcsy" data-audio-id="3wmcsy"><strong>What did the third party know about the principal?</strong> Disclosed, partially disclosed (unidentified), or undisclosed? That decides whether the agent is also a party.</li>
+<li data-block-id="sbmvfh" data-audio-id="sbmvfh"><strong>Is the agent personally liable?</strong> Check for an undisclosed or unidentified principal, a lack of authority, or a personal guarantee.</li>
+<li data-block-id="lg7d8b" data-audio-id="lg7d8b"><strong>Was software involved?</strong> If an automated system or AI tool made or accepted the deal, what was it configured to do, what did the business tell outsiders about it, and does UETA's error rule apply?</li>
+</ol>
+<p data-block-id="jmupmz" data-audio-id="jmupmz"><strong>For torts:</strong></p>
+<ol type="1">
+<li data-block-id="53m2oa" data-audio-id="53m2oa"><strong>Is the worker an employee or an independent contractor?</strong> Apply the control factors, and the ABC test if a state statute requires it. Ignore labels.</li>
+<li data-block-id="v76yto" data-audio-id="v76yto"><strong>Was the employee within the scope of employment?</strong> Was the act the kind of work they were hired to do, within the authorized time and place, at least partly for the employer, or a characteristic risk of the business?</li>
+<li data-block-id="259k46" data-audio-id="259k46"><strong>Was it a detour or a frolic?</strong> How far, how long, and for what purpose did the employee depart? Had they reentered the employer's business when the harm occurred?</li>
+<li data-block-id="x96cjo" data-audio-id="x96cjo"><strong>Is the employer directly liable?</strong> Look for negligent hiring, supervision, retention, or entrustment.</li>
+<li data-block-id="8wojfx" data-audio-id="8wojfx"><strong>If the worker is a contractor, does an exception apply?</strong> Inherently dangerous work, a nondelegable duty, negligent selection, or misclassification.</li>
+<li data-block-id="p997c0" data-audio-id="p997c0"><strong>Is there criminal exposure?</strong> Did the agent commit a crime within the scope of employment and partly to benefit the business?</li>
+</ol>
+<h2 data-number="10.9" id="exercises" data-block-id="5og772" data-audio-id="5og772"><span class="header-section-number">10.9</span> Exercises</h2>
+<p data-block-id="jgmz3d" data-audio-id="jgmz3d"><strong>1. Employee or contractor?</strong> Classify each worker as an employee or independent contractor under the common-law factors, and say whether your answer would change under the ABC test:</p>
+<ol type="a">
+<li data-block-id="u5ji55" data-audio-id="u5ji55">A bakery pays a graphic designer, who runs her own studio and has a dozen other clients, a flat fee for a new logo.</li>
+<li data-block-id="o8wjoa" data-audio-id="o8wjoa">A courier company pays drivers by the stop. They use their own cars but must wear company jackets, accept routes assigned by the company's app, and work at least four shifts a week.</li>
+<li data-block-id="ufi3m7" data-audio-id="ufi3m7">A software company hires a programmer on "a six-month contract," renewed eight times. He works at the company's office, on its computers, under a team lead who assigns his tasks each morning.</li>
+<li data-block-id="jv71fo" data-audio-id="jv71fo">A dental office hires a hygienist who works three set days a week, uses the office's equipment, and follows the dentist's procedures, but is paid on a Form 1099 at her request.</li>
+</ol>
+<p data-block-id="5hqr01" data-audio-id="5hqr01"><strong>2. Who is bound?</strong> Morgan is purchasing manager for Delta Fixtures, with written authority to sign orders up to $25,000. Delta's CEO emails Morgan, "No more orders from Brightline Supply until further notice." Brightline, which has received dozens of orders signed by Morgan over three years, knows nothing of the email. Morgan signs a $15,000 order with Brightline. Is Delta bound? Would your answer change if the order were for $40,000? If Brightline had received a letter from Delta announcing the change? If Delta's warehouse accepted and used the goods?</p>
+<p data-block-id="8ixqth" data-audio-id="8ixqth"><strong>3. The secret principal.</strong> A retail chain wants to open a store on a block where it needs three adjoining lots. It hires an agent to buy them in the agent's own name without revealing the chain's involvement. The agent signs a purchase contract for the first lot, and the chain then decides not to proceed. Can the seller enforce the contract against the agent? Against the chain? What would change if the agent had said, "I'm buying for a client I can't name"?</p>
+<p data-block-id="fcpzz2" data-audio-id="fcpzz2"><strong>4. Scope of employment.</strong> For each situation, decide whether the employer is likely liable under <em>respondeat superior</em>, and whether it might be directly liable:</p>
+<ol type="a">
+<li data-block-id="z1beqd" data-audio-id="z1beqd">A pizza delivery driver, rushing to meet a 30-minute guarantee, runs a stop sign and hits a cyclist.</li>
+<li data-block-id="qlzeo9" data-audio-id="qlzeo9">A hotel bellhop, angry at a guest who didn't tip, follows the guest to the parking lot and punches him.</li>
+<li data-block-id="hgfsuw" data-audio-id="hgfsuw">A sales rep on an out-of-town trip drives a rental car from a client dinner to a nightclub and crashes on the way back to the hotel.</li>
+<li data-block-id="rcm625" data-audio-id="rcm625">A security guard with a known history of violent outbursts, whom the company kept on after two complaints, assaults a shopper he suspects of shoplifting.</li>
+</ol>
+<p data-block-id="i26ho5" data-audio-id="i26ho5"><strong>5. Discussion.</strong> Using <em>Bushey</em>'s characteristic-risk test and the <em>Restatement (Third)</em>'s intent-to-serve formulation, argue both sides of the following case: a warehouse employee, during a break, plays a prank on a co-worker by driving a forklift toward him, misjudges the distance, and injures a visiting vendor. Which test gives the vendor a better chance of recovering from the warehouse company? Which rule would you choose if you were a judge, and which would you prefer as the warehouse's owner?</p>
+<p data-block-id="8kfeq4" data-audio-id="8kfeq4"><strong>6. The AI purchasing agent.</strong> A restaurant group sets up an AI purchasing tool to reorder kitchen supplies from approved vendors, with a limit of $2,000 per order. A vendor's sales chatbot, negotiating with the restaurant's tool, offers a "bulk discount" on 400 cases of cooking oil, and the restaurant's tool, misreading the unit price, accepts an order worth $19,000. The vendor ships. These facts are hypothetical.</p>
+<ol type="a">
+<li data-block-id="53ein0" data-audio-id="53ein0">The restaurant's tool isn't a legal agent. Under UETA and the authority analogies in the Tech Focus, explain the strongest argument that the restaurant is bound, and the strongest argument that it isn't.</li>
+<li data-block-id="d04v2m" data-audio-id="d04v2m">Does UETA's error rule help the restaurant? Why or why not? (Consider who is an "individual" under that rule.)</li>
+<li data-block-id="j1fzal" data-audio-id="j1fzal">Write two sentences the restaurant could add to its purchase-order terms, or tell its vendors, to reduce the risk of this happening again.</li>
+<li data-block-id="p456ew" data-audio-id="p456ew">The restaurant's operations manager wants to paste the vendor contract and the tool's order logs into a public AI chatbot to ask whether the restaurant has to pay. Following the book's rules for using AI on legal questions, explain what the manager should do instead, and what the chatbot is and isn't useful for here.</li>
+</ol>
+<h2 data-number="10.10" id="short-case-summaries" data-block-id="e5at0u" data-audio-id="e5at0u"><span class="header-section-number">10.10</span> Short Case Summaries</h2>
+<ul>
+<li data-block-id="rfv8n6" data-audio-id="rfv8n6"><strong><em>Nationwide Mutual Insurance Co. v. Darden</em>, 503 U.S. 318 (1992).</strong> When a federal statute uses "employee" without a helpful definition, courts apply the common-law agency factors, with the hiring party's right to control the manner and means of the work at the center. <em>(Agency relationships: employees and contractors)</em></li>
+<li data-block-id="i494l2" data-audio-id="i494l2"><strong><em>Dynamex Operations West, Inc. v. Superior Court</em>, 4 Cal. 5th 903 (2018).</strong> For California wage orders, a worker is presumed to be an employee unless the business proves all three parts of the ABC test. <em>(Agency relationships: the ABC test)</em></li>
+<li data-block-id="z76pb1" data-audio-id="z76pb1"><strong><em>Tarnowski v. Resop</em>, 236 Minn. 33, 51 N.W.2d 801 (1952).</strong> An agent who took a secret commission from the sellers had to turn it over to his principal, and pay the principal's other losses, even though the principal had already recovered from the sellers. <em>(Duties of agents: loyalty)</em></li>
+<li data-block-id="4a6es1" data-audio-id="4a6es1"><strong><em>Hoddeson v. Koos Bros.</em>, 47 N.J. Super. 224, 135 A.2d 702 (App. Div. 1957).</strong> A customer who paid an apparent salesman, who turned out to be an impostor, couldn't rely on apparent authority, because the appearance of authority must come from the principal's own conduct. <em>(Contract liability: apparent authority)</em></li>
+<li data-block-id="48j1gw" data-audio-id="48j1gw"><strong><em>Watteau v. Fenwick</em>, [1893] 1 Q.B. 346.</strong> A beerhouse manager, whom the supplier believed was the owner, bought cigars on credit in violation of the real owner's instructions. The undisclosed owner was still liable for the purchase. <em>(Contract liability: undisclosed principals)</em></li>
+<li data-block-id="pdq52g" data-audio-id="pdq52g"><strong><em>Fruit v. Schreiner</em>, 502 P.2d 133 (Alaska 1972).</strong> An insurance salesman required to attend a sales convention, who crashed while driving back from looking for fellow agents at a bar late at night, was within the scope of his employment. <em>(Tort liability: business travel)</em></li>
+<li data-block-id="49zp5u" data-audio-id="49zp5u"><strong><em>Ira S. Bushey &amp; Sons, Inc. v. United States</em>, 398 F.2d 167 (2d Cir. 1968).</strong> The government was liable for a drunken sailor's flooding of a drydock, because the conduct was a characteristic risk of the employer's enterprise, even though it served no purpose of the employer. <em>(Tort liability: scope of employment)</em></li>
+<li data-block-id="jdnbwn" data-audio-id="jdnbwn"><strong><em>New York Central &amp; Hudson River Railroad Co. v. United States</em>, 212 U.S. 481 (1909).</strong> A corporation can be criminally liable for crimes its agents commit within the scope of their authority. <em>(Crime liability)</em></li>
+<li data-block-id="38oel8" data-audio-id="38oel8"><strong><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149 (B.C. Civ. Resol. Trib.).</strong> An airline was liable for its website chatbot's misstatement of its bereavement fare policy; the chatbot was part of the airline's website, not a separate entity. <em>(Tech Focus)</em></li>
+</ul>
+<h2 data-number="10.11" id="summary" data-block-id="jkgcrt" data-audio-id="jkgcrt"><span class="header-section-number">10.11</span> Summary</h2>
+<p data-block-id="ydrjji" data-audio-id="ydrjji">Agency is a fiduciary relationship in which an agent agrees to act for a principal, subject to the principal's control. Employees work under the employer's control; independent contractors control their own methods, and the hiring business generally isn't liable for their torts. Courts look at the actual relationship, not labels or tax forms, and some states use an ABC test that presumes workers are employees. Agencies arise by agreement, ratification, estoppel, or operation of law. Agents owe duties of performance, notification, loyalty, obedience, and accounting; principals owe compensation, reimbursement and indemnification, cooperation, and safe working conditions.</p>
+<p data-block-id="3lvean" data-audio-id="3lvean">A principal is bound by contracts its agent makes with actual authority, express or implied, or with apparent authority traceable to the principal's own conduct, and by unauthorized deals it ratifies. Whether the agent is also bound depends on whether the principal was disclosed, partially disclosed, or undisclosed, and whether the agent had authority. Software that forms contracts is a tool of the business that uses it, and an AI system is not a legal agent at all, though the law is only beginning to work out what that means when AI tools act beyond their instructions.</p>
+<p data-block-id="6n02ym" data-audio-id="6n02ym">Under <em>respondeat superior</em>, an employer is liable without fault for employees' torts within the scope of employment. Detours stay within the scope; frolics don't, though an employee may reenter it on the way back. <em>Bushey</em> asks whether the harm was a characteristic risk of the business, while the <em>Restatement (Third)</em> asks whether the employee was serving the employer at all. Employers can also be directly liable for negligent hiring, supervision, retention, or entrustment, and a corporation can be criminally liable for its agents' crimes. An agency ends by the parties' acts or by operation of law, but apparent authority can outlast it until third parties get notice.</p>
+<p data-block-id="hqokcq" data-audio-id="hqokcq">The next chapter, <a href="11.html#employment-and-labor-law" class="book-link">Chapter 11. Employment and Labor Law</a>, takes up the employment relationship in detail: at-will employment and its limits, wage and hour laws, workplace safety, discrimination (including discrimination by AI hiring tools), and unions.</p>
+<hr>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Restatement (Third) of Agency</em> § 1.01 (Am. L. Inst. 2006).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Nationwide Mut. Ins. Co. v. Darden</em>, 503 U.S. 318, 323–24 (1992).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>Dynamex Operations W., Inc. v. Superior Court</em>, 4 Cal. 5th 903 (2018).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Cal. Lab. Code § 2775.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Employee or Independent Contractor Classification Under the Fair Labor Standards Act, 89 Fed. Reg. 1638 (Jan. 10, 2024) (codified at 29 C.F.R. pt. 795); U.S. Dep't of Labor, Wage &amp; Hour Div., Field Assistance Bulletin No. 2025-1 (May 1, 2025); proposed rule announced Feb. 26, 2026, published in the Federal Register Feb. 27, 2026.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Tarnowski v. Resop</em>, 236 Minn. 33, 51 N.W.2d 801 (1952).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Restatement (Third) of Agency</em> § 2.03 (Am. L. Inst. 2006).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>Hoddeson v. Koos Bros.</em>, 47 N.J. Super. 224, 135 A.2d 702 (App. Div. 1957).<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><em>Watteau v. Fenwick</em>, [1893] 1 Q.B. 346.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><em>Restatement (Third) of Agency</em> § 2.06 (Am. L. Inst. 2006).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><em>Restatement (Third) of Agency</em> § 6.10 (Am. L. Inst. 2006).<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Unif. Elec. Transactions Act § 2(6) (Unif. L. Comm'n 1999).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Restatement (Third) of Agency</em> § 7.07(2) (Am. L. Inst. 2006).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Fruit v. Schreiner</em>, 502 P.2d 133 (Alaska 1972).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>N.Y. Cent. &amp; Hudson River R.R. Co. v. United States</em>, 212 U.S. 481 (1909).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><em>Restatement (Third) of Agency</em> § 3.07 (Am. L. Inst. 2006).<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><em>Restatement (Third) of Agency</em> § 1.04 cmt. e (Am. L. Inst. 2006).<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Unif. Elec. Transactions Act § 14 (Unif. L. Comm'n 1999).<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>Unif. Elec. Transactions Act § 10(2) (Unif. L. Comm'n 1999).<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149, ¶ 27.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>Cal. Civ. Code § 1714.46.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<script type="application/json" id="audio-manifest">[{"id":"jbqp5j","src":"/audio/blaw/jbqp5j.mp3"},{"id":"lul4nu","src":"/audio/blaw/lul4nu.mp3"},{"id":"a9ratm","src":"/audio/blaw/a9ratm.mp3"},{"id":"spk96d","src":"/audio/blaw/spk96d.mp3"},{"id":"ml71iu","src":"/audio/blaw/ml71iu.mp3"},{"id":"f1409l","src":"/audio/blaw/f1409l.mp3"},{"id":"aih7dn","src":"/audio/blaw/aih7dn.mp3"},{"id":"832cv2","src":"/audio/blaw/832cv2.mp3"},{"id":"fsa2ud","src":"/audio/blaw/fsa2ud.mp3"},{"id":"jj3zm4","src":"/audio/blaw/jj3zm4.mp3"},{"id":"9k35gt","src":"/audio/blaw/9k35gt.mp3"},{"id":"daecun","src":"/audio/blaw/daecun.mp3"},{"id":"u74b9e","src":"/audio/blaw/u74b9e.mp3"},{"id":"cdyd8v","src":"/audio/blaw/cdyd8v.mp3"},{"id":"6udhv6","src":"/audio/blaw/6udhv6.mp3"},{"id":"gw5fh8","src":"/audio/blaw/gw5fh8.mp3"},{"id":"pdrx7m","src":"/audio/blaw/pdrx7m.mp3"},{"id":"6t1md2","src":"/audio/blaw/6t1md2.mp3"},{"id":"58zxyc","src":"/audio/blaw/58zxyc.mp3"},{"id":"1zkfgn","src":"/audio/blaw/1zkfgn.mp3"},{"id":"nr37ws","src":"/audio/blaw/nr37ws.mp3"},{"id":"m9k95d","src":"/audio/blaw/m9k95d.mp3"},{"id":"tf66z2","src":"/audio/blaw/tf66z2.mp3"},{"id":"o4jayt","src":"/audio/blaw/o4jayt.mp3"},{"id":"s0bbii","src":"/audio/blaw/s0bbii.mp3"},{"id":"7rhfzc","src":"/audio/blaw/7rhfzc.mp3"},{"id":"dcz3g7","src":"/audio/blaw/dcz3g7.mp3"},{"id":"izc0j2","src":"/audio/blaw/izc0j2.mp3"},{"id":"2x7g3n","src":"/audio/blaw/2x7g3n.mp3"},{"id":"6t0vdv","src":"/audio/blaw/6t0vdv.mp3"},{"id":"0vtlsa","src":"/audio/blaw/0vtlsa.mp3"},{"id":"e7ouin","src":"/audio/blaw/e7ouin.mp3"},{"id":"6ytrfq","src":"/audio/blaw/6ytrfq.mp3"},{"id":"ph0eqf","src":"/audio/blaw/ph0eqf.mp3"},{"id":"4kfyd5","src":"/audio/blaw/4kfyd5.mp3"},{"id":"qnw43k","src":"/audio/blaw/qnw43k.mp3"},{"id":"htz7ns","src":"/audio/blaw/htz7ns.mp3"},{"id":"mix2u8","src":"/audio/blaw/mix2u8.mp3"},{"id":"6y0oxm","src":"/audio/blaw/6y0oxm.mp3"},{"id":"gji9p6","src":"/audio/blaw/gji9p6.mp3"},{"id":"igcv2t","src":"/audio/blaw/igcv2t.mp3"},{"id":"k14q2t","src":"/audio/blaw/k14q2t.mp3"},{"id":"7i6si1","src":"/audio/blaw/7i6si1.mp3"},{"id":"retl6k","src":"/audio/blaw/retl6k.mp3"},{"id":"n8vjuj","src":"/audio/blaw/n8vjuj.mp3"},{"id":"hlx8p3","src":"/audio/blaw/hlx8p3.mp3"},{"id":"1g24ay","src":"/audio/blaw/1g24ay.mp3"},{"id":"o2wgy2","src":"/audio/blaw/o2wgy2.mp3"},{"id":"val3gs","src":"/audio/blaw/val3gs.mp3"},{"id":"arpigc","src":"/audio/blaw/arpigc.mp3"},{"id":"4cxya2","src":"/audio/blaw/4cxya2.mp3"},{"id":"ehppqz","src":"/audio/blaw/ehppqz.mp3"},{"id":"2la7es","src":"/audio/blaw/2la7es.mp3"},{"id":"2jvwyw","src":"/audio/blaw/2jvwyw.mp3"},{"id":"6bpls7","src":"/audio/blaw/6bpls7.mp3"},{"id":"6jvxez","src":"/audio/blaw/6jvxez.mp3"},{"id":"cflclh","src":"/audio/blaw/cflclh.mp3"},{"id":"85z0tq","src":"/audio/blaw/85z0tq.mp3"},{"id":"d2bhx7","src":"/audio/blaw/d2bhx7.mp3"},{"id":"d64h29","src":"/audio/blaw/d64h29.mp3"},{"id":"wl1im1","src":"/audio/blaw/wl1im1.mp3"},{"id":"kwcgwh","src":"/audio/blaw/kwcgwh.mp3"},{"id":"x2oh07","src":"/audio/blaw/x2oh07.mp3"},{"id":"nuldk4","src":"/audio/blaw/nuldk4.mp3"},{"id":"wxt7yj","src":"/audio/blaw/wxt7yj.mp3"},{"id":"96f2zz","src":"/audio/blaw/96f2zz.mp3"},{"id":"3p48w0","src":"/audio/blaw/3p48w0.mp3"},{"id":"sgprpr","src":"/audio/blaw/sgprpr.mp3"},{"id":"gp67b6","src":"/audio/blaw/gp67b6.mp3"},{"id":"s9hifx","src":"/audio/blaw/s9hifx.mp3"},{"id":"ecipvy","src":"/audio/blaw/ecipvy.mp3"},{"id":"qlpiq5","src":"/audio/blaw/qlpiq5.mp3"},{"id":"al9y85","src":"/audio/blaw/al9y85.mp3"},{"id":"92huwq","src":"/audio/blaw/92huwq.mp3"},{"id":"eqdef5","src":"/audio/blaw/eqdef5.mp3"},{"id":"evswel","src":"/audio/blaw/evswel.mp3"},{"id":"co2e77","src":"/audio/blaw/co2e77.mp3"},{"id":"xrutmx","src":"/audio/blaw/xrutmx.mp3"},{"id":"gjoqqj","src":"/audio/blaw/gjoqqj.mp3"},{"id":"tsalvm","src":"/audio/blaw/tsalvm.mp3"},{"id":"fi99u8","src":"/audio/blaw/fi99u8.mp3"},{"id":"frf8bv","src":"/audio/blaw/frf8bv.mp3"},{"id":"emkbqa","src":"/audio/blaw/emkbqa.mp3"},{"id":"kadxfs","src":"/audio/blaw/kadxfs.mp3"},{"id":"92ufmi","src":"/audio/blaw/92ufmi.mp3"},{"id":"xos25p","src":"/audio/blaw/xos25p.mp3"},{"id":"7wop4r","src":"/audio/blaw/7wop4r.mp3"},{"id":"9l3qjy","src":"/audio/blaw/9l3qjy.mp3"},{"id":"jn1v0u","src":"/audio/blaw/jn1v0u.mp3"},{"id":"534fl7","src":"/audio/blaw/534fl7.mp3"},{"id":"xakkme","src":"/audio/blaw/xakkme.mp3"},{"id":"o7chi5","src":"/audio/blaw/o7chi5.mp3"},{"id":"yzlghw","src":"/audio/blaw/yzlghw.mp3"},{"id":"sl9e8o","src":"/audio/blaw/sl9e8o.mp3"},{"id":"a1nzq8","src":"/audio/blaw/a1nzq8.mp3"},{"id":"1bj8eu","src":"/audio/blaw/1bj8eu.mp3"},{"id":"7i099z","src":"/audio/blaw/7i099z.mp3"},{"id":"0j2qtq","src":"/audio/blaw/0j2qtq.mp3"},{"id":"nyjkcr","src":"/audio/blaw/nyjkcr.mp3"},{"id":"szf4hi","src":"/audio/blaw/szf4hi.mp3"},{"id":"15aehz","src":"/audio/blaw/15aehz.mp3"},{"id":"lsstyy","src":"/audio/blaw/lsstyy.mp3"},{"id":"4oaf11","src":"/audio/blaw/4oaf11.mp3"},{"id":"1wmr3t","src":"/audio/blaw/1wmr3t.mp3"},{"id":"4dfumf","src":"/audio/blaw/4dfumf.mp3"},{"id":"1ftxud","src":"/audio/blaw/1ftxud.mp3"},{"id":"ec1wau","src":"/audio/blaw/ec1wau.mp3"},{"id":"a8bam3","src":"/audio/blaw/a8bam3.mp3"},{"id":"62lkp6","src":"/audio/blaw/62lkp6.mp3"},{"id":"kocowm","src":"/audio/blaw/kocowm.mp3"},{"id":"9d1v5l","src":"/audio/blaw/9d1v5l.mp3"},{"id":"gvz3wq","src":"/audio/blaw/gvz3wq.mp3"},{"id":"t3t2ys","src":"/audio/blaw/t3t2ys.mp3"},{"id":"rymo8e","src":"/audio/blaw/rymo8e.mp3"},{"id":"53qkzs","src":"/audio/blaw/53qkzs.mp3"},{"id":"l24h04","src":"/audio/blaw/l24h04.mp3"},{"id":"0brwsp","src":"/audio/blaw/0brwsp.mp3"},{"id":"5zwgwg","src":"/audio/blaw/5zwgwg.mp3"},{"id":"3zru18","src":"/audio/blaw/3zru18.mp3"},{"id":"dnatp6","src":"/audio/blaw/dnatp6.mp3"},{"id":"4j9wyj","src":"/audio/blaw/4j9wyj.mp3"},{"id":"1lua09","src":"/audio/blaw/1lua09.mp3"},{"id":"lt0yp2","src":"/audio/blaw/lt0yp2.mp3"},{"id":"k9h7g2","src":"/audio/blaw/k9h7g2.mp3"},{"id":"3ond5a","src":"/audio/blaw/3ond5a.mp3"},{"id":"a4o2q5","src":"/audio/blaw/a4o2q5.mp3"},{"id":"x1qllp","src":"/audio/blaw/x1qllp.mp3"},{"id":"ls4vh8","src":"/audio/blaw/ls4vh8.mp3"},{"id":"ind3c8","src":"/audio/blaw/ind3c8.mp3"},{"id":"ubafy1","src":"/audio/blaw/ubafy1.mp3"},{"id":"2tjvbx","src":"/audio/blaw/2tjvbx.mp3"},{"id":"ngrhyd","src":"/audio/blaw/ngrhyd.mp3"},{"id":"eoa1rz","src":"/audio/blaw/eoa1rz.mp3"},{"id":"pzlc84","src":"/audio/blaw/pzlc84.mp3"},{"id":"j1y4zf","src":"/audio/blaw/j1y4zf.mp3"},{"id":"3wmcsy","src":"/audio/blaw/3wmcsy.mp3"},{"id":"sbmvfh","src":"/audio/blaw/sbmvfh.mp3"},{"id":"lg7d8b","src":"/audio/blaw/lg7d8b.mp3"},{"id":"jmupmz","src":"/audio/blaw/jmupmz.mp3"},{"id":"53m2oa","src":"/audio/blaw/53m2oa.mp3"},{"id":"v76yto","src":"/audio/blaw/v76yto.mp3"},{"id":"259k46","src":"/audio/blaw/259k46.mp3"},{"id":"x96cjo","src":"/audio/blaw/x96cjo.mp3"},{"id":"8wojfx","src":"/audio/blaw/8wojfx.mp3"},{"id":"p997c0","src":"/audio/blaw/p997c0.mp3"},{"id":"5og772","src":"/audio/blaw/5og772.mp3"},{"id":"jgmz3d","src":"/audio/blaw/jgmz3d.mp3"},{"id":"u5ji55","src":"/audio/blaw/u5ji55.mp3"},{"id":"o8wjoa","src":"/audio/blaw/o8wjoa.mp3"},{"id":"ufi3m7","src":"/audio/blaw/ufi3m7.mp3"},{"id":"jv71fo","src":"/audio/blaw/jv71fo.mp3"},{"id":"5hqr01","src":"/audio/blaw/5hqr01.mp3"},{"id":"8ixqth","src":"/audio/blaw/8ixqth.mp3"},{"id":"fcpzz2","src":"/audio/blaw/fcpzz2.mp3"},{"id":"z1beqd","src":"/audio/blaw/z1beqd.mp3"},{"id":"qlzeo9","src":"/audio/blaw/qlzeo9.mp3"},{"id":"hgfsuw","src":"/audio/blaw/hgfsuw.mp3"},{"id":"rcm625","src":"/audio/blaw/rcm625.mp3"},{"id":"i26ho5","src":"/audio/blaw/i26ho5.mp3"},{"id":"8kfeq4","src":"/audio/blaw/8kfeq4.mp3"},{"id":"53ein0","src":"/audio/blaw/53ein0.mp3"},{"id":"d04v2m","src":"/audio/blaw/d04v2m.mp3"},{"id":"j1fzal","src":"/audio/blaw/j1fzal.mp3"},{"id":"p456ew","src":"/audio/blaw/p456ew.mp3"},{"id":"e5at0u","src":"/audio/blaw/e5at0u.mp3"},{"id":"rfv8n6","src":"/audio/blaw/rfv8n6.mp3"},{"id":"i494l2","src":"/audio/blaw/i494l2.mp3"},{"id":"z76pb1","src":"/audio/blaw/z76pb1.mp3"},{"id":"4a6es1","src":"/audio/blaw/4a6es1.mp3"},{"id":"48j1gw","src":"/audio/blaw/48j1gw.mp3"},{"id":"pdq52g","src":"/audio/blaw/pdq52g.mp3"},{"id":"49zp5u","src":"/audio/blaw/49zp5u.mp3"},{"id":"jdnbwn","src":"/audio/blaw/jdnbwn.mp3"},{"id":"38oel8","src":"/audio/blaw/38oel8.mp3"},{"id":"jkgcrt","src":"/audio/blaw/jkgcrt.mp3"},{"id":"ydrjji","src":"/audio/blaw/ydrjji.mp3"},{"id":"3lvean","src":"/audio/blaw/3lvean.mp3"},{"id":"6n02ym","src":"/audio/blaw/6n02ym.mp3"},{"id":"hqokcq","src":"/audio/blaw/hqokcq.mp3"}]</script></div>
+</div>
+</body>
+</html>

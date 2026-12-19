@@ -1,0 +1,18 @@
+{
+  "build": "2.0.0",
+  "converter": "remark",
+  "builtAt": "2026-12-19T17:26:50.310Z",
+  "slug": "blaw",
+  "target": "availabooks",
+  "repository": "availabooks/blaw",
+  "commit": "91a6eb9271311ba92624a551268990a1b0fbec31",
+  "catalog": {
+    "title": "Introduction to Business Law",
+    "authors": [
+      "Gove Allen"
+    ],
+    "subject": "Business",
+    "description": "Business law for future managers and entrepreneurs, from courts, contracts, and torts to employment, business organizations, and intellectual property, with real court cases, practice interviews, and AI as a recurring theme.",
+    "chapters": 14
+  }
+}
